@@ -116,5 +116,14 @@
   "GUEST_ORDER_DECIDED": "Bu siparişe başka biri baktı.",
   "GUEST_ORDER_EMPTY": "Onaylanacak ürün kalmadı. Siparişi reddedin.",
   "GUEST_CALLS_OFF": "Telefondan çağrı şu an kapalı.",
-  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz."
+  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz.",
+  "INGREDIENT_IN_USE": "Bu malzeme {{product}} reçetesinde. Önce oradan çıkarın.",
+  "INGREDIENT_UNIT_FIXED": "{{name}} kullanıldığı için ölçüsü değişmez. Yeni ölçüyle ayrı bir malzeme ekleyin.",
+  "INGREDIENT_NAME_TWICE": "{{name}} zaten var. Başka bir ad yazın.",
+  "INGREDIENT_TWICE": "Aynı malzeme iki kez yazılmış. Birini silin.",
+  "WAREHOUSE_NOT_EMPTY": "{{name}} boş değil: {{count}} malzeme var. Önce başka depoya taşıyın veya sayımla sıfırlayın.",
+  "DEFAULT_WAREHOUSE": "Satışlar bu depodan düşüyor. Önce başka bir depo seçin.",
+  "WAREHOUSE_CLOSED": "{{name}} kapalı. Önce Depolar bölümünden yeniden açın.",
+  "SAME_WAREHOUSE": "Çıkan ve giren depo aynı. Birini değiştirin.",
+  "DOCUMENT_REVERSED": "Bu belge zaten iptal edilmiş."
 }

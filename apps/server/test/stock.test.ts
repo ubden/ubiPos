@@ -337,6 +337,14 @@ it('yetki: mutfak görür, değiştiremez; menü yöneten reçete yazar', async 
   expect((await cook.req('POST', '/stock/wastes', { id: newId(), warehouseId: depot, lines: [{ ingredientId: 'x', qty: 1 }] })).status).toBe(403);
   const waiter = await h.staff('waiter', 'Garson', '5555');
   expect((await waiter.req('GET', '/stock')).status).toBe(403);
+  await h.owner.put('/roles/role-menu', { name: 'Menü', permissions: ['catalog.manage'] });
+  const menu = await h.staff('menu', 'Menücü', '6666');
+  const x = newId();
+  const p = await product('Kısır');
+  await menu.put(`/stock/ingredients/${x}`, { name: 'Bulgur', unit: 'g' });
+  await menu.put(`/stock/recipes/product/${p}`, { items: [{ id: newId(), ingredientId: x, qty: 80_000 }] });
+  expect((await menu.req('POST', '/stock/counts', { id: newId(), warehouseId: depot, lines: [{ ingredientId: x, counted: 1000 }] })).status).toBe(403);
+  expect((await menu.req('DELETE', `/stock/ingredients/${x}`)).status).toBe(403);
 });
 
 it('defterin toplamı her zaman bakiyeye eşittir', () => {

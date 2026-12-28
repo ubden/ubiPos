@@ -116,5 +116,14 @@
   "GUEST_ORDER_DECIDED": "Someone else has already handled this order.",
   "GUEST_ORDER_EMPTY": "No items left to accept. Decline the order instead.",
   "GUEST_CALLS_OFF": "Calling by phone is off right now.",
-  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds."
+  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds.",
+  "INGREDIENT_IN_USE": "This ingredient is in the recipe of {{product}}. Remove it there first.",
+  "INGREDIENT_UNIT_FIXED": "{{name}} is in use, so its unit cannot change. Add a separate ingredient with the new unit.",
+  "INGREDIENT_NAME_TWICE": "{{name}} already exists. Use another name.",
+  "INGREDIENT_TWICE": "The same ingredient is listed twice. Remove one.",
+  "WAREHOUSE_NOT_EMPTY": "{{name}} is not empty: {{count}} ingredients left. Move them or set them to zero with a count.",
+  "DEFAULT_WAREHOUSE": "Sales use this storage. Choose another one for sales first.",
+  "WAREHOUSE_CLOSED": "{{name}} is closed. Reopen it under Storage first.",
+  "SAME_WAREHOUSE": "Both storages are the same. Change one.",
+  "DOCUMENT_REVERSED": "This document is already cancelled."
 }

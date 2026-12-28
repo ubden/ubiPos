@@ -11,6 +11,7 @@ import { useCommand } from '../../lib/hooks.ts';
 import { toast } from '../../lib/toast.ts';
 import { Button, Checkbox, Chip, ColorPicker, Field, IconButton, ImagePicker, Input, Modal, MoneyInput, NumberInput, Select, Switch, Textarea } from '../../ui/index.ts';
 import { SortableList } from '../../ui/sortable.tsx';
+import { RecipePart, RecipeSum } from '../stock/recipe.tsx';
 import { changed, optionClass, refresh, Section, TranslationFields, translationSum, useLeave, useTaxClasses, usualTax } from './parts.tsx';
 
 /** `contracts` paketinden değer almak zod'u da sayfaya indirir; liste burada tutulur, eksik kalırsa tip denetimi uyarır. */
@@ -91,6 +92,7 @@ export function ProductPanel({ c, id, categoryId, onClose, onArchive }: { c: Cat
       <div className="mt-5">
         <Portions v={v} set={set} setPortion={setPortion} error={tried && badPortion} />
         <Options c={c} v={v} set={set} />
+        <Section title={t('stock:recipe.title')} sum={id ? <RecipeSum id={id} product={v} /> : t('stock:recipe.no')}>{id ? <RecipePart id={id} product={v} /> : <p className="text-[15px] text-pretty text-muted">{t('stock:recipe.saveFirst')}</p>}</Section>
         <Tax v={v} set={(part) => { setTaxTouched(true); set(part); }} />
         <Section title={t('section.kitchen')} sum={[c.stations.find((s) => s.id === v.stationId)?.name, v.defaultCourse ? t('pos:courseN', { n: v.defaultCourse }) : ''].filter(Boolean).join(', ') || t('fromCategory')}>
           <Field label={t('field.station')}><Select value={v.stationId ?? ''} onChange={(x) => set({ stationId: x || null })} options={[{ value: '', label: stationOf(c, v.categoryId) ? t('fromCategoryNamed', { name: stationOf(c, v.categoryId) }) : t('fromCategory') }, ...c.stations.map((s) => ({ value: s.id, label: s.name }))]} /></Field>

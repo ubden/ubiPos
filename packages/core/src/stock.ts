@@ -80,13 +80,18 @@ export function parseMeasure(text: string, scales: readonly Scale[], fallback: S
   return Number.isSafeInteger(qty) ? { qty, scale } : null;
 }
 const formats = new Map<string, Intl.NumberFormat>();
-/** Miktarı verilen ölçüde yazar; ölçü verilmezse okunur olanı seçilir (1500 g → 1,5 kg). */
+/**
+ * Miktarı verilen ölçüde yazar; ölçü verilmezse okunur olanı seçilir (1500 g → 1,5 kg).
+ * Okunur yazımda "421,053 g" dört yüz bin sanılmasın diye büyük sayının küsuratı atılır; giriş alanında hepsi görünür.
+ */
 export function formatMeasure(qty: Milli, unit: StockUnit, locale: string, scale?: Scale, grouping = true): { text: string; key: string } {
   const all = SCALES[unit];
-  const s = scale ?? (Math.abs(qty) >= PRICE_SCALE[unit].size ? PRICE_SCALE[unit] : (all[0] as Scale));
-  const key = `${locale}:${grouping}`;
+  const big = PRICE_SCALE[unit];
+  const s = scale ?? (qty === 0 || Math.abs(qty) >= big.size ? big : (all[0] as Scale));
+  const digits = scale || s !== all[0] ? 3 : Math.abs(qty) >= 100 * s.size ? 0 : Math.abs(qty) >= s.size ? 1 : 3;
+  const key = `${locale}:${grouping}:${digits}`;
   let f = formats.get(key);
-  if (!f) formats.set(key, (f = new Intl.NumberFormat(locale, { maximumFractionDigits: 3, useGrouping: grouping })));
+  if (!f) formats.set(key, (f = new Intl.NumberFormat(locale, { maximumFractionDigits: digits, useGrouping: grouping })));
   const text = f.format(Math.abs(qty) / s.size);
   return { text: qty < 0 && /[1-9]/.test(text) ? `−${text}` : text, key: s.key };
 }

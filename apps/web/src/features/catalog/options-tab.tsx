@@ -10,6 +10,7 @@ import { useCommand } from '../../lib/hooks.ts';
 import { toast } from '../../lib/toast.ts';
 import { Button, Checkbox, Empty, Field, IconButton, Input, Modal, MoneyInput, NumberInput, Page, SearchInput, Segmented } from '../../ui/index.ts';
 import { SortableList } from '../../ui/sortable.tsx';
+import { OptionRecipes } from '../stock/recipe.tsx';
 import { changed, refresh, Section, TranslationFields, translationSum, useLeave } from './parts.tsx';
 
 const usedBy = (c: CatalogView, id: string) => c.products.filter((p) => p.modifierGroupIds.includes(id));
@@ -118,6 +119,7 @@ function GroupPanel({ c, id, onClose }: { c: CatalogView; id: string | null; onC
       </div>
       <div className="mt-5">
         <Section title={t('options.products')} sum={t('productCount', { count: products.size })} open={!id}><ProductPicker c={c} value={products} onChange={setProducts} /></Section>
+        {id ? <Section title={t('stock:recipe.title')}><OptionRecipes options={start.modifiers} /></Section> : null}
         <Section title={t('translation.title')} sum={translationSum(v.translations) || t('common:none')}>
           <TranslationFields value={v.translations} onChange={(translations) => set({ translations })} name={v.name} />
           {filled.map((m) => <fieldset key={m.id} className="border-t border-line pt-3"><legend className="sr-only">{m.name}</legend><p className="mb-2 font-semibold">{m.name}</p><div className="space-y-3"><TranslationFields value={m.translations} onChange={(translations) => change(m.id, { translations })} name={m.name} /></div></fieldset>)}
