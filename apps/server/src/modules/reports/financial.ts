@@ -49,7 +49,7 @@ export function taxes(s: Source): Part {
   const columns = [col('rate', 'percent'), col('base', 'money', main), col('tax', 'money', main), col('withTax', 'money')];
   const rows = byRate.map((x): Cell[] => [x.rate, x.net, x.tax, x.gross]);
   const kind = g === 'day' ? 'date' : g;
-  const periodCols: ReportColumn[] = [col('period', kind), col('base', 'money', main), col('tax', 'money', main), ...byRate.flatMap((x) => [col('base', 'money', { rate: x.rate }), col('tax', 'money', { rate: x.rate })]), col('gross', 'money')];
+  const periodCols: ReportColumn[] = [col('period', kind), col('base', 'money', main), col('tax', 'money', main), ...byRate.flatMap((x) => [col('base', 'money', { rate: x.rate }), col('tax', 'money', { rate: x.rate })]), col('withTax', 'money')];
   const periods = [...Map.groupBy(list, (x) => groupStart(x.d, g))].sort(([a], [z]) => (a < z ? 1 : -1)).map(([d, xs]): Cell[] => {
     const t = add(xs);
     return [d, t.net, t.tax, ...byRate.flatMap((r) => {

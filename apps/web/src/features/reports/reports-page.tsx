@@ -42,7 +42,7 @@ function Filters({ s, meta }: { s: ReportState; meta: ReportMeta }) {
   return (
     <>
       {s.filters.includes('type') ? <Select label={t('filter.type')} className={style} value={s.q.type ?? ''} onChange={set('type')} options={[{ value: '', label: t('filter.allTypes') }, ...ORDER_TYPES.map((v) => ({ value: v as string, label: t(`common:type.${v}`) }))]} /> : null}
-      {s.filters.includes('category') ? <Select label={t('filter.category')} className={style} value={s.q.category ?? ''} onChange={set('category')} options={[{ value: '', label: t('filter.allCategories') }, ...meta.categories.map((c) => ({ value: c.id, label: c.name }))]} /> : null}
+      {s.filters.includes('category') ? <Select label={t('filter.category')} className={clsx(style, 'max-sm:min-w-[186px]')} value={s.q.category ?? ''} onChange={set('category')} options={[{ value: '', label: t('filter.allCategories') }, ...meta.categories.map((c) => ({ value: c.id, label: c.name }))]} /> : null}
       {s.filters.includes('user') ? <Select label={t('filter.user')} className={style} value={s.q.user ?? ''} onChange={set('user')} options={[{ value: '', label: t('filter.allUsers') }, ...meta.users.map((u) => ({ value: u.id, label: u.name }))]} /> : null}
       {s.filters.includes('group') ? <Segmented className="max-sm:w-full" label={t('filter.group')} value={s.q.group ?? (s.name === 'taxes' ? 'month' : 'day')} onChange={(v) => s.set({ group: v })} options={GROUPINGS.map((value) => ({ value, label: t(`by.${value}`) }))} /> : null}
     </>
