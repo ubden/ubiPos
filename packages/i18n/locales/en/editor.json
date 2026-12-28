@@ -1,0 +1,103 @@
+{
+  "title": "Floor plan",
+  "back": "Back to tables",
+  "redo": "Redo",
+  "unsaved": "not saved",
+  "add": "Add to plan",
+  "panel": "Selection settings",
+  "shapeLabel": "Shape",
+  "shape": {
+    "square": "Square",
+    "round": "Round",
+    "rect": "Long",
+    "booth": "Booth",
+    "bar": "Bar"
+  },
+  "decor": {
+    "wall": "Wall",
+    "door": "Door",
+    "counter": "Counter",
+    "plant": "Plant",
+    "text": "Text"
+  },
+  "tableLabel_one": "Table {{name}}, {{count}} seat",
+  "tableLabel_other": "Table {{name}}, {{count}} seats",
+  "tableCount_one": "{{count}} table",
+  "tableCount_other": "{{count}} tables",
+  "selected_one": "{{count}} item selected",
+  "selected_other": "{{count}} items selected",
+  "deleted_one": "{{count}} item deleted",
+  "deleted_other": "{{count}} items deleted",
+  "name": "Table name or number",
+  "nameNeeded": "Give the table a name or number.",
+  "label": "Text",
+  "seats": "Seats",
+  "seatsN_one": "{{count}} seat",
+  "seatsN_other": "{{count}} seats",
+  "less": "{{what}}: less",
+  "more": "{{what}}: more",
+  "turn": "Rotate",
+  "size": "Size",
+  "width": "Width",
+  "depth": "Depth",
+  "duplicate": "Duplicate",
+  "deselect": "Clear selection",
+  "multi": "Select more",
+  "align": {
+    "title": "Align",
+    "left": "Align left",
+    "center": "Align centers vertically",
+    "right": "Align right",
+    "top": "Align top",
+    "middle": "Align centers horizontally",
+    "bottom": "Align bottom",
+    "x": "Space across",
+    "y": "Space down"
+  },
+  "nudge": {
+    "left": "Move left",
+    "up": "Move up",
+    "down": "Move down",
+    "right": "Move right"
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "zoomFit": "Fit to screen",
+  "tables": "Tables",
+  "chairs": "Seats",
+  "tip": "Drag tables to where they stand. Drag from an empty spot to select several.",
+  "keys": {
+    "moveKey": "Move selection",
+    "multiKey": "Add to selection",
+    "copyKey": "Copy, paste",
+    "duplicateKey": "Duplicate",
+    "undoKey": "Undo"
+  },
+  "bulk": {
+    "short": "Add many",
+    "title": "Add many tables",
+    "count": "Number of tables",
+    "columns": "Per row",
+    "first": "First table name",
+    "yes_one": "Add {{count}} table",
+    "yes_other": "Add {{count}} tables"
+  },
+  "start": {
+    "title": "How many tables are in this area?",
+    "body": "Tables are added in rows; then drag them to their real places."
+  },
+  "area": {
+    "title": "Areas",
+    "add": "Add area",
+    "first": "Main room",
+    "nth": "Area {{n}}",
+    "name": "Area name",
+    "delete": "Delete {{name}}",
+    "deleted": "{{name}} deleted",
+    "ask": "Delete {{name}}?",
+    "askBody_one": "Its {{count}} table is deleted too. Past sales stay.",
+    "askBody_other": "Its {{count}} tables are deleted too. Past sales stay.",
+    "none": "No areas yet",
+    "noneBody": "Add an area such as the main room, garden or terrace, then draw the tables."
+  }
+}

@@ -89,5 +89,19 @@
     "guestCall": "{{table}} garson çağırıyor",
     "guestBill": "{{table}} hesap istiyor",
     "guestOrder": "{{table}} QR menüden sipariş verdi"
+  },
+  "unsaved": {
+    "title": "Değişiklikler kaydedilmedi",
+    "body": "Bu ekrandan çıkarsanız son değişiklikler kaybolur.",
+    "leave": "Kaydetmeden çık",
+    "save": "Kaydet ve çık"
+  },
+  "sort": {
+    "handle": "{{name}} yerini değiştir",
+    "hint": "Taşımak için boşluk tuşuna basın, oklarla yerini seçin, boşlukla bırakın. Esc vazgeçer.",
+    "picked": "{{name}} alındı",
+    "over": "{{name}}, {{n}}. sıra",
+    "dropped": "{{name}}, {{n}}. sıraya bırakıldı",
+    "cancelled": "{{name}} yerinde kaldı"
   }
 }

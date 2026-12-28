@@ -56,10 +56,26 @@ export const zStation = z.object({
 export const zSoldOut = z.object({ soldOut: z.boolean() });
 export const zNoteTemplates = z.object({ items: z.array(z.object({ id: zId, text: zText.min(1).max(80), categoryId: zId.nullable().default(null) })).max(200) });
 export const zImportRow = z.object({
-  category: zName, name: zName, price: zPrice, description: z.string().max(2000).default(''), taxClass: z.enum(TAX_CLASSES).default('food'), portion: z.string().max(60).default(''),
+  category: zName, name: zName, price: zPrice, description: z.string().max(2000).default(''), portion: z.string().max(60).default(''),
+  /** Boşsa yeni ürün "food" olur, var olan ürününki değişmez. */
+  taxClass: z.enum(TAX_CLASSES).optional(),
 });
 export const zImport = z.object({ rows: z.array(zImportRow).min(1).max(5000) });
 
+/** Yüzdeyle toplu fiyat değişikliği: seçilen ürünler veya kategorilerin tamamı. */
+export const zBulkPrice = z.object({
+  categoryIds: z.array(zId).max(500).default([]), productIds: z.array(zId).max(5000).default([]),
+  bp: z.number().int().min(-9000).max(50_000), roundTo: z.number().int().min(1).max(10_000).default(1),
+}).refine((v) => v.categoryIds.length + v.productIds.length > 0, 'nothing_selected');
+/** Porsiyon fiyatlarını doğrudan yazar: listede satır içi değişiklik ve toplu değişikliğin geri alınması. */
+export const zPortionPrices = z.object({
+  items: z.array(z.object({ id: zId, price: zPrice, takeawayPrice: zPrice.nullable().optional(), deliveryPrice: zPrice.nullable().optional() })).min(1).max(20_000),
+});
+export const zProductsBulk = z.object({ ids: z.array(zId).min(1).max(5000), categoryId: zId.optional(), showOnQr: z.boolean().optional(), archived: z.boolean().optional() });
+export const zGroupProducts = z.object({ productIds: z.array(zId).max(5000) });
+export const zIdList = z.object({ ids: z.array(zId).max(5000) });
+
+export interface ArchivedProductView { id: string; name: string; categoryName: string; price: number; archivedAt: number }
 export interface PortionView { id: string; name: string; price: number; takeawayPrice: number | null; deliveryPrice: number | null; factor: number; isDefault: boolean }
 export interface ProductView {
   id: string; categoryId: string; name: string; shortName: string | null; description: string; translations: Translations; imageId: string | null; color: string | null;

@@ -9,16 +9,29 @@ import { type Format, useFormat } from '../../lib/format.ts';
 import { useLongPress, useWide } from '../../lib/hooks.ts';
 import { Empty, IconButton, SearchInput } from '../../ui/index.ts';
 
-const Tile = memo(function Tile({ p, color, wide, count, type, f, onTap, onLong }: { p: ProductView; color: string; wide: boolean; count: number; type: OrderType; f: Format; onTap: (p: ProductView) => void; onLong: (p: ProductView) => void }) {
+export const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(106px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(134px,1fr))]';
+/** Düğmenin görünüşü ayrı durur: düzen ekranı satış ekranıyla aynı düğmeyi çizer. */
+export const tileClass = (wide: boolean, soldOut: boolean) => clsx('tint relative flex h-[84px] min-w-0 flex-col justify-between overflow-hidden rounded-ctl p-2.5 text-left select-none sm:h-[92px]', wide && 'col-span-2', soldOut && 'opacity-45');
+export function TileFace({ p, count = 0, type, f }: { p: ProductView; count?: number; type: OrderType; f: Format }) {
   const { t } = useTranslation('pos');
-  const h = useLongPress(() => onTap(p), () => onLong(p));
   const { price, from } = priceOf(p, type);
   return (
-    <button type="button" {...h} disabled={p.soldOut} style={{ '--tint': color } as React.CSSProperties}
-      className={clsx('tint relative flex h-[84px] min-w-0 flex-col justify-between overflow-hidden rounded-ctl p-2.5 text-left transition-transform select-none active:scale-[0.96] sm:h-[92px]', wide && 'col-span-2', p.soldOut ? 'opacity-45' : 'hot:hover:brightness-[0.97]', count ? 'ring-2 ring-primary' : '')}>
+    <>
       <span className={clsx('line-clamp-2 pr-1 text-[15px] leading-[1.2] font-semibold break-words hyphens-auto', count > 0 && 'pr-7')}>{p.shortName || p.name}</span>
       <span className="flex items-end justify-between gap-1 text-[15px]">{p.soldOut ? <span className="font-bold text-coral-text">{t('soldOut')}</span> : p.openPrice ? <span className="text-sm text-muted">{t('openPrice')}</span> : <span className="num font-semibold text-muted">{f.short(price)}{from ? '+' : ''}</span>}</span>
       {count ? <span className="num absolute top-1.5 right-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-primary px-1 text-[15px] font-bold text-white">{f.qty(count)}</span> : null}
+    </>
+  );
+}
+export const pageClass = (on: boolean) => clsx('flex h-11 shrink-0 items-center gap-2.5 rounded-ctl px-3.5 text-left text-[15px] leading-tight font-semibold whitespace-nowrap transition-colors lg:h-auto lg:min-h-[52px] lg:whitespace-normal', on ? 'text-white' : 'bg-sunk lg:bg-transparent lg:hover:bg-sunk');
+export const pageColor = (color: string) => `color-mix(in oklab, ${color} 82%, #14202b)`;
+
+const Tile = memo(function Tile({ p, color, wide, count, type, f, onTap, onLong }: { p: ProductView; color: string; wide: boolean; count: number; type: OrderType; f: Format; onTap: (p: ProductView) => void; onLong: (p: ProductView) => void }) {
+  const h = useLongPress(() => onTap(p), () => onLong(p));
+  return (
+    <button type="button" {...h} disabled={p.soldOut} style={{ '--tint': color } as React.CSSProperties}
+      className={clsx(tileClass(wide, p.soldOut), 'transition-transform active:scale-[0.96]', p.soldOut || 'hot:hover:brightness-[0.97]', count > 0 && 'ring-2 ring-primary')}>
+      <TileFace p={p} count={count} type={type} f={f} />
     </button>
   );
 });
@@ -74,8 +87,7 @@ export function ProductGrid({ catalog, surface, type, counts, onTap, onLong }: {
         {pages.map((p) => {
           const on = !found && p.id === page?.id;
           return (
-            <button key={p.id} type="button" aria-pressed={on} onClick={() => pick(p.id)} style={on ? { background: `color-mix(in oklab, ${p.color} 82%, #14202b)` } : undefined}
-              className={clsx('flex h-11 shrink-0 items-center gap-2.5 rounded-ctl px-3.5 text-left text-[15px] leading-tight font-semibold whitespace-nowrap transition-colors lg:h-auto lg:min-h-[52px] lg:whitespace-normal', on ? 'text-white' : 'bg-sunk lg:bg-transparent lg:hover:bg-sunk')}>
+            <button key={p.id} type="button" aria-pressed={on} onClick={() => pick(p.id)} style={on ? { background: pageColor(p.color) } : undefined} className={pageClass(on)}>
               <span aria-hidden className="size-3 shrink-0 rounded-[4px]" style={{ background: on ? '#fff' : p.color }} /><span className="min-w-0 break-words">{p.name}</span>
             </button>
           );
@@ -84,7 +96,7 @@ export function ProductGrid({ catalog, surface, type, counts, onTap, onLong }: {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {wide || searching ? <div className="shrink-0 px-3 pt-3 lg:px-4">{search}</div> : null}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 lg:px-4">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(106px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(134px,1fr))]">
+          <div className={GRID}>
             {tiles.map((x) => <Tile key={x.product.id} p={x.product} color={x.color} wide={x.wide} count={counts.get(x.product.id) ?? 0} type={type} f={f} onTap={onTap} onLong={onLong} />)}
           </div>
           {tiles.length ? null : <Empty icon={Search} title={found ? t('notFound', { q }) : t('noProducts')} />}

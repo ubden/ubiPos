@@ -1,4 +1,4 @@
-import { zArea, zFloorPlan } from '@qr/contracts';
+import { zArea, zFloorPlan, zIdList } from '@qr/contracts';
 import { and, eq, inArray, isNull, notInArray } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';
@@ -12,8 +12,8 @@ import { floorView } from './service.ts';
 export const qrToken = () => token(9);
 function ensureFree(ctx: Ctx, tableIds: string[]): void {
   if (!tableIds.length) return;
-  const busy = ctx.db.select({ name: orders.tableName }).from(orders).where(and(eq(orders.status, 'open'), inArray(orders.tableId, tableIds))).get();
-  if (busy) throw conflict('TABLE_HAS_ORDER', { table: busy.name ?? '' });
+  const busy = ctx.db.select({ name: orders.tableName, tableId: orders.tableId }).from(orders).where(and(eq(orders.status, 'open'), inArray(orders.tableId, tableIds))).get();
+  if (busy) throw conflict('TABLE_HAS_ORDER', { table: busy.name ?? '', tableId: busy.tableId ?? '' });
 }
 
 export function floorRoutes(r: Router): void {
@@ -26,6 +26,10 @@ export function floorRoutes(r: Router): void {
     ctx.audit('area.save', 'area', id, { name: body.name });
     ctx.emit('floor');
     return { id };
+  });
+  r.put('/areas-order', manage, zIdList, (ctx, { body }) => {
+    body.ids.forEach((id, sort) => ctx.db.update(areas).set({ sort }).where(eq(areas.id, id)).run());
+    ctx.emit('floor');
   });
   r.delete('/areas/:id', manage, (ctx, { params }) => {
     const id = params.id as string;
@@ -42,7 +46,7 @@ export function floorRoutes(r: Router): void {
     must(ctx.db.update(areas).set({ width: body.width, height: body.height }).where(eq(areas.id, areaId)).returning({ id: areas.id }).get(), 'area');
     const names = body.tables.map((t) => t.name.toLocaleLowerCase());
     const twice = body.tables.find((t, i) => names.indexOf(t.name.toLocaleLowerCase()) !== i);
-    if (twice) throw conflict('TABLE_NAME_TWICE', { table: twice.name });
+    if (twice) throw conflict('TABLE_NAME_TWICE', { table: twice.name, tableId: twice.id });
     const keep = body.tables.map((t) => t.id);
     const removed = ctx.db.select({ id: tables.id }).from(tables).where(and(eq(tables.areaId, areaId), isNull(tables.archivedAt), notInArray(tables.id, keep))).all().map((t) => t.id);
     ensureFree(ctx, removed);
