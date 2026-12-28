@@ -28,11 +28,13 @@ const call = (fn: Async, ...args: unknown[]) => new Promise<number>((resolve, re
  */
 export async function connectShare(share: string, user: string, password: string): Promise<() => Promise<void>> {
   if (process.platform !== 'win32') throw new Error('WINDOWS_ONLY');
-  if (!user) return async () => {};
   const { add, cancel } = load();
-  const code = await call(add, { dwScope: 0, dwType: 1, dwDisplayType: 0, dwUsage: 0, lpLocalName: null, lpRemoteName: share, lpComment: null, lpProvider: null }, password, user, 4);
+  const code = await call(add, { dwScope: 0, dwType: 1, dwDisplayType: 0, dwUsage: 0, lpLocalName: null, lpRemoteName: share, lpComment: null, lpProvider: null }, user ? password : null, user || null, 4);
   // 1219: bu sunucuya başka kimlikle zaten bağlanılmış; var olan bağlantı kullanılır ve kapatılmaz.
   if (code === 1219) return async () => {};
-  if (code) throw new Error(CODES[code] ?? `SMB_${code}`);
+  const name = CODES[code] ?? `SMB_${code}`;
+  if (code) throw new Error(!user && (name === 'SMB_LOGIN' || name === 'SMB_DENIED') ? 'SMB_NEEDS_USER' : name);
+  // Kullanıcı adı yazılmadıysa bağlantı bu programa ait olmayabilir; kapatılmaz.
+  if (!user) return async () => {};
   return async () => void (await call(cancel, share, 0, 1).catch(() => 0));
 }

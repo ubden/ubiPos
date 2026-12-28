@@ -2,8 +2,9 @@
  * Bir iş günü, gerçek ekranlarla: kurulum, kasa açma, garson telefonundan sipariş, mutfak, bölünmüş ödeme, gün sonu.
  * Düğmeler çeviri dosyasındaki adlarıyla aranır; aynı senaryo Türkiye (Türkçe) ve Almanya (Almanca) için çalışır.
  * Derlenmiş arayüz kullanılır: önce `pnpm build`.
+ * QR_SERVICE=QrAdisyon verilirse bu bilgisayara yeni kurulmuş, henüz ayarlanmamış Windows hizmeti denenir (yönetici olarak; yalnız Türkiye).
  */
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,10 +13,17 @@ import { type BrowserContext, chromium, expect, type Page, test } from '@playwri
 import { DEMO_PINS } from './lib.ts';
 
 const root = resolve(import.meta.dirname, '..');
-const base = 'http://localhost:4196';
+const service = process.env.QR_SERVICE;
+const base = `http://localhost:${service ? 4100 : 4196}`;
 const PINS = { owner: DEMO_PINS.Deniz as string, waiter: DEMO_PINS.Elif as string, kitchen: DEMO_PINS.Mutfak as string };
 
 async function serve(data: string) {
+  if (service) {
+    const running = () => execFileSync('sc.exe', ['query', service], { encoding: 'utf8' }).includes('RUNNING');
+    if (!running()) execFileSync('net.exe', ['start', service]);
+    await expect.poll(() => fetch(`${base}/api/health`).then((r) => r.ok, () => false), { timeout: 30_000 }).toBe(true);
+    return async () => { if (running()) execFileSync('net.exe', ['stop', service]); };
+  }
   const env = { ...process.env, QR_DATA_DIR: data, QR_PORT: '4196', QR_GUEST_PORT: '4197', QR_HTTPS_PORT: '4198', QR_GUEST_HTTPS_PORT: '4199' };
   const p = spawn(process.execPath, ['apps/server/src/main.ts'], { cwd: root, env, stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise<void>((ok) => p.stdout.on('data', (d) => String(d).includes('hazır') && ok()));
@@ -38,7 +46,7 @@ const caller = (c: BrowserContext) => async <T = any>(method: string, url: strin
   return r.json();
 };
 
-for (const country of ['TR', 'DE'] as const) {
+for (const country of service ? (['TR'] as const) : (['TR', 'DE'] as const)) {
   test(`bir iş günü, ${country}`, async () => {
     const tr = texts(country === 'TR' ? 'tr' : 'de');
     const data = mkdtempSync(join(tmpdir(), 'qr-gun-'));
@@ -219,7 +227,7 @@ for (const country of ['TR', 'DE'] as const) {
       throw e;
     } finally {
       await browser.close();
-      await stop();
+      if (!service) await stop();
       rmSync(data, { recursive: true, force: true, maxRetries: 5 });
     }
   });

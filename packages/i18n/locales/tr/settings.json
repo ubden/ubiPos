@@ -324,7 +324,7 @@
       "WINDOWS_ONLY": "Kullanıcı adıyla bağlanma yalnız Windows'ta çalışır.",
       "SMB_PATH": "Ağ yolu \\\\sunucu\\klasör biçiminde olmalı.",
       "SMB_DENIED": "Bu kullanıcının klasöre yazma izni yok.",
-      "SMB_UNREACHABLE": "NAS bulunamadı. Adresi ve cihazın açık olduğunu kontrol edin.",
+      "SMB_UNREACHABLE": "Ağ klasörü bulunamadı. Adresi, paylaşım adını ve cihazın açık olduğunu kontrol edin.",
       "SMB_NO_SHARE": "Paylaşım adı bulunamadı.",
       "SMB_LOGIN": "Kullanıcı adı veya parola yanlış.",
       "S3_InvalidAccessKeyId": "Erişim anahtarı tanınmadı.",
@@ -334,7 +334,9 @@
       "S3_RequestTimeTooSkewed": "Bilgisayarın saati yanlış.",
       "S3_PermanentRedirect": "Bölge yanlış.",
       "S3_AuthorizationHeaderMalformed": "Bölge yanlış.",
-      "other": "Olmadı ({{code}})."
+      "other": "Olmadı ({{code}}).",
+      "FOLDER_DENIED": "QrAdisyon bu klasöre yazamıyor. Masaüstü ve Belgeler olmaz; C:\\QrYedek gibi bir klasör yazın.",
+      "SMB_NEEDS_USER": "Bu klasör kullanıcı adı istiyor. Kullanıcı adı ve parola yazın."
     }
   },
   "mail": {
