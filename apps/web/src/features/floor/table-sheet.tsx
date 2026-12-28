@@ -1,6 +1,6 @@
 import type { TableView } from '@qr/contracts';
-import { useNavigate } from '@tanstack/react-router';
-import { ArrowRightLeft, CalendarClock, Combine, Hand, type LucideIcon, ReceiptText, Smartphone, Unlink, Users, Wallet } from 'lucide-react';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { ArrowRightLeft, CalendarClock, ChevronRight, Combine, Hand, type LucideIcon, ReceiptText, Smartphone, Unlink, Users, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
@@ -17,6 +17,16 @@ import { orderLink } from './use-floor.ts';
 export const SheetRow = ({ icon: Icon, label, onClick, disabled }: { icon: LucideIcon; label: string; onClick: () => void; disabled?: boolean }) => (
   <button type="button" onClick={onClick} disabled={disabled} className="flex min-h-14 w-full items-center gap-4 rounded-ctl px-3 text-left text-[17px] font-medium hover:bg-sunk active:bg-line disabled:opacity-40"><Icon aria-hidden className="size-6 shrink-0 text-muted" />{label}</button>
 );
+
+/** Yaklaşan rezervasyon; yetkisi olan dokununca kaydı açar. */
+function Reserved({ r }: { r: NonNullable<TableView['reservation']> }) {
+  const { t } = useTranslation('floor');
+  const f = useFormat();
+  const { can } = useSession();
+  const box = 'mx-2 mb-3 flex items-center gap-3 rounded-card bg-teal-soft px-4 py-3 text-teal-text';
+  const body = <><CalendarClock aria-hidden className="size-5 shrink-0" /><span className="min-w-0 flex-1"><b className="num">{f.time(r.startAt)}</b> {r.name}, {t('people', { count: r.guests })}</span></>;
+  return can('reservations.manage') ? <Link to="/reservations" search={{ id: r.id } as never} className={box}>{body}<ChevronRight aria-hidden className="size-5 shrink-0" /></Link> : <div className={box}>{body}</div>;
+}
 
 /** Masaya uzun basınca açılan işlemler. */
 export function TableSheet({ table, all, onClose }: { table: TableView; all: TableView[]; onClose: () => void }) {
@@ -43,7 +53,7 @@ export function TableSheet({ table, all, onClose }: { table: TableView; all: Tab
       <div className="-mx-2">
         {table.calls.length ? <div className="mx-2 mb-3"><Notice hue="coral" title={t(table.calls.includes('bill') ? 'calls.bill' : 'calls.waiter')} action={<Button size="sm" tone="coral" icon={Hand} busy={answer.isPending} onClick={() => answer.mutate()}>{t('calls.done')}</Button>} /></div> : null}
         {table.pendingGuestOrders ? <div className="mx-2 mb-3"><Notice hue="coral" title={t('calls.order', { count: table.pendingGuestOrders })} action={can('guest.manage') ? <Button size="sm" tone="coral" icon={Smartphone} onClick={() => { onClose(); openGuestOrders(); }}>{t('common:alerts.look')}</Button> : undefined} /></div> : null}
-        {root.reservation ? <div className="mx-2 mb-3 flex items-center gap-3 rounded-card bg-teal-soft px-4 py-3 text-teal-text"><CalendarClock aria-hidden className="size-5" /><span><b className="num">{f.time(root.reservation.startAt)}</b> {root.reservation.name}, {t('people', { count: root.reservation.guests })}</span></div> : null}
+        {root.reservation ? <Reserved r={root.reservation} /> : null}
         {o ? (
           <>
             {can('billing.pay') ? <SheetRow icon={Wallet} label={t('pay')} onClick={() => void go({ to: '/order/$id', params: { id: o.id }, search: { pay: 1 } as never })} /> : null}
