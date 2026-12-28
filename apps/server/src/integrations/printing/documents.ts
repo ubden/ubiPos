@@ -1,4 +1,4 @@
-import type { PrintBlock, PrintDocument, TicketItem } from '@qr/contracts';
+import type { DaySummary, PrintBlock, PrintDocument, TicketItem } from '@qr/contracts';
 import { type BillTotals, formatMoney, formatQty, type OrderType, splitEven } from '@qr/core';
 import { languageOf } from '@qr/i18n';
 import type { App } from '../../kernel/app.ts';
@@ -149,4 +149,67 @@ export function billDocument(app: App, f: Formatter, d: BillDoc): PrintDocument 
   if (d.kind === 'pre_bill' && set.wifiName) b.push({ t: 'text', v: t('receipt.wifi', { name: set.wifiName, password: set.wifiPassword }), size: 'sm', align: 'center' });
   if (!d.isFiscal) b.push({ t: 'text', v: t('notFiscal'), size: 'sm', align: 'center' });
   return { title: `${title} ${d.table ?? d.orderNo}`, lang: f.lang, blocks: b, openDrawer: d.openDrawer ?? false };
+}
+
+export interface SummaryDoc {
+  title: 'z' | 'interim';
+  zNumber: number | null;
+  from: number;
+  to: number;
+  summary: DaySummary;
+  training: boolean;
+  by: string | null;
+}
+/** Gün sonu ve ara rapor fişi. */
+export function summaryDocument(app: App, f: Formatter, d: SummaryDoc): PrintDocument {
+  const { t, money } = f;
+  const s = d.summary;
+  const b: PrintBlock[] = [];
+  const head = (v: string) => b.push({ t: 'rule' }, { t: 'text', v, bold: true });
+  const row = (l: string, v: number, bold = false) => b.push({ t: 'row', l, r: money(v), ...(bold ? { bold } : {}) });
+  const maybe = (l: string, v: number) => v && row(l, v);
+  if (d.training) b.push({ t: 'banner', v: t('receipt.training') });
+  b.push(...venueHeader(app, f), { t: 'gap' }, { t: 'text', v: t(d.title === 'z' ? 'z.title' : 'z.interim'), size: 'lg', bold: true, align: 'center' });
+  if (d.zNumber) b.push({ t: 'row', l: t('z.number'), r: String(d.zNumber), bold: true });
+  b.push({ t: 'row', l: t('z.period'), r: f.dateTime(d.from) }, { t: 'row', l: '', r: f.dateTime(d.to) });
+  head(t('z.sales'));
+  b.push({ t: 'row', l: t('z.orders'), r: String(s.orders) }, { t: 'row', l: t('z.bills'), r: s.firstBill && s.lastBill ? `${s.bills}  (${s.firstBill}-${s.lastBill})` : String(s.bills) });
+  if (s.guests) b.push({ t: 'row', l: t('z.guests'), r: String(s.guests) });
+  row(t('z.gross'), s.gross);
+  maybe(t('z.discounts'), -s.discounts);
+  maybe(t('z.comps'), -s.comps);
+  maybe(t('z.refunds'), -s.refunds);
+  b.push({ t: 'row', l: t('z.net'), r: formatMoney(s.net, countryOf(app).currency, languageOf(f.lang).locale), size: 'lg', bold: true });
+  maybe(t('z.voids'), s.voids);
+  maybe(t('z.tips'), s.tips);
+  if (s.payments.length) head(t('z.payments'));
+  for (const p of s.payments) b.push({ t: 'row', l: `${p.name} (${p.count})`, r: money(p.amount) });
+  if (s.taxes.length) head(t('z.taxes'));
+  for (const x of s.taxes) b.push({ t: 'row', l: `${t('receipt.tax', { rate: f.rate(x.rateBp) })}  (${money(x.net)})`, r: money(x.tax) });
+  if (s.types.length > 1) {
+    head(t('z.types'));
+    for (const x of s.types) b.push({ t: 'row', l: `${t(`type.${x.type}`)} (${x.count})`, r: money(x.amount) });
+  }
+  if (s.staff.length > 1) {
+    head(t('z.staff'));
+    for (const x of s.staff) b.push({ t: 'row', l: `${x.name || '-'} (${x.count})`, r: money(x.amount) });
+  }
+  head(t('z.cash'));
+  row(t('z.opening'), s.cash.opening);
+  row(t('z.cashSales'), s.cash.sales);
+  maybe(t('z.tips'), s.cash.tips);
+  maybe(t('z.accountCollections'), s.cash.accountPayments);
+  maybe(t('z.in'), s.cash.in);
+  maybe(t('z.out'), -s.cash.out);
+  maybe(t('z.expenses'), -s.cash.expenses);
+  for (const e of s.expenses) if (e.category) b.push({ t: 'sub', v: `${e.category}  ${money(e.amount)}` });
+  maybe(t('z.bank'), -s.cash.bank);
+  row(t('z.expected'), s.cash.expected, true);
+  if (s.cash.counted || s.cash.difference) {
+    row(t('z.counted'), s.cash.counted, true);
+    row(t('z.difference'), s.cash.difference, true);
+  }
+  maybe(t('z.accountCharges'), s.accountCharges);
+  b.push({ t: 'gap' }, { t: 'gap' }, { t: 'row', l: t('z.signature'), r: d.by ?? '' }, { t: 'text', v: t('notFiscal'), size: 'sm', align: 'center' });
+  return { title: `${t(`z.${d.title === 'z' ? 'title' : 'interim'}`)} ${d.zNumber ?? ''}`.trim(), lang: f.lang, blocks: b };
 }

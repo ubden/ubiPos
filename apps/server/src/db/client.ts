@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import Database from 'better-sqlite3';
 import { type BetterSQLite3Database, drizzle } from 'drizzle-orm/better-sqlite3';
@@ -21,8 +21,22 @@ function pending(sqlite: Sqlite, dir: string): { pending: number; newer: boolean
   return { pending: journal.entries.filter((e) => e.when > last).length, newer: last > latest, fresh: false };
 }
 
+/** Seçilen yedeği yerine koyar. Eldeki veritabanı silinmez, yanına adı değiştirilerek bırakılır. */
+function applyRestore(file: string): void {
+  const note = join(dirname(file), 'restore.txt');
+  if (file === ':memory:' || !existsSync(note)) return;
+  const source = readFileSync(note, 'utf8').trim();
+  if (existsSync(source)) {
+    const old = `${file.replace(/\.db$/, '')}.geri-yukleme-oncesi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
+    for (const end of ['', '-wal', '-shm']) if (existsSync(file + end)) renameSync(file + end, old + end);
+    copyFileSync(source, file);
+  }
+  rmSync(note);
+}
+
 export function openDatabase(file: string, migrationsDir: string): { sqlite: Sqlite; db: Db } {
   if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
+  applyRestore(file);
   const sqlite = new Database(file);
   sqlite.pragma('journal_mode = WAL');
   // Elektrik kesintisinde son satış kaybolmasın diye her işlem diske yazılır.

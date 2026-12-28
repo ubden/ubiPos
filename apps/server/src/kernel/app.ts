@@ -8,6 +8,7 @@ import type { FiscalService } from '../integrations/fiscal/service.ts';
 import type { PrintService } from '../integrations/printing/service.ts';
 import type { PushService } from '../integrations/push/service.ts';
 import { auditLog, counters } from '../modules/system/schema.ts';
+import type { BackupService } from '../modules/backup/service.ts';
 import type { Bus } from './bus.ts';
 import { AppError } from './errors.ts';
 import type { Settings } from './settings.ts';
@@ -29,6 +30,9 @@ export interface App {
   fiscal: FiscalService;
   callerId: CallerIdService;
   push: PushService;
+  backup: BackupService;
+  /** Sunucuyu aynı süreçte yeniden başlatır; geri yükleme ve ağ ayarı için. */
+  restart?: () => void;
 }
 
 export interface Actor {

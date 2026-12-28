@@ -1,4 +1,4 @@
-import { type BillTotals, type DeliveryStatus, ORDER_TYPES, type OrderStatus, type OrderType, type TableState, type TicketStatus } from '@qr/core';
+import { type BillStatus, type BillTotals, type DeliveryStatus, ORDER_TYPES, type OrderStatus, type OrderType, type TableState, type TaxPart, type TicketStatus } from '@qr/core';
 import { z } from 'zod';
 import { zId, zMoney, zPrice, zQty, zText } from './common.ts';
 
@@ -184,7 +184,7 @@ export const zSettle = z.object({
   billId: zId,
   /** Boşsa kalan her şey ödenir; doluysa yalnız seçilen satırlar ayrı hesap olur. */
   selection: z.array(z.object({ lineId: zId, qty: zQty })).optional(),
-  payments: z.array(zPayment).min(1).max(30),
+  payments: z.array(zPayment).max(30),
   /** Ekranda görülen tutar; arada hesap değiştiyse işlem durur. */
   expectedTotal: zMoney,
   allowPartial: z.boolean().default(false),
@@ -198,3 +198,18 @@ export const zRefund = z.object({
   reason: zText.min(1).max(200),
 });
 export type SettleInput = z.input<typeof zSettle>;
+export const zChangeMethod = z.object({ id: zId, methodId: zId, reason: zText.max(200).default('') });
+
+export interface BillView {
+  id: string; orderId: string; number: number; businessDate: string; status: BillStatus; kind: 'sale' | 'refund'; refundOfId: string | null;
+  orderNumber: number; orderType: OrderType; tableName: string | null; customer: { id: string; name: string } | null; userName: string | null; waiterName: string | null;
+  subtotal: number; discount: number; comps: number; total: number; paid: number; tips: number; taxes: TaxPart[]; createdAt: number; closedAt: number | null; reason: string; training: boolean;
+  lines: { id: string; name: string; portionName: string | null; qty: number; refundedQty: number; unitPrice: number; list: number; total: number; comp: number }[];
+  payments: { id: string; methodId: string; kind: string; methodName: string; amount: number; tendered: number | null; change: number; tip: number; at: number }[];
+  refunds: { id: string; number: number; total: number; at: number }[];
+  fiscal: { status: string; documentNo: string | null; error: string | null } | null;
+}
+export type BillSummary = Pick<BillView, 'id' | 'number' | 'status' | 'kind' | 'orderNumber' | 'orderType' | 'tableName' | 'total' | 'tips' | 'closedAt' | 'createdAt' | 'training'> & { methods: string[]; userName: string | null; fiscalStatus: string | null };
+/** Ödeme ekranının gördüğü tutar; seçim yoksa kalanın tamamı. */
+export interface Quote { totals: BillTotals; paid: number; remaining: number }
+

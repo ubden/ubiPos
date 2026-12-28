@@ -1,5 +1,5 @@
 import type { LineModifier } from '@qr/contracts';
-import { ORDER_STATUSES, ORDER_TYPES, type TaxShare } from '@qr/core';
+import { ORDER_STATUSES, ORDER_TYPES, TICKET_STATUSES, type TaxShare } from '@qr/core';
 import { sql } from 'drizzle-orm';
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, milli, money, ref, time } from '../../db/columns.ts';
@@ -55,6 +55,8 @@ export const orderLines = sqliteTable('order_lines', {
   note: text().notNull().default(''),
   course: integer().notNull().default(1),
   status: text({ enum: ['draft', 'held', 'sent'] }).notNull().default('draft'),
+  /** Mutfak fişinin durumu; masa ve garson ekranı fişe bakmadan görür. */
+  kitchen: text({ enum: TICKET_STATUSES }),
   sentAt: time(),
   createdBy: ref(),
   createdAt: time().notNull(),

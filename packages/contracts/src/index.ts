@@ -8,3 +8,4 @@ export * from './orders.ts';
 export * from './permissions.ts';
 export * from './print.ts';
 export * from './setup.ts';
+export * from './customers.ts';

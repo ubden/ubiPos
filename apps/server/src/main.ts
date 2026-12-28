@@ -1,12 +1,21 @@
 import { loadConfig } from './config.ts';
-import { createServer } from './server.ts';
+import { createServer, type Server } from './server.ts';
 
 const config = loadConfig();
-const server = await createServer(config);
-await server.start();
-console.log(`QrAdisyon ${config.version} hazır: http://localhost:${config.port}`);
-
+let server: Server;
 let stopping = false;
+
+async function run(): Promise<void> {
+  server = await createServer(config);
+  server.app.restart = () => void setTimeout(async () => {
+    await server.stop();
+    await run();
+  }, 300);
+  await server.start();
+  console.log(`QrAdisyon ${config.version} hazır: http://localhost:${config.port}`);
+}
+await run();
+
 const stop = async () => {
   if (stopping) return;
   stopping = true;

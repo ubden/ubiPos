@@ -1,0 +1,17 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/migrations", "!**/dist", "!**/*.gen.ts", "!apps/server/assets", "!packages/i18n/locales"] },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "suspicious": { "noExplicitAny": "off", "noArrayIndexKey": "off", "noAssignInExpressions": "off", "useIterableCallbackReturn": "off" },
+      "style": { "noNonNullAssertion": "off", "useImportType": "error" },
+      "correctness": { "noUnusedImports": "error", "noUnusedVariables": "error", "useExhaustiveDependencies": "warn" },
+      "a11y": { "useSemanticElements": "off", "noAutofocus": "off" }
+    }
+  }
+}
