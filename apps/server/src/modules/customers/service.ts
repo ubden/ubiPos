@@ -92,6 +92,7 @@ export function collect(ctx: Ctx, id: string, input: z.output<typeof zCollect>):
   const m = must(ctx.db.select().from(paymentMethods).where(eq(paymentMethods.id, input.methodId)).get(), 'payment_method');
   if (m.kind === 'account') throw new AppError('BAD_METHOD');
   ctx.db.insert(customerLedger).values({ id: input.id, customerId: id, kind: 'payment', amount: -input.amount, methodId: m.id, sessionId: currentSession(ctx)?.id ?? null, note: input.note || m.name, userId: ctx.user?.id ?? null, at: ctx.now, businessDate: ctx.businessDate }).run();
+  ctx.app.fiscal.cashMoved(ctx, { kind: 'collection', id: input.id, amount: input.amount, cash: m.kind === 'cash' });
   ctx.audit('customer.collect', 'customer', id, { name: c.name, amount: input.amount, method: m.name });
   ctx.emit('customers', id);
   ctx.emit('cash');

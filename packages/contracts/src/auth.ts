@@ -24,6 +24,8 @@ export interface VenueInfo {
   name: string; country: CountryCode; venueType: VenueType; currency: string; timeZone: string; language: string; dayStartMinutes: number;
   /** Mali cihaz yokken Almanya profili yalnızca eğitim amaçlıdır. */
   training: boolean;
+  /** Yazarkasa bağlı: ödemeler toplanır ve hesap kapanırken tek seferde gönderilir. */
+  collectAll: boolean;
 }
 /** Uygulama açılışında ekranın ihtiyaç duyduğu her şey. */
 export interface Bootstrap {

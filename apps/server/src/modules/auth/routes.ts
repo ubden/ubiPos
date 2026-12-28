@@ -35,7 +35,7 @@ export function authRoutes(r: Router, auth: Auth): void {
       serverId: app.settings.get('serverId'), version: app.config.version, setupDone,
       venue: venue && profile ? {
         name: venue.name, country: profile.code, venueType: venue.venueType, currency: profile.currency, timeZone: profile.timeZone, language: venue.language,
-        dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training,
+        dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training, collectAll: app.fiscal.collectsAtOnce,
       } : null,
       device: ctx.device,
       canSelfPair: isLocalConsole(req) || (!setupDone && app.config.allowLanSetup),

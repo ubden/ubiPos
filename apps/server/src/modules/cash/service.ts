@@ -66,6 +66,7 @@ export function openCash(ctx: Ctx, input: z.output<typeof zOpenSession>): void {
   must(ctx.db.select().from(registers).where(and(eq(registers.id, input.registerId), isNull(registers.archivedAt))).get(), 'register');
   if (openSessionOf(ctx, input.registerId)) throw conflict('SESSION_OPEN');
   ctx.db.insert(cashSessions).values({ id: input.id, registerId: input.registerId, openedBy: must(ctx.user, 'user').id, openedAt: ctx.now, openingFloat: input.openingFloat, businessDate: ctx.businessDate }).run();
+  ctx.app.fiscal.cashMoved(ctx, { kind: 'opening', id: input.id, amount: input.openingFloat });
   ctx.audit('cash.open', 'cash_session', input.id, { amount: input.openingFloat });
   ctx.emit('cash');
 }
@@ -76,7 +77,9 @@ const openRow = (ctx: Ctx, id: string) => {
 };
 export function moveCash(ctx: Ctx, sessionId: string, input: z.output<typeof zCashMovement>): void {
   openRow(ctx, sessionId);
-  ctx.db.insert(cashMovements).values({ id: input.id, sessionId, kind: input.kind, amount: input.kind === 'in' ? input.amount : -input.amount, category: input.category, note: input.note, userId: ctx.user?.id ?? null, at: ctx.now, businessDate: ctx.businessDate }).onConflictDoNothing().run();
+  const amount = input.kind === 'in' ? input.amount : -input.amount;
+  const added = ctx.db.insert(cashMovements).values({ id: input.id, sessionId, kind: input.kind, amount, category: input.category, note: input.note, userId: ctx.user?.id ?? null, at: ctx.now, businessDate: ctx.businessDate }).onConflictDoNothing().run();
+  if (added.changes) ctx.app.fiscal.cashMoved(ctx, { kind: 'movement', id: input.id, amount });
   ctx.audit(`cash.${input.kind}`, 'cash_session', sessionId, { amount: input.amount, category: input.category, note: input.note });
   ctx.emit('cash');
 }
@@ -84,6 +87,7 @@ export function closeCash(ctx: Ctx, id: string, input: z.output<typeof zCloseSes
   openRow(ctx, id);
   const { expected } = summarize(ctx, { sessionId: id }).cash;
   ctx.db.update(cashSessions).set({ closedAt: ctx.now, closedBy: ctx.user?.id ?? null, expected, counted: input.counted, countDetail: input.countDetail, note: input.note }).where(eq(cashSessions.id, id)).run();
+  ctx.app.fiscal.cashMoved(ctx, { kind: 'difference', id, amount: input.counted - expected });
   ctx.audit('cash.close', 'cash_session', id, { expected, counted: input.counted, difference: input.counted - expected });
   ctx.emit('cash');
   return { expected, difference: input.counted - expected };
