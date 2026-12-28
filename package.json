@@ -5,6 +5,12 @@
   "license": "AGPL-3.0-or-later",
   "author": "Ubden® <support@ubden.com> (https://www.ubden.com)",
   "description": "Yerel çalışan açık kaynak kafe ve restoran adisyon programı",
+  "homepage": "https://ubden.github.io/QrAdisyon/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ubden/QrAdisyon.git"
+  },
+  "bugs": "https://github.com/ubden/QrAdisyon/issues",
   "type": "module",
   "engines": {
     "node": ">=24.7"

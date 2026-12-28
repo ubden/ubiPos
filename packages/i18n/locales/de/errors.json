@@ -147,5 +147,7 @@
   "DELIVERY_MOVED": "Der Status der Lieferung hat sich gerade geändert. Bitte erneut prüfen.",
   "REPORT_TOO_LARGE": "Dieser Zeitraum ist zu groß für Excel. Wählen Sie CSV oder einen kürzeren Zeitraum.",
   "REPORT_BUSY": "Es werden gerade viele Berichte erstellt. Versuchen Sie es gleich noch einmal.",
-  "REPORT_FAILED": "Der Bericht konnte nicht erstellt werden. Versuchen Sie es erneut."
+  "REPORT_FAILED": "Der Bericht konnte nicht erstellt werden. Versuchen Sie es erneut.",
+  "DEMO_NO_FISCAL": "Mit Demodaten sind Kassentechnik und amtliche Exporte nicht verfügbar. Richten Sie zuerst Ihren eigenen Betrieb ein.",
+  "NOT_DEMO": "Dies ist kein Demobetrieb und kann hier nicht zurückgesetzt werden."
 }

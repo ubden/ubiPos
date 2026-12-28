@@ -4,7 +4,9 @@
     "venue": "Your venue",
     "tables": "Tables",
     "menu": "Menu",
-    "printer": "Printer"
+    "printer": "Printer",
+    "start": "Start",
+    "demo": "Demo"
   },
   "stepOf": "Step {{n}} of {{total}}",
   "language": {
@@ -86,5 +88,32 @@
     "pick": "Choose backup file",
     "busy": "Loading",
     "done": "Backup loaded, the program is restarting."
+  },
+  "start": {
+    "title": "How would you like to start?",
+    "body": "If you want to try things out first, we prepare a sample business. You can switch to your own setup at any time.",
+    "fresh": {
+      "title": "Start from scratch",
+      "body": "Enter your tables, menu and printer in a few steps."
+    },
+    "demo": {
+      "title": "Try it with demo data",
+      "body": "Comes with a menu with pictures, tables, staff, stock and 45 days of sales. Receipts are marked DEMO."
+    }
+  },
+  "demo": {
+    "title": "Your demo business",
+    "body": "Waiter, cashier, kitchen and courier are ready; their PINs are shown on the sign-in screen. You sign in with the details below.",
+    "menu": "Type of business",
+    "finish": "Prepare the demo",
+    "busy": "Preparing"
+  },
+  "demoBar": {
+    "title": "Demo",
+    "body": "Records are samples and receipts are not valid.",
+    "leave": "Start from scratch",
+    "stay": "Stay in the demo",
+    "askTitle": "Set up your own business",
+    "askBody": "The demo closes and the setup screen opens. Demo records stay in a separate file in the data folder. Paired phones and tablets have to be paired again."
   }
 }

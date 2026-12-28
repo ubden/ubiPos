@@ -12,7 +12,7 @@ pnpm dev
 node scripts/demo.ts TR
 ```
 
-`http://localhost:5173` personel arayüzü, `http://localhost:5174` misafir menüsüdür. `demo.ts` boş sunucuyu deneme verisiyle kurar; deneme PIN'leri dosyanın başında yazar.
+`http://localhost:5173` personel arayüzü, `http://localhost:5174` misafir menüsüdür. `demo.ts` boş sunucuyu deneme verisiyle kurar; deneme PIN'leri dosyanın başında yazar. İlk kurulumdaki "Demo verisiyle dene" seçeneği aynı işi yapar (`apps/server/src/modules/system/demo.ts`).
 
 ## Nasıl çalışır
 
@@ -43,6 +43,12 @@ node scripts/demo.ts TR
 
 - Yazarkasa ve TSE: `apps/server/src/integrations/fiscal/` içindeki ortak arayüzü uygulayan bir dosya.
 - Arayan numara: `apps/server/src/integrations/callerid/` içinde `start/stop/health` uygulayan bir kaynak.
+
+## Tarayıcı demosu ve README görüntüleri
+
+- `demo/` GitHub Pages'teki demodur: gerçek sunucu tarayıcıda çalışır. Ayrıntı: [demo/README.md](../demo/README.md).
+- `node e2e/readme.ts` README görüntülerini üç dilde yeniden üretir (önce `pnpm build`).
+- README üç dildedir: `README.md` (İngilizce), `README.tr.md`, `README.de.md`. Biri değişince üçü de güncellenir.
 
 ## Denetim
 

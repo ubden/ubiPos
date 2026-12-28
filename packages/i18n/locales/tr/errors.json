@@ -147,5 +147,7 @@
   "DELIVERY_MOVED": "Paketin durumu az önce değişti. Ekrana yeniden bakın.",
   "REPORT_TOO_LARGE": "Bu dönem Excel için çok büyük. CSV seçin veya dönemi kısaltın.",
   "REPORT_BUSY": "Çok sayıda rapor hazırlanıyor. Biraz sonra yeniden deneyin.",
-  "REPORT_FAILED": "Rapor hazırlanamadı. Yeniden deneyin."
+  "REPORT_FAILED": "Rapor hazırlanamadı. Yeniden deneyin.",
+  "DEMO_NO_FISCAL": "Demo verisiyle mali cihaz ve resmî döküm kullanılmaz. Önce işletmenizi baştan kurun.",
+  "NOT_DEMO": "Bu işletme demo değil; buradan sıfırlanamaz."
 }

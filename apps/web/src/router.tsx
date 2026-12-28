@@ -60,7 +60,7 @@ const routeTree = root.addChildren([
   page('/settings', () => import('./features/settings/settings-page.tsx'), ['settings.manage', 'users.manage', 'devices.manage', 'system.backup', 'audit.view']),
   page('/settings/$section', () => import('./features/settings/settings-page.tsx'), ['settings.manage', 'users.manage', 'devices.manage', 'system.backup', 'audit.view']),
 ]);
-export const router = createRouter({ routeTree, defaultPendingComponent: Loading, defaultErrorComponent: RouteCrash, defaultPendingMs: 150, defaultPendingMinMs: 0, defaultPreload: 'intent' });
+export const router = createRouter({ routeTree, basepath: import.meta.env.BASE_URL, defaultPendingComponent: Loading, defaultErrorComponent: RouteCrash, defaultPendingMs: 150, defaultPendingMinMs: 0, defaultPreload: 'intent' });
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;

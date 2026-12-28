@@ -1,9 +1,9 @@
-import type { SetupInput } from '@qr/contracts';
+import type { DemoSetupInput, SetupInput } from '@qr/contracts';
 import { type VenueType, VENUE_TYPES } from '@qr/core';
 import { LANGUAGES } from '@qr/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { Check, Coffee, Eye, EyeOff, Hamburger, Minus, NotebookPen, Plus, Printer, Search, Trash2, Utensils } from 'lucide-react';
+import { Check, Coffee, Eye, EyeOff, FlaskConical, Hamburger, Minus, NotebookPen, Plus, Printer, Search, Store, Trash2, Utensils } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
@@ -40,7 +40,10 @@ function RestoreFromFile() {
   );
 }
 
-const STEPS = ['language', 'venue', 'tables', 'menu', 'printer'] as const;
+/** İkinci adımdaki seçim yolu belirler: demoda işletme hazır gelir, yalnız giriş bilgisi sorulur. */
+const PATHS = { fresh: ['language', 'start', 'venue', 'tables', 'menu', 'printer'], demo: ['language', 'start', 'demo'] } as const;
+type Step = (typeof PATHS)[keyof typeof PATHS][number];
+const MENU_ICONS = { restaurant: Utensils, cafe: Coffee, fast_food: Hamburger, none: NotebookPen };
 type Draft = Omit<SetupInput, 'language'> & { counterOnly: boolean };
 interface Found { names: string[]; hosts: string[] }
 
@@ -51,33 +54,52 @@ const Choice = ({ on, onClick, title, body, icon, className }: { on: boolean; on
   </button>
 );
 
+function OwnerFields({ d, patch }: { d: Draft; patch: (p: Partial<Draft>) => void }) {
+  const { t } = useTranslation('setup');
+  const [show, setShow] = useState(false);
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
+      <Field label={t('venue.owner')}><Input value={d.ownerName} maxLength={60} autoComplete="given-name" onChange={(e) => patch({ ownerName: e.target.value })} /></Field>
+      <Field label={t('venue.pin')} hint={t('venue.pinHint')}>
+        <span className="flex gap-1"><Input type={show ? 'text' : 'password'} inputMode="numeric" autoComplete="new-password" value={d.ownerPin} maxLength={8} className="num text-xl tracking-[0.2em]" onChange={(e) => patch({ ownerPin: e.target.value.replace(/\D/g, '') })} />
+          <IconButton icon={show ? EyeOff : Eye} label={t('venue.pinShow')} onClick={() => setShow(!show)} /></span>
+      </Field>
+    </div>
+  );
+}
+
 export function Setup() {
   const { t, i18n } = useTranslation('setup');
   const qc = useQueryClient();
   const [step, setStep] = useState(0);
-  const [showPin, setShowPin] = useState(false);
+  const [start, setStart] = useState<keyof typeof PATHS | null>(null);
   const [found, setFound] = useState<Found | null>(null);
   const [d, set] = useState<Draft>(() => ({
     country: i18n.language === 'de' ? 'DE' : 'TR', venueName: '', venueType: 'restaurant', ownerName: '', ownerPin: '', counterOnly: false,
     areas: [{ name: t('tables.defaults.hall'), tables: 12 }, { name: t('tables.defaults.garden'), tables: 8 }], sampleMenu: 'restaurant', printer: null,
   }));
   const patch = (p: Partial<Draft>) => set((x) => ({ ...x, ...p }));
-  const key = STEPS[step] as (typeof STEPS)[number];
-  const valid = { language: true, venue: !!d.venueName.trim() && !!d.ownerName.trim() && /^\d{4,8}$/.test(d.ownerPin), tables: d.counterOnly || d.areas.every((a) => a.name.trim()), menu: true, printer: !d.printer || d.printer.kind === 'virtual' || !!d.printer.address }[key];
+  const steps = PATHS[start ?? 'fresh'];
+  const key = steps[step] as Step;
+  const owner = !!d.ownerName.trim() && /^\d{4,8}$/.test(d.ownerPin);
+  const valid = { language: true, start: start !== null, demo: owner, venue: !!d.venueName.trim() && owner, tables: d.counterOnly || d.areas.every((a) => a.name.trim()), menu: true, printer: !d.printer || d.printer.kind === 'virtual' || !!d.printer.address }[key];
 
   const finish = useCommand(async () => {
     const { counterOnly, ...rest } = d;
+    const { language } = i18n;
     await api.post('/auth/self-pair', { name: t('common:nav.cash') });
-    const { ownerId } = await api.post<{ ownerId: string }>('/setup', { ...rest, language: i18n.language, areas: counterOnly ? [] : d.areas });
+    const { ownerId } = start === 'demo'
+      ? await api.post<{ ownerId: string }>('/setup/demo', { language, country: d.country, ownerName: d.ownerName, ownerPin: d.ownerPin, menu: d.sampleMenu === 'none' ? 'restaurant' : d.sampleMenu } satisfies DemoSetupInput)
+      : await api.post<{ ownerId: string }>('/setup', { ...rest, language, areas: counterOnly ? [] : d.areas });
     await api.post('/auth/login', { userId: ownerId, pin: d.ownerPin });
     localStorage.setItem('qa-user', ownerId);
-    localStorage.setItem('qa-welcome', 'true');
+    if (start !== 'demo') localStorage.setItem('qa-welcome', 'true');
     await qc.invalidateQueries({ queryKey: ['bootstrap'] });
   });
   const scan = useCommand(() => api.get<Found>('/setup/printers?lan=1'), { onDone: setFound });
   const next = () => {
     if (!valid || finish.isPending) return;
-    if (step === STEPS.length - 1) finish.mutate();
+    if (step === steps.length - 1) finish.mutate();
     else setStep(step + 1);
   };
   const setArea = (i: number, a: Partial<Draft['areas'][number]>) => patch({ areas: d.areas.map((x, k) => (k === i ? { ...x, ...a } : x)) });
@@ -89,7 +111,7 @@ export function Setup() {
       <aside className="flex flex-col gap-8 bg-rail p-6 text-white lg:p-9">
         <div className="flex items-center gap-3 text-xl font-extrabold"><img src="/icon.svg" alt="" className="size-10" />QrAdisyon<PoweredBy className="ml-auto font-normal text-rail-text lg:hidden" /></div>
         <ol className="flex gap-2 lg:flex-col lg:gap-1">
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <li key={s} aria-current={i === step ? 'step' : undefined} className={clsx('flex flex-1 items-center gap-3 rounded-ctl lg:flex-none lg:px-3 lg:py-2.5', i === step ? 'lg:bg-white/12' : 'text-rail-text')}>
               <span className={clsx('num grid size-8 shrink-0 place-items-center rounded-full text-[17px] font-bold', i < step ? 'bg-green text-white' : i === step ? 'bg-white text-[#14202b]' : 'bg-white/10')}>{i < step ? <Check aria-hidden className="size-5" strokeWidth={3} /> : i + 1}</span>
               <span className="font-semibold max-lg:sr-only">{t(`steps.${s}`)}</span>
@@ -101,7 +123,7 @@ export function Setup() {
       <form className="flex min-h-0 flex-col bg-card" onSubmit={(e) => { e.preventDefault(); next(); }}>
         <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-12 lg:py-14">
           <div key={step} className="animate-pop mx-auto max-w-2xl">
-            <p className="mb-1 text-sm font-semibold text-muted">{t('stepOf', { n: step + 1, total: STEPS.length })}</p>
+            <p className="mb-1 text-sm font-semibold text-muted">{t('stepOf', { n: step + 1, total: steps.length })}</p>
             <h1 className="text-3xl font-extrabold tracking-[-0.015em] text-balance">{t(`${key}.title`)}</h1>
             {key !== 'venue' ? <p className="mt-2 mb-7 max-w-xl text-[17px] leading-relaxed text-pretty text-muted">{t(`${key}.body`)}</p> : <div className="mb-7" />}
 
@@ -116,18 +138,27 @@ export function Setup() {
               </div>
             ) : null}
 
+            {key === 'start' ? (
+              <div role="radiogroup" aria-label={t('start.title')} className="grid gap-3">
+                <Choice on={start === 'fresh'} title={t('start.fresh.title')} body={t('start.fresh.body')} icon={<Store aria-hidden className="size-8 shrink-0 text-primary-text" strokeWidth={1.7} />} onClick={() => setStart('fresh')} />
+                <Choice on={start === 'demo'} title={t('start.demo.title')} body={t('start.demo.body')} icon={<FlaskConical aria-hidden className="size-8 shrink-0 text-primary-text" strokeWidth={1.7} />} onClick={() => setStart('demo')} />
+              </div>
+            ) : null}
+
+            {key === 'demo' ? (
+              <div className="space-y-7">
+                <div role="radiogroup" aria-label={t('demo.menu')}><p className="mb-2 font-semibold">{t('demo.menu')}</p>
+                  <div className="grid gap-3 sm:grid-cols-3">{(['restaurant', 'cafe', 'fast_food'] as const).map((k) => { const Icon = MENU_ICONS[k]; return <Choice key={k} on={(d.sampleMenu === 'none' ? 'restaurant' : d.sampleMenu) === k} title={t(`menu.${k}.title`)} icon={<Icon aria-hidden className="size-7 shrink-0 text-primary-text" strokeWidth={1.7} />} onClick={() => patch({ sampleMenu: k })} />; })}</div></div>
+                <OwnerFields d={d} patch={patch} />
+              </div>
+            ) : null}
+
             {key === 'venue' ? (
               <div className="space-y-5">
                 <Field label={t('venue.name')}><Input autoFocus value={d.venueName} maxLength={80} onChange={(e) => patch({ venueName: e.target.value })} /></Field>
                 <div role="radiogroup" aria-label={t('venue.type')}><p className="mb-1.5 text-sm font-semibold">{t('venue.type')}</p>
                   <div className="flex flex-wrap gap-2">{VENUE_TYPES.map((v) => <button key={v} type="button" role="radio" aria-checked={d.venueType === v} onClick={() => setVenueType(v)} className={clsx('h-11 rounded-ctl border-2 px-4 font-semibold', d.venueType === v ? 'border-primary bg-primary-soft text-primary-text' : 'border-line hover:border-line-strong')}>{t(`venue.types.${v}`)}</button>)}</div></div>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label={t('venue.owner')}><Input value={d.ownerName} maxLength={60} autoComplete="given-name" onChange={(e) => patch({ ownerName: e.target.value })} /></Field>
-                  <Field label={t('venue.pin')} hint={t('venue.pinHint')}>
-                    <span className="flex gap-1"><Input type={showPin ? 'text' : 'password'} inputMode="numeric" autoComplete="new-password" value={d.ownerPin} maxLength={8} className="num text-xl tracking-[0.2em]" onChange={(e) => patch({ ownerPin: e.target.value.replace(/\D/g, '') })} />
-                      <IconButton icon={showPin ? EyeOff : Eye} label={t('venue.pinShow')} onClick={() => setShowPin(!showPin)} /></span>
-                  </Field>
-                </div>
+                <OwnerFields d={d} patch={patch} />
               </div>
             ) : null}
 
@@ -152,7 +183,7 @@ export function Setup() {
 
             {key === 'menu' ? (
               <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
-                {([['restaurant', Utensils], ['cafe', Coffee], ['fast_food', Hamburger], ['none', NotebookPen]] as const).map(([k, Icon]) => <Choice key={k} on={d.sampleMenu === k} title={t(`menu.${k}.title`)} body={t(`menu.${k}.body`)} icon={<Icon aria-hidden className="size-8 shrink-0 text-primary-text" strokeWidth={1.7} />} onClick={() => patch({ sampleMenu: k })} />)}
+                {(['restaurant', 'cafe', 'fast_food', 'none'] as const).map((k) => { const Icon = MENU_ICONS[k]; return <Choice key={k} on={d.sampleMenu === k} title={t(`menu.${k}.title`)} body={t(`menu.${k}.body`)} icon={<Icon aria-hidden className="size-8 shrink-0 text-primary-text" strokeWidth={1.7} />} onClick={() => patch({ sampleMenu: k })} />; })}
               </div>
             ) : null}
 
@@ -175,7 +206,7 @@ export function Setup() {
         </div>
         <footer className="safe-bottom border-t border-line px-5 sm:px-12"><div className="mx-auto flex max-w-2xl items-center justify-between gap-3 py-4">
           {step ? <Button size="lg" onClick={() => setStep(step - 1)}>{t('common:back')}</Button> : <span />}
-          <Button type="submit" tone={step === STEPS.length - 1 ? 'green' : 'primary'} size="lg" className="min-w-40" disabled={!valid} busy={finish.isPending}>{step === STEPS.length - 1 ? t('finish') : t('common:next')}</Button>
+          <Button type="submit" tone={step === steps.length - 1 ? 'green' : 'primary'} size="lg" className="min-w-40" disabled={!valid} busy={finish.isPending}>{step < steps.length - 1 ? t('common:next') : start === 'demo' ? t(finish.isPending ? 'demo.busy' : 'demo.finish') : t('finish')}</Button>
         </div></footer>
       </form>
     </div>

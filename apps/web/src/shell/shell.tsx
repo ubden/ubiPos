@@ -9,6 +9,7 @@ import { useLink } from '../lib/live.ts';
 import { pushOn, pushState, useAwake } from '../lib/pwa.ts';
 import { lock, useSession, useSettings } from '../lib/session.ts';
 import { Avatar, Button, Empty, Notice } from '../ui/index.ts';
+import { DemoBar } from '../features/setup/demo-bar.tsx';
 import { LiveAlerts } from './alerts.tsx';
 import { MOBILE, NAV, type NavItem } from './nav.ts';
 
@@ -69,6 +70,7 @@ export function Shell() {
       )}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <LinkBar />
+        {venue.demo ? <DemoBar /> : null}
         {venue.training ? (
           <button type="button" onClick={() => void go({ to: '/settings/fiscal' as never })} className="no-print flex shrink-0 items-center justify-center gap-2 bg-amber px-4 py-1 text-sm font-semibold text-[#14202b]" title={t('status.trainingBody')}>
             <GraduationCap aria-hidden className="size-4" />{t('status.training')}<span className="truncate font-normal max-md:hidden">{t('status.trainingBody')}</span>

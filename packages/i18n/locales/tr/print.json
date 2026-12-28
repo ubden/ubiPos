@@ -46,7 +46,8 @@
     "taxNumber": "VKN/TCKN: {{number}}",
     "taxOffice": "V.D.: {{name}}",
     "phone": "Tel: {{phone}}",
-    "account": "Cari hesap: {{name}}"
+    "account": "Cari hesap: {{name}}",
+    "demo": "DEMO - GEÇERSİZ"
   },
   "fiscal": {
     "receiptNo": "Yazarkasa fiş no: {{no}}",

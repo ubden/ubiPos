@@ -16,3 +16,4 @@ installer/output/
 e2e/.state/
 .claude/worktrees/
 *.png.tmp
+.data/

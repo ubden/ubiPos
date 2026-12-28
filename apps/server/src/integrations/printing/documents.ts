@@ -126,12 +126,14 @@ export interface BillDoc {
   isFiscal?: boolean;
   openDrawer?: boolean;
 }
+/** Demo ve eğitim belgesinin en üstünde geçersiz olduğu yazar. */
+const invalidBanner = (app: App, f: Formatter, training: boolean): PrintBlock[] => (app.settings.get('demo') ? [{ t: 'banner', v: f.t('receipt.demo') }] : training ? [{ t: 'banner', v: f.t('receipt.training') }] : []);
 export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(app, d.kind === 'pre_bill' ? 'pre_bill' : 'receipt')): PrintDocument {
   const { t, money } = f;
   const { totals } = d;
   const { wifiName, wifiPassword } = look.receipt;
   const title = d.kind === 'pre_bill' ? t(d.type === 'delivery' ? 'delivery.title' : 'preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
-  const b: PrintBlock[] = d.training ? [{ t: 'banner', v: t('receipt.training') }] : [];
+  const b: PrintBlock[] = invalidBanner(app, f, d.training);
   b.push(...compose(look.sections, {
     ...free, ...venueParts(f, look.venue),
     title: (s) => text(s, title),
@@ -192,7 +194,7 @@ export function summaryDocument(app: App, f: Formatter, d: SummaryDoc): PrintDoc
   const head = (v: string) => b.push({ t: 'rule' }, { t: 'text', v, bold: true });
   const row = (l: string, v: number, bold = false) => b.push({ t: 'row', l, r: money(v), ...(bold ? { bold } : {}) });
   const maybe = (l: string, v: number) => v && row(l, v);
-  if (d.training) b.push({ t: 'banner', v: t('receipt.training') });
+  b.push(...invalidBanner(app, f, d.training));
   const look = lookOf(app, 'receipt');
   b.push(...compose(look.sections, venueParts(f, look.venue)), { t: 'gap' }, { t: 'text', v: t(d.title === 'z' ? 'z.title' : 'z.interim'), size: 'lg', bold: true, align: 'center' });
   if (d.zNumber) b.push({ t: 'row', l: t('z.number'), r: String(d.zNumber), bold: true });

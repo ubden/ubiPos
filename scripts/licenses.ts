@@ -15,7 +15,8 @@ export function find(name: string, from: string): string | null {
     if (dirname(dir) === dir) return null;
   }
 }
-export function collect(): Package[] {
+/** `more`: depo kökündeki başka klasörler (tarayıcı demosu). */
+export function collect(more: string[] = []): Package[] {
   const seen = new Map<string, Package>();
   const visit = (dir: string, own: boolean) => {
     const m = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as Manifest;
@@ -32,7 +33,7 @@ export function collect(): Package[] {
       if (p) visit(p, name.startsWith('@qr/'));
     }
   };
-  for (const app of ['server', 'web', 'menu']) visit(join(root, 'apps', app), true);
+  for (const dir of ['apps/server', 'apps/web', 'apps/menu', ...more]) visit(join(root, dir), true);
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 /** AGPL-3.0 ile birlikte dağıtılabilen lisanslar. Listede olmayan bir lisans derlemeyi durdurur. */

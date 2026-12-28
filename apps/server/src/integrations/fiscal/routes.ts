@@ -14,6 +14,10 @@ import { fiscalView } from './view.ts';
 export function fiscalRoutes(r: Router): void {
   const { app } = r;
   const manage = { perm: 'settings.manage' } as const;
+  /** Demo verisi hiçbir mali cihaza veya resmî dökümle karışmaz. */
+  const real = () => {
+    if (app.settings.get('demo')) throw conflict('DEMO_NO_FISCAL');
+  };
   const look: Guard = { anyPerm: ['settings.manage', 'cash.day_close'] };
   const audit: Guard = { anyPerm: ['settings.manage', 'reports.financial'] };
   /** Kurulum adımları dış cihaz bekler; her kayıt kendi işleminde yazılır. */
@@ -31,6 +35,7 @@ export function fiscalRoutes(r: Router): void {
 
   r.get('/fiscal/status', look, (ctx) => fiscalView(ctx));
   r.put('/fiscal/adapter', manage, zFiscalAdapter, (ctx, { body }) => {
+    real();
     const now = app.settings.get('fiscal');
     if (!countryOf(app).fiscalAdapters.includes(body.adapter)) throw conflict('FISCAL_NOT_AVAILABLE');
     if (body.adapter === now.adapter) return fiscalView(ctx);
@@ -62,6 +67,7 @@ export function fiscalRoutes(r: Router): void {
   });
 
   r.action('POST', '/fiscal/hugin/pair', manage, zHuginPair, async (ctx, { body: { replace, ...input } }) => {
+    real();
     await app.fiscal.single('pair', async () => {
       const hugin = await pairHugin(input, fiscalConfig(app).hugin, replace);
       save(ctx, 'fiscal.pair', () => patchConfig(app, { hugin }), { address: hugin.address, serial: hugin.serialNo, fingerprint: hugin.fingerprint, replace });
@@ -70,6 +76,7 @@ export function fiscalRoutes(r: Router): void {
   });
 
   r.action('POST', '/fiscal/fiskaly/keys', manage, zFiskalyKeys, async (ctx, { body }) => {
+    real();
     await app.fiscal.single('keys', async () => {
       const old = fiscalConfig(app).fiskaly;
       const keys = { baseUrl: body.baseUrl ?? old?.baseUrl ?? FISKALY_URL, apiKey: body.apiKey, apiSecret: body.apiSecret };
@@ -82,6 +89,7 @@ export function fiscalRoutes(r: Router): void {
     return fiscalView(ctx);
   });
   r.action('POST', '/fiscal/fiskaly/setup', manage, zEmpty, async (ctx) => {
+    real();
     await app.fiscal.single('setup', async () => {
       const start = fiscalConfig(app).fiskaly;
       if (!start) throw conflict('FISCAL_NOT_READY');
@@ -95,6 +103,7 @@ export function fiscalRoutes(r: Router): void {
   });
 
   r.action('POST', '/fiscal/epson/connect', manage, zEpsonConnect, async (ctx, { body }) => {
+    real();
     await app.fiscal.single('connect', async () => {
       const found = await connectEpson(body);
       const old = fiscalConfig(app).epson;
@@ -105,6 +114,7 @@ export function fiscalRoutes(r: Router): void {
     return fiscalView(ctx);
   });
   r.action('POST', '/fiscal/epson/setup', manage, zEpsonSetup, async (ctx, { body }) => {
+    real();
     await app.fiscal.single('setup', async () => {
       const start = fiscalConfig(app).epson;
       if (!start) throw conflict('FISCAL_NOT_READY');
@@ -131,6 +141,7 @@ export function fiscalRoutes(r: Router): void {
   });
   r.get('/fiscal/dsfinvk', audit, async (ctx, { query, reply }) => {
     if (countryOf(app).auditExport !== 'dsfinvk') throw conflict('FISCAL_NOT_AVAILABLE');
+    real();
     const range = zAuditExport.parse(query);
     // Gün az önce kapandıysa son imzalar hâlâ yolda olabilir.
     await app.fiscal.idle();
@@ -140,6 +151,7 @@ export function fiscalRoutes(r: Router): void {
   });
   r.get('/fiscal/documentation', audit, async (ctx, { reply }) => {
     if (countryOf(app).auditExport !== 'dsfinvk') throw conflict('FISCAL_NOT_AVAILABLE');
+    real();
     await reply.type('text/html; charset=utf-8').send(documentationHtml(ctx));
   });
 }

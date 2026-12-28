@@ -121,7 +121,7 @@ test('yedek klasöre ve buluta gider; parola yanıtta görünmez; uzaktan geri y
     const by = (id: string) => v.targets.find((t) => t.id === id);
     expect([by(f)?.lastFile, by(c)?.lastFile, by(c)?.hasSecret, by(dead)?.error]).toEqual([`${made.name}.gz`, `${made.name}.gz`, true, 'FOLDER_MISSING']);
     expect(readdirSync(join(tmp, 'usb')).sort()).toEqual(['files', `${made.name}.gz`]);
-    expect([...s3.files.keys()].sort()).toEqual([`d1/${made.name}.gz`, 'd1/files/gorsel.webp'].sort());
+    expect([...s3.files.keys()].sort()).toEqual([`d1/${made.name}.gz`, ...readdirSync(join(h.dir, 'files')).map((name) => `d1/files/${name}`)].sort());
 
     // Parola yazılmadan kaydedilince eskisi kalır.
     const { secret: _, ...again } = cloud;

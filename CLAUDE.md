@@ -7,6 +7,7 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - `packages/contracts` zod şemaları ve ekran görünüm tipleri (`zXxx`, `XxxView`), yetkiler, olaylar.
 - `packages/i18n/locales/{tr,en,de}/<ns>.json` çeviriler.
 - `apps/server/src/modules/<alan>/{schema,service,routes}.ts`, `integrations/{printing,fiscal,callerid,push}`, `kernel` çekirdek, `guest-server.ts` misafir kapısı.
+- `demo/` programın tamamını tarayıcıda çalıştıran GitHub Pages demosu (`demo/README.md`). Yeni bir Node modülü veya paket kullanan sunucu kodu `demo/src/node/` karşılığını da ister.
 - `apps/web/src/features/<alan>/` personel ekranları, `ui/` bileşenler, `lib/` ortak işler, `shell/` kabuk. `apps/menu` misafir menüsü.
 
 ## Bozulmaz kurallar
@@ -46,4 +47,6 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - Bitmeden önce: `pnpm --filter <paket> exec tsc -p tsconfig.json`, `pnpm exec biome check .`, `pnpm exec vitest run`, `pnpm i18n:check`.
 - `node scripts/build.ts` kurulum dosyasını üretir (`installer/output`). Ana sürecin yanında açılan sunucu dosyalarının adı `*-worker.ts` veya `*-child.ts` ile biter ki pakete girsin; paketli hâlde yanındaki `.js` aranır. `node e2e/pwa.ts` güvenli bağlantıyı dener. `node e2e/bundle.ts` paketi kurmadan dener. Kurulumdan önce kaydet: pakete giren `source.zip` son git kaydındandır.
 - Kurulu hizmet: `QR_SERVICE=QrAdisyon pnpm --filter @qr/e2e exec playwright test`, sonra `node e2e/installed.ts [kurulum.exe]` (yönetici olarak, yalnız deneme kurulumunda). Hizmet `NT SERVICE\QrAdisyon` hesabıyla çalışır; kişinin klasörlerini ve ağ parolalarını görmez.
-- Git yalnız yereldir; hiçbir yere gönderilmez.
+- `node e2e/pages.ts [klasör]` tarayıcı demosunu dener (önce `pnpm --filter @qr/demo run bake`, `… run build`). `node e2e/readme.ts` README görüntülerini üretir. README üç dildedir, birlikte güncellenir.
+- Demo işletmesi `apps/server/src/modules/system/demo.ts` ile kurulur; yeni alan eklenince demo verisine de örnek ekle. Ürün görselleri `apps/server/assets/samples/`.
+- Depo: `github.com/ubden/QrAdisyon` (herkese açık). Yalnız istenince gönder; kişisel veri, parola ve yerel yol girmesin.

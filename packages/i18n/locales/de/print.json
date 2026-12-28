@@ -46,7 +46,8 @@
     "taxNumber": "Steuernr.: {{number}}",
     "taxOffice": "Finanzamt: {{name}}",
     "phone": "Tel.: {{phone}}",
-    "account": "Auf Rechnung: {{name}}"
+    "account": "Auf Rechnung: {{name}}",
+    "demo": "DEMO - UNGÜLTIG"
   },
   "fiscal": {
     "receiptNo": "Fiskalbeleg Nr.: {{no}}",

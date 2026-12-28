@@ -24,6 +24,8 @@ export interface VenueInfo {
   name: string; country: CountryCode; venueType: VenueType; currency: string; timeZone: string; language: string; dayStartMinutes: number;
   /** Mali cihaz yokken Almanya profili yalnızca eğitim amaçlıdır. */
   training: boolean;
+  /** Demo verisiyle kurulmuş; gerçek satış için baştan kurulur. */
+  demo: boolean;
   /** Yazarkasa bağlı: ödemeler toplanır ve hesap kapanırken tek seferde gönderilir. */
   collectAll: boolean;
 }
@@ -36,5 +38,5 @@ export interface Bootstrap {
   /** Güvenli kapı açıksa numarası; kilitli ekran bildirimi açık mı. */
   securePort: number | null; push: boolean;
   user: { id: string; name: string; color: string; language: string | null; permissions: Permission[]; isOwner: boolean; areaIds: string[] } | null;
-  users: { id: string; name: string; color: string; roleName: string; roleKey: string | null; pinLength: number }[];
+  users: { id: string; name: string; color: string; roleName: string; roleKey: string | null; pinLength: number; /** Yalnız demoda, örnek kişiler için. */ demoPin?: string }[];
 }

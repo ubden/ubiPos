@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
+import { guestUrl } from '../../lib/guest-url.ts';
 import { Loading, Notice } from '../../ui/index.ts';
 import { overlay } from './draft.ts';
 
@@ -14,7 +15,8 @@ const [W, H] = [390, 844];
  */
 export function Preview({ draft, port }: { draft: QrMenuSettings; port: number }) {
   const { t, i18n } = useTranslation('qrmenu');
-  const origin = `${location.protocol}//${location.hostname}:${port}`;
+  const base = guestUrl(port);
+  const { origin } = new URL(base);
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -46,7 +48,7 @@ export function Preview({ draft, port }: { draft: QrMenuSettings; port: number }
       {scale ? (
         <div className="mx-auto" style={{ width: (W + 20) * scale, height: (H + 20) * scale }}>
           <div className="origin-top-left overflow-hidden rounded-[44px] border-10 border-[#14202b] bg-white dark:border-[#435666]" style={{ width: W + 20, height: H + 20, transform: `scale(${scale})` }}>
-            <iframe ref={frame} title={t('preview.title')} src={`${origin}/?preview=${encodeURIComponent(location.origin)}`} className="block size-full border-0" />
+            <iframe ref={frame} title={t('preview.title')} src={`${base}/?preview=${encodeURIComponent(location.origin)}`} className="block size-full border-0" />
           </div>
         </div>
       ) : null}

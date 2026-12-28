@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "f0cb7d53-50bc-4623-bc3c-9a58449b76fe",
+  "id": "111f5a03-63b8-46aa-81e3-40b02e1ca9da",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "mails": {
@@ -4878,6 +4878,14 @@
           ],
           "isUnique": false,
           "where": "modifiers <> '[]'"
+        },
+        "lines_split": {
+          "name": "lines_split",
+          "columns": [
+            "split_from_id"
+          ],
+          "isUnique": false,
+          "where": "split_from_id is not null"
         },
         "lines_adjusted": {
           "name": "lines_adjusted",

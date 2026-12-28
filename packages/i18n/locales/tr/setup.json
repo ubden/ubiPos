@@ -4,7 +4,9 @@
     "venue": "İşletme",
     "tables": "Masalar",
     "menu": "Menü",
-    "printer": "Yazıcı"
+    "printer": "Yazıcı",
+    "start": "Başlangıç",
+    "demo": "Demo"
   },
   "stepOf": "Adım {{n}} / {{total}}",
   "language": {
@@ -86,5 +88,32 @@
     "pick": "Yedek dosyası seç",
     "busy": "Yükleniyor",
     "done": "Yedek yüklendi, program yeniden başlıyor."
+  },
+  "start": {
+    "title": "Nasıl başlayalım?",
+    "body": "Önce denemek isterseniz örnek bir işletme hazırlarız. Kendi kurulumunuza sonra istediğiniz an geçersiniz.",
+    "fresh": {
+      "title": "Baştan kur",
+      "body": "Masalarınızı, menünüzü ve yazıcınızı birkaç adımda girersiniz."
+    },
+    "demo": {
+      "title": "Demo verisiyle dene",
+      "body": "Görselli menü, masalar, kişiler, stok ve son 45 günün satışları hazır gelir. Fişlerin üstünde DEMO yazar."
+    }
+  },
+  "demo": {
+    "title": "Demo işletmeniz",
+    "body": "Garson, kasiyer, mutfak ve kurye hazır gelir; PIN'leri giriş ekranında yazar. Siz aşağıdaki bilgilerle girersiniz.",
+    "menu": "İşletme türü",
+    "finish": "Demoyu hazırla",
+    "busy": "Hazırlanıyor"
+  },
+  "demoBar": {
+    "title": "Demo",
+    "body": "Kayıtlar örnektir, fişler geçersizdir.",
+    "leave": "Baştan kur",
+    "stay": "Demoda kal",
+    "askTitle": "Kendi işletmenizi kurun",
+    "askBody": "Demo kapanır ve kurulum ekranı açılır. Demo kayıtları veri klasöründe ayrı bir dosyada kalır. Bağlı telefon ve tabletleri yeniden eşlersiniz."
   }
 }

@@ -14,7 +14,9 @@
    - "QrAdisyon" adlı Windows hizmetini açar; bilgisayar açılınca kimse giriş yapmasa da program çalışır,
    - güvenlik duvarında 4100, 4143, 4180 ve 4181 numaralı kapıları yalnız yerel ağa açar,
    - kayıtları `C:\ProgramData\QrAdisyon` klasöründe tutar; bu klasörü yalnız yönetici ve hizmet açabilir.
-2. Açılan pencerede kurulum adımlarını tamamlayın. İlk kurulum yalnız bu bilgisayardan yapılabilir.
+2. Açılan pencerede kurulum adımlarını tamamlayın. İlk kurulum yalnız bu bilgisayardan yapılabilir. "Nasıl başlayalım?" adımında iki yol vardır:
+   - **Baştan kur:** işletme adı, masalar, menü ve yazıcı birkaç adımda girilir.
+   - **Demo verisiyle dene:** görselli menü, masalar, kişiler, stok ve 45 günlük satışla hazır bir işletme açılır. Fişlerin üstünde DEMO yazar. Bitince üstteki şeritten kendi kurulumunuza geçersiniz; demo kayıtları silinir.
 3. **Ayarlar › Yazıcılar** bölümünden deneme fişi basın.
 4. **Ayarlar › Cihazlar** bölümünde "Cihaz ekle"ye basıp QR kodu telefon veya mutfak ekranına okutun.
 

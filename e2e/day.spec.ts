@@ -76,6 +76,8 @@ for (const country of service ? (['TR'] as const) : (['TR', 'DE'] as const)) {
         await p.getByRole('radio', { name: country === 'TR' ? 'Türkçe' : 'Deutsch', exact: true }).click();
         await p.getByRole('radio', { name: tr(`setup:language.${country}`) }).click();
         await button(p, 'common:next').click();
+        await p.getByRole('radio', { name: tr('setup:start.fresh.title') }).click();
+        await button(p, 'common:next').click();
         await p.getByLabel(tr('setup:venue.name')).fill('Deneme Lokantası');
         await p.getByLabel(tr('setup:venue.owner')).fill('Deniz');
         await p.getByLabel(tr('setup:venue.pin')).fill(PINS.owner);
