@@ -13,7 +13,7 @@ import { tables } from '../floor/schema.ts';
 import { serviceCalls } from '../guest/schema.ts';
 import { kitchenTickets } from '../kitchen/schema.ts';
 import { createTicket, fireHeld, orderTitle, ticketItem, voidOnTicket } from '../kitchen/service.ts';
-import { completeReservation, releaseReservation } from '../reservations/hooks.ts';
+import { completeReservation, releaseReservation, reopenReservation } from '../reservations/hooks.ts';
 import { stockHooks } from '../stock/hooks.ts';
 import { lineEvents, orderLines, orders } from './schema.ts';
 import { billInput, dueTotals, type LineRow, openQty, type OrderRow, priceFor, unitWithModifiers } from './totals.ts';
@@ -243,6 +243,7 @@ export function cancelOrder(ctx: Ctx, o: OrderRow, reason: string): void {
   if (ls.some((l) => l.billedQty > 0) || ctx.db.select().from(bills).where(and(eq(bills.orderId, o.id), eq(bills.status, 'open'))).get()?.paid) throw conflict('ORDER_HAS_PAYMENT');
   for (const l of ls) if (l.status === 'draft' || openQty(l) > 0) voidLine(ctx, o, l.id, reason);
   ctx.audit('order.cancel', 'order', o.id, { number: o.number, table: o.tableName, reason });
+  if (!ls.length) reopenReservation(ctx, o.id);
   closeOrder(ctx, o, 'cancelled');
 }
 

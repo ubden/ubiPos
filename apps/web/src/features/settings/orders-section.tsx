@@ -6,6 +6,7 @@ import { api } from '../../lib/api.ts';
 import { SaveBar, useDraft } from '../../lib/draft.tsx';
 import { useSettings } from '../../lib/session.ts';
 import { Field, IconButton, Input, Select, Switch } from '../../ui/index.ts';
+import { StaySection } from '../reservations/stay-settings.tsx';
 import { Group } from './parts.tsx';
 
 function Reasons({ label, list, onChange }: { label: string; list: string[]; onChange: (v: string[]) => void }) {
@@ -41,6 +42,7 @@ export default function OrdersSection() {
           <Select value={String(v.autoLockMinutes)} onChange={(x) => d.patch({ autoLockMinutes: Number(x) })} options={[0, 1, 2, 5, 10, 30].map((n) => ({ value: String(n), label: n ? t('common:unit.min', { n }) : t('orders.never') }))} />
         </Field>
       </Group>
+      <StaySection value={v.stay} onChange={(stay) => d.patch({ stay })} />
       <Group title={t('orders.reasons')} hint={t('orders.reasonsHint')}>
         <Reasons label={t('orders.voidReasons')} list={v.voidReasons} onChange={(voidReasons) => d.patch({ voidReasons })} />
         <Reasons label={t('orders.compReasons')} list={v.compReasons} onChange={(compReasons) => d.patch({ compReasons })} />

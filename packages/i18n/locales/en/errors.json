@@ -117,5 +117,11 @@
   "GUEST_ORDER_EMPTY": "No items left to accept. Decline the order instead.",
   "GUEST_CALLS_OFF": "Calling by phone is off right now.",
   "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds.",
-  "PUSH_OFF": "Alerts are off. A manager can turn them on under Settings, Network and alerts."
+  "PUSH_OFF": "Alerts are off. A manager can turn them on under Settings, Network and alerts.",
+  "RESERVATION_CONFLICT": "Table {{table}} is booked for {{name}} from {{from}} to {{to}}.",
+  "RESERVATION_CLOSED": "This reservation has just been changed.",
+  "RESERVATION_PAST": "That time has passed. Choose a later one.",
+  "RESERVATION_HAS_ORDER": "Items were already ordered. Close the order first.",
+  "RESERVATION_NOT_TODAY": "This reservation is not for today.",
+  "WAITING_GONE": "This guest is no longer waiting."
 }
