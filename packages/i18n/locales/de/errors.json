@@ -123,5 +123,14 @@
   "RESERVATION_PAST": "Diese Uhrzeit ist vorbei. Wählen Sie eine spätere.",
   "RESERVATION_HAS_ORDER": "Es wurde bereits bestellt. Schließen Sie zuerst die Bestellung.",
   "RESERVATION_NOT_TODAY": "Diese Reservierung ist nicht für heute.",
-  "WAITING_GONE": "Dieser Gast wartet nicht mehr."
+  "WAITING_GONE": "Dieser Gast wartet nicht mehr.",
+  "INGREDIENT_IN_USE": "Diese Zutat steht im Rezept von {{product}}. Entfernen Sie sie dort zuerst.",
+  "INGREDIENT_UNIT_FIXED": "{{name}} wird verwendet, die Einheit ist fest. Legen Sie eine eigene Zutat mit der neuen Einheit an.",
+  "INGREDIENT_NAME_TWICE": "{{name}} gibt es schon. Wählen Sie einen anderen Namen.",
+  "INGREDIENT_TWICE": "Dieselbe Zutat steht zweimal da. Entfernen Sie eine.",
+  "WAREHOUSE_NOT_EMPTY": "{{name}} ist nicht leer: noch {{count}} Zutaten. Lagern Sie sie um oder setzen Sie sie per Inventur auf null.",
+  "DEFAULT_WAREHOUSE": "Verkäufe buchen von hier ab. Wählen Sie dafür zuerst einen anderen Lagerort.",
+  "WAREHOUSE_CLOSED": "{{name}} ist geschlossen. Öffnen Sie den Lagerort zuerst wieder.",
+  "SAME_WAREHOUSE": "Beide Lagerorte sind gleich. Ändern Sie einen.",
+  "DOCUMENT_REVERSED": "Dieser Beleg ist bereits storniert."
 }

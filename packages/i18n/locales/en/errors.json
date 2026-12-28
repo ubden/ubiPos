@@ -123,5 +123,14 @@
   "RESERVATION_PAST": "That time has passed. Choose a later one.",
   "RESERVATION_HAS_ORDER": "Items were already ordered. Close the order first.",
   "RESERVATION_NOT_TODAY": "This reservation is not for today.",
-  "WAITING_GONE": "This guest is no longer waiting."
+  "WAITING_GONE": "This guest is no longer waiting.",
+  "INGREDIENT_IN_USE": "This ingredient is in the recipe of {{product}}. Remove it there first.",
+  "INGREDIENT_UNIT_FIXED": "{{name}} is in use, so its unit cannot change. Add a separate ingredient with the new unit.",
+  "INGREDIENT_NAME_TWICE": "{{name}} already exists. Use another name.",
+  "INGREDIENT_TWICE": "The same ingredient is listed twice. Remove one.",
+  "WAREHOUSE_NOT_EMPTY": "{{name}} is not empty: {{count}} ingredients left. Move them or set them to zero with a count.",
+  "DEFAULT_WAREHOUSE": "Sales use this storage. Choose another one for sales first.",
+  "WAREHOUSE_CLOSED": "{{name}} is closed. Reopen it under Storage first.",
+  "SAME_WAREHOUSE": "Both storages are the same. Change one.",
+  "DOCUMENT_REVERSED": "This document is already cancelled."
 }

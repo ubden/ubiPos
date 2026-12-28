@@ -1,6 +1,6 @@
 {
-  "id": "5e5c0322-9af6-4661-a752-46e0aaabbe95",
-  "prevId": "1bc0aac4-75cb-471e-9a6f-2747ac4cdb32",
+  "id": "2a58c28c-9180-47bb-b279-02d60e7e5bdf",
+  "prevId": "19849076-50ff-41ce-b68b-984772a69b56",
   "version": "6",
   "dialect": "sqlite",
   "tables": {
@@ -5528,6 +5528,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "sort": {
+          "name": "sort",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         }
       },
       "indexes": {
@@ -5611,6 +5619,21 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "previous_cost": {
+          "name": "previous_cost",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sort": {
+          "name": "sort",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
         }
       },
       "indexes": {
@@ -5618,6 +5641,13 @@
           "name": "stock_document_lines_doc",
           "columns": [
             "document_id"
+          ],
+          "isUnique": false
+        },
+        "stock_document_lines_ingredient": {
+          "name": "stock_document_lines_ingredient",
+          "columns": [
+            "ingredient_id"
           ],
           "isUnique": false
         }
@@ -5723,6 +5753,20 @@
           "autoincrement": false,
           "default": 0
         },
+        "reverses_id": {
+          "name": "reverses_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "reversed_by_id": {
+          "name": "reversed_by_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "user_id": {
           "name": "user_id",
           "type": "text",
@@ -5751,6 +5795,13 @@
           "columns": [
             "business_date",
             "kind"
+          ],
+          "isUnique": false
+        },
+        "stock_documents_at": {
+          "name": "stock_documents_at",
+          "columns": [
+            "at"
           ],
           "isUnique": false
         }
@@ -5872,6 +5923,13 @@
           "autoincrement": false,
           "default": 0
         },
+        "units": {
+          "name": "units",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "event_key": {
           "name": "event_key",
           "type": "text",
@@ -5928,7 +5986,7 @@
           "name": "stock_ingredient",
           "columns": [
             "ingredient_id",
-            "warehouse_id"
+            "at"
           ],
           "isUnique": false
         },

@@ -123,5 +123,14 @@
   "RESERVATION_PAST": "Bu saat geçti. Daha ileri bir saat seçin.",
   "RESERVATION_HAS_ORDER": "Adisyona ürün girilmiş. Önce adisyonu kapatın.",
   "RESERVATION_NOT_TODAY": "Bu rezervasyon bugün için değil.",
-  "WAITING_GONE": "Bu misafir artık sırada değil."
+  "WAITING_GONE": "Bu misafir artık sırada değil.",
+  "INGREDIENT_IN_USE": "Bu malzeme {{product}} reçetesinde. Önce oradan çıkarın.",
+  "INGREDIENT_UNIT_FIXED": "{{name}} kullanıldığı için ölçüsü değişmez. Yeni ölçüyle ayrı bir malzeme ekleyin.",
+  "INGREDIENT_NAME_TWICE": "{{name}} zaten var. Başka bir ad yazın.",
+  "INGREDIENT_TWICE": "Aynı malzeme iki kez yazılmış. Birini silin.",
+  "WAREHOUSE_NOT_EMPTY": "{{name}} boş değil: {{count}} malzeme var. Önce başka depoya taşıyın veya sayımla sıfırlayın.",
+  "DEFAULT_WAREHOUSE": "Satışlar bu depodan düşüyor. Önce başka bir depo seçin.",
+  "WAREHOUSE_CLOSED": "{{name}} kapalı. Önce Depolar bölümünden yeniden açın.",
+  "SAME_WAREHOUSE": "Çıkan ve giren depo aynı. Birini değiştirin.",
+  "DOCUMENT_REVERSED": "Bu belge zaten iptal edilmiş."
 }
