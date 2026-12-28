@@ -144,5 +144,8 @@
   "BAD_DLL_PATH": "Dosyanın tam yolunu yazın. Bu bilgisayarda olmalı ve .dll ile bitmeli.",
   "ADDRESS_MISSING": "Cihazın adresini yazın.",
   "LOGIN_MISSING": "Kullanıcı adını ve parolayı yazın.",
-  "DELIVERY_MOVED": "Paketin durumu az önce değişti. Ekrana yeniden bakın."
+  "DELIVERY_MOVED": "Paketin durumu az önce değişti. Ekrana yeniden bakın.",
+  "REPORT_TOO_LARGE": "Bu dönem Excel için çok büyük. CSV seçin veya dönemi kısaltın.",
+  "REPORT_BUSY": "Çok sayıda rapor hazırlanıyor. Biraz sonra yeniden deneyin.",
+  "REPORT_FAILED": "Rapor hazırlanamadı. Yeniden deneyin."
 }

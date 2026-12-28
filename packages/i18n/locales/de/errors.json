@@ -144,5 +144,8 @@
   "BAD_DLL_PATH": "Den vollständigen Pfad eingeben. Die Datei muss auf diesem Computer liegen und auf .dll enden.",
   "ADDRESS_MISSING": "Adresse des Geräts eingeben.",
   "LOGIN_MISSING": "Benutzername und Passwort eingeben.",
-  "DELIVERY_MOVED": "Der Status der Lieferung hat sich gerade geändert. Bitte erneut prüfen."
+  "DELIVERY_MOVED": "Der Status der Lieferung hat sich gerade geändert. Bitte erneut prüfen.",
+  "REPORT_TOO_LARGE": "Dieser Zeitraum ist zu groß für Excel. Wählen Sie CSV oder einen kürzeren Zeitraum.",
+  "REPORT_BUSY": "Es werden gerade viele Berichte erstellt. Versuchen Sie es gleich noch einmal.",
+  "REPORT_FAILED": "Der Bericht konnte nicht erstellt werden. Versuchen Sie es erneut."
 }
