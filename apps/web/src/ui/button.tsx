@@ -49,10 +49,10 @@ export const Loading = () => <div className="grid min-h-40 flex-1 place-items-ce
 /** Birbirini dışlayan seçenekler. */
 export function Segmented<T extends string | number>({ value, onChange, options, className, size = 'md', label }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; icon?: LucideIcon; disabled?: boolean }[]; className?: string; size?: 'sm' | 'md'; label?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className={clsx('no-bar flex max-w-full gap-1 overflow-x-auto rounded-ctl bg-sunk p-1', className)}>
+    <div role="radiogroup" aria-label={label} className={clsx('no-bar flex min-h-fit max-w-full gap-1 overflow-x-auto rounded-ctl bg-sunk p-1', className)}>
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={o.value === value} disabled={o.disabled} onClick={() => onChange(o.value)}
-          className={clsx('flex flex-1 items-center justify-center gap-1.5 rounded-[7px] px-3 font-semibold whitespace-nowrap transition-colors disabled:opacity-40', size === 'sm' ? 'h-8 text-sm' : 'h-10 text-[15px]', o.value === value ? 'bg-card text-ink shadow-tile' : 'text-muted hover:text-ink')}>
+          className={clsx('flex flex-1 items-center justify-center gap-1.5 rounded-[7px] px-2 sm:px-3 font-semibold whitespace-nowrap transition-colors disabled:opacity-40', size === 'sm' ? 'h-8 text-sm' : 'h-10 text-[15px]', o.value === value ? 'bg-card text-ink shadow-tile' : 'text-muted hover:text-ink')}>
           {o.icon ? <o.icon aria-hidden className="size-[18px]" /> : null}{o.label}
         </button>
       ))}

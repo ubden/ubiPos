@@ -53,5 +53,12 @@
     "order_one": "{{count}} QR order awaits approval",
     "order_other": "{{count}} QR orders await approval",
     "done": "Done"
+  },
+  "next": {
+    "title": "Before the first sale",
+    "cash": "Open the cash desk",
+    "staff": "Add staff",
+    "devices": "Connect phones and screens",
+    "menu": "Edit the menu"
   }
 }

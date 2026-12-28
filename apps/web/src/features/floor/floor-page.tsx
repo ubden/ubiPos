@@ -12,6 +12,7 @@ import { useSession, useSettings } from '../../lib/session.ts';
 import { GuestOrdersButton } from '../qrmenu/guest-orders.tsx';
 import { Badge, Button, Chip, Empty, IconButton, Loading, PageHeader, Segmented } from '../../ui/index.ts';
 import { GuestsModal } from './pickers.tsx';
+import { NextSteps } from './next-steps.tsx';
 import { TableSheet } from './table-sheet.tsx';
 import { CardTable, DOT, PlanTable } from './table-tile.tsx';
 import { joinedNames, openOrdersQuery, orderLink, useFloor } from './use-floor.ts';
@@ -65,6 +66,7 @@ export default function FloorPage() {
         <Segmented size="sm" label={t('view')} value={view} onChange={setView} options={[{ value: 'plan', label: <span className="max-sm:sr-only">{t('plan')}</span>, icon: LayoutGrid }, { value: 'list', label: <span className="max-sm:sr-only">{t('list')}</span>, icon: List }]} />
         {can('floor.manage') ? <IconButton icon={PencilRuler} label={t('editPlan')} className="max-sm:order-2" onClick={() => void go({ to: '/floor/edit' })} /> : null}
       </PageHeader>
+      <NextSteps />
       <div className="no-bar flex shrink-0 items-center gap-2 overflow-x-auto px-4 pb-3 sm:px-6">
         {areas.length > 1 ? (
           <>

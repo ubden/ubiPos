@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { networkInterfaces } from 'node:os';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { type CategoryView, type GuestConfig, type GuestMenu, type GuestProduct, type ProductView, type QrMenuSettings, type Translations, zQrMenu } from '@qr/contracts';
-import { localParts, priceFor } from '@qr/core';
+import { localParts, priceFor, promoPrice } from '@qr/core';
 import { languageOf } from '@qr/i18n';
 import { type App, countryOf } from '../../kernel/app.ts';
 import { catalogView } from '../catalog/routes.ts';
@@ -41,16 +41,24 @@ const onQr = (p: ProductView, c: CategoryView | undefined): boolean => p.showOnQ
 export function buildMenu(app: App, lang: string, s: QrMenuSettings, minute: number): GuestMenu {
   const cat = catalogView(app);
   const used = new Set<string>();
-  const product = (p: ProductView): GuestProduct => {
+  const portion = (p: ProductView, x: ProductView['portions'][number], bp: number) => {
+    const list = s.showPrices && !(p.openPrice && x.price === 0) ? priceFor(x, 'dine_in') : null;
+    const off = list !== null && bp > 0 && !p.openPrice;
+    return { id: x.id, name: x.name, price: off ? promoPrice(list, bp) : list, listPrice: off ? list : null, isDefault: x.isDefault };
+  };
+  const product = (p: ProductView, bp: number): GuestProduct => {
     const groups = p.modifierGroupIds.filter((id) => cat.modifierGroups.some((g) => g.id === id));
     for (const g of groups) used.add(g);
     return {
       id: p.id, name: nameIn(p, lang), description: descriptionIn(p, lang), image: s.showImages ? p.imageId : null, soldOut: p.soldOut, featured: p.featured, allergens: p.allergens, tags: p.tags, calories: p.calories,
-      portions: p.portions.map((x) => ({ id: x.id, name: x.name, price: s.showPrices && !(p.openPrice && x.price === 0) ? priceFor(x, 'dine_in') : null, isDefault: x.isDefault })), groups, orderable: !p.openPrice,
+      portions: p.portions.map((x) => portion(p, x, bp)), groups, orderable: !p.openPrice,
     };
   };
   const categories = cat.categories.filter((c) => c.showOnQr && openAt(c, minute))
-    .map((c) => ({ id: c.id, name: nameIn(c, lang), image: s.showImages ? c.imageId : null, products: cat.products.filter((p) => p.categoryId === c.id && p.showOnQr && p.portions.length).map(product) })).filter((c) => c.products.length);
+    .map((c) => {
+      const bp = app.rules.discountFor(c.id, Date.now());
+      return { id: c.id, name: nameIn(c, lang), image: s.showImages ? c.imageId : null, products: cat.products.filter((p) => p.categoryId === c.id && p.showOnQr && p.portions.length).map((p) => product(p, bp)) };
+    }).filter((c) => c.products.length);
   return {
     lang, config: guestConfig(app, s, lang), categories,
     groups: cat.modifierGroups.filter((g) => used.has(g.id)).map((g) => ({
@@ -65,6 +73,7 @@ export class MenuCache {
   readonly #app: App;
   #packed = new Map<string, PackedMenu>();
   #hours: Pick<CategoryView, 'id' | 'fromMin' | 'toMin'>[] | null = null;
+  #categories: string[] = [];
   #sellable: Map<string, { p: ProductView; c: CategoryView | undefined }> | null = null;
   #files: Set<string> | null = null;
   #off: () => void;
@@ -88,6 +97,7 @@ export class MenuCache {
     if (this.#hours) return;
     const cat = catalogView(this.#app);
     const s = qrMenu(this.#app);
+    this.#categories = cat.categories.filter((c) => c.showOnQr).map((c) => c.id);
     this.#hours = cat.categories.filter((c) => c.showOnQr && c.fromMin !== null && c.toMin !== null).map(({ id, fromMin, toMin }) => ({ id, fromMin, toMin }));
     this.#sellable = new Map(cat.products.map((p) => [p.id, { p, c: cat.categories.find((c) => c.id === p.categoryId) }]));
     this.#files = new Set([
@@ -98,7 +108,7 @@ export class MenuCache {
   get(lang: string): PackedMenu {
     this.#load();
     const minute = minuteOf(this.#app);
-    const key = `${lang}|${(this.#hours ?? []).filter((c) => openAt(c, minute)).map((c) => c.id).join()}`;
+    const key = `${lang}|${(this.#hours ?? []).filter((c) => openAt(c, minute)).map((c) => c.id).join()}|${this.#categories.map((c) => this.#app.rules.discountFor(c, Date.now())).join()}`;
     let hit = this.#packed.get(key);
     if (!hit) {
       const json = Buffer.from(JSON.stringify(buildMenu(this.#app, lang, qrMenu(this.#app), minute)));

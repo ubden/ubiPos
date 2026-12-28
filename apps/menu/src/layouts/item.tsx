@@ -1,15 +1,20 @@
-import type { GuestProduct } from '@qr/contracts';
+import type { GuestPortion, GuestProduct } from '@qr/contracts';
 import { addToCart, defaultOptions, defaultPortion, groupsOf, needsChoice, useModel } from '../model.ts';
 import { Icon } from '../parts/icons.tsx';
 import { Picture } from '../parts/picture.tsx';
 import { tagKey, tagLabel } from '../tags.ts';
 
+/** Fiyat; saatli indirim sürüyorsa eski fiyat üstü çizili olarak yanındadır. */
+export function Price({ x }: { x: GuestPortion | undefined }) {
+  const { money, t } = useModel();
+  if (!x || x.price === null) return null;
+  return <span className="price">{x.listPrice !== null ? <s><span className="sr">{t('listPrice')}: </span>{money(x.listPrice)}</s> : null}{money(x.price)}</span>;
+}
 /** Porsiyonlar: tekse yalnız fiyat, birden çoksa her birinin adı ve fiyatı. */
 export function Prices({ p }: { p: GuestProduct }) {
-  const { money } = useModel();
   if (p.portions.every((x) => x.price === null)) return null;
-  if (p.portions.length === 1) return <p className="prices"><span className="price">{money(p.portions[0]?.price ?? 0)}</span></p>;
-  return <ul className="prices many">{p.portions.map((x) => <li key={x.id}><span className="por">{x.name}</span><span className="dots" aria-hidden="true" />{x.price !== null ? <span className="price">{money(x.price)}</span> : null}</li>)}</ul>;
+  if (p.portions.length === 1) return <p className="prices"><Price x={p.portions[0]} /></p>;
+  return <ul className="prices many">{p.portions.map((x) => <li key={x.id}><span className="por">{x.name}</span><span className="dots" aria-hidden="true" /><Price x={x} /></li>)}</ul>;
 }
 
 export function AddButton({ p }: { p: GuestProduct }) {

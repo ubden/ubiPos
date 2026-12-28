@@ -156,7 +156,7 @@ export function PayScreen({ order, onClose, onDone }: { order: OrderView; onClos
             </dl>
           </section>
         ) : null}
-        <section className="flex min-h-0 flex-1 flex-col gap-4 p-4 lg:overflow-y-auto lg:p-0">
+        <section className="flex flex-col gap-4 p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:p-0">
           {cash.data && !cash.data.session ? <p className="flex items-center gap-3 rounded-ctl bg-amber-soft px-4 py-2 text-[15px] font-medium text-amber-text"><span className="flex-1">{t('noSession')}</span>{can('cash.session') ? <Link to="/cash" className="font-bold underline underline-offset-2">{t('cash:open')}</Link> : null}</p> : null}
           <Segmented label={t('splitMode')} value={mode} onChange={(m) => { setMode(m); setCollected([]); setShare(0); setPicked({}); reset(); }} options={(['all', 'people', 'items', 'amount'] as const).map((m) => ({ value: m, label: t(`mode.${m}`), disabled: collected.length > 0 && m !== mode }))} />
           <div className="rounded-card border border-line bg-card px-5 py-4">
@@ -180,8 +180,8 @@ export function PayScreen({ order, onClose, onDone }: { order: OrderView; onClos
                 const Icon = METHOD_ICON[m.kind];
                 return (
                   <button key={m.id} type="button" disabled={settle.isPending || (target <= 0 && !(lines.length && due === 0 && mode === 'all'))} onClick={() => take(m)}
-                    className={clsx('flex min-h-[62px] items-center gap-3 rounded-ctl px-4 text-left text-lg font-bold transition-transform active:scale-[0.98] disabled:opacity-40', m.kind === 'cash' ? 'bg-green text-white' : m.kind === 'card' ? 'bg-primary text-white' : 'border-2 border-line-strong bg-card')}>
-                    <Icon aria-hidden className="size-7 shrink-0" strokeWidth={1.9} /><span className="min-w-0 flex-1 truncate">{m.name}</span>
+                    className={clsx('flex min-h-[62px] items-center gap-2.5 rounded-ctl px-3 text-left leading-tight font-bold sm:gap-3 sm:px-4 sm:text-lg transition-transform active:scale-[0.98] disabled:opacity-40', m.kind === 'cash' ? 'bg-green text-white' : m.kind === 'card' ? 'bg-primary text-white' : 'border-2 border-line-strong bg-card')}>
+                    <Icon aria-hidden className="size-6 shrink-0 sm:size-7" strokeWidth={1.9} /><span className="line-clamp-2 min-w-0 flex-1 break-words">{m.name}</span>
                   </button>
                 );
               })}

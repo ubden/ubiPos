@@ -1,5 +1,6 @@
 import type { GuestGroup, GuestProduct } from '@qr/contracts';
 import { useState } from 'react';
+import { Price } from '../layouts/item.tsx';
 import { addToCart, type CartLine, defaultOptions, defaultPortion, groupsOf, linePrice, useModel } from '../model.ts';
 import { tagKey, tagLabel } from '../tags.ts';
 import { Picture } from './picture.tsx';
@@ -61,9 +62,9 @@ export function Detail({ p, line }: { p: GuestProduct; line?: CartLine | undefin
       {p.portions.length > 1 && buy ? (
         <fieldset className="group">
           <legend>{t('portion')}</legend>
-          {p.portions.map((x) => <label key={x.id} className="choice"><input type="radio" name="portion" checked={x.id === portionId} onChange={() => setPortion(x.id)} /><span>{x.name}</span>{x.price !== null ? <span className="price">{money(x.price)}</span> : null}</label>)}
+          {p.portions.map((x) => <label key={x.id} className="choice"><input type="radio" name="portion" checked={x.id === portionId} onChange={() => setPortion(x.id)} /><span>{x.name}</span><Price x={x} /></label>)}
         </fieldset>
-      ) : <ul className="plain-list">{p.portions.map((x) => <li key={x.id}><span>{x.name}</span>{x.price !== null ? <b className="price">{money(x.price)}</b> : null}</li>)}</ul>}
+      ) : <ul className="plain-list">{p.portions.map((x) => <li key={x.id}><span>{x.name}</span><b><Price x={x} /></b></li>)}</ul>}
       {buy ? groups.map((g) => <Options key={g.id} g={g} chosen={modifierIds} onChange={setModifiers} />)
         : groups.map((g) => <section key={g.id} className="group"><h3>{g.name}</h3><ul className="plain-list">{g.options.map((o) => <li key={o.id}><span>{o.name}</span>{o.price ? <span className="price">+{money(o.price)}</span> : null}</li>)}</ul></section>)}
       {buy ? <label className="note"><span>{t('note')} <small>{t('optional')}</small></span><textarea rows={2} maxLength={200} value={note} placeholder={t('notePlaceholder')} onChange={(e) => setNote(e.target.value)} /></label> : null}

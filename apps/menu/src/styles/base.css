@@ -70,6 +70,7 @@ small, .small { font-size: .84rem; }
 .desc { margin-top: 3px; color: var(--muted); font-size: .92rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; font-size: .82rem; color: var(--muted); }
 .sold { color: var(--accent-text); }
+.price s { margin-right: .5em; font-weight: 400; color: var(--muted); }
 .prices, .cols { grid-area: price; }
 .prices { margin-top: 6px; font-weight: 600; }
 .prices.many li { display: flex; gap: 8px; align-items: baseline; }

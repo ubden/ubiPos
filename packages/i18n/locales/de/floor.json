@@ -53,5 +53,12 @@
     "order_one": "{{count}} QR-Bestellung wartet auf Freigabe",
     "order_other": "{{count}} QR-Bestellungen warten auf Freigabe",
     "done": "Erledigt"
+  },
+  "next": {
+    "title": "Vor dem ersten Verkauf",
+    "cash": "Kasse öffnen",
+    "staff": "Personal anlegen",
+    "devices": "Telefone und Bildschirme verbinden",
+    "menu": "Speisekarte bearbeiten"
   }
 }

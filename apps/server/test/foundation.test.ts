@@ -75,6 +75,15 @@ describe('yetki', () => {
     const log = await h.owner.get<any[]>('/audit?action=drawer.open');
     expect(log[0]).toMatchObject({ userName: 'Can', approverName: 'Ayşe' });
   });
+  it('kimse kendisinde olmayan yetkiyi dağıtamaz, sahibin kaydına dokunamaz', async () => {
+    const m = await h.staff('waiter', 'Derya', '6161');
+    await h.owner.put(`/users/${m.userId}`, { name: 'Derya', color: '#0f8b8d', roleId: 'role-waiter', grants: ['users.manage'] });
+    const put = (id: string, body: object) => m.req('PUT', `/users/${id}`, { color: '#0f8b8d', roleId: 'role-waiter', ...body });
+    expect((await put(newId(), { name: 'Yeni', pin: '7171' })).status).toBe(200);
+    expect((await put(newId(), { name: 'Yeni', pin: '7171', roleId: 'role-manager' })).body).toMatchObject({ error: 'GRANT_TOO_HIGH' });
+    expect((await put(m.userId, { name: 'Derya', grants: ['users.manage', 'reports.financial'] })).body).toMatchObject({ error: 'GRANT_TOO_HIGH' });
+    expect((await put(h.ownerId, { name: 'Ayşe', pin: '7171' })).body).toMatchObject({ error: 'OWNER_ONLY' });
+  });
   it('cihazın eşleşmesi kaldırılınca erişimi biter', async () => {
     const w = await h.staff('waiter', 'Ece', '4444');
     const { device } = await w.get<Bootstrap>('/bootstrap');
