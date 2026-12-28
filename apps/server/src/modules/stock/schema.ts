@@ -60,7 +60,8 @@ export const stockMovements = sqliteTable('stock_movements', {
 }, (t) => [
   uniqueIndex('stock_event').on(t.eventKey),
   index('stock_ingredient').on(t.ingredientId, t.at),
-  index('stock_date').on(t.businessDate, t.kind),
+  // Stok raporu için kapsayan dizin.
+  index('stock_date').on(t.businessDate, t.kind, t.ingredientId, t.qty, t.cost, t.at),
 ]);
 
 /** Anlık bakiye; defterle aynı işlemde güncellenir. */

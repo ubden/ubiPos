@@ -144,5 +144,8 @@
   "BAD_DLL_PATH": "Enter the full path of the file. It must be on this computer and end in .dll.",
   "ADDRESS_MISSING": "Enter the address of the device.",
   "LOGIN_MISSING": "Enter the user name and password.",
-  "DELIVERY_MOVED": "The delivery status has just changed. Check the screen again."
+  "DELIVERY_MOVED": "The delivery status has just changed. Check the screen again.",
+  "REPORT_TOO_LARGE": "This period is too large for Excel. Choose CSV or a shorter period.",
+  "REPORT_BUSY": "Many reports are being prepared. Try again shortly.",
+  "REPORT_FAILED": "The report could not be prepared. Try again."
 }

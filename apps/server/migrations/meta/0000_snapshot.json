@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "0beb50ac-2b5f-4fee-87ad-50ae4151720c",
+  "id": "f0cb7d53-50bc-4623-bc3c-9a58449b76fe",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "mails": {
@@ -1360,7 +1360,16 @@
         "bill_lines_bill": {
           "name": "bill_lines_bill",
           "columns": [
-            "bill_id"
+            "bill_id",
+            "product_id",
+            "portion_name",
+            "category_id",
+            "qty",
+            "list",
+            "discount",
+            "comp",
+            "total",
+            "tax_shares"
           ],
           "isUnique": false
         },
@@ -1370,6 +1379,20 @@
             "product_id"
           ],
           "isUnique": false
+        },
+        "bill_lines_cut": {
+          "name": "bill_lines_cut",
+          "columns": [
+            "bill_id",
+            "name",
+            "portion_name",
+            "qty",
+            "discount",
+            "comp",
+            "order_line_id"
+          ],
+          "isUnique": false,
+          "where": "discount > 0 or comp > 0"
         }
       },
       "foreignKeys": {
@@ -1573,7 +1596,8 @@
         "bills_order": {
           "name": "bills_order",
           "columns": [
-            "order_id"
+            "order_id",
+            "guest_count"
           ],
           "isUnique": false
         },
@@ -1581,7 +1605,20 @@
           "name": "bills_date",
           "columns": [
             "business_date",
-            "status"
+            "training",
+            "closed_at",
+            "kind",
+            "order_id",
+            "waiter_id",
+            "subtotal",
+            "discount",
+            "comps",
+            "total",
+            "guest_count",
+            "tips",
+            "taxes",
+            "id",
+            "number"
           ],
           "isUnique": false
         },
@@ -1799,7 +1836,14 @@
           "name": "payments_date",
           "columns": [
             "business_date",
-            "kind"
+            "kind",
+            "method_id",
+            "method_name",
+            "amount",
+            "tip",
+            "user_id",
+            "bill_id",
+            "reference"
           ],
           "isUnique": false
         },
@@ -4553,7 +4597,10 @@
         "line_events_order": {
           "name": "line_events_order",
           "columns": [
-            "order_id"
+            "order_id",
+            "kind",
+            "line_id",
+            "at"
           ],
           "isUnique": false
         }
@@ -4805,6 +4852,44 @@
             "product_id"
           ],
           "isUnique": false
+        },
+        "lines_promo": {
+          "name": "lines_promo",
+          "columns": [
+            "order_id",
+            "list_price",
+            "unit_price",
+            "billed_qty",
+            "comped"
+          ],
+          "isUnique": false,
+          "where": "list_price is not null"
+        },
+        "lines_modified": {
+          "name": "lines_modified",
+          "columns": [
+            "order_id",
+            "product_id",
+            "category_id",
+            "portion_name",
+            "portion_factor",
+            "billed_qty",
+            "modifiers"
+          ],
+          "isUnique": false,
+          "where": "modifiers <> '[]'"
+        },
+        "lines_adjusted": {
+          "name": "lines_adjusted",
+          "columns": [
+            "id",
+            "split_from_id",
+            "discount",
+            "qty",
+            "voided_qty"
+          ],
+          "isUnique": false,
+          "where": "split_from_id is not null or discount <> 0"
         }
       },
       "foreignKeys": {
@@ -4999,6 +5084,14 @@
             "customer_id"
           ],
           "isUnique": false
+        },
+        "orders_discounted": {
+          "name": "orders_discounted",
+          "columns": [
+            "id"
+          ],
+          "isUnique": false,
+          "where": "discount is not null"
         }
       },
       "foreignKeys": {},
@@ -6031,7 +6124,11 @@
           "name": "stock_date",
           "columns": [
             "business_date",
-            "kind"
+            "kind",
+            "ingredient_id",
+            "qty",
+            "cost",
+            "at"
           ],
           "isUnique": false
         }
