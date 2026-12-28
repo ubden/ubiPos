@@ -78,13 +78,16 @@ export function rewire(link: Link, menu: boolean): void {
       const n = name.toLowerCase();
       const u = n === 'src' || n === 'href' ? ours(String(value)) : null;
       if (n === 'srcset' && String(value).includes('/api/')) return;
-      if (u) {
+      // Hazır görsel siteden iner: hepsi aynı anda gelir, tarayıcı içindeki sunucu sırayla okuyup küçültmez.
+      const ready = u && link.pictures[/^\/api\/(?:files|image)\/([^/]+)$/.exec(u.pathname)?.[1] ?? ''];
+      if (u && !ready) {
         if (!shown.has(this)) set.call(this, name, EMPTY);
         shown.set(this, u.href);
         void picture(u).then((blob) => shown.get(this) === u.href && set.call(this, name, blob));
         return;
       }
       shown.delete(this);
+      if (ready) return set.call(this, name, ready);
       if (n === 'src' && value === '/icon.svg') return set.call(this, name, `${base}icon.svg`);
     }
     return set.call(this, name, value);

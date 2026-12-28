@@ -16,6 +16,8 @@ export interface Ready {
   shift: number;
   /** QR menünün açılacağı masa. */
   table: string | null;
+  /** Hazır verideki ürün görsellerinin sitedeki adresi. */
+  pictures: Texts;
 }
 export type ToPage =
   | ({ k: 'ready' } & Ready)

@@ -15,7 +15,7 @@ interface Port { postMessage: (m: ToPage, o?: Transferable[]) => void; onmessage
 function serve(port: Port): void {
   const live = new Map<number, LiveSocket>();
   const drops = new Map<number, () => void>();
-  const ready = host.then((h) => port.postMessage({ k: 'ready', shift: h.shift, table: h.table }), (e) => {
+  const ready = host.then((h) => port.postMessage({ k: 'ready', shift: h.shift, table: h.table, pictures: h.pictures }), (e) => {
     console.error(e);
     port.postMessage({ k: 'failed', why: String((e as Error)?.stack ?? e) });
   });

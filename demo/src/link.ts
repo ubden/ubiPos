@@ -49,7 +49,7 @@ function open(port: Port, shared: boolean): Promise<Link> {
   addEventListener('pagehide', () => port.postMessage({ k: 'bye' }));
   return new Promise((ok, no) => {
     port.onmessage = ({ data: m }) => {
-      if (m.k === 'ready') ok({ shift: m.shift, table: m.table, shared, ask, live });
+      if (m.k === 'ready') ok({ shift: m.shift, table: m.table, pictures: m.pictures, shared, ask, live });
       else if (m.k === 'failed') no(new Error(m.why));
       else if (m.k === 'answer') {
         asks.get(m.id)?.(m);
