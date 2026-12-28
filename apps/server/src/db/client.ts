@@ -21,15 +21,18 @@ function pending(sqlite: Sqlite, dir: string): { pending: number; newer: boolean
   return { pending: journal.entries.filter((e) => e.when > last).length, newer: last > latest, fresh: false };
 }
 
+/** `restore.txt` içine yedek yerine bu yazılırsa program boş veritabanıyla, kurulum ekranından açılır. */
+export const START_FRESH = 'bastan';
 /** Seçilen yedeği yerine koyar. Eldeki veritabanı silinmez, yanına adı değiştirilerek bırakılır. */
 function applyRestore(file: string): void {
   const note = join(dirname(file), 'restore.txt');
   if (file === ':memory:' || !existsSync(note)) return;
   const source = readFileSync(note, 'utf8').trim();
-  if (existsSync(source)) {
-    const old = `${file.replace(/\.db$/, '')}.geri-yukleme-oncesi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
+  const fresh = source === START_FRESH;
+  if (fresh || existsSync(source)) {
+    const old = `${file.replace(/\.db$/, '')}.${fresh ? 'demo' : 'geri-yukleme-oncesi'}-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
     for (const end of ['', '-wal', '-shm']) if (existsSync(file + end)) renameSync(file + end, old + end);
-    copyFileSync(source, file);
+    if (!fresh) copyFileSync(source, file);
   }
   rmSync(note);
 }

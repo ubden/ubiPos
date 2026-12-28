@@ -147,5 +147,7 @@
   "DELIVERY_MOVED": "The delivery status has just changed. Check the screen again.",
   "REPORT_TOO_LARGE": "This period is too large for Excel. Choose CSV or a shorter period.",
   "REPORT_BUSY": "Many reports are being prepared. Try again shortly.",
-  "REPORT_FAILED": "The report could not be prepared. Try again."
+  "REPORT_FAILED": "The report could not be prepared. Try again.",
+  "DEMO_NO_FISCAL": "Fiscal devices and official exports are not available with demo data. Set up your own business first.",
+  "NOT_DEMO": "This is not a demo business and cannot be reset here."
 }

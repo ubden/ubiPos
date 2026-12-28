@@ -60,7 +60,7 @@ export function Login({ data }: { data: Bootstrap }) {
         {who ? (
           <>
             {data.users.length > 1 ? <Button tone="ghost" icon={ArrowLeft} className="absolute top-4 left-4 lg:hidden" onClick={() => setWho(null)}>{t('otherUser')}</Button> : null}
-            <div className="mb-4 flex flex-col items-center gap-3 text-center"><Avatar name={who.name} color={who.color} size={72} /><div><p className="text-2xl font-extrabold">{who.name}</p><p className="text-muted">{t('pin')}</p></div></div>
+            <div className="mb-4 flex flex-col items-center gap-3 text-center"><Avatar name={who.name} color={who.color} size={72} /><div><p className="text-2xl font-extrabold">{who.name}</p><p className="text-muted">{who.demoPin ? t('demoPin', { pin: who.demoPin }) : t('pin')}</p></div></div>
             <PinPad key={who.id} length={who.pinLength} busy={busy} error={error} onSubmit={(p) => void submit(p)} />
             <PoweredBy className="mt-3 text-center text-muted lg:hidden" />
           </>

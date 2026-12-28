@@ -72,6 +72,8 @@ export const orderLines = sqliteTable('order_lines', {
   // Yalnız indirimli saatte satılan ve seçeneği olan satırlar; indirim ve kâr raporu bütün satırları taramaz.
   index('lines_promo').on(t.orderId, t.listPrice, t.unitPrice, t.billedQty, t.comped).where(sql`list_price is not null`),
   index('lines_modified').on(t.orderId, t.productId, t.categoryId, t.portionName, t.portionFactor, t.billedQty, t.modifiers).where(sql`modifiers <> '[]'`),
+  // Mutfak fişi ilerleyince bölünmüş satırlar da bulunur; dizin olmazsa her dokunuş bütün satırları tarar.
+  index('lines_split').on(t.splitFromId).where(sql`split_from_id is not null`),
   // İndirim raporu bölünmüş veya kendi indirimi olan satırı buradan tanır.
   index('lines_adjusted').on(t.id, t.splitFromId, t.discount, t.qty, t.voidedQty).where(sql`split_from_id is not null or discount <> 0`),
 ]);

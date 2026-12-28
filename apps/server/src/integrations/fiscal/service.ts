@@ -89,7 +89,8 @@ export class FiscalService {
 
   /** Almanya profilinde sertifikalı TSE tanımlanana kadar satışlar yalnızca eğitim amaçlıdır. */
   get training(): boolean {
-    if (!this.app.settings.get('setupDone') || !countryOf(this.app).trainingWithoutFiscal) return false;
+    // Demo satışları rapora girer; mali cihaz bağlanamaz ve her belgede deneme ibaresi durur.
+    if (!this.app.settings.get('setupDone') || this.app.settings.get('demo') || !countryOf(this.app).trainingWithoutFiscal) return false;
     return !this.#as('tse')?.certified;
   }
   /** Kapanmış hesap mali kayda girdiyse ödeme türü sonradan değiştirilemez; iade gerekir. */

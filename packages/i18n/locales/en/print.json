@@ -46,7 +46,8 @@
     "taxNumber": "Tax no: {{number}}",
     "taxOffice": "Tax office: {{name}}",
     "phone": "Phone: {{phone}}",
-    "account": "On account: {{name}}"
+    "account": "On account: {{name}}",
+    "demo": "DEMO - NOT VALID"
   },
   "fiscal": {
     "receiptNo": "Fiscal receipt no: {{no}}",

@@ -66,6 +66,9 @@ const burgers: SampleCategory = { name: ['Burger & dürüm', 'Burgers & wraps', 
 const sides: SampleCategory = { name: ['Yan ürünler', 'Sides', 'Beilagen'], color: '#b7791f', icon: 'utensils', station: 'kitchen', tax: 'food', items: [
   { name: ['Patates kızartması', 'French fries', 'Pommes frites'], price: [110, 4.2], portions: [{ name: ['Orta', 'Medium', 'Mittel'], price: [110, 4.2] }, { name: ['Büyük', 'Large', 'Groß'], price: [150, 5.4], factor: 1500 }], mods: ['sauce'] }, { name: ['Soğan halkası', 'Onion rings', 'Zwiebelringe'], price: [120, 4.8], allergens: ['gluten'] }, { name: ['Pilav', 'Rice', 'Reis'], price: [80, 3.5] }] };
 
+/** Örnek ürünün görseli: `assets/samples/<ad>.webp`. Ad, İngilizce ürün adından gelir. */
+export const imageKey = (p: Pick<SampleProduct, 'name'>): string => p.name[1].normalize('NFD').replace(/[\u0300-\u036f’]/g, '').replace(/ı/g, 'i').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 export const MENUS: Record<(typeof SAMPLE_MENUS)[number], SampleCategory[]> = {
   none: [],
   cafe: [coffee, cold, breakfast, desserts],

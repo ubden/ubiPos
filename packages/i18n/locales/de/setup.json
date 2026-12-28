@@ -4,7 +4,9 @@
     "venue": "Ihr Betrieb",
     "tables": "Tische",
     "menu": "Speisekarte",
-    "printer": "Drucker"
+    "printer": "Drucker",
+    "start": "Start",
+    "demo": "Demo"
   },
   "stepOf": "Schritt {{n}} von {{total}}",
   "language": {
@@ -86,5 +88,32 @@
     "pick": "Sicherungsdatei wählen",
     "busy": "Wird geladen",
     "done": "Sicherung geladen, das Programm startet neu."
+  },
+  "start": {
+    "title": "Wie möchten Sie beginnen?",
+    "body": "Zum Ausprobieren richten wir einen Beispielbetrieb ein. Zu Ihrer eigenen Einrichtung wechseln Sie jederzeit.",
+    "fresh": {
+      "title": "Neu einrichten",
+      "body": "Tische, Speisekarte und Drucker geben Sie in wenigen Schritten ein."
+    },
+    "demo": {
+      "title": "Mit Demodaten ausprobieren",
+      "body": "Mit bebilderter Speisekarte, Tischen, Personal, Lager und Umsätzen der letzten 45 Tage. Belege tragen den Aufdruck DEMO."
+    }
+  },
+  "demo": {
+    "title": "Ihr Demobetrieb",
+    "body": "Service, Kasse, Küche und Kurier sind angelegt; ihre PINs stehen auf dem Anmeldebildschirm. Sie melden sich mit den folgenden Angaben an.",
+    "menu": "Art des Betriebs",
+    "finish": "Demo einrichten",
+    "busy": "Wird eingerichtet"
+  },
+  "demoBar": {
+    "title": "Demo",
+    "body": "Die Daten sind Beispiele, Belege sind ungültig.",
+    "leave": "Neu einrichten",
+    "stay": "In der Demo bleiben",
+    "askTitle": "Eigenen Betrieb einrichten",
+    "askBody": "Die Demo wird beendet und die Einrichtung öffnet sich. Die Demodaten bleiben als eigene Datei im Datenordner. Verbundene Telefone und Tablets müssen neu gekoppelt werden."
   }
 }

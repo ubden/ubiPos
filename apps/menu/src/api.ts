@@ -1,6 +1,6 @@
 import type { ApiErrorBody, GuestMenu, GuestOrderInput, GuestOrderStatus, GuestTable } from '@qr/contracts';
 
-export const token = /^\/t\/([\w-]{6,64})\/?$/.exec(location.pathname)?.[1] ?? null;
+export const token = /\/t\/([\w-]{6,64})\/?$/.exec(location.pathname)?.[1] ?? null;
 /** Yönetim ekranındaki çerçeve: veri iletiyle gelir, sunucuya hiçbir şey gönderilmez. */
 export const preview = ((): string | null => {
   const origin = new URLSearchParams(location.search).get('preview');

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { DEFAULT_ROLES, type Translations, zOrderSettings, presetTemplate, type zSetup } from '@qr/contracts';
 import { COUNTRIES, newId } from '@qr/core';
 import type { z } from 'zod';
@@ -13,10 +15,17 @@ import { areas, tables } from '../floor/schema.ts';
 import { gridLayout } from '../floor/service.ts';
 import { warehouses } from '../stock/schema.ts';
 import { token } from '../../kernel/crypto.ts';
-import { MENUS, SAMPLE_GROUPS } from './sample-menus.ts';
+import { storeRaw } from './files.ts';
+import { imageKey, MENUS, SAMPLE_GROUPS } from './sample-menus.ts';
 
 const AREA_COLORS = ['#1746a2', '#3f7d20', '#c98a1b', '#a23b72', '#0f8b8d', '#7a5c99'];
 const LANGS = ['tr', 'en', 'de'] as const;
+
+/** Görseli olmayan örnek ürün görselsiz eklenir; kurulum bunun için durmaz. */
+function sampleImage(ctx: Ctx, key: string): string | null {
+  const file = join(ctx.app.config.resourceDir, 'assets/samples', `${key}.webp`);
+  return existsSync(file) ? storeRaw(ctx, `${key}.webp`, 'image/webp', readFileSync(file)) : null;
+}
 
 function insertMenu(ctx: Ctx, input: z.output<typeof zSetup>, stationIds: Record<'kitchen' | 'bar', string>, portionName: string): void {
   const { db } = ctx;
@@ -42,7 +51,7 @@ function insertMenu(ctx: Ctx, input: z.output<typeof zSetup>, stationIds: Record
     c.items.forEach((p, i) => {
       const productId = newId();
       db.insert(products).values({
-        id: productId, categoryId, name: name(p.name), description: p.desc ? name(p.desc) : '', translations: tr(p.name, p.desc), taxClass: p.tax ?? c.tax, allergens: p.allergens ?? [], tags: [],
+        id: productId, categoryId, name: name(p.name), description: p.desc ? name(p.desc) : '', translations: tr(p.name, p.desc), taxClass: p.tax ?? c.tax, allergens: p.allergens ?? [], tags: [], imageId: sampleImage(ctx, imageKey(p)),
         featured: p.featured ?? false, defaultCourse: p.course ?? null, sort: i,
       }).run();
       const ps = p.portions ?? [{ name: [portionName, portionName, portionName] as [string, string, string], price: p.price }];

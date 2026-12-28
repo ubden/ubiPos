@@ -1,0 +1,23 @@
+/* Program pencerenin tamamını kullanır; demoda üstteki şeritle paylaşır. */
+.fits body:has(#demo:not([hidden])) { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
+.fits body:has(#demo:not([hidden])) > #root { flex: 1; min-height: 0; height: auto; overflow-y: auto; }
+#demo:not([hidden]) { display: flex; flex: none; align-items: center; gap: 0.3rem 0.6rem; padding: 0.4rem 0.6rem 0.4rem 1.1rem; background: #ffd9a3; color: #2b1a02; font: 500 0.9rem/1.35 system-ui, sans-serif; }
+#demo p { flex: 1; margin: 0; }
+#demo select { flex: none; min-height: 2.25rem; max-width: 12rem; padding: 0 0.45rem; border: 1px solid rgb(43 26 2 / 0.45); border-radius: 0.5rem; background: #fff3df; color: #2b1a02; font: inherit; font-weight: 650; color-scheme: light; }
+#demo a { display: inline-flex; flex: none; align-items: center; min-height: 2.25rem; padding: 0 0.85rem; border-radius: 0.5rem; background: #2b1a02; color: #ffe9cc; font-weight: 650; text-decoration: none; }
+#demo a:hover { background: #4a2f08; }
+#demo button { flex: none; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 0.5rem; background: none; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+#demo button:hover { background: rgb(43 26 2 / 0.12); }
+#demo :focus-visible { outline: 2px solid #2b1a02; outline-offset: 2px; }
+#demo.small { padding-block: 0.1rem; }
+#demo.small span { display: none; }
+@media (max-width: 1100px) { #demo span { display: none; } }
+@media (max-width: 640px) {
+  #demo:not([hidden]) { padding-inline: 0.75rem 0.35rem; gap: 0.35rem; font-size: 0.85rem; }
+  #demo select { max-width: 8.2rem; min-height: 2rem; }
+  #demo a { min-height: 2rem; padding: 0 0.6rem; }
+  #demo select[name='lang'], #demo.small select { display: none; }
+}
+@media print { #demo { display: none !important; } }
+.demo-start { display: grid; place-content: center; justify-items: center; gap: 0.6rem; min-height: 100dvh; margin: 0; padding: 1rem; text-align: center; font: 500 16px/1.5 system-ui, sans-serif; }
+.demo-start strong { font-size: 1.4rem; }

@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.png binary
+*.webp binary
+docs/images export-ignore
 *.ttf binary
 *.woff2 binary
 packages/i18n/locales/*/*.json merge=qrjson

@@ -715,6 +715,7 @@ CREATE INDEX `lines_order` ON `order_lines` (`order_id`);--> statement-breakpoin
 CREATE INDEX `lines_product` ON `order_lines` (`product_id`);--> statement-breakpoint
 CREATE INDEX `lines_promo` ON `order_lines` (`order_id`,`list_price`,`unit_price`,`billed_qty`,`comped`) WHERE list_price is not null;--> statement-breakpoint
 CREATE INDEX `lines_modified` ON `order_lines` (`order_id`,`product_id`,`category_id`,`portion_name`,`portion_factor`,`billed_qty`,`modifiers`) WHERE modifiers <> '[]';--> statement-breakpoint
+CREATE INDEX `lines_split` ON `order_lines` (`split_from_id`) WHERE split_from_id is not null;--> statement-breakpoint
 CREATE INDEX `lines_adjusted` ON `order_lines` (`id`,`split_from_id`,`discount`,`qty`,`voided_qty`) WHERE split_from_id is not null or discount <> 0;--> statement-breakpoint
 CREATE TABLE `orders` (
 	`id` text PRIMARY KEY NOT NULL,

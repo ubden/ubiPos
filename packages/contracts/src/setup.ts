@@ -17,6 +17,10 @@ export const zSetup = z.object({
 });
 export type SetupInput = z.input<typeof zSetup>;
 
+/** Demo verisiyle kurulum: işletme, menü, kişiler ve satışlar hazır gelir. */
+export const zDemoSetup = zSetup.pick({ language: true, country: true, ownerName: true, ownerPin: true }).extend({ menu: z.enum(['restaurant', 'cafe', 'fast_food']) });
+export type DemoSetupInput = z.input<typeof zDemoSetup>;
+
 /** İşletme ayarları; her anahtar ayrı saklanır. */
 export const zVenueSettings = z.object({
   name: zName, legalName: zText.max(200).default(''), address: zText.max(400).default(''), phone: zText.max(40).default(''),

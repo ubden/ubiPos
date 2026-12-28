@@ -1,16 +1,20 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { zOrderSettings, zPrivacySettings, zReceiptSettings, zSetup, zVenueSettings } from '@qr/contracts';
+import { zOrderSettings, zPrivacySettings, zDemoSetup, zReceiptSettings, zSetup, zVenueSettings } from '@qr/contracts';
 import { and, desc, eq, gte, lt, lte, or, sql } from 'drizzle-orm';
 import QRCode from 'qrcode';
+import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';
 import { hashPin } from '../../kernel/crypto.ts';
 import { AppError, must } from '../../kernel/errors.ts';
-import type { Router } from '../../kernel/http.ts';
+import { type Router, zEmpty } from '../../kernel/http.ts';
 import { lanAddresses } from '../../kernel/net.ts';
 import { isLocalConsole } from '../auth/service.ts';
 import { fileInfo, readStoredFile, storeImage } from './files.ts';
+import { START_FRESH } from '../../db/client.ts';
+import { runDemo } from './demo.ts';
+import { DEMO_STAFF } from './demo-data.ts';
 import { auditLog } from './schema.ts';
 import { runSetup } from './setup.ts';
 
@@ -20,16 +24,35 @@ export function systemRoutes(r: Router): void {
   const { app } = r;
   r.get('/health', { auth: 'none' }, () => ({ ok: true, version: app.config.version }));
 
-  r.action('POST', '/setup', { auth: 'none' }, zSetup, async (ctx, { body, req }) => {
+  const firstTime = (req: FastifyRequest) => {
     if (!isLocalConsole(req) && !app.config.allowLanSetup) throw new AppError('SETUP_LOCAL_ONLY', 403);
     if (app.settings.get('setupDone')) throw new AppError('SETUP_DONE', 409);
-    const pinHash = await hashPin(body.ownerPin);
+  };
+  /** Kurulum yarıda kalırsa bellekteki ayarlar da eski hâline döner. */
+  const install = <T>(ctx: Ctx, fn: () => T): T => {
     try {
-      return ctx.tx(() => runSetup(ctx, body, pinHash));
+      return ctx.tx(fn);
     } catch (e) {
       app.settings.reload();
       throw e;
     }
+  };
+  r.action('POST', '/setup', { auth: 'none' }, zSetup, async (ctx, { body, req }) => {
+    firstTime(req);
+    const pinHash = await hashPin(body.ownerPin);
+    return install(ctx, () => runSetup(ctx, body, pinHash));
+  });
+  r.action('POST', '/setup/demo', { auth: 'none' }, zDemoSetup, async (ctx, { body, req }) => {
+    firstTime(req);
+    const [owner = '', ...staff] = await Promise.all([body.ownerPin, ...DEMO_STAFF.map((p) => p.pin)].map(hashPin));
+    return install(ctx, () => runDemo(ctx, body, { owner, staff }));
+  });
+  /** Demodan gerçek kuruluma geçiş. Demo veritabanı silinmez, adı değiştirilerek veri klasöründe kalır. */
+  r.post('/setup/fresh', { perm: 'settings.manage' }, zEmpty, () => {
+    if (!app.settings.get('demo')) throw new AppError('NOT_DEMO', 409);
+    writeFileSync(join(app.config.dataDir, 'restore.txt'), START_FRESH);
+    app.restart?.();
+    return { restarting: !!app.restart };
   });
 
   r.get('/settings', {}, () => ({

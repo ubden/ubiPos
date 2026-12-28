@@ -31,18 +31,19 @@ export function authRoutes(r: Router, auth: Auth): void {
     const setupDone = app.settings.get('setupDone');
     const venue = setupDone ? app.settings.get('venue') : null;
     const profile = setupDone ? countryOf(app) : null;
+    const demo = app.settings.get('demo');
     return {
       serverId: app.settings.get('serverId'), version: app.config.version, setupDone,
       venue: venue && profile ? {
         name: venue.name, country: profile.code, venueType: venue.venueType, currency: profile.currency, timeZone: profile.timeZone, language: venue.language,
-        dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training, collectAll: app.fiscal.collectsAtOnce,
+        dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training, demo: !!demo, collectAll: app.fiscal.collectsAtOnce,
       } : null,
       device: ctx.device,
       securePort: app.network.securePort, push: app.push.enabled,
       canSelfPair: isLocalConsole(req) || (!setupDone && app.config.allowLanSetup),
       user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, color: ctx.db.select({ c: users.color }).from(users).where(eq(users.id, ctx.user.id)).get()?.c ?? '#1746a2', language: ctx.user.language, permissions: [...ctx.user.permissions], isOwner: ctx.user.isOwner, areaIds: ctx.user.areaIds } : null,
       // Kişi listesi yalnızca eşlenmiş cihaza görünür.
-      users: ctx.device ? ctx.db.select({ id: users.id, name: users.name, color: users.color, roleName: roles.name, roleKey: roles.key, pinLength: users.pinLength }).from(users).innerJoin(roles, eq(roles.id, users.roleId)).where(eq(users.active, true)).orderBy(asc(roles.sort), asc(users.name)).all() : [],
+      users: ctx.device ? ctx.db.select({ id: users.id, name: users.name, color: users.color, roleName: roles.name, roleKey: roles.key, pinLength: users.pinLength }).from(users).innerJoin(roles, eq(roles.id, users.roleId)).where(eq(users.active, true)).orderBy(asc(roles.sort), asc(users.name)).all().map((u) => (demo?.pins[u.id] ? { ...u, demoPin: demo.pins[u.id] } : u)) : [],
     };
   });
 
@@ -121,6 +122,9 @@ export function authRoutes(r: Router, auth: Auth): void {
       if (!old?.isOwner) guardGrant(ctx, [...role.permissions, ...body.grants].filter((p) => !body.denies.includes(p)));
       if (old?.isOwner && !body.active) throw new AppError('OWNER_LOCKED', 400);
       const denies = old?.isOwner ? body.denies.filter((p) => !OWNER_LOCKED.includes(p)) : body.denies;
+      // PIN'i değişen örnek kişinin eski PIN'i giriş ekranında durmaz.
+      const demo = app.settings.get('demo');
+      if (pinHash && demo?.pins[id]) app.settings.set('demo', { pins: Object.fromEntries(Object.entries(demo.pins).filter(([k]) => k !== id)) });
       const row = { name: body.name, color: body.color, roleId: old?.isOwner ? old.roleId : body.roleId, language: body.language, active: body.active, grants: body.grants, denies };
       if (old) ctx.db.update(users).set({ ...row, ...(pinHash ? { pinHash, pinLength: body.pin?.length ?? 4 } : {}) }).where(eq(users.id, id)).run();
       else ctx.db.insert(users).values({ id, ...row, pinHash: pinHash as string, pinLength: body.pin?.length ?? 4, createdAt: ctx.now }).run();

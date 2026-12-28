@@ -9,6 +9,8 @@ import type { Db } from '../db/client.ts';
 export interface SettingsMap {
   serverId: string;
   setupDone: boolean;
+  /** Demo verisiyle kurulan işletme; örnek kişilerin PIN'leri giriş ekranında yazar. */
+  demo: { pins: Record<string, string> } | null;
   country: CountryCode;
   venue: VenueSettings;
   receipt: ReceiptSettings;
@@ -29,6 +31,7 @@ export interface SettingsMap {
 
 const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
   setupDone: () => false,
+  demo: () => null,
   receipt: () => zReceiptSettings.parse({}),
   templates: () => ({ receipt: presetTemplate('receipt'), pre_bill: presetTemplate('pre_bill'), kitchen: presetTemplate('kitchen') }),
   orders: () => zOrderSettings.parse({ voidReasons: [], compReasons: [] }),

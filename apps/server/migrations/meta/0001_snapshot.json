@@ -1,6 +1,6 @@
 {
-  "id": "2ec12969-eed1-4105-b912-b89fe9fcee33",
-  "prevId": "f0cb7d53-50bc-4623-bc3c-9a58449b76fe",
+  "id": "0de3fff4-6fa1-47a7-9a0e-e866e816e69e",
+  "prevId": "111f5a03-63b8-46aa-81e3-40b02e1ca9da",
   "version": "6",
   "dialect": "sqlite",
   "tables": {
@@ -4877,6 +4877,14 @@
             "modifiers"
           ],
           "where": "modifiers <> '[]'",
+          "isUnique": false
+        },
+        "lines_split": {
+          "name": "lines_split",
+          "columns": [
+            "split_from_id"
+          ],
+          "where": "split_from_id is not null",
           "isUnique": false
         },
         "lines_adjusted": {
