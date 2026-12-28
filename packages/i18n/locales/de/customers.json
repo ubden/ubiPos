@@ -58,5 +58,6 @@
   "noDebtors": "Keine offenen Konten",
   "empty": "Noch keine Kunden",
   "emptyBody": "Kunden aus Lieferungen und Reservierungen erscheinen ebenfalls hier.",
-  "pick": "Kunden aus der Liste wählen"
+  "pick": "Kunden aus der Liste wählen",
+  "district": "Stadtteil"
 }

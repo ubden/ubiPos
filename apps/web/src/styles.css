@@ -108,6 +108,8 @@
   button, [role='button'], label { touch-action: manipulation; }
   button:not(:disabled), [role='button'], label:has(input) { cursor: pointer; }
   button { user-select: none; }
+  /* Gizli onay kutuları (sr-only) kendi kabında kalsın; yoksa sayfayı aşağı uzatır. */
+  label, .overflow-y-auto { position: relative; }
   :focus-visible { outline: 3px solid color-mix(in srgb, var(--primary-text) 65%, transparent); outline-offset: 2px; }
   input, textarea, select { font: inherit; color: inherit; }
   ::selection { background: var(--primary-soft); color: var(--primary-text); }
