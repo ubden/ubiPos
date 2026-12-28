@@ -166,6 +166,21 @@ describe('menü', () => {
     }
     await o.put(`/categories/${c.id}`, c);
   });
+  it('saatli indirim sürerken yeni ve eski fiyat birlikte gelir; sipariş indirimli yazılır', async () => {
+    const find = (m: GuestMenu) => m.categories.flatMap((c) => c.products).find((x) => x.name === 'Künefe')!.portions[0]!;
+    const full = find(await menuOf());
+    const id = newId();
+    const rule = { trigger: 'happy_hour', action: 'discount', when: { from: '00:00', to: '23:59', categoryIds: [p('Künefe').categoryId] }, how: { bp: 2500 } };
+    await o.put(`/rules/${id}`, rule);
+    const now = find(await menuOf());
+    expect(now).toMatchObject({ price: full.price! * 0.75, listPrice: full.price });
+    expect(full.listPrice).toBeNull();
+    const { table: t, token, g } = seat();
+    await send(g, token, [line('Künefe', 1)]);
+    expect((await pending(t.id))[0]!.lines[0]!.total).toBe(now.price);
+    await o.del(`/rules/${id}`);
+    expect(find(await menuOf())).toEqual(full);
+  });
   it('fiyat ve görsel kapatılınca yanıtta da yer almaz', async () => {
     await settings({ showPrices: false, showImages: false });
     const m = await menuOf();
@@ -347,7 +362,7 @@ describe('çağrı', () => {
   it('garson çağrısı masada görünür, 30 saniye yinelenmez, cevaplanınca söner', async () => {
     const s = seat();
     expect((await s.g.req<GuestTable>('POST', '/api/call', { token: s.token, kind: 'waiter' })).body.requests).toMatchObject([{ kind: 'waiter', answered: false }]);
-    expect(events).toContainEqual(expect.objectContaining({ type: 'guest_call', data: { kind: 'waiter', table: s.table.name } }));
+    expect(events).toContainEqual(expect.objectContaining({ type: 'guest_call', data: { kind: 'waiter', table: s.table.name, waiterId: null } }));
     expect((await s.g.req('POST', '/api/call', { token: s.token, kind: 'waiter' })).body).toMatchObject({ error: 'GUEST_CALL_WAIT' });
     expect(await table(s.table.id)).toMatchObject({ state: 'attention', calls: ['waiter'] });
     await o.post(`/tables/${s.table.id}/calls/answer`);

@@ -1,6 +1,6 @@
 import type { GuestCategory, GuestProduct } from '@qr/contracts';
 import { useModel } from '../model.ts';
-import { Item } from './item.tsx';
+import { Item, Price } from './item.tsx';
 
 /** Listedeki görselin ekranda kapladığı yaklaşık genişlik; telefon gereğinden büyüğünü indirmesin. */
 const SIZES: Partial<Record<string, string>> = { plain: '96px', meyhane: '56px', grill: '72px', fish: '92px', trattoria: '84px', hotel: '72px', roast: '50vw', brunch: '45vw', patisserie: '180px', aperitivo: '50vw' };
@@ -20,7 +20,7 @@ function columnsOf(products: GuestProduct[]): { labels: string[]; heads: string[
   return { labels, heads: labels.map((l) => (shared ? l.slice(0, -shared.length - 1) : l)), shared };
 }
 function Columns({ products, sizes }: { products: GuestProduct[]; sizes: string }) {
-  const { money, menu } = useModel();
+  const { menu } = useModel();
   const cols = menu.config.showPrices ? columnsOf(products) : null;
   if (!cols) return <ul className="items">{products.map((p) => <Item key={p.id} p={p} sizes={sizes} />)}</ul>;
   return (
@@ -31,7 +31,7 @@ function Columns({ products, sizes }: { products: GuestProduct[]; sizes: string 
           <Item key={p.id} p={p} sizes={sizes}>
             <ul className="cols">{cols.labels.map((l) => {
               const x = p.portions.find((y) => y.name === l);
-              return <li key={l}>{x?.price ? <><span className="sr">{l}: </span><span className="price">{money(x.price)}</span></> : null}</li>;
+              return <li key={l}>{x?.price ? <><span className="sr">{l}: </span><Price x={x} /></> : null}</li>;
             })}</ul>
           </Item>
         ))}

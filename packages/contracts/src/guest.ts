@@ -77,7 +77,7 @@ export interface GuestConfig {
   welcome: string; phone: string; instagram: string; website: string; address: string;
   showImages: boolean; showPrices: boolean; ordering: boolean; calls: boolean; billRequests: boolean;
 }
-export interface GuestPortion { id: string; name: string; price: number | null; isDefault: boolean }
+export interface GuestPortion { id: string; name: string; price: number | null; /** Saatli indirim sürerken indirimden önceki fiyat. */ listPrice: number | null; isDefault: boolean }
 export interface GuestProduct {
   id: string; name: string; description: string; image: string | null; soldOut: boolean; featured: boolean; allergens: Allergen[]; tags: string[]; calories: number | null;
   portions: GuestPortion[]; groups: string[];

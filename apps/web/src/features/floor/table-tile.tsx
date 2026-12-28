@@ -77,7 +77,7 @@ export function CardTable({ t, f, now, joined, handlers }: { t: TableView; f: Fo
       {t.order ? (
         <span><span className="num block text-[20px] leading-tight font-semibold">{f.short(t.order.total)}</span><span className="flex justify-between gap-2 text-[13px] opacity-85"><span>{f.elapsed(now - t.order.openedAt)}</span><span className="truncate">{t.order.waiterName}</span></span></span>
       ) : t.reservation ? <span className="text-sm leading-tight font-medium"><span className="num text-base font-bold">{f.time(t.reservation.startAt)}</span> <span className="block truncate">{t.reservation.name}</span></span>
-        : <span className="text-[13px] text-muted">{tr('seats', { count: t.seats })}</span>}
+        : <span className={clsx('text-[13px]', t.state === 'free' ? 'text-muted' : 'font-medium')}>{tr('seats', { count: t.seats })}</span>}
     </button>
   );
 }

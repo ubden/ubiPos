@@ -53,5 +53,12 @@
     "order_one": "{{count}} QR siparişi onay bekliyor",
     "order_other": "{{count}} QR siparişi onay bekliyor",
     "done": "İlgilenildi"
+  },
+  "next": {
+    "title": "Satıştan önce",
+    "cash": "Kasayı aç",
+    "staff": "Personel ekle",
+    "devices": "Telefon ve ekran bağla",
+    "menu": "Menüyü düzenle"
   }
 }
