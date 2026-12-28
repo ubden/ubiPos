@@ -527,7 +527,8 @@
       },
       "user": {
         "create": "Person angelegt",
-        "update": "Person geändert"
+        "update": "Person geändert",
+        "pin_reset": "PIN des Inhabers an diesem Computer zurückgesetzt"
       }
     }
   },
@@ -550,6 +551,8 @@
     "size": "Datengröße",
     "started": "Läuft seit",
     "license": "Lizenz",
-    "licenseBody": "QrAdisyon ist freie Software. Sie dürfen sie unter der Lizenz AGPL-3.0 nutzen, prüfen, ändern und weitergeben. Ohne Gewährleistung."
+    "licenseBody": "QrAdisyon ist freie Software. Sie dürfen sie unter der Lizenz AGPL-3.0 nutzen, prüfen, ändern und weitergeben. Ohne Gewährleistung.",
+    "source": "Quellcode herunterladen",
+    "thirdParty": "Lizenzen der verwendeten Komponenten"
   }
 }

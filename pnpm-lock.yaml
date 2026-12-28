@@ -197,6 +197,9 @@ importers:
       fast-check:
         specifier: ^5.0.1
         version: 5.0.1
+      innosetup:
+        specifier: 6.4.1
+        version: 6.4.1
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -2277,6 +2280,11 @@ packages:
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
 
+  innosetup@6.4.1:
+    resolution: {integrity: sha512-Bh/dNlyyFsFKBGoTf19n1msPnm4Njfb0CWVirw2CV1MSJXYy0ajRI+xjo/Yr9DtZFLLafhnwm1ZsxTu309F8lQ==}
+    engines: {node: '>= 0.8.0'}
+    hasBin: true
+
   internmap@2.0.3:
     resolution: {integrity: sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==}
     engines: {node: '>=12'}
@@ -4253,6 +4261,8 @@ snapshots:
   immer@11.2.26: {}
 
   inherits@2.0.4: {}
+
+  innosetup@6.4.1: {}
 
   internmap@2.0.3: {}
 

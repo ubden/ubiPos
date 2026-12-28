@@ -22,6 +22,7 @@ export function Footer() {
         {c.website ? <a href={c.website} target="_blank" rel={rel}>{c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : null}
       </p>
       <p className="small">{c.showPrices ? `${t('taxIncluded')} ` : ''}{t('allergenNotice')}</p>
+      {import.meta.env.PROD ? <p className="small"><a href="/source.zip">{t('source')}</a></p> : null}
     </footer>
   );
 }

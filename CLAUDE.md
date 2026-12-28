@@ -43,4 +43,5 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - `pnpm dev`; ayrı kopya için `QR_PORT`, `QR_GUEST_PORT`, `QR_HTTPS_PORT`, `QR_WEB_PORT` ver (veri `data/` klasöründedir, her çalışma kopyasının kendi verisi olur). `node scripts/demo.ts [TR|DE] http://localhost:<QR_PORT>` deneme verisi kurar.
 - `node e2e/shot.ts <yol> <çıktı.png> --size 375x812 --dark --lang de --do "click:…; fill:…=…"` ekran görüntüsü alır (yolu baştaki `/` olmadan yaz).
 - Bitmeden önce: `pnpm --filter <paket> exec tsc -p tsconfig.json`, `pnpm exec biome check .`, `pnpm exec vitest run`, `pnpm i18n:check`.
+- `node scripts/build.ts` kurulum dosyasını üretir (`installer/output`). Ana sürecin yanında açılan sunucu dosyalarının adı `*-worker.ts` veya `*-child.ts` ile biter ki pakete girsin; paketli hâlde yanındaki `.js` aranır. `node e2e/pwa.ts` güvenli bağlantıyı dener.
 - Git yalnız yereldir; hiçbir yere gönderilmez.

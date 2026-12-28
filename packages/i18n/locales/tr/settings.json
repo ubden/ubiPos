@@ -527,7 +527,8 @@
       },
       "user": {
         "create": "Personel eklendi",
-        "update": "Personel bilgisi değişti"
+        "update": "Personel bilgisi değişti",
+        "pin_reset": "Sahip PIN'i bu bilgisayardan yenilendi"
       }
     }
   },
@@ -550,6 +551,8 @@
     "size": "Veri boyutu",
     "started": "Çalışmaya başladı",
     "license": "Lisans",
-    "licenseBody": "QrAdisyon özgür yazılımdır; AGPL-3.0 lisansıyla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsiniz. Garanti verilmez."
+    "licenseBody": "QrAdisyon özgür yazılımdır; AGPL-3.0 lisansıyla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsiniz. Garanti verilmez.",
+    "source": "Kaynak kodunu indir",
+    "thirdParty": "Kullanılan bileşenlerin lisansları"
   }
 }

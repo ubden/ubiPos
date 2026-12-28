@@ -527,7 +527,8 @@
       },
       "user": {
         "create": "Staff added",
-        "update": "Staff changed"
+        "update": "Staff changed",
+        "pin_reset": "Owner PIN reset on this computer"
       }
     }
   },
@@ -550,6 +551,8 @@
     "size": "Data size",
     "started": "Running since",
     "license": "License",
-    "licenseBody": "QrAdisyon is free software. You may use, study, change and share it under the AGPL-3.0 license. It comes without warranty."
+    "licenseBody": "QrAdisyon is free software. You may use, study, change and share it under the AGPL-3.0 license. It comes without warranty.",
+    "source": "Download source code",
+    "thirdParty": "Licenses of the components used"
   }
 }

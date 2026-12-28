@@ -27,6 +27,8 @@ export default function AboutSection() {
       </Group>
       <Group title={t('about.license')}>
         <p className="text-pretty text-muted">{t('about.licenseBody')}</p>
+        {/* Bu dosyaları dağıtım betiği koyar; geliştirmede yoktur. */}
+        {import.meta.env.PROD ? <p className="flex flex-wrap gap-x-6"><a href="/source.zip" className="flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4">{t('about.source')}</a><a href="/licenses.txt" target="_blank" rel="noreferrer" className="flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4">{t('about.thirdParty')}</a></p> : null}
       </Group>
     </>
   );

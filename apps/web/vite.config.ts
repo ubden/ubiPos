@@ -11,6 +11,6 @@ export default defineConfig({
   build: {
     target: 'es2022', chunkSizeWarningLimit: 700,
     // Bir dilin bütün metinleri tek dosyada iner.
-    rolldownOptions: { output: { codeSplitting: { groups: [{ name: (id) => (/[\\/]locales[\\/](\w+)[\\/]/.exec(id)?.[1] ? `dil-${/[\\/]locales[\\/](\w+)[\\/]/.exec(id)?.[1]}` : null) }] } } },
+    rolldownOptions: { output: { codeSplitting: { groups: [{ debugName: 'dil', name: (id) => (/[\\/]locales[\\/](\w+)[\\/]/.exec(id)?.[1] ? `dil-${/[\\/]locales[\\/](\w+)[\\/]/.exec(id)?.[1]}` : null) }] } } },
   },
 });
