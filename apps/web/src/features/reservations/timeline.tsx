@@ -36,7 +36,7 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
   const grab = useRef<Grab | null>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const skipClick = useRef(false);
-  const refocus = useRef<string | null>(null);
+  const refocus = useRef<{ id: string; row: string | null } | null>(null);
   const [said, setSaid] = useState('');
   const [hover, setHover] = useState<{ row: string | null; at: number } | null>(null);
   const setDrag = (d: Drag | null) => {
@@ -69,7 +69,7 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
   // İlk açılışta bugünde şimdiye, diğer günlerde ilk kayda (yoksa öğleye) gelinir.
   const start = useRef(today ? now - HOUR : Math.min(...list.map((r) => r.startAt), clock.at(day.date, 12 * 60)) - HOUR);
   useLayoutEffect(() => {
-    if (box.current) box.current.scrollLeft = px(start.current - day.from);
+    if (box.current) box.current.scrollLeft = px(start.current - day.from) - 24;
   }, [day.from]);
 
   const finish = (save: boolean) => {
@@ -78,18 +78,20 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
     grab.current = null;
     setDrag(null);
     if (!d) return;
-    if (d.keys) refocus.current = d.r.id;
     const from = placeOf(d.r);
     const same = from.startAt === d.to.startAt && from.minutes === d.to.minutes && d.row === d.toRow;
+    if (d.keys) refocus.current = { id: d.r.id, row: save ? d.toRow : d.row };
     if (!save || same) return setSaid(d.keys ? t('drag.cancelled', { name: d.r.name }) : '');
     setSaid('');
     void move(d.r, d.to);
   };
   // Klavyeyle taşınan kutu başka satıra geçince odak onunla gider.
   useEffect(() => {
-    if (!refocus.current || drag) return;
-    box.current?.querySelector<HTMLElement>(`[data-block="${refocus.current}"]`)?.focus();
+    const to = refocus.current;
+    const el = to && !drag ? box.current?.querySelector<HTMLElement>(`[data-row="${to.row ?? ''}"] [data-block="${to.id}"]`) : null;
+    if (!el) return;
     refocus.current = null;
+    el.focus();
   });
 
   /** Parmağın veya farenin altındaki saat ve masa. */
@@ -214,6 +216,7 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
       setDrag({ r, mode: r.status === 'seated' ? 'resize' : 'move', row, to: placeOf(r), toRow: row, keys: true });
       return setSaid(t('drag.picked', { name: r.name }));
     }
+    if (!d.keys) return;
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       return finish(true);
@@ -268,7 +271,7 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
           {slot !== null ? <span className="num pointer-events-none absolute inset-y-1 flex items-center rounded-lg border border-dashed border-primary px-1.5 text-sm font-semibold text-primary-text" style={{ left: x(slot), width: HOUR_PX / 2 }}>{f.time(slot)}</span> : null}
           {placed.map((p) => {
             const style = { left: x(p.from) + 1, width: Math.max(28, x(p.to) - x(p.from) - 2), top: p.lane * LANE_PX + 2, height: LANE_PX - 4 };
-            if (!p.r) return <span key="walk-in" className="held-lines pointer-events-none absolute flex items-center overflow-hidden rounded-lg border border-line-strong bg-sunk px-2 text-sm font-semibold whitespace-nowrap text-muted" style={style}><span className="sticky" style={{ left: LABEL_PX + 8 }}>{t('occupied')}</span></span>;
+            if (!p.r) return <span key="walk-in" className="held-lines pointer-events-none absolute flex items-center overflow-hidden rounded-lg border border-line-strong bg-sunk px-2 text-sm font-semibold whitespace-nowrap text-muted" style={style}>{t('occupied')}</span>;
             return <Block key={p.r.id} r={p.r} row={row} style={style} late={lateBy(p.r, now, day.to)} faded={drag?.r.id === p.r.id} hintId={hintId} text={tableText(p.r.tableIds)} onOpen={onOpen} onPress={press} onKey={onBlockKey} onBlur={() => dragging.current?.keys && finish(false)} />;
           })}
           {drag && ghost && target ? (
@@ -292,14 +295,14 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
         <div className="sticky top-0 z-30 flex h-10 border-b border-line-strong bg-card">
           <div className="sticky left-0 z-10 shrink-0 border-r border-line-strong bg-card" style={{ width: LABEL_PX }} />
           <div className="relative">
-            {hours.map((h, i) => <span key={h} className={clsx('num absolute inset-y-0 flex items-center text-sm font-semibold text-muted', i ? '-translate-x-1/2' : 'pl-1.5')} style={{ left: x(h) }}>{f.time(h)}</span>)}
+            {hours.map((h, i) => today && Math.abs(x(h) - x(now)) < 44 ? null : <span key={h} className={clsx('num absolute inset-y-0 flex items-center text-sm font-semibold text-muted', i ? '-translate-x-1/2' : 'pl-1.5')} style={{ left: x(h) }}>{f.time(h)}</span>)}
             {today ? <span className="num absolute inset-y-1.5 flex -translate-x-1/2 items-center rounded-md bg-coral px-1.5 text-sm font-bold text-white" style={{ left: x(now) }}><span className="sr-only">{t('nowIs')} </span>{f.time(now)}</span> : null}
           </div>
         </div>
         <div className="relative">
           <div aria-hidden className="pointer-events-none absolute inset-y-0" style={{ left: LABEL_PX, width }}>
             {hours.map((h) => <span key={h} className="absolute inset-y-0 w-px bg-line" style={{ left: x(h) }} />)}
-            {today ? <span className="absolute inset-y-0 left-0 bg-sunk/60" style={{ width: x(now) }} /> : null}
+            {today ? <span className="absolute inset-y-0 left-0 border-r-2 border-coral bg-sunk/60" style={{ width: x(now) + 1 }} /> : null}
           </div>
           {loose ? renderRow(null) : null}
           {groups.map((g) => (
@@ -308,7 +311,6 @@ export function Timeline({ day, floor, onOpen, onNew }: { day: ReservationDay; f
               {g.tables.map((tb) => renderRow(tb.id, tb))}
             </div>
           ))}
-          {today ? <span aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-coral" style={{ left: LABEL_PX + x(now) }} /> : null}
         </div>
       </div>
     </section>
@@ -326,7 +328,7 @@ function Block({ r, row, style, late, faded, hintId, text, onOpen, onPress, onKe
         onClick={(e) => { e.stopPropagation(); onOpen(r.id); }} onPointerDown={(e) => onPress(e, r, row, 'move')} onKeyDown={(e) => onKey(e, r, row)} onKeyUp={(e) => e.key === ' ' && e.preventDefault()} onBlur={onBlur} onContextMenu={(e) => e.preventDefault()}
         className={clsx('flex size-full scroll-mt-16 scroll-ml-32 flex-col justify-center overflow-hidden rounded-lg px-2 text-left leading-tight', late ? 'bg-coral-soft text-coral-text' : { requested: 'bg-amber-soft text-amber-text', confirmed: 'bg-teal-soft text-teal-text', seated: 'bg-primary text-white', completed: 'bg-sunk text-muted', cancelled: '', no_show: '' }[r.status], open && 'cursor-grab')}>
         <span className="flex max-w-full items-center gap-1 text-sm font-bold">{late ? <Clock aria-hidden className="size-3.5 shrink-0" strokeWidth={2.6} /> : r.blocked || (open && r.noShows) ? <TriangleAlert aria-hidden className="size-3.5 shrink-0" strokeWidth={2.6} /> : null}<span className="truncate">{r.name}</span></span>
-        <span className="max-w-full truncate text-[13px]"><span className="num">{f.time(r.startAt)}</span> · {t('people', { count: r.guests })}</span>
+        <span className="max-w-full truncate text-[13px]"><span className="num">{f.time(r.seatedAt ?? r.startAt)}</span> · {t('people', { count: r.guests })}</span>
       </button>
       {open || r.status === 'seated' ? <span aria-hidden onPointerDown={(e) => { e.stopPropagation(); onPress(e, r, row, 'resize'); }} className="absolute inset-y-0 -right-1 grid w-3.5 cursor-ew-resize touch-none place-items-center pointer-coarse:-right-2 pointer-coarse:w-7"><span className="h-5 w-[3px] rounded-full bg-current opacity-45" /></span> : null}
     </div>

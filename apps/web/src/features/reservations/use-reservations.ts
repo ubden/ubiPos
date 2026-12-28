@@ -55,7 +55,7 @@ export function useOverbook() {
     try {
       return await run(false).catch(async (e: unknown) => {
         if (!(e instanceof ApiError) || e.code !== 'RESERVATION_CONFLICT') throw e;
-        return (await confirm(t('conflict.title'), { body: errorText(e), yes: t('conflict.yes'), tone: 'amber' })) ? run(true) : null;
+        return (await confirm(t('conflict.title'), { body: errorText(e), yes: t('conflict.save'), tone: 'amber' })) ? run(true) : null;
       });
     } catch (e) {
       showError(e);

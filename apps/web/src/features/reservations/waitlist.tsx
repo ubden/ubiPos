@@ -2,7 +2,7 @@ import type { WaitingView } from '@qr/contracts';
 import { newId } from '@qr/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { BellRing, Hourglass, Minus, Phone, Plus } from 'lucide-react';
+import { BellRing, Hourglass, Minus, Phone, Plus, Undo2 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
@@ -35,13 +35,13 @@ export function WaitingList({ seating, onSeat, onAdd, onEdit }: { seating: strin
         return (
           <li key={w.id} className={clsx('flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3', w.status === 'called' && 'bg-amber-soft/60')}>
             <button type="button" onClick={() => onEdit(w)} className="-my-1 min-h-12 min-w-0 flex-1 basis-56 rounded-ctl py-1 text-left hover:bg-sunk">
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="truncate font-bold">{w.name}</span><span>{t('people', { count: w.guests })}</span>{w.status === 'called' ? <Badge hue="amber" icon={BellRing}>{t('calledFor', { time: f.elapsed(now - w.updatedAt) })}</Badge> : null}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="truncate font-bold">{w.name}</span><span>{t('people', { count: w.guests })}</span>{w.status === 'called' ? <Badge hue="amber" icon={BellRing}>{now - w.updatedAt < MIN ? t('called') : t('calledFor', { time: f.elapsed(now - w.updatedAt) })}</Badge> : null}</span>
               <span className={clsx('block truncate text-[15px]', over ? 'font-semibold text-coral-text' : 'text-muted')}>{w.quotedMinutes ? t('waitedOf', { time: f.elapsed(waited), quoted: f.elapsed(w.quotedMinutes * MIN) }) : t('waited', { time: f.elapsed(waited) })}{w.note ? <span className="font-normal text-muted"> · {w.note}</span> : null}</span>
             </button>
-            <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none">
+            <div className="flex flex-1 flex-wrap items-center justify-end gap-1 sm:flex-none sm:gap-2">
               {w.phone ? <a href={`tel:${w.phone.replace(/[^\d+]/g, '')}`} aria-label={t('callPhone', { phone: w.phone })} title={w.phone} className="grid size-11 shrink-0 place-items-center rounded-ctl hover:bg-sunk"><Phone aria-hidden className="size-[22px]" /></a> : null}
               <Button tone="ghost" onClick={() => set.mutate({ w, status: 'left' })}>{t('left')}</Button>
-              <Button onClick={() => set.mutate({ w, status: w.status === 'called' ? 'waiting' : 'called' })}>{t(w.status === 'called' ? 'callUndo' : 'call')}</Button>
+              {w.status === 'called' ? <IconButton icon={Undo2} label={t('callUndo')} onClick={() => set.mutate({ w, status: 'waiting' })} /> : <Button onClick={() => set.mutate({ w, status: 'called' })}>{t('call')}</Button>}
               <Button tone="soft" busy={seating === w.id} onClick={() => onSeat(w)}>{t('seat')}</Button>
             </div>
           </li>

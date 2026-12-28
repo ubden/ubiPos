@@ -17,22 +17,22 @@ export function StatusBadge({ r, late }: { r: ReservationView; late: number }) {
   return r.status === 'confirmed' ? null : <Badge hue={HUE[r.status]}>{t(`status.${r.status}`)}</Badge>;
 }
 
-/** Saat sıralı liste; gelmeyen ve iptal edilenler sonda. */
+/** Saat sıralı liste; işi bitenler sonda ki sıradaki misafir hep üstte dursun. */
 export function DayList({ day, seating, onOpen, onSeat }: { day: ReservationDay; seating: string | null; onOpen: (id: string) => void; onSeat: (r: ReservationView) => void }) {
   const { t } = useTranslation('reservations');
   const f = useFormat();
   const now = useNow(30_000);
   const tableText = useTableText();
   const today = now >= day.from && now < day.to;
-  const gone = (r: ReservationView) => r.status === 'cancelled' || r.status === 'no_show';
+  const gone = (r: ReservationView) => r.status === 'cancelled' || r.status === 'no_show' || r.status === 'completed';
   const row = (r: ReservationView) => {
     const late = lateBy(r, now, day.to);
     return (
       <li key={r.id} className={clsx('flex items-center gap-2 pr-3', late && 'bg-coral-soft/50')}>
         <button type="button" onClick={() => onOpen(r.id)} className="flex min-h-[72px] min-w-0 flex-1 items-center gap-4 py-2.5 pl-4 text-left hover:bg-sunk">
-          <span className={clsx('num w-14 shrink-0 text-xl font-bold', late ? 'text-coral-text' : gone(r) || r.status === 'completed' ? 'text-muted' : '')}>{f.time(r.startAt)}</span>
-          <span className={clsx('min-w-0 flex-1', (gone(r) || r.status === 'completed') && 'text-muted')}>
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className={clsx('max-w-full truncate font-bold', gone(r) && 'line-through')}>{r.name}</span><StatusBadge r={r} late={late} />{waitingToArrive(r) && r.noShows ? <Badge hue="coral">{t('noShows', { count: r.noShows })}</Badge> : null}</span>
+          <span className={clsx('num w-14 shrink-0 text-xl font-bold', late ? 'text-coral-text' : gone(r) && 'text-muted')}>{f.time(r.startAt)}</span>
+          <span className={clsx('min-w-0 flex-1 overflow-hidden', gone(r) && 'text-muted')}>
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className={clsx('max-w-full truncate font-bold', r.status === 'cancelled' && 'line-through')}>{r.name}</span><StatusBadge r={r} late={late} />{waitingToArrive(r) && r.noShows ? <Badge hue="coral">{t('noShows', { count: r.noShows })}</Badge> : null}</span>
             <span className="block truncate text-[15px] text-muted">{t('people', { count: r.guests })}, {tableText(r.tableIds)}{r.note ? <><StickyNote aria-hidden className="mx-1.5 inline size-4 align-[-3px]" />{r.note}</> : null}</span>
           </span>
         </button>

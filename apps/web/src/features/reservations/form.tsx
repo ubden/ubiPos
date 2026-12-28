@@ -7,7 +7,7 @@ import { type ReactNode, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../lib/api.ts';
 import { useFormat } from '../../lib/format.ts';
-import { useCommand, useDebounced, useNow } from '../../lib/hooks.ts';
+import { useCommand, useDebounced, useMedia, useNow } from '../../lib/hooks.ts';
 import { useSettings } from '../../lib/session.ts';
 import { showError, toast } from '../../lib/toast.ts';
 import { Badge, Button, Field, IconButton, Input, Modal, Notice, Segmented, Spinner, Textarea } from '../../ui/index.ts';
@@ -51,17 +51,19 @@ function Quick<T extends number>({ label, input, options, value, onPick }: { lab
 }
 const TYPED = 'num !h-12 !w-[84px] shrink-0 !px-1 text-center text-xl font-bold';
 
-function TimePick({ date, value, onChange }: { date: string; value: number; onChange: (at: number) => void }) {
+function TimePick({ date, value, focus, onChange }: { date: string; value: number; focus: boolean; onChange: (at: number) => void }) {
   const { t } = useTranslation('reservations');
   const f = useFormat();
   const clock = useClock();
   const now = useNow(60_000);
+  // Parmakla kullanılan cihazda klavye kendiliğinden açılıp hazır düğmeleri örtmesin.
+  const mouse = useMedia('(pointer: fine)');
   const [text, setText] = useState<string | null>(null);
   const { from, to } = clock.range(date);
   const bad = text !== null && parseClock(text) === null;
   return (
     <Quick label={t('time')} value={value} onPick={(at) => { setText(null); onChange(at); }} options={marks(Math.max(from, Math.floor(now / (HOUR / 2)) * (HOUR / 2)), to, HOUR / 2).map((at) => ({ value: at, label: f.time(at) }))}
-      input={<Input autoFocus inputMode="numeric" autoComplete="off" maxLength={5} aria-label={t('time')} aria-invalid={bad} value={text ?? f.time(value)} className={TYPED} onFocus={(e) => e.target.select()} onBlur={() => setText(null)}
+      input={<Input autoFocus={mouse && focus} inputMode="numeric" autoComplete="off" maxLength={5} aria-label={t('time')} aria-invalid={bad} value={text ?? f.time(value)} className={TYPED} onFocus={(e) => e.target.select()} onBlur={() => setText(null)}
         onChange={(e) => {
           setText(e.target.value);
           const m = parseClock(e.target.value);
@@ -100,6 +102,7 @@ export function ReservationForm({ edit, preset, onClose, onSaved }: { edit?: Res
   const floor = useFloor();
   const { stay } = useSettings().orders;
   const formId = useId();
+  const mouse = useMedia('(pointer: fine)');
   const [id] = useState(() => edit?.id ?? newId());
   const past = preset.date < clock.today;
   const [date, setDate] = useState(() => (edit ? clock.dateOf(edit.startAt) : past ? clock.today : preset.date));
@@ -152,12 +155,12 @@ export function ReservationForm({ edit, preset, onClose, onSaved }: { edit?: Res
         {seated ? null : (
           <>
             <DayPick value={date} min={clock.today} onChange={changeDate} />
-            <TimePick date={date} value={startAt} onChange={setStart} />
+            <TimePick date={date} value={startAt} focus={!edit && !preset.startAt} onChange={setStart} />
           </>
         )}
         <GuestPick value={guests} onChange={setGuests} />
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label={t('name')}><Input value={name} maxLength={120} autoComplete="off" className="!h-12" onChange={(e) => setName(e.target.value)} /></Field>
+          <Field label={t('name')}><Input autoFocus={mouse && !edit && !!preset.startAt} value={name} maxLength={120} autoComplete="off" className="!h-12" onChange={(e) => setName(e.target.value)} /></Field>
           <Field label={<>{t('phone')} <span className="font-normal text-muted">({t('common:optional')})</span></>}><Input type="tel" inputMode="tel" value={phone} maxLength={30} autoComplete="off" className="num !h-12" onChange={(e) => setPhone(e.target.value)} /></Field>
         </div>
         {guest ? <div className="-mt-2 space-y-1.5"><Past guest={guest} />{guest.note ? <p className="text-[15px] text-pretty text-muted">{guest.note}</p> : null}</div> : null}
