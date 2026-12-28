@@ -112,5 +112,6 @@
   "guestCount": "Gäste",
   "avgBill": "Durchschnittsbon",
   "courierCash": "Von Fahrern noch nicht abgegeben: {{amount}}",
-  "settleCouriers": "Abrechnen"
+  "settleCouriers": "Abrechnen",
+  "looseCash": "Kasse war nicht geöffnet, {{amount}} Bargeld nicht gezählt"
 }

@@ -112,5 +112,6 @@
   "guestCount": "Guests",
   "avgBill": "Average bill",
   "courierCash": "Cash not yet handed over by couriers: {{amount}}",
-  "settleCouriers": "Settle"
+  "settleCouriers": "Settle",
+  "looseCash": "Cash desk was not opened, {{amount}} in cash was not counted"
 }
