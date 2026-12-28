@@ -7,6 +7,7 @@ export * from './id.ts';
 export * from './money.ts';
 export * from './order-line.ts';
 export * from './states.ts';
+export * from './stock.ts';
 export * from './tax.ts';
 export * from './privacy.ts';
 export * from './promo.ts';
