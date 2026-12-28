@@ -94,7 +94,7 @@ export function PayScreen({ order, onClose, onDone }: { order: OrderView; onClos
     const pay = { id: newId(), methodId: m.id, name: m.name, amount: mode === 'people' && cash ? Math.min(target, left) : amount, ...(cash && entered > target ? { tendered: entered + (entered >= target + tip ? 0 : tip) } : {}), tip };
     const all = [...collected, pay];
     const closes = sum(all.map((p) => p.amount)) === due;
-    if (closes || (profile.partialPayments && !selection)) settle.mutate(all);
+    if (closes || (profile.partialPayments && !venue.collectAll && !selection)) settle.mutate(all);
     else {
       setCollected(all);
       if (mode === 'people') setShare((s) => s + 1);
