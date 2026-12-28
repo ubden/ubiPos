@@ -75,4 +75,9 @@ for (const [i, n] of [[0, 3], [2, 5], [5, 2], [7, 4], [13, 3]] as const) {
   if (i !== 7) await call('POST', `/orders/${id}/send`, { hold: false });
   if (i === 5) await call('POST', `/orders/${id}/pre-bill`, {});
 }
+// Şimdiden başlayarak akşama yayılan rezervasyonlar; numaralar uydurmadır.
+const quarter = Math.ceil(Date.now() / 900_000) * 900_000;
+for (const [i, [name, guests, after, note]] of ([['Ayşe Demir', 4, 45, ''], ['Murat Kaya', 2, 60, 'Cam kenarı'], ['Lena Hoffmann', 6, 90, ''], ['Can Yıldız', 3, 150, 'Doğum günü'], ['Zeynep Arslan', 8, 180, '']] as const).entries()) {
+  await call('PUT', `/reservations/${randomUUID()}`, { name, guests, startAt: quarter + after * 60_000, note: de ? '' : note, phone: de ? `030 1234 50${i}0` : `0532 000 00 ${i}0` });
+}
 console.log('Demo hazır.');
