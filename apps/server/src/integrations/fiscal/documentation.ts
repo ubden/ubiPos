@@ -19,6 +19,7 @@ export function documentationHtml(ctx: Ctx): string {
   const venue = app.settings.get('venue');
   const { business, modules, epson } = fiscalConfig(app);
   const { adapter } = app.settings.get('fiscal');
+  const copies = app.backup.targets().filter((t) => t.active).map((t) => t.name);
   const backup = app.settings.get('backup');
   const { timeZone } = countryOf(app);
   const date = (ms: number | null | undefined) => (ms ? new Intl.DateTimeFormat('de-DE', { timeZone, dateStyle: 'medium' }).format(ms) : null);
@@ -78,7 +79,7 @@ ${list([
   ])}
 <h3>4. Betriebsdokumentation</h3>
 ${list([
-    `Datensicherung: täglich ab ${String(backup.hour).padStart(2, '0')}:00 Uhr und nach jedem Tagesabschluss, die letzten ${backup.keep} Sicherungen bleiben erhalten${backup.copyTo ? `, Kopie nach ${esc(backup.copyTo)}` : ''}.`,
+    `Datensicherung: täglich ab ${String(backup.hour).padStart(2, '0')}:00 Uhr und nach jedem Tagesabschluss, die letzten ${backup.keep} Sicherungen bleiben erhalten${copies.length ? `, Kopien nach: ${esc(copies.join(', '))}` : ''}.`,
     `Aufbewahrung: Kassendaten, DSFinV-K-Exporte und TSE-Exporte werden mindestens für die Frist des § 147 AO lesbar aufbewahrt. Ort und verantwortliche Person: ${OPEN}.`,
     `Ausfall der TSE: Der Verkauf läuft weiter. Der Beleg trägt den Hinweis „TSE ausgefallen“, Beginn, Ende und Grund werden automatisch gespeichert (bisher ${outages}). Während des Ausfalls erfasste Vorgänge werden nicht nachträglich signiert.`,
     `Ausfall der Kasse: Verkäufe werden auf Papier erfasst und danach nachgetragen. Ablage der Papierbelege: ${OPEN}.`,
