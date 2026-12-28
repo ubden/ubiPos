@@ -130,7 +130,7 @@ export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(a
   const { t, money } = f;
   const { totals } = d;
   const { wifiName, wifiPassword } = look.receipt;
-  const title = d.kind === 'pre_bill' ? t('preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
+  const title = d.kind === 'pre_bill' ? t(d.type === 'delivery' ? 'delivery.title' : 'preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
   const b: PrintBlock[] = d.training ? [{ t: 'banner', v: t('receipt.training') }] : [];
   b.push(...compose(look.sections, {
     ...free, ...venueParts(f, look.venue),

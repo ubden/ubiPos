@@ -63,7 +63,6 @@
   },
   "delivery": {
     "title": "PAKET SERVİS",
-    "address": "Adres",
     "directions": "Tarif",
     "courier": "Kurye: {{name}}",
     "collect": "Tahsil edilecek",
@@ -107,7 +106,7 @@
     "accountCharges": "Cariye yazılan",
     "accountCollections": "Cari tahsilat",
     "signature": "İmza",
-    "courier": "Kuryelerde"
+    "courier": "Kurye hesabı"
   },
   "test": {
     "title": "Yazıcı hazır",

@@ -17,8 +17,10 @@ export function useNav(): NavItem[] {
 }
 /** Basılmayı bekleyen veya takılan fişler; her ekranda aynı yerde görünür. */
 export function usePrintProblems(): number {
-  const { user } = useSession();
-  return useQuery({ queryKey: ['printing', 'problems'], queryFn: () => api.get<unknown[]>('/print-jobs?problems=1'), enabled: !!user }).data?.length ?? 0;
+  const { user, can } = useSession();
+  // Kurye gibi yazıcıyla işi olmayan kişide sorulmaz; sunucu yetki ister ve ekrana PIN penceresi gelirdi.
+  const allowed = !!user && (['settings.manage', 'billing.pay', 'kitchen.view'] as const).some(can);
+  return useQuery({ queryKey: ['printing', 'problems'], queryFn: () => api.get<unknown[]>('/print-jobs?problems=1'), enabled: allowed }).data?.length ?? 0;
 }
 
 export function Shell() {
@@ -26,13 +28,14 @@ export function Shell() {
   const { user, device, venue } = useSession();
   const nav = useNav();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const fromDelivery = useRouterState({ select: (s) => (s.location.search as { from?: string }).from === 'delivery' });
   const problems = usePrintProblems();
   const go = useNavigate();
   const full = device.mode === 'kitchen' && !user;
   const mobile = MOBILE.map((k) => nav.find((n) => n.key === k)).filter((n) => !!n).slice(0, 4);
   // Sipariş ekranında alt çubuk yerini "gönder" düğmesine bırakır.
   const hideMobileNav = /^\/order\//.test(path) || full;
-  const active = (to: string) => path === to || path.startsWith(`${to}/`) || (to === '/cash' && ['/bills', '/day'].includes(path)) || (to === '/floor' && path.startsWith('/order/'));
+  const active = (to: string) => path === to || path.startsWith(`${to}/`) || (to === '/cash' && ['/bills', '/day'].includes(path)) || (to === (fromDelivery ? '/delivery' : '/floor') && path.startsWith('/order/'));
   return (
     <div className="flex h-full flex-col lg:flex-row">
       {full ? null : (

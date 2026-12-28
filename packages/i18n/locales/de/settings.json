@@ -208,7 +208,8 @@
       "z": "Tagesabschluss",
       "test": "Test",
       "drawer": "Schublade",
-      "report": "Bericht"
+      "report": "Bericht",
+      "delivery": "Lieferschein"
     },
     "state": {
       "queued": "Wartet",

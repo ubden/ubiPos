@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { type Browser, type BrowserContext, chromium, type Page } from '@playwright/test';
 
 /** scripts/demo.ts'in açtığı deneme kişileri. Yalnız yerel deneme içindir. */
-export const DEMO_PINS: Record<string, string> = { Deniz: '1234', Elif: '1111', Kerem: '2222', Mutfak: '3333' };
+export const DEMO_PINS: Record<string, string> = { Deniz: '1234', Elif: '1111', Kerem: '2222', Mutfak: '3333', Ali: '4444' };
 const STATE = join(import.meta.dirname, '.state');
 
 export interface OpenOptions { base?: string; user?: string | null; size?: [number, number]; dark?: boolean; lang?: string; fresh?: boolean }

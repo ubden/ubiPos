@@ -73,6 +73,20 @@ describe('paket siparişi', () => {
     expect((await cashier.req('PUT', `/deliveries/${newId()}`, { type: 'takeaway', fee: 100 })).body.error).toBe('FEE_NOT_ALLOWED');
   });
 
+  it('müşteri kartı açık siparişi gerçek tutarıyla gösterir; ücret ve iptal edilen ürün listede yazmaz', async () => {
+    const customer = newId();
+    const id = await open({ phone: '0541 222 33 44', customerName: 'Ece', newCustomerId: customer, newAddressId: newId(), fee: 3000 }, ['Adana kebap', 'Ayran']);
+    const ayran = (await cashier.get(`/orders/${id}`)).lines.find((l: { name: string }) => l.name === 'Ayran');
+    const recent = async () => (await cashier.get(`/customers/${customer}`)).orders[0];
+    expect(await recent()).toMatchObject({ id, items: 'Adana kebap, Ayran', total: priceOf('Adana kebap') + priceOf('Ayran') + 3000 });
+    await h.owner.post(`/orders/${id}/lines/${ayran.id}/void`, { qty: 1000, reason: 'Vazgeçti' });
+    expect(await recent()).toMatchObject({ items: 'Adana kebap', total: priceOf('Adana kebap') + 3000 });
+    await cashier.post('/deliveries/assign', { orderIds: [id], courierId: null, leave: true });
+    await cashier.post(`/deliveries/${id}/deliver`, pay(priceOf('Adana kebap') + 3000, 'pay-card'));
+    // Ödenen sipariş iki kez toplanmaz.
+    expect(await recent()).toMatchObject({ total: priceOf('Adana kebap') + 3000 });
+  });
+
   it('son sipariş bugünkü fiyatla yinelenir, satılamayan ürün söylenir', async () => {
     const first = await open({}, ['Adana kebap', 'Künefe', 'Ayran']);
     const kebap = menu.find((p) => p.name === 'Adana kebap')!;

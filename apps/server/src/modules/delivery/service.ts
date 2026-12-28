@@ -57,13 +57,13 @@ export function board(ctx: Ctx): DeliveryBoard {
     for (const l of ls) if (l.productId && l.qty > l.voidedQty) items.set(l.portionName ? `${l.name} (${l.portionName})` : l.name, (items.get(l.portionName ? `${l.name} (${l.portionName})` : l.name) ?? 0) + l.qty - l.voidedQty);
     return {
       id: o.id, number: o.number, type: o.type, status: d?.status ?? kitchenStatus(ls), customerId: o.customerId, customerName: d?.customerName || customer || '', phone: d?.phone ?? '', address: d?.address ?? '', district: d?.district ?? '', directions: d?.directions ?? '', note: o.note,
-      platform: d?.platform ?? '', platformRef: d?.platformRef ?? '', courierId: d?.courierId ?? null, courierName: courier, expectedMethodId: d?.expectedMethodId ?? null, expectedMethod: method?.name ?? null, expectedKind: method?.kind ?? null, fee: d?.fee ?? 0,
+      platform: d?.platform ?? '', platformRef: d?.platformRef ?? '', courierId: d?.courierId ?? null, courierName: courier, expectedMethodId: d?.expectedMethodId ?? null, expectedMethod: method?.name ?? null, expectedKind: method?.kind ?? null, fee: d?.feeLineId && ls.some((l) => l.id === d.feeLineId && l.qty > l.voidedQty) ? d.fee : 0,
       total: due + sum(bs.filter((b) => b.status !== 'open').map((b) => b.total)), remaining, paid: o.status === 'closed', paidWith: [...Map.groupBy(ps, (p) => p.methodName)].filter(([, g]) => sum(g.map((p) => p.amount)) !== 0).map(([n]) => n),
       items: [...items].map(([name, qty]) => ({ name, qty })), drafts: ls.filter((l) => l.status === 'draft' && l.productId).length,
       openedAt: o.openedAt, promisedAt: d?.promisedAt ?? null, leftAt: d?.leftAt ?? null, deliveredAt: d?.deliveredAt ?? null, returnReason: d?.returnReason ?? '', locked: ps.some((p) => p.courierId),
     };
   });
-  return { mode: dispatch ? 'dispatch' : 'courier', me: me ? { id: me.id, name: me.name } : null, cards, feeAllowed: countryOf(ctx.app).deliveryFeeAllowed, couriers: dispatch ? courierList(ctx) : [] };
+  return { mode: dispatch ? 'dispatch' : 'courier', me: me ? { id: me.id, name: me.name, cash: cashWith(unsettled(ctx, me.id)) } : null, cards, feeAllowed: countryOf(ctx.app).deliveryFeeAllowed, couriers: dispatch ? courierList(ctx) : [] };
 }
 
 export function courierList(ctx: Ctx): DeliveryBoard['couriers'] {
@@ -124,11 +124,11 @@ function targetRow(ctx: Ctx, t: Target) {
 /** Teslimat ücreti adisyonda ayrı satırdır. Gönderilmiş satır değişmez: eskisi iptal edilir, yenisi eklenir. */
 function setFee(ctx: Ctx, o: OrderRow, fee: number): void {
   const d = must(ctx.db.select().from(deliveries).where(eq(deliveries.orderId, o.id)).get(), 'delivery');
-  if (fee === d.fee) return;
+  const old = d.feeLineId ? linesOf(ctx, o.id).find((l) => l.id === d.feeLineId && openQty(l) > 0) : undefined;
+  if (fee === (old ? d.fee : 0)) return;
   if (fee && (o.type !== 'delivery' || !countryOf(ctx.app).deliveryFeeAllowed)) throw new AppError('FEE_NOT_ALLOWED');
   const now = openForEdit(ctx, o.id);
-  const old = d.feeLineId ? linesOf(ctx, o.id).find((l) => l.id === d.feeLineId) : undefined;
-  if (old && openQty(old) > 0) voidLine(ctx, now, old.id, translator(ctx.lang, 'print')('delivery.feeChanged'));
+  if (old) voidLine(ctx, now, old.id, translator(ctx.lang, 'print')('delivery.feeChanged'));
   let feeLineId: string | null = null;
   if (fee) {
     feeLineId = newId();
@@ -201,9 +201,9 @@ export function editDelivery(ctx: Ctx, id: string, input: Target): void {
   const { o } = getRow(ctx, id);
   if (o.type === 'delivery' && !input.address && !input.platform) throw new AppError('ADDRESS_REQUIRED');
   ctx.db.update(deliveries).set(targetRow(ctx, input)).where(eq(deliveries.orderId, id)).run();
-  setFee(ctx, o, input.fee);
+  if (o.status === 'open') setFee(ctx, o, input.fee);
   ctx.audit('delivery.edit', 'order', id, { number: o.number });
-  touch(ctx, o);
+  if (o.status === 'open') touch(ctx, o);
   ctx.emit('delivery', id);
 }
 

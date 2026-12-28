@@ -63,7 +63,6 @@
   },
   "delivery": {
     "title": "LIEFERUNG",
-    "address": "Adresse",
     "directions": "Wegbeschreibung",
     "courier": "Fahrer: {{name}}",
     "collect": "Zu kassieren",
@@ -107,7 +106,7 @@
     "accountCharges": "Auf Rechnung",
     "accountCollections": "Zahlungen auf Rechnung",
     "signature": "Unterschrift",
-    "courier": "Bei Kurieren"
+    "courier": "Fahrer-Bargeld"
   },
   "test": {
     "title": "Drucker bereit",

@@ -1,0 +1,98 @@
+{
+  "incoming": "Eingehende Anrufe",
+  "recent": "Anrufe",
+  "none": "Keine Anrufe",
+  "noneBody": "Sobald die Anruferkennung verbunden ist, erscheinen hier eingehende und verpasste Anrufe.",
+  "setup": "Anruferkennung einrichten",
+  "status": {
+    "ringing": "Klingelt",
+    "answered": "Im Gespräch",
+    "ended": "Gespräch beendet",
+    "missed": "Verpasst"
+  },
+  "line": "Leitung {{line}}",
+  "hidden": "Unterdrückte Nummer",
+  "hiddenBody": "Der Anrufer unterdrückt seine Nummer. Fragen Sie danach und tragen Sie sie ein.",
+  "unknown": "Nicht gespeichert",
+  "blocked": "Gesperrter Kunde",
+  "lastOrder": "Letzte Bestellung {{at}}: {{items}}",
+  "newOrder": "Lieferung aufnehmen",
+  "reserve": "Reservierung",
+  "seen": "Als gesehen markieren",
+  "callBack": "Zurückrufen",
+  "openOrder": "Bestellung öffnen",
+  "settings": {
+    "use": "Verwenden",
+    "last": "Zuletzt gemeldet: {{at}}",
+    "down": "Nicht verbunden",
+    "state": {
+      "connecting": "Verbindet",
+      "ready": "Verbunden",
+      "waiting": "Wartet auf den ersten Anruf"
+    },
+    "problem": {
+      "REFUSED": "Die Gegenstelle lehnt die Verbindung ab. Es wird erneut versucht.",
+      "FRITZ_CLOSED": "Die Box antwortet, aber der Anrufmonitor ist aus. Wählen Sie #96*5* an einem angeschlossenen Telefon.",
+      "NOT_FOUND": "Diese Adresse wurde nicht gefunden. Adresse und Internetverbindung prüfen.",
+      "UNREACHABLE": "Keine Antwort. Prüfen, ob das Gerät an ist und im selben Netz hängt.",
+      "CLOSED": "Die Verbindung wurde getrennt und wird neu aufgebaut.",
+      "AUTH": "Benutzername oder Passwort wurde nicht akzeptiert.",
+      "UNFILLED": "Ein Anruf wurde gemeldet, aber mit dem Namen der Variablen statt der Nummer. Wählen Sie die Variable für die Rufnummer in der App aus der Liste.",
+      "WINDOWS_ONLY": "Diese Box funktioniert nur an einem Windows-Computer.",
+      "DLL_UNSET": "Pfad der Datei eingeben und speichern.",
+      "DLL_MISSING": "Unter diesem Pfad liegt keine Datei. Pfad prüfen.",
+      "DLL_BAD": "Die Datei lässt sich nicht öffnen. Fragen Sie den Hersteller nach der 64-Bit-Version.",
+      "DLL_OLD": "Das ist nicht die erwartete Version. Fragen Sie den Hersteller nach der aktuellen cid.dll.",
+      "CRASHED": "Die Herstellerdatei wurde unerwartet beendet und wird neu gestartet."
+    },
+    "test": {
+      "title": "Testanruf",
+      "hint": "Zeigt die Anruferkarte an der Kasse. Es klingelt kein Telefon.",
+      "number": "Nummer",
+      "any": "Leer: ein gespeicherter Kunde",
+      "run": "Testen",
+      "hidden": "Mit unterdrückter Nummer testen",
+      "done": "Testanruf gesendet"
+    },
+    "webhook": {
+      "title": "Mobiltelefon oder Cloud-Telefonanlage",
+      "hint": "Eine Automatisierungs-App auf einem Android-Telefon oder eine Cloud-Telefonanlage wie Verimor oder Bulutfon meldet Anrufer an diese Adresse.",
+      "saveFirst": "Nach dem Speichern erscheinen hier die Adresse und die Schritte.",
+      "from": "Woher die Anrufe kommen",
+      "phone": "Mobiltelefon",
+      "pbx": "Telefonanlage",
+      "qr": "QR-Code der Adresse",
+      "phoneStep1": "Auf dem Android-Telefon eine Automatisierungs-App wie MacroDroid installieren.",
+      "phoneStep2": "Eine Regel anlegen, die bei \"Eingehender Anruf\" eine \"HTTP-Anfrage\" sendet, und diesen Code als Adresse scannen.",
+      "phoneStep3": "Am Ende der Adresse die Variable für die Rufnummer aus der Liste der App anhängen. Das Telefon muss im selben WLAN sein wie dieser Computer.",
+      "pbxStep1": "Im Portal der Telefonanlage den Bereich für Ereignis-Benachrichtigungen (Webhook) öffnen.",
+      "pbxStep2": "Diese Adresse einfügen und eingehende Anrufe auswählen.",
+      "pbxStep3": "Die Telefonanlage meldet sich aus dem Internet. Wer Ihr Netz betreut, soll nur diese Adresse nach außen öffnen; der Rest des Programms bleibt geschlossen.",
+      "secret": "Diese Adresse geheim halten. Wer sie kennt, kann Anrufe auf Ihrem Bildschirm anzeigen lassen.",
+      "renew": "Adresse erneuern",
+      "renewAsk": "Adresse erneuern?",
+      "renewBody": "Die alte Adresse funktioniert sofort nicht mehr. Die neue muss im Telefon oder in der Telefonanlage eingetragen werden.",
+      "renewed": "Adresse erneuert"
+    },
+    "cidshow": {
+      "title": "CIDSHOW-USB-Box",
+      "hint": "Eine Box zur Anruferkennung an der Telefonleitung.",
+      "step1": "Box mit der Telefonleitung und einem USB-Anschluss dieses Computers verbinden.",
+      "step2": "Die 64-Bit-Datei cid.dll beim Hersteller der Box anfordern und auf diesem Computer speichern. Sie gehört nicht zu diesem Programm.",
+      "step3": "Den vollständigen Pfad der Datei unten eingeben.",
+      "path": "Pfad der cid.dll"
+    },
+    "netgsm": {
+      "title": "Netgsm-Telefonanlage",
+      "hint": "Verbindet sich über das Internet. Verwenden Sie den API-Benutzer aus dem Netgsm-Portal.",
+      "user": "Benutzername",
+      "password": "Passwort"
+    },
+    "fritzbox": {
+      "title": "FRITZ!Box",
+      "hint": "Eingehende Anrufe einer FRITZ!Box im selben Netz.",
+      "host": "Adresse der Box",
+      "code": "Vor der ersten Nutzung #96*5* an einem angeschlossenen Telefon wählen."
+    }
+  }
+}
