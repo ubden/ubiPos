@@ -63,13 +63,15 @@ export function rewire(link: Link, menu: boolean): void {
     const key = u.pathname + u.search;
     let p = pictures.get(key);
     if (!p) {
-      p = ask(u).then(async (r) => (r.ok ? URL.createObjectURL(await r.blob()) : 'data:,'));
+      p = ask(u).then(async (r) => (r.ok ? URL.createObjectURL(await r.blob()) : EMPTY));
       // Yazdırma görüntüsü değişebilir; yalnız kimliğiyle saklanan dosyalar tekrar kullanılır.
       if (/^\/api\/(files|image)\//.test(u.pathname)) pictures.set(key, p);
     }
     return p;
   };
   const shown = new WeakMap<Element, string>();
+  /** Görsel inene kadar tarayıcı kırık resim simgesi göstermesin. */
+  const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
   const set = Element.prototype.setAttribute;
   Element.prototype.setAttribute = function (name, value) {
     if (this instanceof HTMLImageElement || this instanceof SVGImageElement) {
@@ -77,6 +79,7 @@ export function rewire(link: Link, menu: boolean): void {
       const u = n === 'src' || n === 'href' ? ours(String(value)) : null;
       if (n === 'srcset' && String(value).includes('/api/')) return;
       if (u) {
+        if (!shown.has(this)) set.call(this, name, EMPTY);
         shown.set(this, u.href);
         void picture(u).then((blob) => shown.get(this) === u.href && set.call(this, name, blob));
         return;
