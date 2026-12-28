@@ -10,7 +10,7 @@ import { api } from '../../lib/api.ts';
 import { useCommand } from '../../lib/hooks.ts';
 import { setLanguage } from '../../lib/i18n.ts';
 import { showError } from '../../lib/toast.ts';
-import { Button, Field, IconButton, Input, Notice, Segmented } from '../../ui/index.ts';
+import { Button, Field, IconButton, Input, Notice, PoweredBy, Segmented } from '../../ui/index.ts';
 
 /** Yeni bilgisayara geçişte kurulum yerine eski yedek yüklenir. */
 function RestoreFromFile() {
@@ -87,7 +87,7 @@ export function Setup() {
   return (
     <div className="grid min-h-full lg:grid-cols-[300px_1fr]">
       <aside className="flex flex-col gap-8 bg-rail p-6 text-white lg:p-9">
-        <div className="flex items-center gap-3 text-xl font-extrabold"><img src="/icon.svg" alt="" className="size-10" />QrAdisyon</div>
+        <div className="flex items-center gap-3 text-xl font-extrabold"><img src="/icon.svg" alt="" className="size-10" />QrAdisyon<PoweredBy className="ml-auto font-normal text-rail-text lg:hidden" /></div>
         <ol className="flex gap-2 lg:flex-col lg:gap-1">
           {STEPS.map((s, i) => (
             <li key={s} aria-current={i === step ? 'step' : undefined} className={clsx('flex flex-1 items-center gap-3 rounded-ctl lg:flex-none lg:px-3 lg:py-2.5', i === step ? 'lg:bg-white/12' : 'text-rail-text')}>
@@ -96,6 +96,7 @@ export function Setup() {
             </li>
           ))}
         </ol>
+        <PoweredBy className="mt-auto text-rail-text max-lg:hidden" />
       </aside>
       <form className="flex min-h-0 flex-col bg-card" onSubmit={(e) => { e.preventDefault(); next(); }}>
         <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-12 lg:py-14">

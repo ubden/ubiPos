@@ -1,11 +1,30 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { collect, notices } from '../../scripts/licenses.ts';
 
 const server = process.env.QR_SERVER ?? `http://localhost:${process.env.QR_PORT ?? 4100}`;
+const root = fileURLToPath(new URL('../../', import.meta.url));
+/** Hakkında sayfasının dosyaları: pakette scripts/build.ts koyar, geliştirmede istenince hazırlanır. */
+const LEGAL: Record<string, [type: string, body: () => string | Buffer]> = {
+  '/license.txt': ['text/plain; charset=utf-8', () => readFileSync(`${root}LICENSE`)],
+  '/licenses.txt': ['text/plain; charset=utf-8', () => notices(collect())],
+  '/source.zip': ['application/zip', () => execFileSync('git', ['archive', '--format=zip', 'HEAD'], { cwd: root, maxBuffer: 1e9 })],
+};
+const legal: Plugin = {
+  name: 'legal',
+  configureServer: (s) => void s.middlewares.use((req, res, next) => {
+    const file = LEGAL[req.url ?? ''];
+    if (!file) return next();
+    res.setHeader('content-type', file[0]);
+    res.end(file[1]());
+  }),
+};
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), legal],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: Number(process.env.QR_WEB_PORT ?? 5173), strictPort: true, proxy: { '/api': { target: server, changeOrigin: false, ws: true }, '/ws': { target: server, changeOrigin: false, ws: true } } },
   build: {

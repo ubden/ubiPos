@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
 import { useCommand } from '../../lib/hooks.ts';
-import { Button } from '../../ui/index.ts';
+import { Button, PoweredBy } from '../../ui/index.ts';
 
 /** Yeni cihaz: kod yazılır ya da kasadaki QR okutulur (?pair=KOD). */
 export function Pair({ canSelfPair }: { canSelfPair: boolean }) {
@@ -27,7 +27,7 @@ export function Pair({ canSelfPair }: { canSelfPair: boolean }) {
     mutate(c);
   }, [mutate]);
   return (
-    <main className="grid min-h-full place-items-center bg-rail p-5">
+    <main className="grid min-h-full grid-cols-1 content-center justify-items-center gap-6 bg-rail p-5">
       <div className="w-full max-w-md rounded-[18px] bg-card p-6 shadow-pop sm:p-8">
         <h1 className="text-2xl font-extrabold tracking-[-0.01em]">{t('pair.title')}</h1>
         {canSelfPair ? (
@@ -43,6 +43,7 @@ export function Pair({ canSelfPair }: { canSelfPair: boolean }) {
           <Button type="submit" tone={canSelfPair ? 'plain' : 'primary'} size="lg" block icon={Link2} busy={pair.isPending} disabled={code.length < 6}>{t('pair.button')}</Button>
         </form>
       </div>
+      <PoweredBy className="text-rail-text" />
     </main>
   );
 }

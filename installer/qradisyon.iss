@@ -9,7 +9,11 @@
 AppId={{8E2C1B7A-4D0F-4F57-9A0B-6C0E5B1D7A31}
 AppName=QrAdisyon
 AppVersion={#AppVersion}
-AppPublisher=QrAdisyon
+AppPublisher=Ubden®
+AppPublisherURL=https://www.ubden.com
+AppSupportURL=https://www.ubden.com
+AppContact=support@ubden.com
+AppCopyright=© 2026 Ubden®
 DefaultDirName={autopf}\QrAdisyon
 DisableProgramGroupPage=yes
 DisableDirPage=auto
@@ -31,6 +35,9 @@ CloseApplications=no
 Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+
+[Messages]
+BeveledLabel=Powered by Ubden®
 
 [CustomMessages]
 tr.Desktop=Masaüstüne kısayol koy

@@ -34,6 +34,7 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - Yerel ağda sayfa `http://` ile açılır: `crypto.randomUUID`, pano, bildirim **yoktur**; kimlik için `newId()`.
 - Renkler yalnız değişkenlerden (`bg-card, bg-sunk, text-muted, border-line, primary, teal, amber, coral, green` ve `-soft/-text`); koyu tema kendiliğinden çalışır. Sayılar `num` sınıfıyla. Yarıçap `rounded-ctl`, `rounded-card`.
 - Dokunma alanı en az 44 px. Riskli olmayan işte onay sorma, "Geri al" sun. Her ekranın boş, yükleniyor ve hata hâli vardır. 375 px genişlikte de tam çalışır.
+- Marka adı, iletişim ve telif satırı yalnız `packages/core/src/brand.ts` içindedir (`BRAND`, ekranda `PoweredBy`); kurulum dosyasındaki karşılığı `installer/qradisyon.iss` ve `Service.cs`.
 - Tek seferde tek ana düğme (`tone="primary"`). Süs yok: geçiş rengi, parıltı, kenar şeridi, ortalanmış tanıtım bloğu, gereksiz simge ve açıklama eklenmez. Kısa, günlük dil; "Lütfen", ünlem ve teknik terim yok; hata metni ne yapılacağını söyler.
 
 ## Çeviri ekleme

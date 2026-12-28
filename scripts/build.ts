@@ -71,7 +71,10 @@ copyFileSync(join(root, 'LICENSE'), join(out, 'LICENSE.txt'));
 if (execFileSync('git', ['status', '--porcelain'], { cwd: root }).length) console.warn('  Uyarı: kaydedilmemiş değişiklik var; source.zip son kaydı içerir.');
 run('git', ['archive', '--format=zip', `--output=${join(out, 'web/source.zip')}`, 'HEAD']);
 copyFileSync(join(out, 'web/source.zip'), join(out, 'menu/source.zip'));
-for (const dir of ['web', 'menu']) writeFileSync(join(out, dir, 'licenses.txt'), text);
+for (const dir of ['web', 'menu']) {
+  writeFileSync(join(out, dir, 'licenses.txt'), text);
+  copyFileSync(join(root, 'LICENSE'), join(out, dir, 'license.txt'));
+}
 
 step('Sıkıştırma');
 // Sunucu hazır sıkıştırılmış dosyayı gönderir; satış sırasında işlemci harcanmaz.

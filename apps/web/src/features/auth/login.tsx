@@ -9,7 +9,7 @@ import { useFormat } from '../../lib/format.ts';
 import { useNow } from '../../lib/hooks.ts';
 import { unlockSound } from '../../lib/sound.ts';
 import { errorText } from '../../lib/toast.ts';
-import { Avatar, Button, PinPad } from '../../ui/index.ts';
+import { Avatar, Button, PinPad, PoweredBy } from '../../ui/index.ts';
 
 type Person = Bootstrap['users'][number];
 export function Login({ data }: { data: Bootstrap }) {
@@ -54,13 +54,15 @@ export function Login({ data }: { data: Bootstrap }) {
             </li>
           ))}
         </ul>
+        <PoweredBy className="pt-8 text-rail-text max-lg:mt-auto" />
       </div>
-      <div className={clsx('relative grid place-content-center bg-card px-6 py-8', !who && 'max-lg:hidden')}>
+      <div className={clsx('relative grid place-content-center bg-card px-6 pt-14 pb-4 lg:py-8', !who && 'max-lg:hidden')}>
         {who ? (
           <>
             {data.users.length > 1 ? <Button tone="ghost" icon={ArrowLeft} className="absolute top-4 left-4 lg:hidden" onClick={() => setWho(null)}>{t('otherUser')}</Button> : null}
             <div className="mb-4 flex flex-col items-center gap-3 text-center"><Avatar name={who.name} color={who.color} size={72} /><div><p className="text-2xl font-extrabold">{who.name}</p><p className="text-muted">{t('pin')}</p></div></div>
             <PinPad key={who.id} length={who.pinLength} busy={busy} error={error} onSubmit={(p) => void submit(p)} />
+            <PoweredBy className="mt-3 text-center text-muted lg:hidden" />
           </>
         ) : <p className="text-lg text-muted">{t('who')}</p>}
       </div>

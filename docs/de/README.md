@@ -2,6 +2,8 @@
 
 Quelloffenes Kassensystem für Cafés und Restaurants. Es läuft auf Ihrem eigenen Windows-Computer, arbeitet auch ohne Internet weiter und speichert alle Verkäufe lokal.
 
+Powered by [Ubden®](https://www.ubden.com)
+
 **Funktionen:** Tischplan und Bedienung, Kellner-Telefone, Küchenmonitor und Bons, geteilte Rechnungen und gemischte Zahlung, Tagesabschluss, QR-Karte mit 12 Designs und Tischbestellung, Lieferung mit Anruferkennung, Reservierungen, Lager und Rezepte, Berichte (Excel, PDF), einfache Regeln, Sicherung auf NAS oder S3. Türkisch, Englisch und Deutsch; Steuerregeln für die Türkei und Deutschland.
 
 ## Installation
@@ -19,6 +21,10 @@ Das Programm läuft als Windows-Dienst. Die Daten liegen in `C:\ProgramData\QrAd
 - Der Entwurf der Verfahrensdokumentation muss mit Ihrer Steuerberatung vervollständigt werden.
 - Die Angaben zu Steuern und Belegen sind eine Recherche und keine Rechtsberatung.
 
+## Support
+
+Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com)
+
 ## Lizenz
 
-[AGPL-3.0](../../LICENSE). Den Quellcode der laufenden Version gibt es unter `/source.zip`.
+© 2026 Ubden®. [AGPL-3.0](../../LICENSE). Den Quellcode der laufenden Version gibt es unter `/source.zip`.
