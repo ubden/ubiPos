@@ -5,14 +5,14 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { cpSync, createReadStream, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, createReadStream, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { assetName } from '../apps/server/src/modules/updates/release.ts';
 import { DEMO_PINS } from './lib.ts';
-import { base, ok, sudo, system, until, version } from './service.ts';
+import { base, ok, start, stop, sudo, system, until, version } from './service.ts';
 
 if (!process.env.GITHUB_ACTIONS) throw new Error('Yalnız GitHub Actions üzerinde çalışır.');
 const root = resolve(import.meta.dirname, '..');
@@ -61,8 +61,7 @@ function pointHere(): void {
     sudo('chmod', '644', `${home}/update-source.json`);
   }
 }
-const { start, stop } = await import('./service.ts');
-const restart = async () => {
+const restart = () => {
   stop();
   start();
 };
@@ -89,7 +88,7 @@ try {
   await call('POST', '/auth/login', { userId: (await call('GET', '/bootstrap')).users.find((u: any) => u.name === 'Deniz').id, pin: DEMO_PINS.Deniz });
   const closures = JSON.stringify(await call('GET', '/cash/closures'));
   pointHere();
-  await restart();
+  restart();
   ok('yeniden açıldı', await until(current));
 
   const next = pack('98.0.0');
@@ -103,7 +102,7 @@ try {
   if (system !== 'windows') {
     // Windows'ta kurulum programı dosyaları tek tek değiştirir; bozuk sürümden dönüş Linux ve Mac'tedir.
     offer('98.5.0', pack('98.5.0', true));
-    await restart();
+    restart();
     await until(current);
     await call('POST', '/updates/check', {});
     await call('POST', '/updates/install', {});
@@ -114,7 +113,7 @@ try {
   }
 
   offer('98.0.0', next);
-  await restart();
+  restart();
   await until(current);
   await call('POST', '/updates/check', {});
   await call('POST', '/updates/install', {});
@@ -125,12 +124,17 @@ try {
   ok('güncellemeden önce yedek alındı', (await call('GET', '/backups')).files.some((f: any) => f.reason === 'update'));
   ok('denetim kaydında', (await call('GET', '/audit?action=system.update')).some((a: any) => a.details?.to === '98.0.0'));
   pointHere();
-  await restart();
+  restart();
   await until('98.0.0');
   offer(current, next);
   ok('eski sürüme dönmüyor', (await call('POST', '/updates/check', {})).release === null);
+} catch (e) {
+  console.error(e);
+  process.exitCode = 1;
+  log();
 } finally {
+  web.closeAllConnections();
   web.close();
-  mkdirSync(work, { recursive: true });
-  rmSync(work, { recursive: true, force: true });
+  rmSync(work, { recursive: true, force: true, maxRetries: 5 });
 }
+process.exit();

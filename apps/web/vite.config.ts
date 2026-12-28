@@ -23,8 +23,15 @@ const legal: Plugin = {
     res.end(file[1]());
   }),
 };
+/** Telefonun önceden indireceği dosyalar (public/sw.js). */
+const files: Plugin = {
+  name: 'files', apply: 'build',
+  generateBundle(_, bundle) {
+    this.emitFile({ type: 'asset', fileName: 'files.json', source: JSON.stringify(Object.keys(bundle).filter((f) => f.startsWith('assets/')).map((f) => `/${f}`)) });
+  },
+};
 export default defineConfig({
-  plugins: [react(), tailwindcss(), legal],
+  plugins: [react(), tailwindcss(), legal, files],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: Number(process.env.UBIPOS_WEB_PORT ?? 5173), strictPort: true, proxy: { '/api': { target: server, changeOrigin: false, ws: true }, '/ws': { target: server, changeOrigin: false, ws: true } } },
   build: {

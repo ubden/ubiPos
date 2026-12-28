@@ -1,18 +1,14 @@
 import type { TrustView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Download, ShieldCheck } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
 import { platform, secureUrl, trusts } from '../../lib/pwa.ts';
-import { Button, Loading, Notice, Segmented } from '../../ui/index.ts';
+import { Button, Loading, Notice, Segmented, Step } from '../../ui/index.ts';
 
 const STEPS = { android: ['open', 'pick'], ios: ['allow', 'install', 'trust'], desktop: ['open', 'store', 'restart'] } as const;
 type Device = keyof typeof STEPS;
-
-function Step({ n, children }: { n: number; children: ReactNode }) {
-  return <li className="flex gap-3.5 py-4"><span className="num grid size-8 shrink-0 place-items-center rounded-full bg-sunk font-bold">{n}</span><div className="min-w-0 flex-1 pt-0.5 text-pretty">{children}</div></li>;
-}
 
 /** Telefona bu işletmenin sertifikasını kurdurur. Giriş ve eşleme gerekmeden açılır. */
 export function SecurePage() {
@@ -37,7 +33,7 @@ export function SecurePage() {
         {!port ? <div className="mt-5"><Notice hue="amber" title={t('secure.offTitle')}>{t('secure.offBody')}</Notice></div> : state === 'ok' ? (
           <div className="mt-5 space-y-4">
             <Notice hue="green" title={t('secure.okTitle')}>{t(`secure.okBody.${device}`)}</Notice>
-            <Button tone="primary" size="lg" block icon={ShieldCheck} onClick={() => location.replace(secureUrl(port))}>{t('secure.go')}</Button>
+            <Button tone="primary" size="lg" block icon={ShieldCheck} onClick={() => location.replace(secureUrl(port, device === 'desktop' ? '/' : '/install'))}>{t('secure.go')}</Button>
           </div>
         ) : (
           <>

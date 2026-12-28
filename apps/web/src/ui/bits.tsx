@@ -86,3 +86,8 @@ export function ToastHost() {
     </div>
   );
 }
+
+/** Numaralı kurulum adımı; `ol` içinde kullanılır. */
+export function Step({ n, children }: { n: number; children: ReactNode }) {
+  return <li className="flex gap-3.5 py-4"><span className="num grid size-8 shrink-0 place-items-center rounded-full bg-sunk font-bold">{n}</span><div className="min-w-0 flex-1 pt-0.5 text-pretty">{children}</div></li>;
+}

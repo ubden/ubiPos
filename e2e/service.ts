@@ -26,7 +26,12 @@ export function start(): void {
   ({
     windows: () => execFileSync('net.exe', ['start', 'ubiPos']),
     linux: () => sudo('systemctl', 'start', 'ubipos'),
-    mac: () => sudo('launchctl', 'bootstrap', 'system', '/Library/LaunchDaemons/com.ubden.ubipos.plist'),
+    mac: () => {
+      for (let i = 0; !works(() => sudo('launchctl', 'bootstrap', 'system', '/Library/LaunchDaemons/com.ubden.ubipos.plist')); i++) {
+        if (i > 20) throw new Error('launchd programı başlatmadı');
+        execFileSync('sleep', ['0.5']);
+      }
+    },
     docker: () => docker('start', 'ubipos'),
   })[system]();
 }

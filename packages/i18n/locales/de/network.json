@@ -62,8 +62,8 @@
     "scope": "Das Zertifikat gilt nur für Adressen im lokalen Netz und betrifft keine anderen Seiten. Android zeigt danach eventuell \"Netzwerk wird möglicherweise überwacht\".",
     "okTitle": "Dieses Gerät ist bereit",
     "okBody": {
-      "android": "Tippen Sie auf der folgenden Seite auf Ihren Namen, um die App zu installieren und Meldungen einzuschalten.",
-      "ios": "Tippen Sie auf der folgenden Seite auf Teilen, dann \"Zum Home-Bildschirm\", und öffnen Sie das Programm von dort. Der Gerätecode wird noch einmal abgefragt.",
+      "android": "Die nächste Seite zeigt, wie Sie die App installieren.",
+      "ios": "Die nächste Seite zeigt, wie Sie die App installieren.",
       "desktop": "Klicken Sie auf der folgenden Seite auf Ihren Namen, um die App zu installieren und Meldungen einzuschalten."
     },
     "go": "Sichere Adresse öffnen",

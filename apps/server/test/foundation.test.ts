@@ -30,6 +30,21 @@ describe('kurulum ve oturum', () => {
     expect(adana?.translations.de?.name).toBe('Adana Kebap');
   });
   it('ikinci kurulum reddedilir', async () => expect((await h.owner.req('POST', '/setup', SETUP)).body).toMatchObject({ error: 'SETUP_DONE' }));
+  it('iPhone ana ekran uygulaması telefonun yerini alır; yeniden eşleme gerekmez', async () => {
+    const { code } = await h.owner.post<{ code: string }>('/devices/pairings', { name: 'Elif telefon', mode: 'waiter', stationId: null });
+    const safari = client(h.server, '192.168.1.51', '192.168.1.10:4100');
+    await safari.post('/auth/pair', { code });
+    const before = (await safari.get<Bootstrap>('/bootstrap')).device;
+    const move = await safari.post<{ code: string }>('/auth/move', {});
+    const app = client(h.server, '192.168.1.51', '192.168.1.10:4100');
+    expect(await app.get(`/app.webmanifest?lang=de&pair=${move.code}`)).toMatchObject({ lang: 'de', start_url: `/?pair=${move.code}`, shortcuts: [{ name: 'Tische' }, {}, {}, {}] });
+    expect(await app.get('/app.webmanifest?lang=xx&pair=%22%3E')).toMatchObject({ start_url: '/' });
+    await app.post('/auth/pair', { code: move.code });
+    expect((await app.get<Bootstrap>('/bootstrap')).device).toEqual(before);
+    expect((await safari.get<Bootstrap>('/bootstrap')).device).toBeNull();
+    expect((await client(h.server, '192.168.1.52', '192.168.1.10:4100').req('POST', '/auth/pair', { code: move.code })).status).toBe(400);
+    expect((await client(h.server, '192.168.1.52', '192.168.1.10:4100').req('POST', '/auth/move', {})).status).toBe(401);
+  });
   it('ekranı olmayan sunucu ağdan kurulur; yalnız ilk cihaz kodsuz eşlenir', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'qr-lan-'));
     const server = await createServer(loadConfig({ dataDir: dir, webDir: 'yok', menuDir: 'yok', logLevel: 'error', allowLanSetup: true }));

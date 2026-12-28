@@ -36,11 +36,20 @@ stop_app() {
     while launchctl print system/com.ubden.ubipos >/dev/null 2>&1 && [ $i -lt 60 ]; do sleep 0.5; i=$((i + 1)); done
   fi
 }
+# launchd yeni kapanan işi hemen geri almayabilir; birkaç kez denenir.
+load() {
+  i=0
+  until launchctl bootstrap system "$DAEMONS/$1.plist" 2>/dev/null; do
+    i=$((i + 1))
+    [ $i -lt 20 ] || { launchctl bootstrap system "$DAEMONS/$1.plist"; return; }
+    sleep 0.5
+  done
+}
 start_app() {
   if [ "$SYSTEM" = linux ]; then
     systemctl restart ubipos
   else
-    launchctl bootstrap system "$DAEMONS/com.ubden.ubipos.plist"
+    load com.ubden.ubipos
   fi
 }
 port() {
@@ -97,6 +106,8 @@ Description=ubiPos
 Documentation=https://github.com/ubden/ubiPos
 Wants=network-online.target
 After=network-online.target postgresql.service
+# Veritabanı geç açılsa da denemekten vazgeçmez.
+StartLimitIntervalSec=0
 
 [Service]
 User=$ACCOUNT
@@ -213,7 +224,7 @@ install_from() {
     systemctl start ubipos-update.path
   elif [ "$2" != update ]; then
     launchctl bootout system/com.ubden.ubipos.update 2>/dev/null || true
-    launchctl bootstrap system "$DAEMONS/com.ubden.ubipos.update.plist"
+    load com.ubden.ubipos.update
   fi
 }
 

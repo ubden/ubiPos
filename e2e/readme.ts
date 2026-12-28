@@ -1,5 +1,5 @@
 /**
- * README görüntülerini üretir: docs/images/<dil>/*.webp. Önce `pnpm build`, sonra `node e2e/readme.ts [tr en de]`.
+ * README görüntülerini (docs/images/<dil>/*.webp) ve uygulama kurulum görüntülerini (apps/web/public/shots) üretir. Önce `pnpm build`, sonra `node e2e/readme.ts [tr en de]`.
  * Her dil kendi geçici sunucusunda, kurulumdaki demo verisiyle çalışır.
  */
 import { execFileSync, spawn } from 'node:child_process';
@@ -10,12 +10,12 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import { open, type OpenOptions, type Session } from './lib.ts';
+import { cover, type Lang } from './picture.ts';
 
 const root = resolve(import.meta.dirname, '..');
 /** Sunucunun fiş çizmek için kullandığı kitaplık; görüntüleri birleştirir ve WebP yazar. */
 const { createCanvas, loadImage } = createRequire(join(root, 'apps/server/package.json'))('@napi-rs/canvas');
 const DAY = 86_400_000;
-type Lang = 'tr' | 'en' | 'de';
 const PORTS: Record<Lang, number> = { tr: 4310, en: 4320, de: 4330 };
 const THEMES = ['roast', 'meyhane', 'patisserie', 'burger'];
 
@@ -60,11 +60,11 @@ async function fill(api: Api, lang: Lang): Promise<string> {
   return show;
 }
 
-const webp = async (file: string, png: Buffer): Promise<void> => {
+const webp = async (file: string, png: Buffer, quality = 86): Promise<void> => {
   const img = await loadImage(png);
   const c = createCanvas(img.width, img.height);
   c.getContext('2d').drawImage(img, 0, 0);
-  writeFileSync(file, c.toBuffer('image/webp', 86));
+  writeFileSync(file, c.toBuffer('image/webp', quality));
 };
 /** Görüntüleri saydam zeminde yan yana koyar: masaüstü köşeleri hafif, telefon köşeleri çok yuvarlak. */
 async function compose(file: string, w: number, h: number, parts: { png: Buffer; x: number; y: number; w: number; r: number; frame: number }[]) {
@@ -112,7 +112,7 @@ async function shoot(lang: Lang): Promise<void> {
     const settle = async (p: Page, staff = true) => {
       await p.waitForLoadState('networkidle').catch(() => {});
       // Görüntülerin hepsi demodur; README bunu bir kez yazar.
-      if (staff) await p.addStyleTag({ content: '.no-print.bg-amber{display:none!important}' });
+      if (staff) await p.addStyleTag({ content: '.no-print.bg-amber,.no-print.border-b{display:none!important}' });
       await p.evaluate(() => document.fonts.ready);
       await p.waitForTimeout(700);
     };
@@ -133,12 +133,31 @@ async function shoot(lang: Lang): Promise<void> {
       await p.waitForTimeout(500);
       if (!p.url().includes(show)) await p.goto(`/order/${show}`);
       await p.getByRole('button', { name: label('pos', 'pay'), exact: true }).click();
+      // "Mutfağa gitti" yazısı ara toplamı kapatmasın.
+      await p.waitForTimeout(6000);
       await p.getByRole('radio', { name: label('pos', 'mode.people') }).or(p.getByRole('button', { name: label('pos', 'mode.people'), exact: true })).first().click();
     }));
     const day = (n: number) => new Date(Date.now() - n * DAY).toLocaleDateString('sv');
     await webp(join(out, 'reports.webp'), await shot(`/reports/overview?period=custom&from=${day(29)}&to=${day(0)}`));
     await webp(join(out, 'reservations.webp'), await shot('/reservations', async (p) => p.getByRole('radio', { name: label('reservations', 'tomorrow') }).click()));
     await webp(join(out, 'receipt.webp'), await shot('/settings/receipt'));
+    const phone = await browser({ size: [390, 844] });
+    await phone.page.goto(`/order/${show}`);
+    await settle(phone.page);
+    const waiter = await phone.page.screenshot();
+    // Tarayıcının "uygulamayı yükle" penceresinde görünenler.
+    const app = join(root, 'apps/web/public/shots');
+    mkdirSync(app, { recursive: true });
+    for (const name of ['floor', 'kitchen']) {
+      await phone.page.goto(`/${name}`);
+      await settle(phone.page);
+      await webp(join(app, `${lang}-${name}-narrow.webp`), await phone.page.screenshot(), 78);
+    }
+    const wide = await browser({ size: [1280, 800] });
+    await wide.page.goto('/floor');
+    await settle(wide.page);
+    await webp(join(app, `${lang}-floor-wide.webp`), await wide.page.screenshot(), 78);
+    await wide.close();
     await webp(join(out, 'delivery.webp'), await shot('/delivery', async () => till.api('POST', '/callerid/test', { number: lang === 'tr' ? '0532 000 13 13' : '030 23125 103' })));
     const dark = await browser({ size: [1440, 900], dark: true });
     await dark.page.goto('/kitchen');
@@ -146,11 +165,7 @@ async function shoot(lang: Lang): Promise<void> {
     await webp(join(out, 'kitchen.webp'), await dark.page.screenshot());
     await dark.close();
 
-    const phone = await browser({ size: [390, 844] });
-    await phone.page.goto(`/order/${show}`);
-    await settle(phone.page);
-    const waiter = await phone.page.screenshot();
-    await compose(join(out, 'hero.webp'), 1600, 990, [{ png: floor, x: 2, y: 2, w: 1400, r: 14, frame: 2 }, { png: waiter, x: 1240, y: 250, w: 334, r: 34, frame: 9 }]);
+    await cover(lang, floor, waiter, join(out, 'hero.webp'));
 
     const menus: Buffer[] = [];
     const qr = (await till.api('GET', '/qr-menu')) as any;

@@ -111,10 +111,35 @@
     "sent": "Gesendet. Sie kommt in wenigen Sekunden an.",
     "testTitle": "Meldungen funktionieren",
     "testBody": "So werden Sie auch bei gesperrtem Bildschirm benachrichtigt.",
-    "install": "Als App installieren",
     "iosInstall": "Für Meldungen tippen Sie auf Teilen, wählen \"Zum Home-Bildschirm\" und öffnen das Programm von dort.",
     "denied": "Mitteilungen sind auf diesem Gerät blockiert. Erlauben Sie sie in den Website-Einstellungen des Browsers.",
     "secureFirst": "Für Meldungen bei gesperrtem Bildschirm und die App richten Sie auf diesem Gerät einmal die sichere Verbindung ein.",
     "secureGo": "Sichere Verbindung einrichten"
+  },
+  "install": {
+    "about": "Tische, Bestellungen, Küchenanzeige und Kasse. Verbindet sich mit dem Rechner in Ihrem Betrieb.",
+    "bar": "Als App installieren",
+    "title": "ubiPos auf dem Handy installieren",
+    "body": "Startet vom Startbildschirm und läuft im Vollbild.",
+    "go": "Installieren",
+    "how": "So geht’s",
+    "later": "Später",
+    "toApp": "Im Browser weitermachen",
+    "secure": "Richten Sie zuerst einmalig die sichere Verbindung auf diesem Handy ein.",
+    "ios": {
+      "share": "Tippen Sie auf „Teilen“. Falls nicht sichtbar, zuerst auf die drei Punkte tippen.",
+      "add": "Scrollen Sie nach unten und wählen Sie „Zum Home-Bildschirm“.",
+      "confirm": "Tippen Sie oben rechts auf „Hinzufügen“.",
+      "open": "Öffnen Sie ubiPos vom Home-Bildschirm und geben Sie Ihre PIN ein."
+    },
+    "menu": {
+      "open": "Öffnen Sie das Browser-Menü (drei Punkte).",
+      "pick": "Tippen Sie auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+      "start": "Öffnen Sie ubiPos vom Startbildschirm."
+    },
+    "doneTitle": "Die App ist installiert",
+    "doneBody": "Öffnen Sie ubiPos vom Startbildschirm Ihres Handys.",
+    "movedBody": "Dieses Handy arbeitet jetzt über die App. Sie können diesen Tab schließen.",
+    "again": "Diesen Browser auch koppeln"
   }
 }

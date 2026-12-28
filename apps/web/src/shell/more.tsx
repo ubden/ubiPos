@@ -8,6 +8,7 @@ import { useLink } from '../lib/live.ts';
 import { lock, useSession } from '../lib/session.ts';
 import { setTheme, useTheme } from '../lib/theme.ts';
 import { Avatar, Badge, Button, Card, Page, PageHeader, PoweredBy, Segmented, Switch } from '../ui/index.ts';
+import { InstallCard } from './install.tsx';
 import { PushCard } from './push-card.tsx';
 import { useNav, usePrintProblems } from './shell.tsx';
 
@@ -38,6 +39,7 @@ export default function More() {
             <div className="flex min-h-11 items-center justify-between gap-3"><span className="flex items-center gap-2.5 font-medium"><Printer aria-hidden className="size-5" />{t('status.printers')}</span><Badge hue={problems ? 'coral' : 'green'}>{problems ? t('status.printersWaiting', { count: problems }) : t('status.printersOk')}</Badge></div>
             {user ? <div className="grid grid-cols-2 gap-2 pt-4"><Button icon={LockKeyhole} onClick={() => void lock()}>{t('auth:lock')}</Button><Button icon={LogOut} onClick={() => { localStorage.removeItem('qa-user'); void lock(); }}>{t('auth:switchUser')}</Button></div> : null}
           </Card>
+          <InstallCard />
           {user ? <PushCard /> : null}
         </div>
         <PoweredBy className="text-muted" />

@@ -3,9 +3,10 @@ import { useEffect } from 'react';
 import { create } from 'zustand';
 import { api } from './api.ts';
 
+const INSTALLED = 'qa-installed';
 interface InstallPrompt extends Event { prompt: () => Promise<void> }
 /** Tarayıcı "uygulama olarak kur" sorusuna hazır olduğunda dolar. */
-export const useInstall = create<{ prompt: InstallPrompt | null }>(() => ({ prompt: null }));
+export const useInstall = create<{ prompt: InstallPrompt | null; done: boolean }>(() => ({ prompt: null, done: !!localStorage.getItem(INSTALLED) }));
 export const standalone = (): boolean => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 export const platform = (): 'ios' | 'android' | 'desktop' => (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'desktop');
 
@@ -22,6 +23,36 @@ export async function trusts(port: number): Promise<boolean> {
   }
 }
 
+/** Açılmamış ekranların dosyaları boşta iner: zayıf Wi-Fi'da ilk dokunuş da beklemez, sunucu kapalıyken arayüz açılır. */
+async function warm(): Promise<void> {
+  const all = (await (await fetch('/files.json')).json()) as string[];
+  const langs = performance.getEntriesByType('resource').map((r) => /\/(dil-\w+)-/.exec(r.name)?.[1]).filter((x) => !!x);
+  const reg = await navigator.serviceWorker.ready;
+  reg.active?.postMessage({ type: 'warm', all, want: all.filter((f) => !f.includes('/dil-') || langs.some((l) => f.includes(`/${l}-`))) });
+}
+/** Uygulama öne gelince simgedeki sayı ve eski bildirimler kalkar. */
+function seen(): void {
+  if (document.visibilityState !== 'visible') return;
+  void navigator.clearAppBadge?.().catch(() => {});
+  void navigator.serviceWorker?.getRegistration('/').then((r) => r?.getNotifications()).then((all) => {
+    for (const n of all ?? []) n.close();
+  }).catch(() => {});
+}
+
+export type InstallWay = 'installed' | 'prompt' | 'secure' | 'ios' | 'menu' | 'none';
+/** Bu cihazda uygulama nasıl kurulur? `securePort`: işletmenin güvenli bağlantısı açıksa kapısı. */
+export function useInstallWay(securePort: number | null | undefined): InstallWay {
+  const { prompt, done } = useInstall();
+  // Tarayıcı demosunda kurulacak bir şey yoktur.
+  if (!document.querySelector('link[rel=manifest]')) return 'none';
+  if (standalone() || done) return 'installed';
+  if (prompt) return 'prompt';
+  const on = platform();
+  if (on === 'desktop') return 'none';
+  if (!window.isSecureContext && securePort) return 'secure';
+  return on === 'ios' ? 'ios' : 'menu';
+}
+
 export function initPwa(): void {
   // Güncellemeden sonra eski ekran parçası bulunamazsa sayfa bir kez yenilenir.
   window.addEventListener('vite:preloadError', (e) => {
@@ -32,12 +63,24 @@ export function initPwa(): void {
   });
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    useInstall.setState({ prompt: e as InstallPrompt });
+    // Tarayıcı soruyorsa uygulama bu cihazda kurulu değildir (ya da kaldırılmıştır).
+    localStorage.removeItem(INSTALLED);
+    useInstall.setState({ prompt: e as InstallPrompt, done: false });
   });
-  window.addEventListener('appinstalled', () => useInstall.setState({ prompt: null }));
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js').catch(() => {});
+  const installed = () => {
+    localStorage.setItem(INSTALLED, '1');
+    useInstall.setState({ prompt: null, done: true });
+  };
+  window.addEventListener('appinstalled', installed);
+  if (standalone()) {
+    installed();
+    if (location.pathname === '/install') history.replaceState(null, '', `/${location.search}`);
+  }
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js').then(() => setTimeout(() => void warm(), 4000)).catch(() => {});
+  document.addEventListener('visibilitychange', seen);
+  seen();
   // Sertifikası kurulu telefon eski adresten açılırsa güvenli adrese geçer.
-  if (location.protocol === 'http:' && localStorage.getItem(TRUSTED))
+  if (location.protocol === 'http:' && !standalone() && localStorage.getItem(TRUSTED))
     void api.get<TrustView>('/trust').then(async (v) => {
       if (v.securePort && (await trusts(v.securePort))) location.replace(secureUrl(v.securePort, location.pathname + location.search));
     }).catch(() => {});

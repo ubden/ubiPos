@@ -3,7 +3,6 @@
  * Veri (/api) hiçbir zaman önbelleğe alınmaz; ekranda görülen her şey sunucudan gelir.
  */
 const CACHE = 'ubipos-1';
-const MAX_FILES = 150;
 const APPLE = /iPhone|iPad|Macintosh.*Safari/.test(navigator.userAgent) && !/Chrome|Edg/.test(navigator.userAgent);
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -30,13 +29,18 @@ async function asset(request) {
   const old = await cache.match(request);
   if (old) return old;
   const res = await fetch(request);
-  if (res.ok) {
-    await cache.put(request, res.clone());
-    const files = (await cache.keys()).filter((r) => new URL(r.url).pathname.startsWith('/assets/'));
-    for (const r of files.slice(0, Math.max(0, files.length - MAX_FILES))) await cache.delete(r);
-  }
+  if (res.ok) await cache.put(request, res.clone());
   return res;
 }
+/** Sayfa boşta kalınca bu sürümün dosyalarını indirir, eski sürümünkileri siler. */
+async function warm({ all, want }) {
+  const cache = await caches.open(CACHE);
+  const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
+  if (!have.has('/')) await cache.add('/');
+  for (const f of want) if (!have.has(f)) await cache.add(f);
+  for (const f of have) if (f.startsWith('/assets/') && !all.includes(f)) await cache.delete(f);
+}
+self.addEventListener('message', (e) => e.data?.type === 'warm' && e.waitUntil(warm(e.data).catch(() => {})));
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api') || url.pathname.startsWith('/ws')) return;
@@ -50,6 +54,7 @@ self.addEventListener('push', (e) => e.waitUntil((async () => {
   // Ekran açıkken uygulamanın kendi uyarısı yeter. Safari her bildirimi göstermeyi şart koşar.
   if (!APPLE && m.tag !== 'test' && open.some((c) => c.visibilityState === 'visible')) return;
   await self.registration.showNotification(m.title, { body: m.body, icon: '/icon-192.png', badge: '/badge.png', vibrate: [150, 80, 150], data: { url: m.url || '/' }, ...(m.tag ? { tag: m.tag, renotify: true } : {}) });
+  await self.navigator.setAppBadge?.((await self.registration.getNotifications()).length).catch(() => {});
 })()));
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();

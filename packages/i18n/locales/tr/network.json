@@ -62,8 +62,8 @@
     "scope": "Sertifika yalnız yerel ağ adreslerinde geçerlidir; telefondaki başka siteleri etkilemez. Android bundan sonra \"Ağ izlenebilir\" uyarısı gösterebilir.",
     "okTitle": "Bu cihaz hazır",
     "okBody": {
-      "android": "Açılan sayfada adınıza dokunup uygulamayı kurabilir ve bildirimi açabilirsiniz.",
-      "ios": "Açılan sayfada Paylaş düğmesinden \"Ana Ekrana Ekle\"yi seçin, sonra programı ana ekrandan açın. Cihaz kodu bir kez daha istenir.",
+      "android": "Açılan sayfa uygulamayı nasıl kuracağınızı gösterir.",
+      "ios": "Açılan sayfa uygulamayı nasıl kuracağınızı gösterir.",
       "desktop": "Açılan sayfada adınıza tıklayıp uygulamayı kurabilir ve bildirimi açabilirsiniz."
     },
     "go": "Güvenli adresi aç",

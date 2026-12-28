@@ -29,6 +29,8 @@ function createDevice(ctx: Ctx, input: { name: string; mode: 'register' | 'waite
 
 export function authRoutes(r: Router, auth: Auth): void {
   const { app } = r;
+  /** iPhone'da ana ekrana eklenen uygulama Safari'nin çerezini görmez: telefon, yerini uygulamaya bırakan tek kullanımlık bir kod alır. */
+  const moves = new Map<string, { deviceId: string; until: number }>();
 
   r.get('/bootstrap', { auth: 'none' }, (ctx, { req }): Bootstrap => {
     const setupDone = app.settings.get('setupDone');
@@ -58,10 +60,29 @@ export function authRoutes(r: Router, auth: Auth): void {
   });
   r.post('/auth/pair', { auth: 'none' }, zPairClaim, (ctx, { body, req, reply }) => {
     const code = body.code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const move = moves.get(sha256(code));
+    if (move && move.until > ctx.now) {
+      const value = token();
+      const d = ctx.db.update(devices).set({ tokenHash: sha256(value), lastSeenAt: ctx.now }).where(and(eq(devices.id, move.deviceId), isNull(devices.revokedAt))).returning().get();
+      if (d) {
+        ctx.after(() => moves.delete(sha256(code)));
+        ctx.audit('device.move', 'device', d.id, { name: d.name });
+        ctx.emit('devices', d.id);
+        setCookie(req, reply, DEVICE_COOKIE, value);
+        return { ok: true, mode: d.mode };
+      }
+    }
     const p = ctx.db.delete(pairings).where(and(eq(pairings.codeHash, sha256(code)), gt(pairings.expiresAt, ctx.now))).returning().get();
     if (!p) throw new AppError('PAIRING_INVALID', 400);
     setCookie(req, reply, DEVICE_COOKIE, createDevice(ctx, p));
     return { ok: true, mode: p.mode };
+  });
+
+  r.post('/auth/move', { auth: 'device' }, zEmpty, (ctx) => {
+    for (const [k, m] of moves) if (m.until < ctx.now) moves.delete(k);
+    const code = pairingCode();
+    if (ctx.device) moves.set(sha256(code), { deviceId: ctx.device.id, until: ctx.now + PAIRING_MS });
+    return { code, expiresAt: ctx.now + PAIRING_MS };
   });
 
   r.action('POST', '/auth/login', { auth: 'device' }, zLogin, async (ctx, { body, req, reply }) => {

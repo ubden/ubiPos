@@ -111,10 +111,35 @@
     "sent": "Gönderildi. Birkaç saniye içinde gelir.",
     "testTitle": "Bildirimler çalışıyor",
     "testBody": "Ekran kilitliyken de böyle haber alırsınız.",
-    "install": "Uygulama olarak kur",
     "iosInstall": "Bildirim almak için Paylaş düğmesinden \"Ana Ekrana Ekle\"yi seçin ve programı ana ekrandan açın.",
     "denied": "Bu cihazda bildirim izni kapalı. Tarayıcının site ayarlarından bildirime izin verin.",
     "secureFirst": "Kilitli ekran bildirimi ve uygulama kurulumu için bu cihazda güvenli bağlantıyı bir kez kurun.",
     "secureGo": "Güvenli bağlantıyı kur"
+  },
+  "install": {
+    "about": "Masalar, siparişler, mutfak ekranı ve kasa. İşletmenizin bilgisayarına bağlanır.",
+    "bar": "Uygulama olarak kurun",
+    "title": "ubiPos’u telefonunuza kurun",
+    "body": "Ana ekrandan açılır ve tam ekran çalışır.",
+    "go": "Kur",
+    "how": "Nasıl kurulur",
+    "later": "Daha sonra",
+    "toApp": "Tarayıcıda devam et",
+    "secure": "Önce bu telefonda güvenli bağlantıyı bir kez kurun.",
+    "ios": {
+      "share": "Paylaş düğmesine dokunun. Görünmüyorsa önce üç noktaya dokunun.",
+      "add": "Listeyi aşağı kaydırın ve \"Ana Ekrana Ekle\"yi seçin.",
+      "confirm": "Sağ üstteki \"Ekle\"ye dokunun.",
+      "open": "ubiPos’u ana ekrandan açın ve PIN’inizi yazın."
+    },
+    "menu": {
+      "open": "Tarayıcının menüsünü açın (üç nokta).",
+      "pick": "\"Uygulamayı yükle\" veya \"Ana ekrana ekle\"ye dokunun.",
+      "start": "ubiPos’u ana ekrandan açın."
+    },
+    "doneTitle": "Uygulama kurulu",
+    "doneBody": "ubiPos’u telefonunuzun ana ekranından açın.",
+    "movedBody": "Bu telefon artık uygulamadan kullanılıyor. Bu sekmeyi kapatabilirsiniz.",
+    "again": "Bu tarayıcıyı da eşle"
   }
 }

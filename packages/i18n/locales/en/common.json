@@ -111,10 +111,35 @@
     "sent": "Sent. It arrives within a few seconds.",
     "testTitle": "Alerts are working",
     "testBody": "You will be alerted like this while the screen is locked, too.",
-    "install": "Install as an app",
     "iosInstall": "To get alerts, tap Share, choose \"Add to Home Screen\" and open the program from there.",
     "denied": "Notifications are blocked on this device. Allow them in the browser's site settings.",
     "secureFirst": "For lock screen alerts and app install, set up the secure connection once on this device.",
     "secureGo": "Set up secure connection"
+  },
+  "install": {
+    "about": "Tables, orders, kitchen display and payments. Connects to the computer in your venue.",
+    "bar": "Install as an app",
+    "title": "Install ubiPos on your phone",
+    "body": "It opens from the home screen and runs in full screen.",
+    "go": "Install",
+    "how": "How to install",
+    "later": "Later",
+    "toApp": "Continue in the browser",
+    "secure": "First set up the secure connection on this phone, just once.",
+    "ios": {
+      "share": "Tap the Share button. If you cannot see it, tap the three dots first.",
+      "add": "Scroll down the list and choose \"Add to Home Screen\".",
+      "confirm": "Tap \"Add\" at the top right.",
+      "open": "Open ubiPos from the home screen and enter your PIN."
+    },
+    "menu": {
+      "open": "Open the browser menu (three dots).",
+      "pick": "Tap \"Install app\" or \"Add to home screen\".",
+      "start": "Open ubiPos from the home screen."
+    },
+    "doneTitle": "The app is installed",
+    "doneBody": "Open ubiPos from the home screen of your phone.",
+    "movedBody": "This phone now works through the app. You can close this tab.",
+    "again": "Pair this browser too"
   }
 }

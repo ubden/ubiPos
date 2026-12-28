@@ -61,6 +61,28 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'Masalar' }).waitFor();
   assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller), 'arka plan işçisi sayfayı yönetmiyor');
+  // Chrome'un kendi denetimi: adı, simgesi, açılış adresi ve ekran görüntüleri eksiksiz mi?
+  const cdp = await context.newCDPSession(page);
+  const { installabilityErrors } = (await cdp.send('Page.getInstallabilityErrors' as never)) as { installabilityErrors: { errorId: string }[] };
+  // Gizli pencere hatası yalnız denemenin tarayıcısındandır.
+  assert.deepEqual(installabilityErrors.map((e) => e.errorId).filter((e) => e !== 'in-incognito'), []);
+  const manifest = await page.evaluate(async () => (await fetch((document.querySelector('link[rel=manifest]') as HTMLLinkElement).href)).json());
+  for (const f of [...manifest.icons, ...manifest.screenshots]) {
+    const size = await page.evaluate(async (src) => { const b = await createImageBitmap(await (await fetch(src)).blob()); return `${b.width}x${b.height}`; }, f.src);
+    assert.equal(size, f.sizes, f.src);
+  }
+  say(`uygulama olarak kurulabilir: ${manifest.shortcuts.map((s: { name: string }) => s.name).join(', ')}`);
+
+  const waiting = () => page.evaluate(async () => {
+    const all = (await (await fetch('/files.json')).json()) as string[];
+    const cache = await caches.open('ubipos-1');
+    const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
+    return all.filter((f) => !have.has(f) && !f.includes('/dil-')).length;
+  });
+  for (let i = 0; i < 60 && (await waiting()); i++) await page.waitForTimeout(500);
+  assert.equal(await waiting(), 0, 'ekran dosyaları önceden inmedi');
+  say('bütün ekranların dosyaları telefonda');
+
   await page.goto(`https://localhost:${tls}/me`);
   await page.getByText('Telefon kilitliyken haber ver').waitFor();
   await shot('profil');
@@ -87,6 +109,13 @@ try {
   await page.goto(`https://localhost:${tls}/floor`);
   await page.getByText('Sunucuya bağlanılıyor').waitFor();
   await shot('sunucu-kapali');
+  // Bu telefonda hiç açılmamış ekranın parçası da önbellekten gelir.
+  const chunk = await page.evaluate(async () => {
+    const cache = await caches.open('ubipos-1');
+    const file = (await cache.keys()).map((r) => new URL(r.url).pathname).find((f) => f.includes('/reservations'));
+    return file ? (await fetch(file)).ok : false;
+  });
+  assert.ok(chunk, 'açılmamış ekran sunucu kapalıyken gelmedi');
   server = await serve();
   await page.getByRole('heading', { name: 'Masalar' }).waitFor({ timeout: 30_000 });
   say('sunucu kapalıyken arayüz açıldı, dönünce kendiliğinden bağlandı');

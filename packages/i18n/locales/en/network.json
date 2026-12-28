@@ -62,8 +62,8 @@
     "scope": "The certificate is valid only for local network addresses and does not affect other sites. Android may show a \"Network may be monitored\" note afterwards.",
     "okTitle": "This device is ready",
     "okBody": {
-      "android": "On the page that opens, tap your name to install the app and turn on alerts.",
-      "ios": "On the page that opens, tap Share, then \"Add to Home Screen\", and open the program from there. The device code is asked once more.",
+      "android": "The next page shows how to install the app.",
+      "ios": "The next page shows how to install the app.",
       "desktop": "On the page that opens, click your name to install the app and turn on alerts."
     },
     "go": "Open the secure address",

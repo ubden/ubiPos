@@ -60,7 +60,7 @@ const pages: Plugin = {
     copyFileSync(`${out}/index.html`, `${out}/404.html`);
     mkdirSync(`${out}/qr`, { recursive: true });
     copyFileSync(`${out}/index.html`, `${out}/qr/index.html`);
-    for (const f of ['sw.js', 'manifest.webmanifest', 'badge.png', 'icon-maskable.png', 'icon-512.png']) rmSync(`${out}/${f}`, { force: true });
+    for (const f of ['sw.js', 'shots', 'badge.png', 'icon-maskable.png', 'icon-512.png']) rmSync(`${out}/${f}`, { recursive: true, force: true });
     writeFileSync(`${out}/license.txt`, readFileSync(`${root}/LICENSE`));
     writeFileSync(`${out}/licenses.txt`, notices(collect(['demo'])));
   },

@@ -19,7 +19,7 @@ const data = system === 'mac' ? '/Library/Application Support/ubiPos' : '/var/li
 const account = system === 'mac' ? '_ubipos' : 'ubipos';
 const run = (cmd: string, args: string[]) => {
   try {
-    execFileSync(cmd, args, { cwd: root, env: { ...process.env, UBIPOS_SERVICE: 'ubiPos' }, stdio: 'inherit' });
+    execFileSync(cmd, args, { cwd: root, env: { ...process.env, UBIPOS_SERVICE: 'ubiPos' }, stdio: 'inherit', timeout: 12 * 60_000, killSignal: 'SIGKILL' });
     return true;
   } catch {
     return false;

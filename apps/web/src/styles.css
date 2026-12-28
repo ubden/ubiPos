@@ -104,6 +104,8 @@
 @layer base {
   html, body, #root { height: 100%; }
   html { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; font-size: 16px; }
+  /* Yan tutulan telefonda çentik içeriği kapatmaz. */
+  #root { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   body { background: var(--bg); color: var(--ink); overscroll-behavior: none; }
   button, [role='button'], label { touch-action: manipulation; }
   button:not(:disabled), [role='button'], label:has(input) { cursor: pointer; }
