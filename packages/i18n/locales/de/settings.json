@@ -8,7 +8,7 @@
   },
   "section": {
     "venue": "Betriebsdaten",
-    "receipt": "Beleg",
+    "receipt": "Bons",
     "orders": "Bestellungen",
     "payments": "Zahlung und Kassen",
     "users": "Personal",
@@ -22,7 +22,8 @@
     "backup": "Sicherung",
     "audit": "Protokoll",
     "privacy": "Datenschutz",
-    "about": "Über das Programm"
+    "about": "Über das Programm",
+    "rules": "Regeln"
   },
   "venue": {
     "identity": "Angaben",
@@ -43,24 +44,6 @@
     "dayStart": "Tagesbeginn",
     "dayStartHint": "Verkäufe vor dieser Uhrzeit zählen zum Vortag.",
     "country": "Land: {{country}}. Nach der Einrichtung nicht änderbar."
-  },
-  "receipt": {
-    "texts": "Texte",
-    "header": "Kopftext",
-    "headerHint": "Steht unter der Adresse.",
-    "footer": "Fußtext",
-    "footerHint": "Zum Beispiel: Bis bald",
-    "content": "Inhalt",
-    "logo": "Logo drucken",
-    "logoMissing": "Zuerst unter Betriebsdaten ein Logo hinzufügen.",
-    "waiter": "Name der Bedienung drucken",
-    "preBill": "Zwischenrechnung drucken, wenn gewünscht",
-    "preBillHint": "Wenn aus, erscheint die Rechnung nur auf dem Bildschirm.",
-    "wifi": "Gäste-WLAN",
-    "wifiHint": "Unten auf dem Beleg steht ein QR-Code zum Verbinden.",
-    "wifiName": "Netzwerkname",
-    "wifiPassword": "Passwort",
-    "preview": "Vorschau"
   },
   "orders": {
     "taking": "Bestellung",

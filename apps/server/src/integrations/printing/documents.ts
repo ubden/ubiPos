@@ -1,4 +1,4 @@
-import type { DaySummary, PrintBlock, PrintDocument, ReceiptSettings, TicketItem, VenueSettings } from '@qr/contracts';
+import { type DaySummary, normalizeTemplate, type PrintBlock, type PrintDocument, type PrintSize, type ReceiptSettings, type Section, type SectionType, type TemplateKind, type TicketItem, type VenueSettings } from '@qr/contracts';
 import { type BillTotals, formatMoney, formatQty, type OrderType, splitEven } from '@qr/core';
 import { languageOf } from '@qr/i18n';
 import type { App } from '../../kernel/app.ts';
@@ -51,43 +51,57 @@ export interface KitchenDoc {
   at: number;
   items: TicketItem[];
 }
+/** Şablon: bölümler, işletme bilgisi ve Wi-Fi. Önizlemede henüz kaydedilmemiş değerlerle verilir. */
+export interface Look { venue: VenueSettings; receipt: ReceiptSettings; sections: Section[] }
+export const lookOf = (app: App, kind: TemplateKind): Look => ({ venue: app.settings.get('venue'), receipt: app.settings.get('receipt'), sections: normalizeTemplate(kind, app.settings.get('templates')[kind]) });
+
+/** Bölümleri sırayla yazar; içi boş kalan bölümün çizgisi de basılmaz. */
+function compose(sections: Section[], fill: Partial<Record<SectionType, (s: Section) => PrintBlock[]>>): PrintBlock[] {
+  const out: PrintBlock[] = [];
+  for (const s of sections) {
+    const blocks = s.on ? (fill[s.type]?.(s) ?? []) : [];
+    if (!blocks.length) continue;
+    if (s.line && out.length && out.at(-1)?.t !== 'rule') out.push({ t: 'rule' });
+    out.push(...blocks);
+  }
+  return out;
+}
+const text = (s: Section, v: string): PrintBlock[] => (v ? [{ t: 'text', v, size: s.size, bold: s.bold, align: s.align }] : []);
+const free = {
+  text: (s: Section) => text(s, s.text),
+  qr: (s: Section): PrintBlock[] => (s.text ? [{ t: 'qr', v: s.text, ...(s.caption ? { caption: s.caption } : {}) }] : []),
+};
+/** Toplam satırının üstündeki satırlar toplamdan küçük yazılır. */
+const smaller = (s: Section): PrintSize => (s.size === 'sm' ? 'sm' : 'md');
+
 /** Mutfak fişi: fiyat yazmaz ve mali değeri olmadığını belirtir (GMP-3 kılavuzunun şartı). */
-export function kitchenDocument(f: Formatter, d: KitchenDoc): PrintDocument {
+export function kitchenDocument(f: Formatter, d: KitchenDoc, sections: Section[] = normalizeTemplate('kitchen', [])): PrintDocument {
   const { t } = f;
   const blocks: PrintBlock[] = [];
   if (d.kind !== 'order') blocks.push({ t: 'banner', v: t(`kitchen.${d.kind}`) });
   if (d.held) blocks.push({ t: 'banner', v: t('kitchen.held') });
-  blocks.push({ t: 'text', v: d.title, size: 'xl', align: 'center' });
-  if (d.subtitle) blocks.push({ t: 'text', v: d.subtitle, align: 'center', bold: true });
-  blocks.push({ t: 'row', l: `#${d.number}  ${d.station}`, r: f.time(d.at), bold: true });
-  if (d.waiter || d.guests) blocks.push({ t: 'row', l: d.waiter ? t('kitchen.waiter', { name: d.waiter }) : '', r: d.guests ? t('kitchen.guests', { count: d.guests }) : '' });
-  if (d.course) blocks.push({ t: 'text', v: t('kitchen.course', { n: d.course }), bold: true, size: 'lg' });
-  blocks.push({ t: 'rule', style: 'double' });
-  for (const i of d.items) {
-    blocks.push({ t: 'item', qty: f.qty(i.qty), name: i.portion ? `${i.name} (${i.portion})` : i.name, size: 'lg', strike: d.kind === 'void' });
-    for (const m of i.modifiers) blocks.push({ t: 'sub', v: `+ ${m}`, size: 'md', bold: true });
-    if (i.note) blocks.push({ t: 'sub', v: `» ${i.note}`, size: 'md', bold: true });
-  }
-  if (d.note) blocks.push({ t: 'rule' }, { t: 'text', v: t('kitchen.note', { note: d.note }), bold: true });
+  blocks.push(...compose(sections, {
+    ...free,
+    title: (s) => [{ t: 'text', v: d.title, size: s.size === 'xl' ? 'xxl' : s.size, bold: s.bold, align: s.align }],
+    subtitle: (s) => text(s, d.subtitle),
+    info: (s) => [{ t: 'row', l: `#${d.number}  ${d.station}`, r: f.time(d.at), bold: s.bold, size: s.size }],
+    staff: (s) => (d.waiter || d.guests ? [{ t: 'row', l: d.waiter ? t('kitchen.waiter', { name: d.waiter }) : '', r: d.guests ? t('kitchen.guests', { count: d.guests }) : '', bold: s.bold, size: s.size }] : []),
+    course: (s) => (d.course ? text(s, t('kitchen.course', { n: d.course })) : []),
+    items: (s) => d.items.flatMap((i): PrintBlock[] => [
+      { t: 'item', qty: f.qty(i.qty), name: i.portion ? `${i.name} (${i.portion})` : i.name, size: s.size, bold: s.bold, strike: d.kind === 'void' },
+      ...[...i.modifiers.map((m) => `+ ${m}`), ...(i.note ? [`» ${i.note}`] : [])].map((v): PrintBlock => ({ t: 'sub', v, size: s.size === 'xl' ? 'lg' : 'md', bold: true })),
+    ]),
+    note: (s) => (d.note ? text(s, t('kitchen.note', { note: d.note })) : []),
+  }));
   blocks.push({ t: 'rule' }, { t: 'text', v: t('notFiscal'), size: 'sm', align: 'center' });
   return { title: `${t(`kitchen.${d.kind}`)} ${d.title}`, lang: f.lang, blocks, buzz: true };
 }
 
-/** Ayar ekranında henüz kaydedilmemiş değerlerle önizleme için. */
-export interface ReceiptLook { venue: VenueSettings; receipt: ReceiptSettings }
-const lookOf = (app: App): ReceiptLook => ({ venue: app.settings.get('venue'), receipt: app.settings.get('receipt') });
-
-function venueHeader(f: Formatter, { venue: v, receipt: r }: ReceiptLook): PrintBlock[] {
-  const out: PrintBlock[] = [];
-  if (r.showLogo && v.logoId) out.push({ t: 'image', fileId: v.logoId });
-  out.push({ t: 'text', v: v.name, size: 'lg', bold: true, align: 'center' });
-  if (v.legalName) out.push({ t: 'text', v: v.legalName, size: 'sm', align: 'center' });
-  if (v.address) out.push({ t: 'text', v: v.address, size: 'sm', align: 'center' });
-  const ids = [v.phone && f.t('receipt.phone', { phone: v.phone }), v.taxOffice && f.t('receipt.taxOffice', { name: v.taxOffice }), v.taxNumber && f.t('receipt.taxNumber', { number: v.taxNumber })].filter(Boolean).join('  ');
-  if (ids) out.push({ t: 'text', v: ids, size: 'sm', align: 'center' });
-  if (r.header) out.push({ t: 'text', v: r.header, align: 'center' });
-  return out;
-}
+const venueParts = (f: Formatter, v: VenueSettings) => ({
+  logo: (): PrintBlock[] => (v.logoId ? [{ t: 'image', fileId: v.logoId }] : []),
+  name: (s: Section) => text(s, v.name),
+  company: (s: Section) => [v.legalName, v.address, [v.phone && f.t('receipt.phone', { phone: v.phone }), v.taxOffice && f.t('receipt.taxOffice', { name: v.taxOffice }), v.taxNumber && f.t('receipt.taxNumber', { number: v.taxNumber })].filter(Boolean).join('  ')].flatMap((x) => text(s, x)),
+});
 
 export interface BillDoc {
   kind: 'pre_bill' | 'receipt' | 'refund';
@@ -104,51 +118,58 @@ export interface BillDoc {
   payments: { name: string; amount: number; tendered: number | null; change: number; tip: number }[];
   paidBefore: number;
   account: string | null;
+  /** Paket siparişte teslim edilecek kişi. */
+  customer?: { name: string; phone: string; address: string; note: string } | null;
   training: boolean;
   /** Mali cihazın istediği ek satırlar (yazarkasa no, TSE imzası, QR). */
   fiscal?: PrintBlock[];
   isFiscal?: boolean;
   openDrawer?: boolean;
 }
-export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(app)): PrintDocument {
+export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(app, d.kind === 'pre_bill' ? 'pre_bill' : 'receipt')): PrintDocument {
   const { t, money } = f;
-  const set = look.receipt;
-  const title = d.kind === 'pre_bill' ? t('preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
-  const b: PrintBlock[] = [];
-  if (d.training) b.push({ t: 'banner', v: t('receipt.training') });
-  b.push(...venueHeader(f, look), { t: 'gap' }, { t: 'text', v: title, bold: true, align: 'center' }, { t: 'rule' });
-  b.push({ t: 'row', l: d.table ? `${t('receipt.table')}: ${d.table}` : t(`type.${d.type}`), r: f.dateTime(d.at), bold: true });
-  b.push({ t: 'row', l: `${t('receipt.order')}: ${d.orderNo}`, r: d.billNo ? `${t('receipt.bill')}: ${d.billNo}` : '' });
-  if (set.showWaiter && (d.waiter ?? d.cashier)) b.push({ t: 'text', v: d.waiter ? `${t('receipt.waiter')}: ${d.waiter}` : `${t('receipt.cashier')}: ${d.cashier}` });
-  b.push({ t: 'rule' });
-  for (const l of d.lines) {
-    b.push({ t: 'item', qty: f.qty(l.qty), name: l.portion ? `${l.name} (${l.portion})` : l.name, price: l.comped ? t('receipt.comp') : money(l.list) });
-    if (l.modifiers.length) b.push({ t: 'sub', v: l.modifiers.join(', ') });
-  }
-  b.push({ t: 'rule' });
   const { totals } = d;
-  const discount = totals.lineDiscounts + totals.billDiscount;
-  if (discount || totals.comps) b.push({ t: 'row', l: t('receipt.subtotal'), r: money(totals.subtotal) });
-  if (totals.comps) b.push({ t: 'row', l: t('receipt.comp'), r: money(-totals.comps) });
-  if (discount) b.push({ t: 'row', l: t('receipt.discount'), r: money(-discount) });
-  b.push({ t: 'row', l: t('receipt.total'), r: formatMoney(totals.total, countryOf(app).currency, languageOf(f.lang).locale), size: 'lg', bold: true });
-  if (d.kind === 'pre_bill' && d.guests > 1 && totals.total > 0) b.push({ t: 'row', l: t('receipt.perGuest', { count: d.guests }), r: money(splitEven(totals.total, d.guests)[0] ?? 0) });
-  if (d.paidBefore) b.push({ t: 'row', l: t('receipt.paid'), r: money(d.paidBefore) }, { t: 'row', l: t('receipt.remaining'), r: money(totals.total - d.paidBefore), bold: true });
-  if (d.payments.length) b.push({ t: 'rule' });
-  for (const p of d.payments) {
-    b.push({ t: 'row', l: p.name, r: money(p.amount) });
-    if (p.tip) b.push({ t: 'row', l: t('receipt.tip'), r: money(p.tip) });
-    if (p.change) b.push({ t: 'row', l: t('receipt.change'), r: money(p.change) });
-  }
-  if (d.account) b.push({ t: 'text', v: t('receipt.account', { name: d.account }) });
-  if (d.kind !== 'pre_bill' || d.isFiscal) {
-    b.push({ t: 'rule' });
-    for (const x of totals.taxes) b.push({ t: 'row', l: `${t('receipt.tax', { rate: f.rate(x.rateBp) })}  (${money(x.net)})`, r: money(x.tax), size: 'sm' });
-  }
-  if (d.fiscal?.length) b.push({ t: 'rule' }, ...d.fiscal);
-  b.push({ t: 'gap' });
-  if (set.footer) b.push({ t: 'text', v: set.footer, align: 'center' });
-  if (d.kind === 'pre_bill' && set.wifiName) b.push({ t: 'text', v: t('receipt.wifi', { name: set.wifiName, password: set.wifiPassword }), size: 'sm', align: 'center' });
+  const { wifiName, wifiPassword } = look.receipt;
+  const title = d.kind === 'pre_bill' ? t('preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
+  const b: PrintBlock[] = d.training ? [{ t: 'banner', v: t('receipt.training') }] : [];
+  b.push(...compose(look.sections, {
+    ...free, ...venueParts(f, look.venue),
+    title: (s) => text(s, title),
+    info: (s) => [
+      { t: 'row', l: d.table ? `${t('receipt.table')}: ${d.table}` : t(`type.${d.type}`), r: f.dateTime(d.at), bold: s.bold, size: s.size },
+      { t: 'row', l: `${t('receipt.order')}: ${d.orderNo}`, r: d.billNo ? `${t('receipt.bill')}: ${d.billNo}` : '', size: s.size },
+    ],
+    staff: (s) => text(s, d.waiter ? `${t('receipt.waiter')}: ${d.waiter}` : d.cashier ? `${t('receipt.cashier')}: ${d.cashier}` : ''),
+    customer: (s) => (d.customer ? [...text({ ...s, bold: true }, [d.customer.name, d.customer.phone].filter(Boolean).join('  ')), ...text(s, d.customer.address), ...text(s, d.customer.note)] : []),
+    items: (s) => d.lines.flatMap((l): PrintBlock[] => [
+      { t: 'item', qty: f.qty(l.qty), name: l.portion ? `${l.name} (${l.portion})` : l.name, price: l.comped ? t('receipt.comp') : money(l.list), size: s.size, bold: s.bold },
+      ...(l.modifiers.length ? [{ t: 'sub' as const, v: l.modifiers.join(', '), size: smaller(s) }] : []),
+    ]),
+    totals: (s) => {
+      const out: PrintBlock[] = [];
+      const row = (l: string, v: number, bold = false) => out.push({ t: 'row', l, r: money(v), size: smaller(s), bold });
+      const discount = totals.lineDiscounts + totals.billDiscount;
+      if (discount || totals.comps) row(t('receipt.subtotal'), totals.subtotal);
+      if (totals.comps) row(t('receipt.comp'), -totals.comps);
+      if (discount) row(t('receipt.discount'), -discount);
+      out.push({ t: 'row', l: t('receipt.total'), r: formatMoney(totals.total, countryOf(app).currency, languageOf(f.lang).locale), size: s.size, bold: true });
+      if (d.kind === 'pre_bill' && d.guests > 1 && totals.total > 0) row(t('receipt.perGuest', { count: d.guests }), splitEven(totals.total, d.guests)[0] ?? 0);
+      if (d.paidBefore) {
+        row(t('receipt.paid'), d.paidBefore);
+        row(t('receipt.remaining'), totals.total - d.paidBefore, true);
+      }
+      return out;
+    },
+    payments: (s) => {
+      const row = (l: string, v: number): PrintBlock => ({ t: 'row', l, r: money(v), size: s.size, bold: s.bold });
+      const out = d.payments.flatMap((p) => [row(p.name, p.amount), ...(p.tip ? [row(t('receipt.tip'), p.tip)] : []), ...(p.change ? [row(t('receipt.change'), p.change)] : [])]);
+      if (d.account) out.push({ t: 'text', v: t('receipt.account', { name: d.account }), size: s.size, bold: s.bold });
+      return out;
+    },
+    tax: (s) => totals.taxes.map((x) => ({ t: 'row', l: `${t('receipt.tax', { rate: f.rate(x.rateBp) })}  (${money(x.net)})`, r: money(x.tax), size: s.size, bold: s.bold })),
+    fiscal: () => d.fiscal ?? [],
+    wifi: (s) => (wifiName ? text(s, t('receipt.wifi', { name: wifiName, password: wifiPassword })) : []),
+  }));
   if (!d.isFiscal) b.push({ t: 'text', v: t('notFiscal'), size: 'sm', align: 'center' });
   return { title: `${title} ${d.table ?? d.orderNo}`, lang: f.lang, blocks: b, openDrawer: d.openDrawer ?? false };
 }
@@ -171,7 +192,8 @@ export function summaryDocument(app: App, f: Formatter, d: SummaryDoc): PrintDoc
   const row = (l: string, v: number, bold = false) => b.push({ t: 'row', l, r: money(v), ...(bold ? { bold } : {}) });
   const maybe = (l: string, v: number) => v && row(l, v);
   if (d.training) b.push({ t: 'banner', v: t('receipt.training') });
-  b.push(...venueHeader(f, lookOf(app)), { t: 'gap' }, { t: 'text', v: t(d.title === 'z' ? 'z.title' : 'z.interim'), size: 'lg', bold: true, align: 'center' });
+  const look = lookOf(app, 'receipt');
+  b.push(...compose(look.sections, venueParts(f, look.venue)), { t: 'gap' }, { t: 'text', v: t(d.title === 'z' ? 'z.title' : 'z.interim'), size: 'lg', bold: true, align: 'center' });
   if (d.zNumber) b.push({ t: 'row', l: t('z.number'), r: String(d.zNumber), bold: true });
   b.push({ t: 'row', l: t('z.period'), r: f.dateTime(d.from) }, { t: 'row', l: '', r: f.dateTime(d.to) });
   head(t('z.sales'));

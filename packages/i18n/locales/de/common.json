@@ -95,5 +95,13 @@
     "body": "Wenn Sie die Seite verlassen, gehen die Änderungen verloren.",
     "leave": "Ohne Speichern verlassen",
     "short": "Nicht gespeicherte Änderungen"
+  },
+  "sort": {
+    "handle": "{{name}} verschieben",
+    "hint": "Leertaste nimmt auf, Pfeiltasten wählen den Platz, Leertaste legt ab. Esc bricht ab.",
+    "picked": "{{name}} aufgenommen",
+    "over": "{{name}}, Position {{n}}",
+    "dropped": "{{name}} an Position {{n}} abgelegt",
+    "cancelled": "{{name}} bleibt an seinem Platz"
   }
 }

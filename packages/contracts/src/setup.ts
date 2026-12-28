@@ -23,7 +23,6 @@ export const zVenueSettings = z.object({
   venueType: z.enum(VENUE_TYPES), language: z.string().min(2).max(8), dayStartMinutes: z.number().int().min(0).max(720),
 });
 export const zReceiptSettings = z.object({
-  header: zText.max(400).default(''), footer: zText.max(400).default(''), showLogo: z.boolean().default(true), showWaiter: z.boolean().default(true),
   printPreBill: z.boolean().default(true), wifiName: z.string().max(60).default(''), wifiPassword: z.string().max(60).default(''),
 });
 export const zOrderSettings = z.object({

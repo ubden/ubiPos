@@ -7,4 +7,5 @@ export class PushService {
   }
   start(): void {}
   stop(): void {}
+  notify(_to: { roleIds?: string[]; userIds?: string[] }, _message: { title: string; body: string; tag?: string; url?: string }): void {}
 }

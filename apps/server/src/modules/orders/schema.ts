@@ -45,6 +45,8 @@ export const orderLines = sqliteTable('order_lines', {
   portionName: text(),
   portionFactor: milli().notNull().default(1000),
   unitPrice: money().notNull(),
+  /** Saatli indirim uygulandıysa indirimsiz fiyat. */
+  listPrice: money(),
   qty: milli().notNull(),
   voidedQty: milli().notNull().default(0),
   billedQty: milli().notNull().default(0),

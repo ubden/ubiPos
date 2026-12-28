@@ -10,7 +10,6 @@ import { AppError, must } from '../../kernel/errors.ts';
 import type { Router } from '../../kernel/http.ts';
 import { lanAddresses } from '../../kernel/net.ts';
 import { isLocalConsole } from '../auth/service.ts';
-import { sampleReceipt } from '../billing/print.ts';
 import { fileInfo, readStoredFile, storeImage } from './files.ts';
 import { auditLog } from './schema.ts';
 import { runSetup } from './setup.ts';
@@ -43,12 +42,6 @@ export function systemRoutes(r: Router): void {
       ctx.emit('settings');
     });
   }
-
-  /** Kaydetmeden önce fişin nasıl görüneceği. */
-  r.action('POST', '/settings/receipt/preview', { perm: 'settings.manage' }, z.object({ receipt: zReceiptSettings, venue: zVenueSettings, widthDots: z.union([z.literal(384), z.literal(576)]).default(576) }), async (ctx, { body }) => {
-    const canvas = await app.printing.canvas(sampleReceipt(ctx, body), body.widthDots);
-    return { image: `data:image/png;base64,${(await canvas.encode('png')).toString('base64')}` };
-  });
 
   r.get('/system/info', { auth: 'user' }, () => {
     const db = join(app.config.dataDir, 'qradisyon.db');

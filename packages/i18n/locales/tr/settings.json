@@ -8,7 +8,7 @@
   },
   "section": {
     "venue": "İşletme bilgileri",
-    "receipt": "Fiş",
+    "receipt": "Fişler",
     "orders": "Sipariş alma",
     "payments": "Ödeme ve kasalar",
     "users": "Personel",
@@ -22,7 +22,8 @@
     "backup": "Yedekleme",
     "audit": "İşlem kayıtları",
     "privacy": "Kişisel veriler",
-    "about": "Program hakkında"
+    "about": "Program hakkında",
+    "rules": "Kurallar"
   },
   "venue": {
     "identity": "Tanıtım",
@@ -43,24 +44,6 @@
     "dayStart": "Gün başlangıcı",
     "dayStartHint": "Bu saatten önceki satışlar önceki güne yazılır.",
     "country": "Ülke: {{country}}. Kurulumdan sonra değişmez."
-  },
-  "receipt": {
-    "texts": "Metinler",
-    "header": "Üst yazı",
-    "headerHint": "Adresin altına yazılır.",
-    "footer": "Alt yazı",
-    "footerHint": "Örneğin: Yine bekleriz",
-    "content": "İçerik",
-    "logo": "Logoyu bas",
-    "logoMissing": "Önce İşletme bilgileri bölümünden logo ekleyin.",
-    "waiter": "Garsonun adını yaz",
-    "preBill": "Hesap istenince adisyon bas",
-    "preBillHint": "Kapalıysa hesap yalnız ekranda görünür.",
-    "wifi": "Misafir Wi-Fi",
-    "wifiHint": "Fişin altında bağlantı karekodu çıkar.",
-    "wifiName": "Ağ adı",
-    "wifiPassword": "Parola",
-    "preview": "Önizleme"
   },
   "orders": {
     "taking": "Sipariş",

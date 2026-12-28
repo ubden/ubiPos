@@ -88,6 +88,8 @@ export interface OrderLineView {
   name: string;
   portionName: string | null;
   unitPrice: number;
+  /** Saatli indirimden önceki fiyat. */
+  listPrice: number | null;
   qty: number;
   voidedQty: number;
   billedQty: number;

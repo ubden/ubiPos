@@ -5,6 +5,7 @@ import { basename, join } from 'node:path';
 import type { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
+import { newId } from '@qr/core';
 import type { BackupFileView, BackupTarget, BackupTargetView } from '@qr/contracts';
 import { asc, eq } from 'drizzle-orm';
 import { type App, today } from '../../kernel/app.ts';
@@ -92,6 +93,7 @@ export class BackupService {
     }, (e: Error) => {
       this.lastError = targetError(e);
       this.app.log.error(e, 'yedek alınamadı');
+      this.#tell(this.lastError, '');
       throw e;
     }).finally(() => {
       this.#running = null;
@@ -113,6 +115,9 @@ export class BackupService {
     for (const old of expired(this.list().map((f) => f.name), this.app.settings.get('backup').keep)) rmSync(join(this.dir, old));
     return this.list().find((f) => f.name === name) as BackupFileView;
   }
+  #tell(_error: string, target: string): void {
+    this.app.rules.happened('backup_failed', { vars: { reason: target } });
+  }
   #changed(): void {
     this.app.bus.publish([{ topic: 'settings', id: 'backup' }]);
   }
@@ -130,7 +135,7 @@ export class BackupService {
   }
   /** Henüz gönderilmemiş son yedeği bütün hedeflere kopyalar. */
   sync(force?: string): Promise<void> {
-    this.#syncing ??= this.#sync(force).finally(() => {
+    this.#syncing ??= this.#sync(force).catch((e) => this.app.log.warn(e, 'uzak yedek hazırlanamadı')).finally(() => {
       this.#syncing = null;
     });
     return this.#syncing;
@@ -168,6 +173,7 @@ export class BackupService {
       this.#retry.set(t.id, { at: Date.now() + wait, wait });
       this.app.log.warn(e, `uzak yedek gönderilemedi: ${t.name}`);
       set({ error: targetError(e), errorAt: Date.now() });
+      if (!t.error) this.#tell(targetError(e), t.name);
     }
   }
   /** Ürün görselleri değişmez dosyalardır; yalnız hedefte olmayanlar gönderilir. */
@@ -206,7 +212,8 @@ export class BackupService {
   async fetch(id: string, name: string): Promise<string> {
     if (!REMOTE.test(name)) throw new Error('BACKUP_FOREIGN');
     return this.#with(id, async (store) => {
-      const packed = join(this.dir, `${name}.tmp`);
+      // Ad, o sırada gönderilen yedeğin geçici dosyasıyla çakışmamalı.
+      const packed = join(this.dir, `indirilen-${newId()}.tmp`);
       try {
         await store.get(name, packed);
         const local = await this.receive(createReadStream(packed), name);

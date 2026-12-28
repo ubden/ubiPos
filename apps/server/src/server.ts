@@ -19,6 +19,7 @@ import { FiscalService } from './integrations/fiscal/service.ts';
 import { mailRoutes } from './integrations/mail/routes.ts';
 import { MailService } from './integrations/mail/service.ts';
 import { printingRoutes } from './integrations/printing/routes.ts';
+import { templateRoutes } from './integrations/printing/templates.ts';
 import { PrintService } from './integrations/printing/service.ts';
 import { pushRoutes } from './integrations/push/routes.ts';
 import { PushService } from './integrations/push/service.ts';
@@ -41,6 +42,8 @@ import { kitchenRoutes } from './modules/kitchen/routes.ts';
 import { orderRoutes } from './modules/orders/routes.ts';
 import { reportRoutes } from './modules/reports/routes.ts';
 import { reservationRoutes } from './modules/reservations/routes.ts';
+import { ruleRoutes } from './modules/rules/routes.ts';
+import { RuleService } from './modules/rules/service.ts';
 import { stockRoutes } from './modules/stock/routes.ts';
 import { authRoutes } from './modules/auth/routes.ts';
 import { Auth } from './modules/auth/service.ts';
@@ -113,6 +116,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   app.push = new PushService(app);
   app.mail = new MailService(app);
   app.backup = new BackupService(app);
+  app.rules = new RuleService(app);
   app.floor = floorLive(app);
   const auth = new Auth(app);
 
@@ -124,7 +128,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
     live = realtime(scope, app, auth);
   });
   const r = new Router(staff, app, auth.context);
-  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, mailRoutes]) add(r);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, templateRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, mailRoutes, ruleRoutes]) add(r);
   authRoutes(r, auth);
   await serveSpa(staff, config.webDir);
   const guest = await createGuestServer(app);
@@ -139,9 +143,11 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       app.push.start();
       app.backup.start();
       app.mail.start();
+      app.rules.start();
       const clean = () => {
         db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run();
         // Basılmış fişin görüntüsü bir ay sonra gereksizdir; hesap kayıtları durur.
+        app.rules.cleanup(Date.now() - 60 * 86_400_000);
         app.printing.cleanup(Date.now() - 30 * 86_400_000);
       };
       sweep = setInterval(clean, 3_600_000);
@@ -156,6 +162,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       await guest?.close();
       await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop(), app.mail.stop()]);
       app.push.stop();
+      app.rules.stop();
       if (sqlite.open) {
         sqlite.pragma('wal_checkpoint(TRUNCATE)');
         sqlite.close();

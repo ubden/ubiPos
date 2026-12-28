@@ -33,7 +33,7 @@ export function catalogView(app: App): CatalogView {
     stations: db.select().from(stations).where(isNull(stations.archivedAt)).orderBy(asc(stations.sort)).all().map(({ archivedAt: _, ...s }) => s),
     notes: db.select().from(noteTemplates).orderBy(asc(noteTemplates.sort)).all().map(({ sort: _, ...n }) => n),
     layouts: { pos: lay.find((l) => l.surface === 'pos')?.pages ?? [], waiter: lay.find((l) => l.surface === 'waiter')?.pages ?? [] },
-    topProductIds: top.flatMap((x) => (x.id ? [x.id] : [])),
+    topProductIds: top.flatMap((x) => (x.id ? [x.id] : [])), promos: app.rules.promos(),
   };
 }
 

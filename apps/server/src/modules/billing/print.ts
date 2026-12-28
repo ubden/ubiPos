@@ -3,7 +3,7 @@ import { computeBill, newId, sum, taxShares } from '@qr/core';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 import { countryOf, type Ctx } from '../../kernel/app.ts';
 import { must } from '../../kernel/errors.ts';
-import { billDocument, formatter, type ReceiptLook } from '../../integrations/printing/documents.ts';
+import { billDocument, formatter, type Look } from '../../integrations/printing/documents.ts';
 import { printers } from '../../integrations/printing/schema.ts';
 import { users } from '../auth/schema.ts';
 import { registers } from '../cash/schema.ts';
@@ -68,8 +68,8 @@ export function receiptDocument(ctx: Ctx, billId: string, opts: { openDrawer?: b
     payments: net, paidBefore: 0, account: onAccount ?? null, training: b.training, fiscal: extra.blocks, isFiscal: extra.isFiscal, openDrawer: opts.openDrawer ?? false,
   });
 }
-/** Ayar ekranındaki önizleme: menüdeki ilk ürünlerle örnek bir satış. */
-export function sampleReceipt(ctx: Ctx, look: ReceiptLook) {
+/** Şablon önizlemesi: menüdeki ilk ürünlerle örnek bir satış. */
+export function sampleBill(ctx: Ctx, kind: 'receipt' | 'pre_bill', look: Look) {
   const items = ctx.db.select({ name: products.name, price: portions.price, taxClass: products.taxClass }).from(products).innerJoin(portions, eq(portions.productId, products.id))
     .where(and(isNull(products.archivedAt), isNull(portions.archivedAt), eq(portions.isDefault, true))).orderBy(asc(products.sort)).limit(3).all();
   const f = formatter(ctx.app);
@@ -77,9 +77,9 @@ export function sampleReceipt(ctx: Ctx, look: ReceiptLook) {
   const totals = computeBill(rows.map((r, i) => ({ id: String(i), unitPrice: r.price, qty: r.qty, taxShares: taxShares(countryOf(ctx.app), [{ taxClass: r.taxClass, shareBp: 10_000 }], ctx.businessDate, look.venue.venueType) })));
   const cash = ctx.db.select({ name: paymentMethods.name }).from(paymentMethods).where(eq(paymentMethods.kind, 'cash')).get()?.name ?? '';
   return billDocument(ctx.app, f, {
-    kind: 'receipt', billNo: 128, orderNo: 57, table: '4', type: 'dine_in', waiter: ctx.user?.name ?? null, cashier: null, guests: 2, at: ctx.now,
+    kind, billNo: kind === 'receipt' ? 128 : null, orderNo: 57, table: '4', type: 'dine_in', waiter: ctx.user?.name ?? null, cashier: null, guests: 2, at: ctx.now,
     lines: rows.map((r, i) => ({ name: r.name, portion: null, qty: r.qty, list: totals.lines[i]?.list ?? 0, total: totals.lines[i]?.total ?? 0, comped: false, modifiers: [] })),
-    totals, payments: [{ name: cash, amount: totals.total, tendered: totals.total, change: 0, tip: 0 }], paidBefore: 0, account: null, training: false,
+    totals, payments: kind === 'receipt' ? [{ name: cash, amount: totals.total, tendered: totals.total, change: 0, tip: 0 }] : [], paidBefore: 0, account: null, training: false,
   }, look);
 }
 export function printBill(ctx: Ctx, billId: string, opts: { copy?: boolean; openDrawer?: boolean; printerId?: string | undefined } = {}): boolean {

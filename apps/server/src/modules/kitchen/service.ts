@@ -3,7 +3,7 @@ import { canMoveTicket, newId, type TicketStatus } from '@qr/core';
 import { and, asc, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 import type { Ctx } from '../../kernel/app.ts';
 import { conflict, must } from '../../kernel/errors.ts';
-import { formatter, kitchenDocument } from '../../integrations/printing/documents.ts';
+import { formatter, kitchenDocument, lookOf } from '../../integrations/printing/documents.ts';
 import { users } from '../auth/schema.ts';
 import { stations } from '../catalog/schema.ts';
 import { orderLines, orders } from '../orders/schema.ts';
@@ -34,7 +34,7 @@ export function printTicket(ctx: Ctx, o: OrderRow, t: Ticket, isCopy = false): v
     document: kitchenDocument(formatter(ctx.app), {
       kind: t.kind, title: t.title, subtitle: t.subtitle, station: station.name, number: o.number, ticket: t.number, type: o.type,
       course: ctx.app.settings.get('orders').courses && t.course > 1 ? t.course : null, held: t.status === 'held', guests: o.guests, waiter: waiter ?? null, note: o.note, at: t.firedAt ?? t.createdAt, items: t.items,
-    }),
+    }, lookOf(ctx.app, 'kitchen').sections),
   });
 }
 

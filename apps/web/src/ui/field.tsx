@@ -79,14 +79,26 @@ export function NumberInput({ value, onChange, min = 0, max = 100_000, className
   );
 }
 
+const Track = ({ on }: { on: boolean }) => (
+  <span aria-hidden className={clsx('relative h-7 w-12 shrink-0 rounded-full transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-primary-text', on ? 'bg-green' : 'bg-line-strong')}>
+    <span className={clsx('absolute top-0.5 size-6 rounded-full bg-white shadow-sm transition-[left]', on ? 'left-[22px]' : 'left-0.5')} />
+  </span>
+);
 export function Switch({ checked, onChange, label, hint, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: ReactNode; hint?: ReactNode; disabled?: boolean }) {
   return (
     <label className={clsx('flex min-h-11 items-center gap-4 py-1.5', disabled && 'opacity-50')}>
       <span className="min-w-0 flex-1"><span className="block font-medium">{label}</span>{hint ? <span className="block text-sm text-pretty text-muted">{hint}</span> : null}</span>
       <input type="checkbox" role="switch" aria-checked={checked} checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span aria-hidden className={clsx('relative h-7 w-12 shrink-0 rounded-full transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-primary-text', checked ? 'bg-green' : 'bg-line-strong')}>
-        <span className={clsx('absolute top-0.5 size-6 rounded-full bg-white shadow-sm transition-[left]', checked ? 'left-[22px]' : 'left-0.5')} />
-      </span>
+      <Track on={checked} />
+    </label>
+  );
+}
+/** Yazısı yanında duran satırlar için yalnız düğme; ad ekran okuyucuya verilir. */
+export function Toggle({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
+  return (
+    <label className={clsx('flex min-h-11 shrink-0 items-center', disabled && 'opacity-50')}>
+      <input type="checkbox" role="switch" aria-label={label} aria-checked={checked} checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+      <Track on={checked} />
     </label>
   );
 }

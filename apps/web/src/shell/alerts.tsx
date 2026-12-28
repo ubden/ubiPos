@@ -26,6 +26,10 @@ export function LiveAlerts() {
     } else if (e.type === 'print_problem' && (handles || takes)) {
       play('error');
       toast(t('alerts.print', { printer: d.printer ?? '' }), { tone: 'error', ms: 9000, ...(handles ? { action: { label: t('alerts.look'), run: () => void go({ to: '/settings/printers' as never }) } } : {}) });
+    } else if (e.type === 'rule_alert') {
+      play('ready');
+      buzz([120, 80, 120]);
+      toast(`${d.title}: ${d.body}`, { tone: 'info', ms: 12_000 });
     } else if (e.type === 'guest_call' && takes) {
       play('ready');
       buzz([200, 100, 200]);

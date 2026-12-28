@@ -109,5 +109,6 @@
   "receiptPrinting": "Fiş yazdırılıyor",
   "continueBill": "Hesaba dön",
   "chooseAccount": "Hangi cari hesaba yazılsın?",
-  "noSession": "Kasa açılmadı. Alınan nakit kasa sayımında görünmez."
+  "noSession": "Kasa açılmadı. Alınan nakit kasa sayımında görünmez.",
+  "happyHour": "İndirimli, liste {{price}}"
 }

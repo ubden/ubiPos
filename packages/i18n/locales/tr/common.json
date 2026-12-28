@@ -95,5 +95,13 @@
     "body": "Bu sayfadan çıkarsanız yaptığınız değişiklikler kaybolur.",
     "leave": "Kaydetmeden çık",
     "short": "Kaydedilmemiş değişiklik var"
+  },
+  "sort": {
+    "handle": "{{name}} yerini değiştir",
+    "hint": "Taşımak için boşluk tuşuna basın, oklarla yerini seçin, boşlukla bırakın. Esc vazgeçer.",
+    "picked": "{{name}} alındı",
+    "over": "{{name}}, {{n}}. sıra",
+    "dropped": "{{name}}, {{n}}. sıraya bırakıldı",
+    "cancelled": "{{name}} yerinde kaldı"
   }
 }
