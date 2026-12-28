@@ -99,15 +99,16 @@ function GroupPanel({ c, id, onClose }: { c: CatalogView; id: string | null; onC
           ) : null}
         </div>
         <div ref={list}>
-          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold"><span className="flex-1">{t('options.list')}</span><span className="w-28 text-right">{t('options.diff')}</span><span className="w-20 text-center">{t('options.default')}</span><span className="w-9" /></div>
+          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold"><span className="flex-1">{t('options.list')}</span><span className="w-28 text-right max-sm:hidden">{t('options.diff')}</span><span className="w-20 text-center max-sm:hidden">{t('options.default')}</span><span className="w-9 max-sm:hidden" /></div>
           <SortableList items={v.modifiers} nameOf={(m) => m.name || t('options.option')} onSort={(modifiers) => set({ modifiers })} className="space-y-2">
             {(m, handle) => (
-              <div className="flex items-center gap-2 bg-card pl-1.5">
+              <div className="flex items-center gap-2 bg-card pl-1.5 max-sm:flex-wrap max-sm:pb-2">
                 {handle}
-                <Input data-option aria-label={t('options.option')} value={m.name} maxLength={120} onChange={(e) => change(m.id, { name: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addOption(); } }} className="min-w-0 flex-1" />
-                <MoneyInput aria-label={t('options.diffOf', { name: m.name })} value={m.price} onChange={(price) => change(m.id, { price: price ?? 0 })} className="w-28 shrink-0" />
-                <span className="grid w-20 shrink-0 place-items-center max-sm:w-10 [&_label]:gap-0"><Checkbox checked={m.isDefault} disabled={!m.isDefault && v.max > 1 && defaults >= v.max} onChange={(on) => toggleDefault(m.id, on)} label={<span className="sr-only">{t('options.defaultOf', { name: m.name })}</span>} /></span>
-                <IconButton icon={Trash2} label={t('deleteNamed', { name: m.name || t('options.option') })} className="!w-9" disabled={v.modifiers.length < 2} onClick={() => set({ modifiers: v.modifiers.filter((x) => x.id !== m.id) })} />
+                <Input data-option aria-label={t('options.option')} value={m.name} maxLength={120} onChange={(e) => change(m.id, { name: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addOption(); } }} className="min-w-0 flex-1 max-sm:basis-3/5" />
+                <span aria-hidden className="order-2 ml-8 text-sm text-muted sm:hidden">{t('options.diff')}</span>
+                <MoneyInput aria-label={t('options.diffOf', { name: m.name })} value={m.price} onChange={(price) => change(m.id, { price: price ?? 0 })} className="w-28 shrink-0 max-sm:order-2" />
+                <span className="shrink-0 max-sm:order-2 sm:grid sm:w-20 sm:place-items-center sm:[&_label]:gap-0"><Checkbox checked={m.isDefault} disabled={!m.isDefault && v.max > 1 && defaults >= v.max} onChange={(on) => toggleDefault(m.id, on)} label={<><span className="sr-only">{t('options.defaultOf', { name: m.name })}</span><span aria-hidden className="text-sm text-muted sm:hidden">{t('options.default')}</span></>} /></span>
+                <IconButton icon={Trash2} label={t('deleteNamed', { name: m.name || t('options.option') })} className="!w-9 max-sm:order-1" disabled={v.modifiers.length < 2} onClick={() => set({ modifiers: v.modifiers.filter((x) => x.id !== m.id) })} />
               </div>
             )}
           </SortableList>
