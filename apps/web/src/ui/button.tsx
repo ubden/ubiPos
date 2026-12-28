@@ -52,7 +52,7 @@ export function Segmented<T extends string | number>({ value, onChange, options,
     <div role="radiogroup" aria-label={label} className={clsx('no-bar flex min-h-fit max-w-full gap-1 overflow-x-auto rounded-ctl bg-sunk p-1', className)}>
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={o.value === value} disabled={o.disabled} onClick={() => onChange(o.value)}
-          className={clsx('flex flex-1 items-center justify-center gap-1.5 rounded-[7px] px-2 sm:px-3 font-semibold whitespace-nowrap transition-colors disabled:opacity-40', size === 'sm' ? 'h-8 text-sm' : 'h-10 text-[15px]', o.value === value ? 'bg-card text-ink shadow-tile' : 'text-muted hover:text-ink')}>
+          className={clsx('flex flex-1 items-center justify-center gap-1.5 rounded-[7px] px-2 sm:px-3 font-semibold whitespace-nowrap transition-colors disabled:opacity-40', size === 'sm' ? 'h-8 text-sm' : 'h-10 text-[15px]', o.value === value ? 'bg-card text-ink shadow-tile dark:bg-line-strong' : 'text-muted hover:text-ink')}>
           {o.icon ? <o.icon aria-hidden className="size-[18px]" /> : null}{o.label}
         </button>
       ))}

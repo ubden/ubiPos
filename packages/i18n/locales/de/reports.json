@@ -52,7 +52,7 @@
   },
   "col": {
     "period": "Zeitraum",
-    "net": "Nettoumsatz",
+    "net": "Umsatz",
     "bills": "Rechnungen",
     "prevNet": "Vorperiode",
     "hour": "Stunde",
@@ -66,7 +66,7 @@
     "amount": "Betrag",
     "avgBill": "Durchschnittsbon",
     "guests": "Gäste",
-    "gross": "Bruttoumsatz",
+    "gross": "Vor Rabatten",
     "discounts": "Rabatte",
     "comps": "Gratis",
     "refunds": "Erstattungen",
@@ -134,7 +134,7 @@
     "tax": "Steuer {{rate}}"
   },
   "tile": {
-    "net": "Nettoumsatz",
+    "net": "Umsatz (inkl. Steuer)",
     "guests": "Gäste",
     "perGuest": "Pro Gast",
     "avgBill": "Durchschnittsbon",
@@ -169,7 +169,7 @@
     "withTax": "Brutto"
   },
   "table": {
-    "series": "Nettoumsatz",
+    "series": "Umsatz",
     "top": "Bestseller",
     "methods": "Zahlungsarten",
     "types": "Bestellarten",
@@ -216,7 +216,7 @@
     "stock": "Bestand und Wert gelten für jetzt, die übrigen Spalten für den gewählten Zeitraum.",
     "corrections": "Rabatte und Gratis zählen am Tag des Rechnungsabschlusses, Stornos am Tag der Buchung.",
     "hours": "Nach der Stunde des Rechnungsabschlusses.",
-    "grid": "Durchschnittlicher Nettoumsatz eines Tages.",
+    "grid": "Durchschnittlicher Umsatz eines Tages.",
     "payments": "Nach dem Tag des Zahlungseingangs. Trinkgeld ist nicht im Betrag enthalten."
   },
   "compared": "Vergleich: {{range}}",

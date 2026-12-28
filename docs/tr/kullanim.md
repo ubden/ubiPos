@@ -84,6 +84,12 @@ Reçetesiz ürün de satılır, yalnız stoktan düşmez.
 
 **Kasa › Gün sonu** ekranı yapılacakları sırayla gösterir: açık masalar, kasa sayımı, sonra "Günü kapat". Rapor yazdırılır ve yedek alınır. Kapanan gün değiştirilemez.
 
+## Raporlar
+
+**Raporlar** ekranında dönemi seçin: bugün, dün, bu hafta, bu ay veya istediğiniz tarihler. Satış, ürün, kategori, yoğun saat, masa, personel, vergi, kârlılık ve stok raporları vardır. "İndir" düğmesi görünen raporu Excel veya PDF olarak verir; muhasebe için hesap ve satır dökümü de buradadır.
+
+Kârlılık, reçetesi olan ürünlerde bugünkü malzeme fiyatıyla hesaplanır.
+
 ## Personel ve yetkiler
 
 **Ayarlar › Personel** bölümünden kişi ekleyip görevini seçin. Görev yetmiyorsa kişiye özel yetki açıp kapatabilirsiniz. İptal, iade, indirim gibi işlemlerde kimin yaptığı ve kimin onayladığı **İşlem kayıtları**nda durur ve silinemez.
