@@ -3,7 +3,7 @@ export const PERMISSION_GROUPS = {
   billing: ['billing.pay', 'billing.refund'],
   cash: ['cash.session', 'cash.movement', 'cash.drawer', 'cash.day_close'],
   kitchen: ['kitchen.view', 'kitchen.sold_out'],
-  service: ['guest.manage', 'delivery.manage', 'reservations.manage'],
+  service: ['guest.manage', 'delivery.manage', 'reservations.manage', 'reservations.overbook'],
   customers: ['customers.view', 'customers.manage', 'customers.account'],
   stock: ['stock.view', 'stock.manage'],
   reports: ['reports.sales', 'reports.financial', 'audit.view'],
@@ -20,7 +20,7 @@ export const OWNER_LOCKED: readonly Permission[] = ['users.manage', 'settings.ma
 /** Yönetici PIN'iyle anlık onaylanabilen yetkiler. */
 export const APPROVABLE: readonly Permission[] = [
   'orders.void', 'orders.comp', 'orders.discount', 'orders.price', 'orders.move', 'orders.all_tables',
-  'billing.refund', 'cash.movement', 'cash.drawer', 'cash.day_close', 'customers.account',
+  'billing.refund', 'cash.movement', 'cash.drawer', 'cash.day_close', 'customers.account', 'reservations.overbook',
 ];
 
 export const DEFAULT_ROLES: Record<string, readonly Permission[]> = {
@@ -28,7 +28,7 @@ export const DEFAULT_ROLES: Record<string, readonly Permission[]> = {
   manager: PERMISSIONS.filter((p) => p !== 'users.manage' && p !== 'system.backup'),
   cashier: [
     'orders.take', 'orders.all_tables', 'orders.move', 'billing.pay', 'cash.session', 'cash.movement', 'cash.drawer',
-    'kitchen.view', 'kitchen.sold_out', 'guest.manage', 'delivery.manage', 'reservations.manage', 'customers.view', 'customers.manage', 'reports.sales',
+    'kitchen.view', 'kitchen.sold_out', 'guest.manage', 'delivery.manage', 'reservations.manage', 'reservations.overbook', 'customers.view', 'customers.manage', 'reports.sales',
   ],
   waiter: ['orders.take', 'orders.move', 'guest.manage', 'reservations.manage', 'kitchen.view'],
   kitchen: ['kitchen.view', 'kitchen.sold_out', 'stock.view'],

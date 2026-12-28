@@ -117,5 +117,11 @@
   "GUEST_ORDER_EMPTY": "Onaylanacak ürün kalmadı. Siparişi reddedin.",
   "GUEST_CALLS_OFF": "Telefondan çağrı şu an kapalı.",
   "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz.",
-  "PUSH_OFF": "Bildirimler kapalı. Yönetici Ayarlar, Ağ ve bildirimler bölümünden açabilir."
+  "PUSH_OFF": "Bildirimler kapalı. Yönetici Ayarlar, Ağ ve bildirimler bölümünden açabilir.",
+  "RESERVATION_CONFLICT": "Masa {{table}}, {{from}}–{{to}} arasında {{name}} adına ayrılmış.",
+  "RESERVATION_CLOSED": "Bu rezervasyonun durumu az önce değişti.",
+  "RESERVATION_PAST": "Bu saat geçti. Daha ileri bir saat seçin.",
+  "RESERVATION_HAS_ORDER": "Adisyona ürün girilmiş. Önce adisyonu kapatın.",
+  "RESERVATION_NOT_TODAY": "Bu rezervasyon bugün için değil.",
+  "WAITING_GONE": "Bu misafir artık sırada değil."
 }

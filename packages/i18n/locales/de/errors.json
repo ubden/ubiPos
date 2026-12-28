@@ -117,5 +117,11 @@
   "GUEST_ORDER_EMPTY": "Es ist nichts mehr zum Annehmen übrig. Lehnen Sie die Bestellung ab.",
   "GUEST_CALLS_OFF": "Rufen per Handy ist gerade ausgeschaltet.",
   "GUEST_CALL_WAIT": "Ihr Ruf ist angekommen. In {{seconds}} Sekunden können Sie erneut rufen.",
-  "PUSH_OFF": "Meldungen sind aus. Eine Leitung kann sie unter Einstellungen, Netzwerk und Meldungen einschalten."
+  "PUSH_OFF": "Meldungen sind aus. Eine Leitung kann sie unter Einstellungen, Netzwerk und Meldungen einschalten.",
+  "RESERVATION_CONFLICT": "Tisch {{table}} ist von {{from}} bis {{to}} für {{name}} reserviert.",
+  "RESERVATION_CLOSED": "Diese Reservierung wurde gerade geändert.",
+  "RESERVATION_PAST": "Diese Uhrzeit ist vorbei. Wählen Sie eine spätere.",
+  "RESERVATION_HAS_ORDER": "Es wurde bereits bestellt. Schließen Sie zuerst die Bestellung.",
+  "RESERVATION_NOT_TODAY": "Diese Reservierung ist nicht für heute.",
+  "WAITING_GONE": "Dieser Gast wartet nicht mehr."
 }
