@@ -116,5 +116,8 @@
   "GUEST_ORDER_DECIDED": "Bu siparişe başka biri baktı.",
   "GUEST_ORDER_EMPTY": "Onaylanacak ürün kalmadı. Siparişi reddedin.",
   "GUEST_CALLS_OFF": "Telefondan çağrı şu an kapalı.",
-  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz."
+  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz.",
+  "REPORT_TOO_LARGE": "Bu dönem Excel için çok büyük. CSV seçin veya dönemi kısaltın.",
+  "REPORT_BUSY": "Çok sayıda rapor hazırlanıyor. Biraz sonra yeniden deneyin.",
+  "REPORT_FAILED": "Rapor hazırlanamadı. Yeniden deneyin."
 }

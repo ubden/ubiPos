@@ -60,19 +60,19 @@ const show = (name: string, v: number[]) => {
   console.log(`${name.padEnd(34)} ${String(s.length).padStart(6)} ölçüm   orta ${q(0.5)}   %95 ${q(0.95)}   %99 ${q(0.99)}   en uzun ${q(1)} ms`);
 };
 
-/** Örnek adisyonlar geçmiş günlere çoğaltılır; kimlikler ve tarihler kaydırılır. */
+/** Örnek adisyonlar geçmiş günlere çoğaltılır; kimlikler ve tarihler kaydırılır. Kimlikler gerçek kullanımdaki gibi (UUIDv7) zamanla artar, satırlar eskiden yeniye yazılır. */
 function yearOfSales(sampleOrders: number): number {
   const d = new Database(db);
   d.pragma('synchronous = OFF');
   d.pragma('foreign_keys = OFF');
   const links = new Set(['order_id', 'bill_id', 'line_id', 'order_line_id', 'origin_order_id', 'split_from_id']);
   const copies = Math.ceil(PER_DAY / sampleOrders);
-  d.exec(`create temp table n as with recursive c(i) as (select 1 union all select i + 1 from c where i < ${365 * copies}) select i, (i - 1) / ${copies} + 1 as day from c`);
+  d.exec(`create temp table n as with recursive c(i) as (select 1 union all select i + 1 from c where i < ${365 * copies}) select i, 365 - (i - 1) / ${copies} as day from c`);
   d.transaction(() => {
     for (const table of ['orders', 'order_lines', 'bills', 'bill_lines', 'payments', 'kitchen_tickets', 'line_events', 'print_jobs', 'audit_log']) {
       const cols = (d.pragma(`table_info(${table})`) as { name: string }[]).map((c) => c.name).filter((c) => c !== 'seq');
-      const pick = cols.map((c) => (c === 'id' || links.has(c) ? `t.${c} || '-' || n.i` : c === 'business_date' ? "date(t.business_date, '-' || n.day || ' days')" : c === 'dedupe_key' ? `t.${c} || '-' || n.i` : c === 'at' || c.endsWith('_at') ? `t.${c} - n.day * 86400000` : `t.${c}`));
-      d.exec(`insert into ${table} (${cols.join(',')}) select ${pick.join(',')} from (select * from ${table}) t cross join n`);
+      const pick = cols.map((c) => (c === 'id' || links.has(c) ? `printf('%06d-', n.i) || t.${c}` : c === 'business_date' ? "date(t.business_date, '-' || n.day || ' days')" : c === 'dedupe_key' ? `t.${c} || '-' || n.i` : c === 'at' || c.endsWith('_at') ? `t.${c} - n.day * 86400000` : `t.${c}`));
+      d.exec(`insert into ${table} (${cols.join(',')}) select ${pick.join(',')} from n cross join (select * from ${table}) t`);
     }
   })();
   d.exec('analyze');
