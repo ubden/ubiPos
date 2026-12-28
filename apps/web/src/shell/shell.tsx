@@ -5,7 +5,6 @@ import { CloudOff, Ellipsis, FileQuestion, GraduationCap, LockKeyhole, Printer, 
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../lib/api.ts';
-import { useMedia } from '../lib/hooks.ts';
 import { useLink } from '../lib/live.ts';
 import { lock, useSession, useSettings } from '../lib/session.ts';
 import { Avatar, Button, Empty, Notice } from '../ui/index.ts';
