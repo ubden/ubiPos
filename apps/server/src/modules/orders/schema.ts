@@ -31,6 +31,7 @@ export const orders = sqliteTable('orders', {
   uniqueIndex('orders_one_open_per_table').on(t.tableId).where(sql`status = 'open' and table_id is not null`),
   index('orders_date').on(t.businessDate, t.status),
   index('orders_customer').on(t.customerId),
+  index('orders_discounted').on(t.id).where(sql`discount is not null`),
 ]);
 
 export const orderLines = sqliteTable('order_lines', {
@@ -65,7 +66,15 @@ export const orderLines = sqliteTable('order_lines', {
   /** Masa birleştirmede satırın geldiği sipariş; geri ayırmak için. */
   originOrderId: ref(),
   splitFromId: ref(),
-}, (t) => [index('lines_order').on(t.orderId), index('lines_product').on(t.productId)]);
+}, (t) => [
+  index('lines_order').on(t.orderId),
+  index('lines_product').on(t.productId),
+  // Yalnız indirimli saatte satılan ve seçeneği olan satırlar; indirim ve kâr raporu bütün satırları taramaz.
+  index('lines_promo').on(t.orderId, t.listPrice, t.unitPrice, t.billedQty, t.comped).where(sql`list_price is not null`),
+  index('lines_modified').on(t.orderId, t.productId, t.categoryId, t.portionName, t.portionFactor, t.billedQty, t.modifiers).where(sql`modifiers <> '[]'`),
+  // İndirim raporu bölünmüş veya kendi indirimi olan satırı buradan tanır.
+  index('lines_adjusted').on(t.id, t.splitFromId, t.discount, t.qty, t.voidedQty).where(sql`split_from_id is not null or discount <> 0`),
+]);
 
 /** Gönderilmiş satırda yapılan her düzeltme ayrı kayıttır. */
 export const lineEvents = sqliteTable('line_events', {
@@ -80,4 +89,4 @@ export const lineEvents = sqliteTable('line_events', {
   approverId: ref(),
   at: time().notNull(),
   businessDate: text().notNull(),
-}, (t) => [index('line_events_date').on(t.businessDate, t.kind), index('line_events_order').on(t.orderId)]);
+}, (t) => [index('line_events_date').on(t.businessDate, t.kind), index('line_events_order').on(t.orderId, t.kind, t.lineId, t.at)]);

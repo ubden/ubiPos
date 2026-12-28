@@ -1,4 +1,5 @@
 import { BILL_STATUSES, type TaxPart, type TaxShare } from '@qr/core';
+import { sql } from 'drizzle-orm';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, milli, money, ref, time } from '../../db/columns.ts';
 
@@ -40,7 +41,12 @@ export const bills = sqliteTable('bills', {
   reason: text().notNull().default(''),
   /** Eğitim kipinde alınan hesap ciroya ve mali kayda girmez. */
   training: bool().notNull().default(false),
-}, (t) => [index('bills_order').on(t.orderId), index('bills_date').on(t.businessDate, t.status), index('bills_session').on(t.sessionId)]);
+}, (t) => [
+  index('bills_order').on(t.orderId, t.guestCount),
+  // Raporlar bu dizinle tabloya hiç gitmeden hesaplanır; sütun eklenir veya çıkarılırsa modules/reports sorguları yavaşlar.
+  index('bills_date').on(t.businessDate, t.training, t.closedAt, t.kind, t.orderId, t.waiterId, t.subtotal, t.discount, t.comps, t.total, t.guestCount, t.tips, t.taxes, t.id, t.number),
+  index('bills_session').on(t.sessionId),
+]);
 
 export const billLines = sqliteTable('bill_lines', {
   id: id(),
@@ -59,7 +65,13 @@ export const billLines = sqliteTable('bill_lines', {
   comp: money().notNull(),
   total: money().notNull(),
   taxShares: json<TaxShare[]>().notNull(),
-}, (t) => [index('bill_lines_bill').on(t.billId), index('bill_lines_product').on(t.productId)]);
+}, (t) => [
+  // Ürün ve kâr raporları için kapsayan dizin.
+  index('bill_lines_bill').on(t.billId, t.productId, t.portionName, t.categoryId, t.qty, t.list, t.discount, t.comp, t.total, t.taxShares),
+  index('bill_lines_product').on(t.productId),
+  // Yalnız indirimli ve ikram satırlar.
+  index('bill_lines_cut').on(t.billId, t.name, t.portionName, t.qty, t.discount, t.comp, t.orderLineId).where(sql`discount > 0 or comp > 0`),
+]);
 
 export const payments = sqliteTable('payments', {
   id: id(),
@@ -77,4 +89,8 @@ export const payments = sqliteTable('payments', {
   businessDate: text().notNull(),
   at: time().notNull(),
   reference: text(),
-}, (t) => [index('payments_bill').on(t.billId), index('payments_date').on(t.businessDate, t.kind), index('payments_session').on(t.sessionId)]);
+}, (t) => [
+  index('payments_bill').on(t.billId),
+  index('payments_date').on(t.businessDate, t.kind, t.methodId, t.methodName, t.amount, t.tip, t.userId, t.billId, t.reference),
+  index('payments_session').on(t.sessionId),
+]);

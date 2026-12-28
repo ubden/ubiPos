@@ -206,8 +206,9 @@ CREATE TABLE `bill_lines` (
 	FOREIGN KEY (`bill_id`) REFERENCES `bills`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
-CREATE INDEX `bill_lines_bill` ON `bill_lines` (`bill_id`);--> statement-breakpoint
+CREATE INDEX `bill_lines_bill` ON `bill_lines` (`bill_id`,`product_id`,`portion_name`,`category_id`,`qty`,`list`,`discount`,`comp`,`total`,`tax_shares`);--> statement-breakpoint
 CREATE INDEX `bill_lines_product` ON `bill_lines` (`product_id`);--> statement-breakpoint
+CREATE INDEX `bill_lines_cut` ON `bill_lines` (`bill_id`,`name`,`portion_name`,`qty`,`discount`,`comp`,`order_line_id`) WHERE discount > 0 or comp > 0;--> statement-breakpoint
 CREATE TABLE `bills` (
 	`id` text PRIMARY KEY NOT NULL,
 	`order_id` text NOT NULL,
@@ -235,8 +236,8 @@ CREATE TABLE `bills` (
 	`training` integer DEFAULT false NOT NULL
 );
 --> statement-breakpoint
-CREATE INDEX `bills_order` ON `bills` (`order_id`);--> statement-breakpoint
-CREATE INDEX `bills_date` ON `bills` (`business_date`,`status`);--> statement-breakpoint
+CREATE INDEX `bills_order` ON `bills` (`order_id`,`guest_count`);--> statement-breakpoint
+CREATE INDEX `bills_date` ON `bills` (`business_date`,`training`,`closed_at`,`kind`,`order_id`,`waiter_id`,`subtotal`,`discount`,`comps`,`total`,`guest_count`,`tips`,`taxes`,`id`,`number`);--> statement-breakpoint
 CREATE INDEX `bills_session` ON `bills` (`session_id`);--> statement-breakpoint
 CREATE TABLE `payment_methods` (
 	`id` text PRIMARY KEY NOT NULL,
@@ -269,7 +270,7 @@ CREATE TABLE `payments` (
 );
 --> statement-breakpoint
 CREATE INDEX `payments_bill` ON `payments` (`bill_id`);--> statement-breakpoint
-CREATE INDEX `payments_date` ON `payments` (`business_date`,`kind`);--> statement-breakpoint
+CREATE INDEX `payments_date` ON `payments` (`business_date`,`kind`,`method_id`,`method_name`,`amount`,`tip`,`user_id`,`bill_id`,`reference`);--> statement-breakpoint
 CREATE INDEX `payments_session` ON `payments` (`session_id`);--> statement-breakpoint
 CREATE TABLE `cash_movements` (
 	`id` text PRIMARY KEY NOT NULL,
@@ -673,7 +674,7 @@ CREATE TABLE `line_events` (
 );
 --> statement-breakpoint
 CREATE INDEX `line_events_date` ON `line_events` (`business_date`,`kind`);--> statement-breakpoint
-CREATE INDEX `line_events_order` ON `line_events` (`order_id`);--> statement-breakpoint
+CREATE INDEX `line_events_order` ON `line_events` (`order_id`,`kind`,`line_id`,`at`);--> statement-breakpoint
 CREATE TABLE `order_lines` (
 	`id` text PRIMARY KEY NOT NULL,
 	`order_id` text NOT NULL,
@@ -707,6 +708,9 @@ CREATE TABLE `order_lines` (
 --> statement-breakpoint
 CREATE INDEX `lines_order` ON `order_lines` (`order_id`);--> statement-breakpoint
 CREATE INDEX `lines_product` ON `order_lines` (`product_id`);--> statement-breakpoint
+CREATE INDEX `lines_promo` ON `order_lines` (`order_id`,`list_price`,`unit_price`,`billed_qty`,`comped`) WHERE list_price is not null;--> statement-breakpoint
+CREATE INDEX `lines_modified` ON `order_lines` (`order_id`,`product_id`,`category_id`,`portion_name`,`portion_factor`,`billed_qty`,`modifiers`) WHERE modifiers <> '[]';--> statement-breakpoint
+CREATE INDEX `lines_adjusted` ON `order_lines` (`id`,`split_from_id`,`discount`,`qty`,`voided_qty`) WHERE split_from_id is not null or discount <> 0;--> statement-breakpoint
 CREATE TABLE `orders` (
 	`id` text PRIMARY KEY NOT NULL,
 	`number` integer NOT NULL,
@@ -733,6 +737,7 @@ CREATE INDEX `orders_open` ON `orders` (`status`,`table_id`);--> statement-break
 CREATE UNIQUE INDEX `orders_one_open_per_table` ON `orders` (`table_id`) WHERE status = 'open' and table_id is not null;--> statement-breakpoint
 CREATE INDEX `orders_date` ON `orders` (`business_date`,`status`);--> statement-breakpoint
 CREATE INDEX `orders_customer` ON `orders` (`customer_id`);--> statement-breakpoint
+CREATE INDEX `orders_discounted` ON `orders` (`id`) WHERE discount is not null;--> statement-breakpoint
 CREATE TABLE `reservation_tables` (
 	`reservation_id` text NOT NULL,
 	`table_id` text NOT NULL,
@@ -875,7 +880,7 @@ CREATE TABLE `stock_movements` (
 --> statement-breakpoint
 CREATE UNIQUE INDEX `stock_event` ON `stock_movements` (`event_key`);--> statement-breakpoint
 CREATE INDEX `stock_ingredient` ON `stock_movements` (`ingredient_id`,`warehouse_id`);--> statement-breakpoint
-CREATE INDEX `stock_date` ON `stock_movements` (`business_date`,`kind`);--> statement-breakpoint
+CREATE INDEX `stock_date` ON `stock_movements` (`business_date`,`kind`,`ingredient_id`,`qty`,`cost`,`at`);--> statement-breakpoint
 CREATE TABLE `suppliers` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,

@@ -116,5 +116,8 @@
   "GUEST_ORDER_DECIDED": "Someone else has already handled this order.",
   "GUEST_ORDER_EMPTY": "No items left to accept. Decline the order instead.",
   "GUEST_CALLS_OFF": "Calling by phone is off right now.",
-  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds."
+  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds.",
+  "REPORT_TOO_LARGE": "This period is too large for Excel. Choose CSV or a shorter period.",
+  "REPORT_BUSY": "Many reports are being prepared. Try again shortly.",
+  "REPORT_FAILED": "The report could not be prepared. Try again."
 }

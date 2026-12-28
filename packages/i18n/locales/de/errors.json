@@ -116,5 +116,8 @@
   "GUEST_ORDER_DECIDED": "Diese Bestellung wurde schon bearbeitet.",
   "GUEST_ORDER_EMPTY": "Es ist nichts mehr zum Annehmen übrig. Lehnen Sie die Bestellung ab.",
   "GUEST_CALLS_OFF": "Rufen per Handy ist gerade ausgeschaltet.",
-  "GUEST_CALL_WAIT": "Ihr Ruf ist angekommen. In {{seconds}} Sekunden können Sie erneut rufen."
+  "GUEST_CALL_WAIT": "Ihr Ruf ist angekommen. In {{seconds}} Sekunden können Sie erneut rufen.",
+  "REPORT_TOO_LARGE": "Dieser Zeitraum ist zu groß für Excel. Wählen Sie CSV oder einen kürzeren Zeitraum.",
+  "REPORT_BUSY": "Es werden gerade viele Berichte erstellt. Versuchen Sie es gleich noch einmal.",
+  "REPORT_FAILED": "Der Bericht konnte nicht erstellt werden. Versuchen Sie es erneut."
 }

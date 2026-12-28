@@ -52,6 +52,7 @@ const routeTree = root.addChildren([
   page('/reservations', () => import('./features/reservations/reservations-page.tsx'), ['reservations.manage']),
   page('/customers', () => import('./features/customers/customers-page.tsx'), ['customers.view']),
   page('/reports', () => import('./features/reports/reports-page.tsx'), ['reports.sales', 'reports.financial']),
+  page('/reports/$report', () => import('./features/reports/reports-page.tsx'), ['reports.sales', 'reports.financial']),
   page('/menu', () => import('./features/catalog/catalog-page.tsx'), ['catalog.manage']),
   page('/menu/layout', () => import('./features/catalog/layout-page.tsx'), ['catalog.manage']),
   page('/menu/qr', () => import('./features/qrmenu/qrmenu-page.tsx'), ['catalog.manage']),
