@@ -14,7 +14,7 @@
     "build": "pnpm -r --parallel --filter ./apps/web --filter ./apps/menu run build",
     "typecheck": "pnpm -r --parallel run typecheck",
     "lint": "biome check .",
-    "format": "biome check --write .",
+    "format": "biome check --write --unsafe .",
     "test": "vitest run",
     "i18n:check": "node packages/i18n/src/check.ts",
     "db:generate": "pnpm --filter @qr/server run db:generate",

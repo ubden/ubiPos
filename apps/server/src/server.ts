@@ -23,6 +23,13 @@ import { Router } from './kernel/http.ts';
 import { setLocaleRoot } from './kernel/i18n.ts';
 import { realtime } from './kernel/realtime.ts';
 import { Settings } from './kernel/settings.ts';
+import { backupRoutes } from './modules/backup/routes.ts';
+import { BackupService } from './modules/backup/service.ts';
+import { billingRoutes } from './modules/billing/routes.ts';
+import { cashRoutes } from './modules/cash/routes.ts';
+import { customerRoutes } from './modules/customers/routes.ts';
+import { kitchenRoutes } from './modules/kitchen/routes.ts';
+import { orderRoutes } from './modules/orders/routes.ts';
 import { authRoutes } from './modules/auth/routes.ts';
 import { Auth } from './modules/auth/service.ts';
 import { catalogRoutes } from './modules/catalog/routes.ts';
@@ -90,6 +97,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   app.fiscal = new FiscalService(app);
   app.callerId = new CallerIdService(app);
   app.push = new PushService(app);
+  app.backup = new BackupService(app);
   const auth = new Auth(app);
 
   await staff.register(cookie);
@@ -100,7 +108,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
     live = realtime(scope, app, auth);
   });
   const r = new Router(staff, app, auth.context);
-  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes]) add(r);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes]) add(r);
   authRoutes(r, auth);
   await serveSpa(staff, config.webDir);
 
@@ -112,6 +120,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       app.fiscal.start();
       app.callerId.start();
       app.push.start();
+      app.backup.start();
       sweep = setInterval(() => db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run(), 3_600_000);
       sweep.unref();
       await staff.listen({ host: config.host, port: config.port });
@@ -120,7 +129,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       clearInterval(sweep);
       live?.close();
       await staff.close();
-      await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop()]);
+      await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop()]);
       app.push.stop();
       if (sqlite.open) {
         sqlite.pragma('wal_checkpoint(TRUNCATE)');

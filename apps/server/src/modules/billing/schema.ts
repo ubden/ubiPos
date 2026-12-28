@@ -46,6 +46,8 @@ export const billLines = sqliteTable('bill_lines', {
   id: id(),
   billId: ref().notNull().references(() => bills.id),
   orderLineId: ref(),
+  /** İade satırında, iade edilen hesap satırı. */
+  refundOfId: ref(),
   productId: ref(),
   categoryId: ref(),
   name: text().notNull(),

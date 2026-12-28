@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { type ZodType, z } from 'zod';
 import { idempotency } from '../modules/system/schema.ts';
-import { type App, Ctx } from './app.ts';
+import type { App, Ctx } from './app.ts';
 import { AppError } from './errors.ts';
 
 export interface Guard {

@@ -15,4 +15,21 @@ export interface DaySummary {
 export const zOpenSession = z.object({ id: zId, registerId: zId, openingFloat: zPrice });
 export const zCashMovement = z.object({ id: zId, kind: z.enum(['expense', 'in', 'out', 'bank']), amount: zPrice.min(1), category: zText.max(60).default(''), note: zText.max(200).default('') });
 export const zCloseSession = z.object({ counted: zPrice, countDetail: z.record(z.string(), z.number().int().min(0).max(100_000)).default({}), note: zText.max(300).default('') });
-export const zDayClose = z.object({ id: zId, print: z.boolean().default(true) });
+export const zDayClose = z.object({
+  id: zId, print: z.boolean().default(true),
+  /** Açık adisyonlar ertesi güne devreder; bilerek seçilmesi gerekir. */
+  carryOpen: z.boolean().default(false),
+});
+export interface SessionView {
+  id: string; registerId: string; registerName: string; openedAt: number; openedBy: string | null; openingFloat: number; closedAt: number | null; closedBy: string | null; counted: number | null; expected: number;
+  movements: { id: string; kind: 'expense' | 'in' | 'out' | 'bank'; amount: number; category: string; note: string; at: number; userName: string | null }[];
+  summary: DaySummary;
+}
+export interface DayView {
+  businessDate: string; fromAt: number; training: boolean; summary: DaySummary;
+  sessions: { id: string; registerName: string; openedAt: number; closedAt: number | null; expected: number | null; counted: number | null }[];
+  /** Kapanışı durduran veya uyaran konular. */
+  issues: { openSessions: number; openOrders: { id: string; title: string; total: number }[]; fiscalPending: number; printProblems: number };
+  last: { zNumber: number; businessDate: string; toAt: number } | null;
+}
+export interface ClosureView { id: string; zNumber: number; businessDate: string; fromAt: number; toAt: number; summary: DaySummary; closedBy: string | null; training: boolean }
