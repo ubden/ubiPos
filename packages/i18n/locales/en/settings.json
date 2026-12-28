@@ -1,0 +1,571 @@
+{
+  "title": "Settings",
+  "group": {
+    "business": "Business",
+    "people": "Staff and devices",
+    "hardware": "Connections",
+    "data": "Data"
+  },
+  "section": {
+    "venue": "Business details",
+    "receipt": "Receipt",
+    "orders": "Taking orders",
+    "payments": "Payments and tills",
+    "users": "Staff",
+    "roles": "Roles",
+    "devices": "Devices",
+    "printers": "Printers",
+    "fiscal": "Fiscal device",
+    "callerid": "Caller ID",
+    "network": "Network and alerts",
+    "mail": "Email",
+    "backup": "Backup",
+    "audit": "Activity log",
+    "privacy": "Privacy",
+    "about": "About"
+  },
+  "venue": {
+    "identity": "Identity",
+    "name": "Business name",
+    "typeHint": "May affect tax rates.",
+    "phone": "Phone",
+    "website": "Website",
+    "logo": "Logo",
+    "legal": "Details printed on receipts",
+    "legalHint": "Enter them as registered.",
+    "legalName": "Legal name",
+    "address": "Address",
+    "taxOffice": "Tax office",
+    "taxNumber": "Tax number",
+    "running": "Operation",
+    "language": "Business language",
+    "languageHint": "Receipts and the kitchen screen use this language.",
+    "dayStart": "Day starts at",
+    "dayStartHint": "Sales before this time count for the previous day.",
+    "country": "Country: {{country}}. It cannot be changed after setup."
+  },
+  "receipt": {
+    "texts": "Texts",
+    "header": "Header",
+    "headerHint": "Printed below the address.",
+    "footer": "Footer",
+    "footerHint": "For example: See you again",
+    "content": "Content",
+    "logo": "Print the logo",
+    "logoMissing": "Add a logo under Business details first.",
+    "waiter": "Print the waiter name",
+    "preBill": "Print a bill when requested",
+    "preBillHint": "When off, the bill is only shown on screen.",
+    "wifi": "Guest Wi-Fi",
+    "wifiHint": "A connection QR code is printed at the bottom.",
+    "wifiName": "Network name",
+    "wifiPassword": "Password",
+    "preview": "Preview"
+  },
+  "orders": {
+    "taking": "Orders",
+    "askGuests": "Ask for guest count when opening a table",
+    "askGuestsHint": "Needed for revenue per guest.",
+    "courses": "Use courses",
+    "coursesHint": "The main course waits until you tell the kitchen to start.",
+    "lockTable": "Only the assigned waiter can use a table",
+    "lockTableHint": "Others need manager approval.",
+    "autoLock": "Lock the screen",
+    "autoLockHint": "An idle screen asks for a PIN.",
+    "never": "Never",
+    "reasons": "Ready-made reasons",
+    "reasonsHint": "Picked with one tap when voiding or comping.",
+    "voidReasons": "Void reasons",
+    "compReasons": "Comp reasons",
+    "newReason": "New reason",
+    "removeReason": "Remove \"{{reason}}\""
+  },
+  "payments": {
+    "new": "New payment method",
+    "kind": "Type",
+    "kindFixed": "The type of a saved method cannot be changed.",
+    "kinds": {
+      "cash": "Cash",
+      "card": "Card",
+      "meal_card": "Meal card",
+      "transfer": "Bank transfer",
+      "account": "House account",
+      "platform": "Delivery platform"
+    },
+    "kindHint": {
+      "cash": "Added to the drawer; change is calculated.",
+      "card": "Payments taken on a card terminal.",
+      "meal_card": "Meal cards; shown separately in reports.",
+      "transfer": "Payments to your bank account.",
+      "account": "Added to the customer balance.",
+      "platform": "Collected by the delivery platform."
+    },
+    "drawer": "Open the cash drawer",
+    "drawerShort": "opens the drawer",
+    "active": "Show on the payment screen",
+    "off": "Off",
+    "methods": "Payment methods",
+    "registers": "Tills",
+    "newRegister": "New till",
+    "receiptPrinter": "Receipt printer",
+    "anyPrinter": "First available printer"
+  },
+  "users": {
+    "new": "Add staff",
+    "pin": "PIN",
+    "pinHint": "4 to 8 digits, used to sign in.",
+    "newPin": "New PIN",
+    "newPinHint": "Leave empty to keep the current one.",
+    "role": "Role",
+    "language": "Screen language",
+    "venueLanguage": "Business language",
+    "areas": "Areas",
+    "areasHint": "If selected, the floor plan opens with these areas.",
+    "exceptions": "Permissions for this person",
+    "exceptionsHint": "Add to or take away from the role.",
+    "roleYes": "In role",
+    "roleNo": "Not in role",
+    "allow": "Allow",
+    "deny": "Deny",
+    "active": "Can sign in",
+    "activeHint": "Turn off instead of deleting; past records keep the name.",
+    "owner": "Owner",
+    "passive": "Off"
+  },
+  "roles": {
+    "all": "All permissions",
+    "approvable": "People without this permission can continue with a manager PIN.",
+    "count_one": "{{count}} permission",
+    "count_other": "{{count}} permissions",
+    "new": "New role",
+    "none": "No permissions",
+    "ownerAll": "The owner always has every permission.",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "reset": "Reset to default",
+    "withPin": "With PIN"
+  },
+  "devices": {
+    "add": "Add device",
+    "allStations": "All stations",
+    "expired": "The code has expired.",
+    "getCode": "Show code",
+    "joined": "{{name}} is connected",
+    "live": "Online",
+    "name": "Device name",
+    "nameHint": "For example: Waiter phone 1",
+    "newCode": "Get a new code",
+    "noNetwork": "This computer is not on a network. Check Wi-Fi or the cable.",
+    "qr": "Connection QR code",
+    "register": "Till",
+    "registerHint": "Cash payments go to this till.",
+    "remove": "Disconnect",
+    "removeAsk": "Disconnect {{name}}?",
+    "removeBody": "The device is signed out at once and must be paired again to be used.",
+    "scan": "Scan with the camera",
+    "scanBody": "The phone must be on the same Wi-Fi as this computer. If scanning fails, open the address in a browser and enter the code.",
+    "station": "Station",
+    "this": "This device",
+    "validUntil": "Code is valid until {{at}}",
+    "which": "What is this device for?",
+    "mode": {
+      "kitchen": "Kitchen screen",
+      "register": "Till / office",
+      "terminal": "Shared waiter terminal",
+      "waiter": "Waiter"
+    },
+    "modeHint": {
+      "kitchen": "No PIN, shows orders only",
+      "register": "All screens the user may see",
+      "terminal": "Returns to the PIN screen after each action",
+      "waiter": "Tables and orders, fits a phone"
+    }
+  },
+  "printers": {
+    "new": "New printer",
+    "add": "Add printer",
+    "none": "No printers",
+    "noneBody": "Add a receipt printer on the network or connected to this computer.",
+    "deleted": "Deleted printer",
+    "ready": "Ready",
+    "test": "Print test",
+    "testSent": "Test slip sent",
+    "deleteAsk": "Delete {{name}}?",
+    "deleteBody": "Stations using this printer will no longer print.",
+    "connection": "Connection",
+    "kind": {
+      "network": "Network",
+      "windows": "USB / Windows",
+      "virtual": "Virtual"
+    },
+    "windowsName": "Printer name in Windows",
+    "addressHint": "Network address of the printer. Add the port, like :9100, if different.",
+    "cutter": "Cut paper after each slip",
+    "drawer": "Cash drawer is connected here",
+    "drawerHint": "The drawer opens on cash payments.",
+    "buzzer": "Beep when a slip prints",
+    "buzzerHint": "For kitchen printers; not every model supports it.",
+    "fallback": "Backup printer",
+    "fallbackHint": "Slips print here if this printer fails.",
+    "copies": "Copies",
+    "advanced": "Advanced",
+    "status": "Check paper and cover",
+    "statusHint": "Some cheap models do not answer; turn off if nothing prints.",
+    "textMode": "Use the printer's own font",
+    "textModeHint": "Faster, but some letters may print wrong.",
+    "codePages": "Print letter test",
+    "codePagesHint": "Choose the code of the line where all letters look right.",
+    "jobs": "Recent slips",
+    "show": "Show slip",
+    "again": "Print again",
+    "job": {
+      "kitchen": "Kitchen slip",
+      "pre_bill": "Bill",
+      "receipt": "Receipt",
+      "z": "End of day",
+      "test": "Test",
+      "drawer": "Drawer",
+      "report": "Report"
+    },
+    "state": {
+      "queued": "Waiting",
+      "sending": "Sending",
+      "sent": "Printed",
+      "unknown": "Check it",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "error": {
+      "BAD_ADDRESS": "Wrong address",
+      "CONNECTION_LOST": "Connection lost",
+      "COVER_OPEN": "Cover open",
+      "PAPER_OUT": "Out of paper",
+      "PRINTER_ERROR": "Printer error",
+      "SPOOLER_CRASHED": "Windows printing error",
+      "TIMEOUT_SENDING": "Not responding",
+      "UNREACHABLE": "Unreachable",
+      "WINDOWS_ONLY": "Windows only",
+      "PRINTER_NOT_FOUND": "Not found in Windows",
+      "QUEUE_REFUSED": "Refused by Windows",
+      "WRITE_FAILED": "Could not send",
+      "other": "Problem"
+    }
+  },
+  "backup": {
+    "here": "Backup on this computer",
+    "last": "Last backup: {{at}}",
+    "never": "No backups yet",
+    "now": "Back up now",
+    "made": "Backup created",
+    "failed": "The last backup failed",
+    "hour": "Every day at",
+    "hourHint": "If the computer is off, it runs when it starts.",
+    "keep": "Backups to keep",
+    "keepHint": "One backup per month is also kept.",
+    "onlyHere": "Backups are only on this computer",
+    "onlyHereBody": "If the computer fails, your records are lost. Add a USB drive, NAS or cloud below.",
+    "targets": "Other backup locations",
+    "targetsHint": "Each backup is copied here too. If the network is down it is sent later.",
+    "where": "Where should backups go?",
+    "kind": {
+      "folder": "Folder or USB drive",
+      "smb": "NAS / network folder",
+      "s3": "Cloud (S3)"
+    },
+    "kindHint": {
+      "folder": "A connected drive or a synced folder",
+      "smb": "A share on Synology, QNAP or another computer",
+      "s3": "Amazon S3, Cloudflare R2, Backblaze, MinIO and similar"
+    },
+    "folderPath": "Folder",
+    "folderPathHint": "Full path on this computer",
+    "smbPath": "Network path",
+    "smbPathHint": "Server name or address and share name",
+    "user": "User name",
+    "userHint": "Leave empty if the share is open.",
+    "password": "Password",
+    "secretKept": "Saved. Enter a new one to change it.",
+    "endpoint": "Server address",
+    "endpointHint": "You can leave this empty for Amazon S3.",
+    "bucket": "Bucket name",
+    "region": "Region",
+    "prefix": "Folder name",
+    "prefixHint": "Optional; use it when several venues share one place.",
+    "accessKey": "Access key",
+    "secretKey": "Secret key",
+    "pathStyle": "Put the bucket in the path",
+    "pathStyleHint": "Keep on for most providers. Turn off if it does not connect.",
+    "keepRemote": "Backups kept here",
+    "active": "Back up here",
+    "test": "Test connection",
+    "testOk": "Connection works; writing and deleting were tested.",
+    "remove": "Remove",
+    "removeAsk": "Remove {{name}}?",
+    "removeBody": "Existing backups there stay; new ones are no longer sent.",
+    "sentAt": "Last sent {{at}}",
+    "notYet": "Not sent yet",
+    "good": "Working",
+    "bad": "Failed",
+    "waiting": "Waiting",
+    "syncNow": "{{name}}: send now",
+    "browse": "{{name}}: show backups",
+    "remoteTitle": "Backups on {{name}}",
+    "remoteEmpty": "No backups here",
+    "files": "Backups",
+    "upload": "Load from file",
+    "uploaded": "Backup added to the list",
+    "download": "Download",
+    "restore": "Restore",
+    "restoreAsk": "Go back to this backup?",
+    "restoreBody": "The program returns to {{at}}. Orders and payments made since then will no longer be visible. The current records are kept in a separate file. All devices pause briefly.",
+    "restarting": "The program is restarting",
+    "restartingBody": "It will be back within half a minute.",
+    "why": {
+      "daily": "Daily",
+      "manual": "Manual",
+      "day_close": "End of day",
+      "imported": "Loaded from file",
+      "before_restore": "Before restore"
+    },
+    "reason": {
+      "TIMEOUT": "No answer. Check that the device is on.",
+      "UNREACHABLE": "Could not be reached. Check the address and internet.",
+      "DENIED": "No permission to write here.",
+      "DISK_FULL": "It is full.",
+      "CERTIFICATE": "The server certificate is not valid.",
+      "FOLDER_MISSING": "Folder not found. Check that the USB drive is connected.",
+      "COPY_INCOMPLETE": "The copy was cut off and will be retried.",
+      "SECRET_LOST": "The saved password could not be read. Enter it again.",
+      "WINDOWS_ONLY": "Signing in with a user name works only on Windows.",
+      "SMB_PATH": "The path must look like \\\\server\\folder.",
+      "SMB_DENIED": "This user may not write to the folder.",
+      "SMB_UNREACHABLE": "NAS not found. Check the address and that it is on.",
+      "SMB_NO_SHARE": "The share name was not found.",
+      "SMB_LOGIN": "Wrong user name or password.",
+      "S3_InvalidAccessKeyId": "The access key was not recognised.",
+      "S3_SignatureDoesNotMatch": "The secret key is wrong.",
+      "S3_NoSuchBucket": "Bucket not found.",
+      "S3_AccessDenied": "This key may not write here.",
+      "S3_RequestTimeTooSkewed": "The computer clock is wrong.",
+      "S3_PermanentRedirect": "Wrong region.",
+      "S3_AuthorizationHeaderMalformed": "Wrong region.",
+      "other": "It did not work ({{code}})."
+    }
+  },
+  "mail": {
+    "server": "Sending account",
+    "serverHint": "Reports and alerts are sent from this account. Your email provider has the details.",
+    "host": "SMTP server",
+    "port": "Port",
+    "security": "Security",
+    "none": "None",
+    "noneHint": "Password and content travel unprotected. Use only for a server on your own network.",
+    "user": "User name",
+    "password": "Password",
+    "passwordHint": "Gmail and Outlook need an app password.",
+    "addresses": "Addresses",
+    "fromAddress": "From address",
+    "fromName": "From name",
+    "fromNameHint": "The business name is used if empty.",
+    "to": "Send to",
+    "toHint": "Separate several addresses with commas.",
+    "test": "Send a test",
+    "testOk": "Sent to {{to}}",
+    "waiting_one": "{{count}} email is waiting",
+    "waiting_other": "{{count}} emails are waiting"
+  },
+  "audit": {
+    "hint": "Who did what and when. These records cannot be changed or deleted.",
+    "group": {
+      "all": "All",
+      "money": "Money",
+      "cancels": "Voids and discounts",
+      "orders": "Orders",
+      "menu": "Menu and stock",
+      "system": "Settings"
+    },
+    "who": "Person",
+    "everyone": "Everyone",
+    "from": "From",
+    "to": "To",
+    "empty": "No entries",
+    "program": "Program",
+    "approved": "Approved: {{name}}",
+    "field": {
+      "number": "No.",
+      "table": "Table",
+      "name": "Name",
+      "line": "Item",
+      "title": "Slip",
+      "qty": "Qty",
+      "from": "From",
+      "to": "To",
+      "count": "Count",
+      "tables": "Tables",
+      "amount": "Amount",
+      "total": "Total",
+      "expected": "Expected",
+      "counted": "Counted",
+      "difference": "Difference",
+      "net": "Net sales",
+      "z": "Closing no.",
+      "method": "Payment",
+      "category": "Category",
+      "changed": "Changed",
+      "created": "Added",
+      "updated": "Updated",
+      "role": "Role",
+      "host": "Server",
+      "reason": "Reason",
+      "note": "Note"
+    },
+    "action": {
+      "area": {
+        "save": "Area saved",
+        "delete": "Area deleted"
+      },
+      "backup": {
+        "create": "Backup created",
+        "restore": "Backup restored",
+        "settings": "Backup settings changed",
+        "target": "Backup location saved",
+        "target_delete": "Backup location removed",
+        "upload": "Backup loaded from file"
+      },
+      "bill": {
+        "paid": "Bill paid",
+        "partial": "Part payment",
+        "refund": "Refund",
+        "reprint": "Receipt reprinted"
+      },
+      "cash": {
+        "open": "Till opened",
+        "close": "Till closed",
+        "in": "Cash in",
+        "out": "Cash out",
+        "expense": "Expense",
+        "bank": "Bank deposit"
+      },
+      "catalog": {
+        "import": "Menu imported"
+      },
+      "category": {
+        "save": "Category saved",
+        "delete": "Category deleted"
+      },
+      "customer": {
+        "account": "Customer terms changed",
+        "collect": "Customer payment",
+        "erase": "Customer data erased"
+      },
+      "day": {
+        "close": "Day closed"
+      },
+      "device": {
+        "pair": "Device connected",
+        "revoke": "Device removed"
+      },
+      "drawer": {
+        "open": "Drawer opened"
+      },
+      "floor": {
+        "save": "Floor plan changed"
+      },
+      "layout": {
+        "save": "Menu layout changed"
+      },
+      "line": {
+        "discount": "Item discount",
+        "move": "Items moved",
+        "void": "Item voided",
+        "comp": "Item comped",
+        "uncomp": "Comp removed"
+      },
+      "modifier_group": {
+        "save": "Option group saved",
+        "delete": "Option group deleted"
+      },
+      "order": {
+        "open": "Order opened",
+        "cancel": "Order cancelled",
+        "discount": "Bill discount",
+        "fire": "Course started",
+        "merge": "Orders merged",
+        "move": "Table moved",
+        "pre_bill": "Bill requested"
+      },
+      "payment": {
+        "change": "Payment method corrected",
+        "reverse": "Payment reversed"
+      },
+      "payment_method": {
+        "save": "Payment method saved"
+      },
+      "print": {
+        "cancel": "Queued slip cancelled"
+      },
+      "printer": {
+        "save": "Printer saved",
+        "delete": "Printer deleted"
+      },
+      "product": {
+        "create": "Product added",
+        "update": "Product changed",
+        "delete": "Product deleted",
+        "bulk_price": "Bulk price change",
+        "sold_out": "Marked sold out",
+        "available": "Available again"
+      },
+      "role": {
+        "create": "Role added",
+        "update": "Role changed",
+        "delete": "Role deleted",
+        "reset": "Role reset"
+      },
+      "settings": {
+        "update": "Settings changed",
+        "mail": "Email settings changed"
+      },
+      "station": {
+        "save": "Station saved",
+        "delete": "Station deleted"
+      },
+      "system": {
+        "setup": "Program set up"
+      },
+      "table": {
+        "join": "Tables joined",
+        "unjoin": "Table separated",
+        "qr_renew": "Table QR codes renewed"
+      },
+      "ticket": {
+        "reprint": "Kitchen slip reprinted"
+      },
+      "user": {
+        "create": "Staff added",
+        "update": "Staff changed"
+      }
+    }
+  },
+  "privacy": {
+    "calls": "Call records",
+    "callsHint": "Caller numbers are deleted after this time.",
+    "days": "Keep for (days)",
+    "notice": "Customer privacy notice",
+    "noticeHint": "Shown in the QR menu and on request.",
+    "sample": "Insert sample text",
+    "text": "Text",
+    "check": "This is a sample; have it checked by your legal adviser.",
+    "requests": "Customers asking for their data",
+    "requestsHint": "Open the person under Customers to download or erase their data."
+  },
+  "about": {
+    "version": "Version",
+    "address": "Network address",
+    "data": "Data folder",
+    "size": "Data size",
+    "started": "Running since",
+    "license": "License",
+    "licenseBody": "QrAdisyon is free software. You may use, study, change and share it under the AGPL-3.0 license. It comes without warranty."
+  }
+}

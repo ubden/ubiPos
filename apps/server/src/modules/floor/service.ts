@@ -2,6 +2,7 @@ import type { FloorView, TableView } from '@qr/contracts';
 import type { TableState } from '@qr/core';
 import { and, asc, eq, gte, inArray, isNull, lte } from 'drizzle-orm';
 import type { App } from '../../kernel/app.ts';
+import { LiveView } from '../../kernel/live-view.ts';
 import { users } from '../auth/schema.ts';
 import { bills } from '../billing/schema.ts';
 import { guestOrders, serviceCalls } from '../guest/schema.ts';
@@ -13,6 +14,9 @@ import { areas, decor, tables } from './schema.ts';
 
 /** Rezervasyonu bu kadar yaklaşan masa "ayrılmış" görünür. */
 const RESERVED_AHEAD_MS = 2 * 3_600_000;
+
+/** Masa planını etkileyen her şey: sipariş, ödeme, mutfak, rezervasyon, misafir çağrısı, garson adı. */
+export const floorLive = (app: App) => new LiveView<FloorView>(app, ['floor', 'orders', 'billing', 'kitchen', 'reservations', 'guest', 'users'], 15_000, () => floorView(app));
 
 export function floorView(app: App, now = Date.now()): FloorView {
   const { db } = app;

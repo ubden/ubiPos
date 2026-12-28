@@ -7,7 +7,6 @@ import { conflict, must } from '../../kernel/errors.ts';
 import type { Router } from '../../kernel/http.ts';
 import { orders } from '../orders/schema.ts';
 import { areas, decor, tables } from './schema.ts';
-import { floorView } from './service.ts';
 
 export const qrToken = () => token(9);
 function ensureFree(ctx: Ctx, tableIds: string[]): void {
@@ -18,7 +17,7 @@ function ensureFree(ctx: Ctx, tableIds: string[]): void {
 
 export function floorRoutes(r: Router): void {
   const manage = { perm: 'floor.manage' } as const;
-  r.get('/floor', {}, () => floorView(r.app));
+  r.live('/floor', {}, r.app.floor);
 
   r.put('/areas/:id', manage, zArea, (ctx, { body, params }) => {
     const id = params.id as string;

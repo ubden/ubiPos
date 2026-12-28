@@ -82,5 +82,11 @@
     "virtualBody": "Zeigt Bons am Bildschirm statt auf Papier; gut zum Ausprobieren.",
     "main": "Belegdrucker"
   },
-  "finish": "Einrichtung abschließen"
+  "finish": "Einrichtung abschließen",
+  "restore": {
+    "body": "Ziehen Sie von einem anderen Computer um? Laden Sie die alte Sicherung, die Einrichtung entfällt.",
+    "pick": "Sicherungsdatei wählen",
+    "busy": "Wird geladen",
+    "done": "Sicherung geladen, das Programm startet neu."
+  }
 }

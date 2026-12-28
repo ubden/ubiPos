@@ -1,5 +1,5 @@
 import {
-  APPROVABLE, type Bootstrap, DEFAULT_ROLES, type DeviceView, OWNER_LOCKED, type RoleView, type UserView, zApprove, zLogin, zPairClaim, zPairCreate, zRoleInput, zUserInput,
+  APPROVABLE, type Bootstrap, DEFAULT_ROLES, type DeviceView, OWNER_LOCKED, type Permission, type RoleView, type UserView, zApprove, zLogin, zPairClaim, zPairCreate, zRoleInput, zUserInput,
 } from '@qr/contracts';
 import { newId } from '@qr/core';
 import { and, asc, desc, eq, gt, isNull, lt } from 'drizzle-orm';
@@ -97,6 +97,10 @@ export function authRoutes(r: Router, auth: Auth): void {
   });
 
   // --- Kişiler ve roller
+  /** Kimse kendisinde olmayan yetkiyi dağıtamaz; işletme sahibinin kaydına yalnız kendisi dokunur. */
+  const guardGrant = (ctx: Ctx, permissions: readonly Permission[]) => {
+    if (!ctx.user?.isOwner && permissions.some((p) => !ctx.has(p))) throw new AppError('GRANT_TOO_HIGH', 403);
+  };
   r.get('/users', { perm: 'users.manage' }, (ctx): UserView[] => {
     const areas = ctx.db.select().from(userAreas).all();
     return ctx.db.select().from(users).orderBy(desc(users.active), asc(users.name)).all().map((u) => ({
@@ -111,7 +115,9 @@ export function authRoutes(r: Router, auth: Auth): void {
     return ctx.tx(() => {
       const old = ctx.db.select().from(users).where(eq(users.id, id)).get();
       if (!old && !pinHash) throw new AppError('PIN_REQUIRED', 400);
-      must(ctx.db.select().from(roles).where(eq(roles.id, body.roleId)).get(), 'role');
+      const role = must(ctx.db.select().from(roles).where(eq(roles.id, body.roleId)).get(), 'role');
+      if (old?.isOwner && ctx.user?.id !== id) throw new AppError('OWNER_ONLY', 403);
+      if (!old?.isOwner) guardGrant(ctx, [...role.permissions, ...body.grants].filter((p) => !body.denies.includes(p)));
       if (old?.isOwner && !body.active) throw new AppError('OWNER_LOCKED', 400);
       const denies = old?.isOwner ? body.denies.filter((p) => !OWNER_LOCKED.includes(p)) : body.denies;
       const row = { name: body.name, color: body.color, roleId: old?.isOwner ? old.roleId : body.roleId, language: body.language, active: body.active, grants: body.grants, denies };
@@ -121,7 +127,7 @@ export function authRoutes(r: Router, auth: Auth): void {
       if (body.areaIds.length) ctx.db.insert(userAreas).values(body.areaIds.map((areaId) => ({ userId: id, areaId }))).run();
       // PIN değişince veya kişi kapatılınca açık oturumları düşür.
       if (old && (pinHash || !body.active)) ctx.db.delete(sessions).where(eq(sessions.userId, id)).run();
-      ctx.audit(old ? 'user.update' : 'user.create', 'user', id, { name: body.name, active: body.active, pinChanged: !!pinHash });
+      ctx.audit(old ? 'user.update' : 'user.create', 'user', id, { name: body.name, role: role.name, active: body.active, pinChanged: !!pinHash, ...(body.grants.length ? { grants: body.grants } : {}), ...(denies.length ? { denies } : {}) });
       ctx.emit('users', id);
       return { id };
     });
@@ -132,6 +138,7 @@ export function authRoutes(r: Router, auth: Auth): void {
     const id = params.id as string;
     const old = ctx.db.select().from(roles).where(eq(roles.id, id)).get();
     if (old?.key === 'owner') throw new AppError('OWNER_LOCKED', 400);
+    guardGrant(ctx, body.permissions);
     if (old) ctx.db.update(roles).set({ name: body.name, permissions: body.permissions }).where(eq(roles.id, id)).run();
     else ctx.db.insert(roles).values({ id, name: body.name, permissions: body.permissions, sort: 100 }).run();
     ctx.audit(old ? 'role.update' : 'role.create', 'role', id, { name: body.name, permissions: body.permissions });
@@ -151,6 +158,7 @@ export function authRoutes(r: Router, auth: Auth): void {
     const role = must(ctx.db.select().from(roles).where(eq(roles.id, params.id as string)).get(), 'role');
     const permissions = role.key ? DEFAULT_ROLES[role.key] : undefined;
     if (!permissions) throw new AppError('BUILTIN_ROLE', 400);
+    guardGrant(ctx, permissions);
     ctx.db.update(roles).set({ permissions: [...permissions] }).where(eq(roles.id, role.id)).run();
     ctx.audit('role.reset', 'role', role.id);
     ctx.emit('users', role.id);

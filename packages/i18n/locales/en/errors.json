@@ -75,5 +75,17 @@
   "BACKUP_FOREIGN": "This file is not a backup of this program.",
   "entity": {
     "order": "order"
-  }
+  },
+  "GRANT_TOO_HIGH": "You cannot grant a permission you do not have.",
+  "OWNER_ONLY": "Only the owner can change their own details.",
+  "BACKUP_TARGET": "The backup location could not be reached ({{reason}}).",
+  "SMB_PATH": "Enter the network path as \\\\server\\folder.",
+  "MAIL_NOT_READY": "Enter the server name and the sender address.",
+  "MAIL_LOGIN": "The mail server rejected the user name or password.",
+  "MAIL_CERTIFICATE": "The mail server certificate is not valid. Check the server name.",
+  "MAIL_SECURITY": "The security type does not match this port. Use TLS for 465 and STARTTLS for 587.",
+  "MAIL_UNREACHABLE": "The mail server could not be reached. Check the server name, port and internet.",
+  "MAIL_REFUSED": "The mail server refused the address.",
+  "MAIL_SECRET_LOST": "The saved password could not be read. Enter it again.",
+  "MAIL_UNKNOWN": "The email could not be sent. Check the settings."
 }

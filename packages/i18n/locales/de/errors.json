@@ -75,5 +75,17 @@
   "BACKUP_FOREIGN": "Diese Datei ist keine Sicherung dieses Programms.",
   "entity": {
     "order": "Bestellung"
-  }
+  },
+  "GRANT_TOO_HIGH": "Sie können keine Berechtigung vergeben, die Sie selbst nicht haben.",
+  "OWNER_ONLY": "Nur der Inhaber kann seine eigenen Daten ändern.",
+  "BACKUP_TARGET": "Der Sicherungsort ist nicht erreichbar ({{reason}}).",
+  "SMB_PATH": "Netzwerkpfad als \\\\Server\\Ordner eingeben.",
+  "MAIL_NOT_READY": "Server und Absenderadresse eingeben.",
+  "MAIL_LOGIN": "Der Mailserver hat Benutzername oder Passwort abgelehnt.",
+  "MAIL_CERTIFICATE": "Das Zertifikat des Mailservers ist ungültig. Servernamen prüfen.",
+  "MAIL_SECURITY": "Die Sicherheitsart passt nicht zum Port. TLS für 465, STARTTLS für 587 wählen.",
+  "MAIL_UNREACHABLE": "Der Mailserver ist nicht erreichbar. Servername, Port und Internet prüfen.",
+  "MAIL_REFUSED": "Der Mailserver hat die Adresse abgelehnt.",
+  "MAIL_SECRET_LOST": "Das gespeicherte Passwort ist nicht lesbar. Bitte neu eingeben.",
+  "MAIL_UNKNOWN": "Die E-Mail konnte nicht gesendet werden. Einstellungen prüfen."
 }

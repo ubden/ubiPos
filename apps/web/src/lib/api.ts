@@ -31,7 +31,7 @@ async function send(method: Method, url: string, body: unknown, commandId: strin
     try {
       const form = body instanceof FormData;
       return await fetch(`/api${url}`, {
-        method, credentials: 'same-origin', signal: AbortSignal.timeout(form ? 60_000 : 30_000),
+        method, credentials: 'same-origin', signal: AbortSignal.timeout(form ? 600_000 : 30_000),
         headers: { ...(method === 'GET' ? {} : { 'x-command-id': commandId }), ...(body === undefined || form ? {} : { 'content-type': 'application/json' }), ...(approval ? { 'x-approval': approval } : {}) },
         ...(body === undefined ? (method === 'GET' ? {} : {}) : { body: form ? (body as FormData) : JSON.stringify(body) }),
       });

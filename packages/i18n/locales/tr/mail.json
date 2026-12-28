@@ -1,0 +1,6 @@
+{
+  "test": {
+    "subject": "{{venue}}: e-posta ayarı çalışıyor",
+    "body": "Bu bir deneme e-postasıdır. Raporlar ve uyarılar bu adrese gelecek."
+  }
+}

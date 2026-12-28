@@ -1,0 +1,6 @@
+{
+  "test": {
+    "subject": "{{venue}}: email is working",
+    "body": "This is a test email. Reports and alerts will be sent to this address."
+  }
+}

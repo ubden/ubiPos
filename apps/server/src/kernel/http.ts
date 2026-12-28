@@ -5,6 +5,7 @@ import { type ZodType, z } from 'zod';
 import { idempotency } from '../modules/system/schema.ts';
 import type { App, Ctx } from './app.ts';
 import { AppError } from './errors.ts';
+import type { LiveView } from './live-view.ts';
 
 export interface Guard {
   /** 'user' varsayılandır; 'device' eşlenmiş cihaz yeter; 'none' herkese açık. */
@@ -57,6 +58,13 @@ export class Router {
       check(ctx, guard);
       const out = await handler(ctx, { body: undefined, params: pathParams(req), query: query(req), req, reply });
       return reply.sent ? reply : (out ?? null);
+    });
+  }
+  /** Herkesin aynı sonucu gördüğü, önbellekten verilen görünüm. */
+  live<R>(url: string, guard: Guard, view: LiveView<R>): void {
+    this.#f.get(this.#prefix + url, async (req, reply) => {
+      check(await this.#context(req, guard), guard);
+      return reply.type('application/json').send(view.get().json);
     });
   }
   post<S extends ZodType, R>(url: string, guard: Guard, body: S, handler: Handler<z.output<S>, R>): void {
