@@ -158,11 +158,12 @@ async function shoot(lang: Lang): Promise<void> {
     await settle(wide.page);
     await webp(join(app, `${lang}-floor-wide.webp`), await wide.page.screenshot(), 78);
     await wide.close();
-    await webp(join(out, 'delivery.webp'), await shot('/delivery', async () => till.api('POST', '/callerid/test', { number: lang === 'tr' ? '0532 000 13 13' : '030 23125 103' })));
     const dark = await browser({ size: [1440, 900], dark: true });
     await dark.page.goto('/kitchen');
     await settle(dark.page);
     await webp(join(out, 'kitchen.webp'), await dark.page.screenshot());
+    // Arama penceresi bütün ekranlarda açılır, bu yüzden sonda.
+    await webp(join(out, 'delivery.webp'), await shot('/delivery', async () => till.api('POST', '/callerid/test', { number: lang === 'tr' ? '0532 000 13 13' : '030 23125 103' })));
     await dark.close();
 
     await cover(lang, floor, waiter, join(out, 'hero.webp'));
