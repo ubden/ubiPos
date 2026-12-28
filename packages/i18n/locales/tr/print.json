@@ -112,7 +112,8 @@
   },
   "priceList": {
     "title": "FİYAT LİSTESİ",
-    "updated": "Güncelleme: {{date}}"
+    "updated": "Güncelleme: {{date}}",
+    "valid": "Geçerlilik tarihi: {{date}}"
   },
   "sample": {
     "note": "Doğum günü, tatlı en son",

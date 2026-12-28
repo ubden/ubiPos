@@ -94,7 +94,8 @@
     "title": "Änderungen sind nicht gespeichert",
     "body": "Wenn Sie die Seite verlassen, gehen die Änderungen verloren.",
     "leave": "Ohne Speichern verlassen",
-    "short": "Nicht gespeicherte Änderungen"
+    "short": "Nicht gespeicherte Änderungen",
+    "save": "Speichern und verlassen"
   },
   "sort": {
     "handle": "{{name}} verschieben",

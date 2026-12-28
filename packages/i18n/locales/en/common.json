@@ -94,7 +94,8 @@
     "title": "Changes are not saved",
     "body": "If you leave this page your changes will be lost.",
     "leave": "Leave without saving",
-    "short": "You have unsaved changes"
+    "short": "You have unsaved changes",
+    "save": "Save and leave"
   },
   "sort": {
     "handle": "Move {{name}}",

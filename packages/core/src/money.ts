@@ -37,6 +37,10 @@ export const lineAmount = (unitPrice: Minor, qty: Milli): Minor => mulDiv(unitPr
 /** Tutarın yüzdesi. */
 export const percentOf = (amount: Minor, bp: BasisPoints): Minor => mulDiv(amount, bp, 10_000);
 
+/** Fiyatı yüzdeyle değiştirir ve basamağa yuvarlar: 40,00 + %12, 5 liraya → 45,00. Eksiye düşmez. */
+export const adjustPrice = (price: Minor, bp: BasisPoints, roundTo: Minor = 1): Minor =>
+  Math.max(0, mulDiv(mulDiv(price, 10_000 + bp, 10_000), 1, roundTo) * roundTo);
+
 /**
  * Toplamı ağırlıklara göre böler; parçaların toplamı her zaman `total` eder.
  * En büyük kalan yöntemi; eşitlikte önce gelen kazanır (sonuç hep aynıdır).

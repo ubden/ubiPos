@@ -1,0 +1,103 @@
+{
+  "title": "Tischplan",
+  "back": "Zurück zu den Tischen",
+  "redo": "Wiederholen",
+  "unsaved": "nicht gespeichert",
+  "add": "Zum Plan hinzufügen",
+  "panel": "Einstellungen der Auswahl",
+  "shapeLabel": "Form",
+  "shape": {
+    "square": "Eckig",
+    "round": "Rund",
+    "rect": "Lang",
+    "booth": "Nische",
+    "bar": "Theke"
+  },
+  "decor": {
+    "wall": "Wand",
+    "door": "Tür",
+    "counter": "Tresen",
+    "plant": "Pflanze",
+    "text": "Text"
+  },
+  "tableLabel_one": "Tisch {{name}}, {{count}} Platz",
+  "tableLabel_other": "Tisch {{name}}, {{count}} Plätze",
+  "tableCount_one": "{{count}} Tisch",
+  "tableCount_other": "{{count}} Tische",
+  "selected_one": "{{count}} Element ausgewählt",
+  "selected_other": "{{count}} Elemente ausgewählt",
+  "deleted_one": "{{count}} Element gelöscht",
+  "deleted_other": "{{count}} Elemente gelöscht",
+  "name": "Tischname oder Nummer",
+  "nameNeeded": "Geben Sie dem Tisch einen Namen oder eine Nummer.",
+  "label": "Beschriftung",
+  "seats": "Plätze",
+  "seatsN_one": "{{count}} Platz",
+  "seatsN_other": "{{count}} Plätze",
+  "less": "{{what}}: verringern",
+  "more": "{{what}}: erhöhen",
+  "turn": "Drehen",
+  "size": "Größe",
+  "width": "Breite",
+  "depth": "Tiefe",
+  "duplicate": "Duplizieren",
+  "deselect": "Auswahl aufheben",
+  "multi": "Mehrere",
+  "align": {
+    "title": "Ausrichten",
+    "left": "Links ausrichten",
+    "center": "Vertikal mittig ausrichten",
+    "right": "Rechts ausrichten",
+    "top": "Oben ausrichten",
+    "middle": "Horizontal mittig ausrichten",
+    "bottom": "Unten ausrichten",
+    "x": "Waagerecht",
+    "y": "Senkrecht"
+  },
+  "nudge": {
+    "left": "Nach links",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "right": "Nach rechts"
+  },
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "zoomFit": "An Fenster anpassen",
+  "tables": "Tische",
+  "chairs": "Plätze",
+  "tip": "Ziehen Sie die Tische an ihren Platz. Ziehen ab einer freien Stelle wählt mehrere aus.",
+  "keys": {
+    "moveKey": "Auswahl verschieben",
+    "multiKey": "Zur Auswahl",
+    "copyKey": "Kopieren, einfügen",
+    "duplicateKey": "Duplizieren",
+    "undoKey": "Rückgängig"
+  },
+  "bulk": {
+    "short": "Mehrere",
+    "title": "Mehrere Tische hinzufügen",
+    "count": "Anzahl Tische",
+    "columns": "Pro Reihe",
+    "first": "Name des ersten Tisches",
+    "yes_one": "{{count}} Tisch hinzufügen",
+    "yes_other": "{{count}} Tische hinzufügen"
+  },
+  "start": {
+    "title": "Wie viele Tische hat dieser Bereich?",
+    "body": "Die Tische werden in Reihen angelegt; ziehen Sie sie danach an ihren Platz."
+  },
+  "area": {
+    "title": "Bereiche",
+    "add": "Bereich hinzufügen",
+    "first": "Gastraum",
+    "nth": "Bereich {{n}}",
+    "name": "Name des Bereichs",
+    "delete": "{{name}} löschen",
+    "deleted": "{{name}} gelöscht",
+    "ask": "{{name}} löschen?",
+    "askBody_one": "Auch der {{count}} Tisch darin wird gelöscht. Frühere Verkäufe bleiben erhalten.",
+    "askBody_other": "Auch die {{count}} Tische darin werden gelöscht. Frühere Verkäufe bleiben erhalten.",
+    "none": "Noch keine Bereiche",
+    "noneBody": "Legen Sie einen Bereich an, etwa Gastraum, Garten oder Terrasse, und zeichnen Sie dann die Tische."
+  }
+}
