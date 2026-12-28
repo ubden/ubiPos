@@ -107,16 +107,16 @@ export class Router {
         const input = schema.parse(req.body ?? {});
         const header = req.headers['x-command-id'];
         const key = typeof header === 'string' && header.length <= 64 ? `${ctx.device?.id ?? 'x'}:${header}` : null;
-        if (key) {
-          const seen = this.#app.db.select().from(idempotency).where(eq(idempotency.key, key)).get();
-          if (seen) {
-            if (seen.route !== route) throw new AppError('COMMAND_REUSED', 409);
-            reply.header('x-replayed', '1');
-            return seen.response ?? { ok: true };
+        const out = await this.#app.commands.run(ctx, () => {
+          if (key) {
+            const seen = this.#app.db.select().from(idempotency).where(eq(idempotency.key, key)).get();
+            if (seen) {
+              if (seen.route !== route) throw new AppError('COMMAND_REUSED', 409);
+              reply.header('x-replayed', '1');
+              return seen.response;
+            }
           }
-        }
-        check(ctx, guard);
-        const out = ctx.tx(() => {
+          check(ctx, guard);
           const result = handler(ctx, { body: input, params: pathParams(req), query: query(req), req, reply });
           if (result instanceof Promise) throw new Error(`${route}: komut içinde beklenen iş olamaz`);
           if (key) this.#app.db.insert(idempotency).values({ key, route, response: result ?? null, createdAt: ctx.now }).run();

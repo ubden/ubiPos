@@ -183,11 +183,11 @@ export class FiscalService {
 
   /** Satışı cihazda yapan bağlantılarda önce cihaz, sonra kayıt; diğerlerinde yalnız kayıt. */
   async settle<T>(ctx: Ctx, orderId: string, input: z.output<typeof zSettle>, commit: () => T): Promise<T> {
-    if (this.adapter?.kind !== 'register') return ctx.tx(commit);
+    if (this.adapter?.kind !== 'register') return this.app.commands.run(ctx, commit);
     return (await this.register.settle(ctx, orderId, input)) as T;
   }
   async refund<T>(ctx: Ctx, billId: string, input: z.output<typeof zRefund>, commit: () => T): Promise<T> {
-    if (this.adapter?.kind !== 'register') return ctx.tx(commit);
+    if (this.adapter?.kind !== 'register') return this.app.commands.run(ctx, commit);
     return (await this.register.refund(ctx, billId, input)) as T;
   }
   /** Hesap kapandığında, aynı işlem içinde. İmza bekleyen bağlantı fişi imzadan sonra bastırır. */

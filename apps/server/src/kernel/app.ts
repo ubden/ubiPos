@@ -13,6 +13,7 @@ import type { BackupService } from '../modules/backup/service.ts';
 import type { NetworkService } from '../modules/network/service.ts';
 import type { RuleService } from '../modules/rules/service.ts';
 import type { Bus } from './bus.ts';
+import type { Commands } from './commands.ts';
 import { AppError } from './errors.ts';
 import type { LiveView } from './live-view.ts';
 import type { Secrets } from './secrets.ts';
@@ -29,6 +30,7 @@ export interface App {
   sqlite: Sqlite;
   db: Db;
   bus: Bus;
+  commands: Commands;
   settings: Settings;
   secrets: Secrets;
   log: Logger;
@@ -122,14 +124,20 @@ export class Ctx {
       .returning({ value: counters.value }).get();
     return row.value;
   }
+  /** İşlem geri alınırsa o sırada biriken olaylar da atılır. */
+  mark(): [events: number, after: number] {
+    return [this.#events.length, this.#after.length];
+  }
+  reset([events, after]: [events: number, after: number]): void {
+    this.#events.length = events;
+    this.#after.length = after;
+  }
   tx<T>(fn: () => T): T {
-    const events = this.#events.length;
-    const after = this.#after.length;
+    const mark = this.mark();
     try {
       return this.app.sqlite.transaction(fn).immediate();
     } catch (e) {
-      this.#events.length = events;
-      this.#after.length = after;
+      this.reset(mark);
       throw e;
     }
   }
