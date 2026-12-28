@@ -84,7 +84,7 @@ function errorHandler(f: FastifyInstance): void {
 export async function serveSpa(f: FastifyInstance, dir: string): Promise<void> {
   if (!existsSync(join(dir, 'index.html'))) return;
   await f.register(fastifyStatic, {
-    root: dir, wildcard: false,
+    root: dir, wildcard: false, preCompressed: true,
     setHeaders: (res, path) => void res.header('cache-control', /[\\/]assets[\\/]/.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache'),
   });
   f.setNotFoundHandler((req, reply) => {

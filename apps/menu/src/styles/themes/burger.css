@@ -1,0 +1,33 @@
+/* Burgerci: solda sipariş ekranı gibi kategori sütunu, tek sütun iri görsel, damalı şerit */
+[data-theme="burger"] {
+  --r: 10px; --rs: 8px; --gap: 12px; --top: 8px;
+  .head { padding-bottom: 28px; }
+  .venue { font-size: clamp(2.6rem, 13vw, 3.8rem); font-weight: 900; line-height: .86; text-transform: uppercase; color: var(--accent-text); }
+  .welcome { font-weight: 500; }
+  .ornament { position: absolute; inset: auto 0 0; height: 16px; background: repeating-conic-gradient(var(--ink) 0 25%, var(--bg) 0 50%) 0 0 / 16px 16px; }
+  .cover { margin-bottom: 12px; }
+  .main { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: start; max-width: 860px; margin: 0 auto; }
+  .sticky { height: 100dvh; background: var(--surface); }
+  .nav { flex-direction: column; height: 100%; padding: 4px 0 0; }
+  .nav-tools { order: -1; margin: 0; }
+  .nav-tools .round { border-radius: 0; }
+  .nav-row { width: 100%; flex-direction: column; overflow: hidden auto; padding-bottom: 150px; }
+  .nav-row button { width: 100%; white-space: normal; text-align: center; padding: 10px 4px; display: grid; justify-items: center; gap: 6px; font-size: .8rem; font-weight: 600; line-height: 1.15; }
+  .bubble { width: 48px; height: 48px; background: var(--bg); color: var(--ink); border-radius: 8px; font: 900 1.5rem/1 var(--display); }
+  .nav-row [aria-current] { background: var(--ink); color: var(--bg); }
+  .search { position: fixed; top: 8px; left: 96px; right: 8px; width: auto; margin: 0; z-index: 5; }
+  .main[data-search] .menu { padding-top: 60px; }
+  .cat-name { font-size: 2rem; font-weight: 900; text-transform: uppercase; line-height: .92; padding: 22px 0 8px; }
+  .item { grid-template: "pic pic" auto "txt price" auto / minmax(0, 1fr) auto; padding: 0 0 20px; column-gap: 10px; }
+  .pic { aspect-ratio: 4 / 3; border-radius: 10px; margin-bottom: 10px; }
+  .name { font: 800 1.3rem/1 var(--display); text-transform: uppercase; }
+  .prices { margin: 0; font-weight: 900; font-size: 1.35rem; line-height: 1; color: var(--accent-text); }
+  .item:has(.many) { grid-template: "pic" auto "txt" auto "price" auto / minmax(0, 1fr); }
+  .prices.many { margin-top: 8px; font-size: 1.15rem; }
+  .prices.many li { justify-content: space-between; padding: 4px 0; border-top: 1px solid var(--line); }
+  .item:not([data-pic]) { padding: 14px 0; border-top: 2px solid var(--ink); }
+  .item > .add { position: relative; right: auto; bottom: auto; grid-row: 9; grid-column: 1 / -1; width: 100%; margin-top: 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 1.1rem; }
+  .item:not([data-pic]):not(:has(.many)) > .add { grid-row: 2; grid-column: 2; justify-self: end; align-self: end; width: 44px; margin: -14px 0 0; }
+  .item:not([data-pic]):has(> .add) .prices:not(.many) { min-height: 76px; }
+  .item > .add[data-n] { background: var(--accent); color: var(--on-accent); }
+}

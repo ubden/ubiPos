@@ -43,8 +43,9 @@ for (const ns of spaces) {
 /** Kaynakta geçen anahtarlar: t('ns:a.b'), t('a.b') ve t(`a.${x}`) kalıpları. */
 const sources = globSync('{apps,packages}/*/src/**/*.{ts,tsx}', { cwd: root }).map((f) => ({ f, s: readFileSync(join(root, f), 'utf8') }));
 const all = sources.map((x) => x.s).join('\n');
-for (const { f, s } of sources.filter((x) => /apps[\\/]web/.test(x.f))) {
-  const def = /useTranslation\(\s*'(\w+)'/.exec(s)?.[1] ?? 'common';
+for (const { f, s } of sources.filter((x) => /apps[\\/](web|menu)/.test(x.f))) {
+  // Misafir menüsünün tek çeviri alanı vardır.
+  const def = /apps[\\/]menu/.test(f) ? 'menu' : (/useTranslation\(\s*'(\w+)'/.exec(s)?.[1] ?? 'common');
   for (const m of s.matchAll(/(?<![\w.])t\(\s*'([\w:.-]+)'/g)) {
     const raw = m[1] as string;
     const key = raw.includes(':') ? raw : `${def}:${raw}`;

@@ -63,11 +63,19 @@ const defaults = (): FiscalConfig => ({
   business: { street: '', zip: '', city: '', taxNumber: '', vatId: '' }, modules: [],
 });
 
-export const fiscalConfig = (app: App): FiscalConfig => ({ ...defaults(), ...(app.settings.get('fiscal').config as Partial<FiscalConfig>) });
+/**
+ * fiskaly parolası veritabanında şifrelidir; başka bilgisayara geri yüklenince yeniden yazılır.
+ * TSE'nin PIN ve PUK'ları bilerek düz durur: kaybolurlarsa modüle bir daha girilemez, yedekle birlikte taşınmalıdırlar.
+ */
+export function fiscalConfig(app: App): FiscalConfig {
+  const c = { ...defaults(), ...(app.settings.get('fiscal').config as Partial<FiscalConfig>) };
+  return c.fiskaly ? { ...c, fiskaly: { ...c.fiskaly, apiSecret: app.secrets.open(c.fiskaly.apiSecret) ?? '' } } : c;
+}
 export function patchConfig(app: App, patch: Partial<FiscalConfig>): FiscalConfig {
   const { adapter } = app.settings.get('fiscal');
   const next = { ...fiscalConfig(app), ...patch };
-  app.settings.set('fiscal', { adapter, config: next as unknown as Record<string, unknown> });
+  const stored = next.fiskaly ? { ...next, fiskaly: { ...next.fiskaly, apiSecret: next.fiskaly.apiSecret && app.secrets.seal(next.fiskaly.apiSecret) } } : next;
+  app.settings.set('fiscal', { adapter, config: stored as unknown as Record<string, unknown> });
   return next;
 }
 export function rememberModule(app: App, m: TseModule): void {

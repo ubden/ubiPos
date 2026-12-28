@@ -1,4 +1,4 @@
-import type { GuestCartLine } from '@qr/contracts';
+import type { GuestOrderLine } from '@qr/contracts';
 import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { id, json, ref, time } from '../../db/columns.ts';
 
@@ -8,7 +8,7 @@ export const guestOrders = sqliteTable('guest_orders', {
   tableId: ref().notNull(),
   guestToken: text().notNull(),
   status: text({ enum: ['pending', 'accepted', 'rejected'] }).notNull().default('pending'),
-  lines: json<GuestCartLine[]>().notNull(),
+  lines: json<GuestOrderLine[]>().notNull(),
   note: text().notNull().default(''),
   orderId: ref(),
   createdAt: time().notNull(),

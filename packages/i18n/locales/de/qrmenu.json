@@ -1,0 +1,170 @@
+{
+  "title": "QR-Karte",
+  "openMenu": "Karte öffnen",
+  "tab": {
+    "look": "Aussehen",
+    "content": "Inhalt",
+    "order": "Bestellen und Rufen",
+    "cards": "Tisch-QR-Codes"
+  },
+  "off": {
+    "title": "QR-Karte ist aus",
+    "body": "Für die Gästekarte ist auf diesem Computer kein Port festgelegt. Tragen Sie bei QR_GUEST_PORT eine Nummer ein und starten Sie das Programm neu."
+  },
+  "preview": {
+    "title": "Vorschau",
+    "httpsTitle": "Die Vorschau lässt sich hier nicht öffnen",
+    "https": "Sie sind über die sichere Adresse verbunden. Speichern Sie und öffnen Sie die Karte in einem neuen Tab."
+  },
+  "theme": {
+    "label": "Design",
+    "plain": "Schlicht",
+    "roast": "Kaffeerösterei",
+    "meyhane": "Meze-Lokal",
+    "grill": "Holzkohlegrill",
+    "fish": "Fischlokal",
+    "brunch": "Frühstückscafé",
+    "patisserie": "Konditorei",
+    "burger": "Burgerladen",
+    "trattoria": "Trattoria",
+    "tasting": "Fine Dining",
+    "aperitivo": "Cocktailbar",
+    "hotel": "Hotel, klassisch"
+  },
+  "themeHint": {
+    "plain": "Zeilen mit Bild rechts",
+    "roast": "Liniertes Raster, zwei Spalten",
+    "meyhane": "Zwei Textspalten für lange Listen",
+    "grill": "Portionspreise nebeneinander",
+    "fish": "Gerahmte Kreidetafel",
+    "brunch": "Runde Bilder, heller Kopf",
+    "patisserie": "Vitrinen zum Wischen",
+    "burger": "Kategorien links, große Bilder",
+    "trattoria": "Aufklappbare Kategorien",
+    "tasting": "Zentriert, für kurze Karten",
+    "aperitivo": "Magazinlayout, hohe Bilder",
+    "hotel": "Erst Inhalt, dann Kapitel"
+  },
+  "color": {
+    "own": "Eigene Farbe verwenden",
+    "hint": "Wenn aus, gilt die Farbe des Designs.",
+    "label": "Hauptfarbe",
+    "exact": "Genaue Farbe wählen",
+    "adjusted": "Damit Texte lesbar bleiben, wird in diesem Design auch ein dunklerer oder hellerer Ton verwendet."
+  },
+  "font": {
+    "label": "Schrift",
+    "sample": "Tagessuppe 6 €",
+    "theme": "Schrift des Designs"
+  },
+  "logo": "Logo",
+  "cover": "Titelbild",
+  "welcome": {
+    "title": "Begrüßungstext",
+    "placeholder": "Zum Beispiel: Küche bis 23 Uhr geöffnet"
+  },
+  "show": {
+    "title": "Auf der Karte sichtbar",
+    "images": "Artikelbilder",
+    "prices": "Preise",
+    "noPrices": "Eine Karte ohne Preise kann gegen Vorschriften verstoßen. Prüfen Sie die Regeln vor Ort."
+  },
+  "wifi": {
+    "show": "WLAN-Daten anzeigen",
+    "hint": "Nur Gäste, die den Code am Tisch scannen, sehen sie. Leer lassen, um die Angaben aus den Beleg-Einstellungen zu verwenden.",
+    "name": "Netzwerkname",
+    "password": "WLAN-Passwort"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "phone": "Telefon",
+    "website": "Website"
+  },
+  "order": {
+    "title": "Bestellen per Handy",
+    "on": "Gäste dürfen bestellen",
+    "onHint": "Bestellungen warten zuerst auf die Annahme durch das Personal.",
+    "auto": "Ohne Annahme direkt an die Küche",
+    "autoHint": "Wenn aus, werden falsche Bestellungen vor der Küche gestoppt.",
+    "autoRisk": "Wer ein Foto des Codes hat, kann Bestellungen an die Küche schicken. Erneuern Sie die Codes ab und zu.",
+    "tableOnly": "Bestellen und Rufen funktionieren nur auf Karten, die mit dem Tisch-Code geöffnet wurden."
+  },
+  "call": {
+    "title": "Rufe",
+    "waiter": "Bedienung rufen",
+    "bill": "Rechnung anfordern",
+    "billHint": "Erscheint im Tischplan als „Rechnung gewünscht“."
+  },
+  "address": {
+    "title": "Adresse der Karte",
+    "auto": "Dieser Computer, automatisch ({{address}})",
+    "custom": "Andere Adresse",
+    "customLabel": "Adresse",
+    "customHint": "Wenn Ihre Karte im Internet erreichbar ist, tragen Sie diese Adresse ein.",
+    "hint": "Das Handy des Gastes muss in Ihrem WLAN sein. Ändert sich die Adresse dieses Computers, funktionieren gedruckte Codes nicht mehr; geben Sie ihm im Router eine feste Adresse.",
+    "saveFirst": "Die Adresse wurde geändert. Nach dem Speichern nutzen die QR-Codes die neue.",
+    "localTitle": "Diese Codes öffnen sich nicht auf Handys",
+    "local": "Diese Adresse gilt nur für diesen Computer. Verbinden Sie ihn mit dem Netzwerk oder wählen Sie eine andere Adresse."
+  },
+  "cards": {
+    "design": "Kartendesign",
+    "size": "Kartengröße",
+    "tables": "Tische",
+    "table": "Tisch {{name}}",
+    "hintMenu": "Für die Karte mit dem Handy scannen",
+    "hintOrder": "Scannen für Karte und Bestellung",
+    "print_one": "{{count}} Karte drucken",
+    "print_other": "{{count}} Karten drucken",
+    "png": "PNG laden",
+    "file": "tisch",
+    "a6Hint": "Jede Karte ist eine eigene A6-Seite. Wählen Sie im Druckdialog A6-Papier.",
+    "renew": "Codes erneuern",
+    "renewAsk_one": "Code von {{count}} Tisch erneuern?",
+    "renewAsk_other": "Codes von {{count}} Tischen erneuern?",
+    "renewBody": "Gedruckte Codes auf den Tischen funktionieren sofort nicht mehr. Sie müssen neue drucken und austauschen. Das lässt sich nicht rückgängig machen.",
+    "renewYes": "Erneuern",
+    "renewed": "Codes erneuert. Drucken Sie die neuen.",
+    "empty": "Legen Sie zuerst Tische an",
+    "emptyBody": "Jeder Tisch bekommt einen eigenen Code. Tische legen Sie im Tischplan an."
+  },
+  "design": {
+    "plain": "Schlicht",
+    "band": "Mit Band",
+    "full": "Farbig",
+    "number": "Große Tischnummer"
+  },
+  "size": {
+    "small": "9 auf A4",
+    "medium": "4 auf A4",
+    "a6": "A6 einzeln"
+  },
+  "orders": {
+    "title": "QR-Bestellungen",
+    "badge_one": "{{count}} QR-Bestellung",
+    "badge_other": "{{count}} QR-Bestellungen",
+    "none": "Keine wartenden Bestellungen",
+    "table": "Tisch {{name}}",
+    "waiting": "Vor {{time}} eingegangen",
+    "accept": "Annehmen",
+    "reject": "Ablehnen",
+    "accepted": "Tisch {{table}}: Bestellung an die Küche gesendet",
+    "rejected": "Tisch {{table}}: Bestellung abgelehnt",
+    "openBill": "Rechnung öffnen",
+    "rejectTitle": "Warum wird die Bestellung von Tisch {{table}} abgelehnt?",
+    "rejectBody": "Der Gast sieht das auf dem Handy.",
+    "why": {
+      "soldOut": "Ausverkauft",
+      "closed": "Küche ist geschlossen",
+      "nobody": "Niemand am Tisch"
+    },
+    "problem": {
+      "sold_out": "Ausverkauft",
+      "gone": "Nicht mehr auf der Karte"
+    },
+    "priceChanged": "Der Gast sah {{was}}",
+    "takeOut": "{{product}} entfernen",
+    "putBack": "{{product}} zurücklegen",
+    "stuck": "Entfernen Sie den rot markierten Artikel, um anzunehmen.",
+    "justNow": "Gerade eingegangen"
+  }
+}
