@@ -1,4 +1,4 @@
-import type { LineModifier, OrderLineView, OrderView } from '@qr/contracts';
+import type { Bootstrap, LineModifier, OrderLineView, OrderView } from '@qr/contracts';
 import { dueTotals, newId, type OrderType } from '@qr/core';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
@@ -90,6 +90,14 @@ const blank = (s: OrderSeed): OrderView => ({
   id: s.id, number: 0, type: s.type, status: 'open', source: 'staff', tableId: s.tableId ?? null, tableName: s.tableName ?? null, customer: null, waiter: null, guests: s.guests ?? 0, note: '', discount: null, discountReason: null,
   billRequestedAt: null, openedAt: Date.now(), version: 0, lines: [], due: dueTotals({ discount: null }, []), paid: 0, remaining: 0, openBillId: null, payments: [], heldCourses: [],
 });
+const me = (): string | null => queryClient.getQueryData<Bootstrap>(['bootstrap'])?.user?.id ?? null;
+/** Gönderilmemiş satırlar: `own` kişinin kendi ekledikleri, `others` aynı masada başkasının yazdıkları, `next` "Gönder" ile gidecekler. */
+export function draftsOf(o: OrderView): { own: OrderLineView[]; others: OrderLineView[]; next: OrderLineView[] } {
+  const user = me();
+  const all = o.lines.filter((l) => l.status === 'draft');
+  const own = all.filter((l) => !l.createdBy || l.createdBy === user);
+  return { own, others: all.filter((l) => !own.includes(l)), next: own.length ? own : all };
+}
 const total = (o: OrderView): OrderView => {
   const due = dueTotals(o, o.lines);
   return { ...o, due, remaining: due.total - o.paid };
@@ -126,13 +134,13 @@ const same = (a: LineModifier[], b: LineModifier[]) => a.length === b.length && 
 
 /** Aynı ürüne yeniden basmak yeni satır açmaz, adedi artırır. */
 export function addLine(id: string, order: OrderView, n: NewLine): void {
-  const twin = order.lines.find((l) => l.status === 'draft' && l.productId === n.productId && l.portionId === n.portionId && l.note === n.note && l.unitPrice === n.unitPrice && l.course === n.course && !l.comped && l.discount === 0 && same(l.modifiers, n.modifiers));
+  const twin = draftsOf(order).own.find((l) => l.productId === n.productId && l.portionId === n.portionId && l.note === n.note && l.unitPrice === n.unitPrice && l.course === n.course && !l.comped && l.discount === 0 && same(l.modifiers, n.modifiers));
   if (twin) {
     setLine(id, twin, { qty: twin.qty + n.qty });
     return;
   }
   const lineId = newId();
-  const line: OrderLineView = { id: lineId, productId: n.productId, portionId: n.portionId, name: n.name, portionName: n.portionName, unitPrice: n.unitPrice, listPrice: null, qty: n.qty, voidedQty: 0, billedQty: 0, comped: false, discount: 0, modifiers: n.modifiers, note: n.note, course: n.course, status: 'draft', sentAt: null, createdBy: null, createdAt: Date.now(), kitchen: null };
+  const line: OrderLineView = { id: lineId, productId: n.productId, portionId: n.portionId, name: n.name, portionName: n.portionName, unitPrice: n.unitPrice, listPrice: null, qty: n.qty, voidedQty: 0, billedQty: 0, comped: false, discount: 0, modifiers: n.modifiers, note: n.note, course: n.course, status: 'draft', sentAt: null, createdBy: me(), createdAt: Date.now(), kitchen: null };
   enqueue(id, {
     apply: (o) => (o.lines.some((l) => l.id === lineId) ? o : { ...o, billRequestedAt: null, lines: [...o.lines, line] }),
     run: (oid) => api.post<OrderView>(`/orders/${oid}/lines`, { lines: [{ id: lineId, productId: n.productId, portionId: n.portionId, qty: n.qty, modifiers: n.modifiers.map((m) => ({ id: m.id, qty: m.qty })), note: n.note, course: n.course, ...(n.openPrice ? { price: n.unitPrice } : {}) }] }),
@@ -160,6 +168,6 @@ export const removeDraft = (id: string, line: OrderLineView): void => enqueue(id
   }),
 });
 export const sendDrafts = (id: string, hold: boolean): void => enqueue(id, {
-  apply: (o) => ({ ...o, lines: o.lines.map((l) => (l.status === 'draft' ? { ...l, status: hold ? ('held' as const) : ('sent' as const), kitchen: hold ? ('held' as const) : ('new' as const), sentAt: hold ? null : Date.now() } : l)) }),
+  apply: (o) => ({ ...o, lines: o.lines.map((l) => (draftsOf(o).next.includes(l) ? { ...l, status: hold ? ('held' as const) : ('sent' as const), kitchen: hold ? ('held' as const) : ('new' as const), sentAt: hold ? null : Date.now() } : l)) }),
   run: (oid) => api.post<OrderView>(`/orders/${oid}/send`, { hold }),
 });

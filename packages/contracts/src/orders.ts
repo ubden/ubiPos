@@ -56,7 +56,7 @@ export const zUpdateLine = z.object({
   modifiers: zLineInput.shape.modifiers.optional(),
 });
 export const zSend = z.object({
-  /** Boşsa gönderilmemiş tüm satırlar gider. */
+  /** Boşsa kişinin kendi eklediği satırlar gider; kendi satırı yoksa bekleyenlerin hepsi. */
   lineIds: z.array(zId).optional(),
   hold: z.boolean().default(false),
 });

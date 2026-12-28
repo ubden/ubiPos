@@ -2,10 +2,10 @@ import type { OrderLineView, OrderView } from '@qr/contracts';
 import { openQty, sum, unitWithModifiers } from '@qr/core';
 import clsx from 'clsx';
 import { BellRing, CheckCheck, ChefHat, Flame, Gift, Hourglass, Minus, Pause, Plus, SendHorizontal, ShoppingBasket, Trash2, Wallet } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type Format, useFormat } from '../../lib/format.ts';
-import { sendDrafts, setLine, removeDraft } from '../../lib/order-queue.ts';
+import { draftsOf, removeDraft, sendDrafts, setLine } from '../../lib/order-queue.ts';
 import { useSession, useSettings } from '../../lib/session.ts';
 import { toast } from '../../lib/toast.ts';
 import { Badge, Button, Empty } from '../../ui/index.ts';
@@ -49,13 +49,13 @@ function Line({ l, f, oid, onOpen, showCourse }: { l: OrderLineView; f: Format; 
 export function Ticket({ order, oid, pending, onOpenLine, onPay, onFire, onSent, payFirst }: { order: OrderView; oid: string; pending: number; onOpenLine: (l: OrderLineView) => void; onPay: () => void; onFire: () => void; onSent: () => void; payFirst?: boolean }) {
   const { t } = useTranslation('pos');
   const f = useFormat();
-  const { can } = useSession();
+  const { can, users } = useSession();
   const { courses } = useSettings().orders;
   const list = useRef<HTMLDivElement>(null);
-  const drafts = order.lines.filter((l) => l.status === 'draft');
+  const { own, others, next: drafts } = draftsOf(order);
   const sent = order.lines.filter((l) => l.status === 'sent');
   const held = order.lines.filter((l) => l.status === 'held');
-  const count = drafts.length;
+  const count = own.length;
   useEffect(() => {
     if (count) list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' });
   }, [count]);
@@ -76,7 +76,8 @@ export function Ticket({ order, oid, pending, onOpenLine, onPay, onFire, onSent,
           <>
             {group(t('sentLines'), 'bg-sunk text-muted', sent)}
             {group(t('heldLines'), 'bg-sunk text-ink', held, <button type="button" onClick={onFire} className="flex h-9 items-center gap-1.5 text-primary-text"><Flame aria-hidden className="size-4" />{t('fire')}</button>)}
-            {group(t('newLines'), 'bg-amber-soft text-amber-text', drafts)}
+            {[...Map.groupBy(others, (l) => l.createdBy)].map(([id, ls]) => <Fragment key={id}>{group(t('addingBy', { name: users.find((u) => u.id === id)?.name ?? '?' }), 'bg-sunk text-ink', ls)}</Fragment>)}
+            {group(t('newLines'), 'bg-amber-soft text-amber-text', own)}
           </>
         ) : <Empty icon={ShoppingBasket} title={t('emptyOrder')} body={t('emptyOrderBody')} />}
       </div>

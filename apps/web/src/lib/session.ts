@@ -9,6 +9,7 @@ export const useBootstrap = () => useQuery(bootstrapQuery);
 
 export interface Session {
   user: NonNullable<Bootstrap['user']> | null;
+  users: Bootstrap['users'];
   device: NonNullable<Bootstrap['device']>;
   venue: VenueInfo;
   can: (p: Permission) => boolean;
@@ -18,7 +19,7 @@ export function useSession(): Session {
   const { data } = useSuspenseQuery(bootstrapQuery);
   const user = data.user;
   const device = data.device as Session['device'];
-  return { user, device, venue: data.venue as VenueInfo, can: (p) => user?.permissions.includes(p) ?? (device?.mode === 'kitchen' && p === 'kitchen.view') };
+  return { user, users: data.users, device, venue: data.venue as VenueInfo, can: (p) => user?.permissions.includes(p) ?? (device?.mode === 'kitchen' && p === 'kitchen.view') };
 }
 export const useCan = (p: Permission): boolean => useSession().can(p);
 

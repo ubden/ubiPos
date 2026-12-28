@@ -53,7 +53,7 @@ export function orderRoutes(r: Router): void {
   });
   r.post('/orders/:id/send', take, zSend, (ctx, { body, params }) => {
     const o = openForEdit(ctx, id(params));
-    sendLines(ctx, o, body);
+    sendLines(ctx, o, { ...body, ownFirst: true });
     return orderView(app, o.id);
   });
   r.post('/orders/:id/fire', take, zFire, (ctx, { body, params }) => {
