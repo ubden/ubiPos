@@ -40,7 +40,8 @@
     "manage": "Paket servis"
   },
   "reservations": {
-    "manage": "Rezervasyon"
+    "manage": "Rezervasyon",
+    "overbook": "Dolu masaya rezervasyon yazma"
   },
   "customers": {
     "view": "Müşterileri görme",

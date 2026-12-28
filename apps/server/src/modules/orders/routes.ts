@@ -8,6 +8,7 @@ import { type Router, zEmpty } from '../../kernel/http.ts';
 import { customers } from '../customers/schema.ts';
 import { serviceCalls } from '../guest/schema.ts';
 import { printPreBill } from '../billing/print.ts';
+import { seatedByStaff } from '../reservations/hooks.ts';
 import { orderLines } from './schema.ts';
 import {
   addLines, cancelOrder, compLine, discountLine, fire, getLine, getOrder, joinTables, moveOrder, openForEdit, openOrder, openOrders, orderView, resolveLine, sendLines, touch, unjoinTable, voidLine,
@@ -95,7 +96,11 @@ export function orderRoutes(r: Router): void {
     return orderView(app, o.id);
   });
   r.post('/tables/:id/unjoin', take, zEmpty, (ctx, { params }) => unjoinTable(ctx, id(params)));
-  r.post('/orders/:id/cancel', take, z.object({ reason: z.string().trim().min(1).max(200) }), (ctx, { body, params }) => cancelOrder(ctx, openForEdit(ctx, id(params)), body.reason));
+  r.post('/orders/:id/cancel', take, z.object({ reason: z.string().trim().min(1).max(200) }), (ctx, { body, params }) => {
+    // Ekrandan çıkınca boş adisyon '-' nedeniyle kapanır; oturtulan ama henüz sipariş vermeyen misafirin masası dolu kalmalı.
+    if (body.reason === '-' && seatedByStaff(ctx, id(params))) return;
+    cancelOrder(ctx, openForEdit(ctx, id(params)), body.reason);
+  });
   r.post('/orders/:id/pre-bill', { anyPerm: ['orders.take', 'billing.pay'] }, z.object({ printerId: zId.optional() }), (ctx, { body, params }) => {
     const o = getOrder(ctx, id(params));
     const printed = printPreBill(ctx, o, body.printerId);

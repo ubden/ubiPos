@@ -109,7 +109,7 @@ export function eraseCustomer(ctx: Ctx, id: string): void {
   db.delete(customerAddresses).where(eq(customerAddresses.customerId, id)).run();
   db.update(calls).set({ number: null, normalized: null, name: null }).where(eq(calls.customerId, id)).run();
   db.update(deliveries).set({ customerName: '—', phone: '', address: '', directions: '' }).where(inArray(deliveries.orderId, db.select({ id: orders.id }).from(orders).where(eq(orders.customerId, id)))).run();
-  db.update(reservations).set({ name: '—', phone: '', note: '' }).where(eq(reservations.customerId, id)).run();
+  db.update(reservations).set({ name: '—', phone: '', normalized: '', note: '' }).where(eq(reservations.customerId, id)).run();
   ctx.audit('customer.erase', 'customer', id);
   ctx.emit('customers', id);
 }

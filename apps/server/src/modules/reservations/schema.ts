@@ -15,10 +15,15 @@ export const reservations = sqliteTable('reservations', {
   note: text().notNull().default(''),
   source: text({ enum: ['staff', 'phone', 'guest'] }).notNull().default('staff'),
   orderId: ref(),
+  /** Misafirin geldiği an. */
+  seatedAt: time(),
+  /** "Geldi" diyerek oturtan kişi; masaya doğrudan adisyon açıldıysa boştur. */
+  seatedBy: ref(),
+  cancelReason: text().notNull().default(''),
   createdBy: ref(),
   createdAt: time().notNull(),
   updatedAt: time().notNull(),
-}, (t) => [index('reservations_start').on(t.startAt, t.status)]);
+}, (t) => [index('reservations_start').on(t.startAt, t.status), index('reservations_order').on(t.orderId), index('reservations_phone').on(t.normalized)]);
 
 export const reservationTables = sqliteTable('reservation_tables', {
   reservationId: ref().notNull().references(() => reservations.id),

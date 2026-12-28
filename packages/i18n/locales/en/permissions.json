@@ -40,7 +40,8 @@
     "manage": "Delivery"
   },
   "reservations": {
-    "manage": "Reservations"
+    "manage": "Reservations",
+    "overbook": "Double-book a table"
   },
   "customers": {
     "view": "View customers",

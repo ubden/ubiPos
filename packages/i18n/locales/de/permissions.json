@@ -40,7 +40,8 @@
     "manage": "Lieferung"
   },
   "reservations": {
-    "manage": "Reservierungen"
+    "manage": "Reservierungen",
+    "overbook": "Tisch doppelt reservieren"
   },
   "customers": {
     "view": "Kunden ansehen",
