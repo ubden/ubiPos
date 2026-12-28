@@ -1,0 +1,31 @@
+{
+  "name": "qradisyon",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "Yerel çalışan açık kaynak kafe ve restoran adisyon programı",
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "pnpm -r --parallel --filter ./apps/web --filter ./apps/menu run build",
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "i18n:check": "node packages/i18n/src/check.ts",
+    "db:generate": "pnpm --filter @qr/server run db:generate",
+    "e2e": "pnpm --filter @qr/e2e run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

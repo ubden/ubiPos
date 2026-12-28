@@ -1,0 +1,79 @@
+import type { LineModifier } from '@qr/contracts';
+import { ORDER_STATUSES, ORDER_TYPES, type TaxShare } from '@qr/core';
+import { sql } from 'drizzle-orm';
+import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { bool, id, json, milli, money, ref, time } from '../../db/columns.ts';
+
+export const orders = sqliteTable('orders', {
+  id: id(),
+  /** Gün içi sıra numarası; mutfakta ve pakette söylenen numara. */
+  number: integer().notNull(),
+  businessDate: text().notNull(),
+  type: text({ enum: ORDER_TYPES }).notNull(),
+  status: text({ enum: ORDER_STATUSES }).notNull().default('open'),
+  source: text({ enum: ['staff', 'guest', 'platform'] }).notNull().default('staff'),
+  tableId: ref(),
+  tableName: text(),
+  customerId: ref(),
+  waiterId: ref(),
+  guests: integer().notNull().default(0),
+  note: text().notNull().default(''),
+  discount: json<{ kind: 'percent'; bp: number } | { kind: 'amount'; amount: number }>(),
+  discountReason: text(),
+  mergedIntoId: ref(),
+  billRequestedAt: time(),
+  openedAt: time().notNull(),
+  closedAt: time(),
+  /** Her değişiklikte artar; ekranlar eski görüntüyü fark eder. */
+  version: integer().notNull().default(1),
+}, (t) => [
+  index('orders_open').on(t.status, t.tableId),
+  uniqueIndex('orders_one_open_per_table').on(t.tableId).where(sql`status = 'open' and table_id is not null`),
+  index('orders_date').on(t.businessDate, t.status),
+  index('orders_customer').on(t.customerId),
+]);
+
+export const orderLines = sqliteTable('order_lines', {
+  id: id(),
+  orderId: ref().notNull().references(() => orders.id),
+  productId: ref(),
+  portionId: ref(),
+  categoryId: ref(),
+  stationId: ref(),
+  /** Ürün sonradan değişse bile adisyon değişmez: ad ve fiyat satıra kopyalanır. */
+  name: text().notNull(),
+  portionName: text(),
+  portionFactor: milli().notNull().default(1000),
+  unitPrice: money().notNull(),
+  qty: milli().notNull(),
+  voidedQty: milli().notNull().default(0),
+  billedQty: milli().notNull().default(0),
+  comped: bool().notNull().default(false),
+  discount: money().notNull().default(0),
+  modifiers: json<LineModifier[]>().notNull(),
+  taxShares: json<TaxShare[]>().notNull(),
+  note: text().notNull().default(''),
+  course: integer().notNull().default(1),
+  status: text({ enum: ['draft', 'held', 'sent'] }).notNull().default('draft'),
+  sentAt: time(),
+  createdBy: ref(),
+  createdAt: time().notNull(),
+  /** Masa birleştirmede satırın geldiği sipariş; geri ayırmak için. */
+  originOrderId: ref(),
+  splitFromId: ref(),
+}, (t) => [index('lines_order').on(t.orderId), index('lines_product').on(t.productId)]);
+
+/** Gönderilmiş satırda yapılan her düzeltme ayrı kayıttır. */
+export const lineEvents = sqliteTable('line_events', {
+  id: id(),
+  orderId: ref().notNull().references(() => orders.id),
+  lineId: ref().notNull().references(() => orderLines.id),
+  kind: text({ enum: ['void', 'comp', 'uncomp', 'discount', 'move', 'price'] }).notNull(),
+  qty: milli().notNull(),
+  amount: money().notNull(),
+  reason: text().notNull().default(''),
+  userId: ref(),
+  approverId: ref(),
+  at: time().notNull(),
+  businessDate: text().notNull(),
+}, (t) => [index('line_events_date').on(t.businessDate, t.kind), index('line_events_order').on(t.orderId)]);

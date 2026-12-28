@@ -1,0 +1,12 @@
+{
+  "roles": { "owner": "İşletme sahibi", "manager": "Müdür", "cashier": "Kasiyer", "waiter": "Garson", "kitchen": "Mutfak", "courier": "Kurye" },
+  "stations": { "kitchen": "Mutfak", "bar": "Bar" },
+  "register": "Kasa 1",
+  "warehouse": "Ana depo",
+  "payments": { "cash": "Nakit", "card": "Kredi kartı", "meal_card": "Yemek kartı", "transfer": "Havale / EFT", "account": "Cari hesap" },
+  "voidReasons": ["Yanlış girildi", "Müşteri vazgeçti", "Geç kaldı", "Beğenilmedi", "Ürün kalmadı"],
+  "compReasons": ["Müşteri memnuniyeti", "Gecikme özrü", "Özel gün", "Personel yemeği"],
+  "notes": ["Az pişmiş", "Çok pişmiş", "Soğansız", "Acısız", "Az tuzlu", "Buzsuz", "Şekersiz"],
+  "footer": "Bizi tercih ettiğiniz için teşekkür ederiz.",
+  "portion": "1 porsiyon"
+}

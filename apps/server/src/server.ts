@@ -1,0 +1,131 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import cookie from '@fastify/cookie';
+import multipart from '@fastify/multipart';
+import fastifyStatic from '@fastify/static';
+import websocket from '@fastify/websocket';
+import type { ApiErrorBody } from '@qr/contracts';
+import { newId } from '@qr/core';
+import { lt } from 'drizzle-orm';
+import Fastify, { type FastifyInstance } from 'fastify';
+import { ZodError } from 'zod';
+import type { Config } from './config.ts';
+import { openDatabase } from './db/client.ts';
+import { CallerIdService } from './integrations/callerid/service.ts';
+import { FiscalService } from './integrations/fiscal/service.ts';
+import { printingRoutes } from './integrations/printing/routes.ts';
+import { PrintService } from './integrations/printing/service.ts';
+import { PushService } from './integrations/push/service.ts';
+import type { App } from './kernel/app.ts';
+import { Bus } from './kernel/bus.ts';
+import { AppError } from './kernel/errors.ts';
+import { Router } from './kernel/http.ts';
+import { setLocaleRoot } from './kernel/i18n.ts';
+import { realtime } from './kernel/realtime.ts';
+import { Settings } from './kernel/settings.ts';
+import { authRoutes } from './modules/auth/routes.ts';
+import { Auth } from './modules/auth/service.ts';
+import { catalogRoutes } from './modules/catalog/routes.ts';
+import { floorRoutes } from './modules/floor/routes.ts';
+import { systemRoutes } from './modules/system/routes.ts';
+import { idempotency } from './modules/system/schema.ts';
+
+export interface Server {
+  app: App;
+  auth: Auth;
+  staff: FastifyInstance;
+  start: () => Promise<void>;
+  stop: () => Promise<void>;
+}
+
+function errorHandler(f: FastifyInstance): void {
+  f.setErrorHandler((err: Error & { statusCode?: number; code?: string }, req, reply) => {
+    let status = 500;
+    let body: ApiErrorBody = { error: 'INTERNAL' };
+    if (err instanceof AppError) {
+      status = err.status;
+      body = { error: err.code, ...(err.params ? { params: err.params } : {}), ...(err.permission ? { permission: err.permission } : {}) };
+    } else if (err instanceof ZodError) {
+      status = 400;
+      body = { error: 'VALIDATION', params: { field: err.issues[0]?.path.join('.') ?? '', reason: err.issues[0]?.message ?? '' } };
+    } else if (err.statusCode && err.statusCode < 500) {
+      status = err.statusCode;
+      body = { error: err.statusCode === 413 ? 'TOO_LARGE' : err.statusCode === 429 ? 'TOO_MANY_REQUESTS' : 'BAD_REQUEST' };
+    } else req.log.error(err);
+    void reply.status(status).send(body);
+  });
+}
+
+/** Tek sayfalık arayüz: bilinmeyen yollar index.html'e düşer, sürümlü dosyalar uzun süre önbellekte kalır. */
+export async function serveSpa(f: FastifyInstance, dir: string): Promise<void> {
+  if (!existsSync(join(dir, 'index.html'))) return;
+  await f.register(fastifyStatic, {
+    root: dir, wildcard: false,
+    setHeaders: (res, path) => void res.header('cache-control', /[\\/]assets[\\/]/.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache'),
+  });
+  f.setNotFoundHandler((req, reply) => {
+    if (req.method !== 'GET' || req.url.startsWith('/api') || /\.\w+$/.test(req.url.split('?')[0] ?? '')) return reply.status(404).send({ error: 'NOT_FOUND', params: { entity: 'route' } });
+    return reply.header('cache-control', 'no-cache').sendFile('index.html');
+  });
+}
+
+export function baseServer(config: Config): FastifyInstance {
+  const f = Fastify({ logger: { level: config.logLevel }, bodyLimit: 1_000_000, trustProxy: false });
+  f.addHook('onSend', async (_req, reply) => {
+    reply.header('x-content-type-options', 'nosniff').header('referrer-policy', 'same-origin').header('x-frame-options', 'SAMEORIGIN');
+  });
+  errorHandler(f);
+  return f;
+}
+
+export async function createServer(config: Config, dbFile = join(config.dataDir, 'qradisyon.db')): Promise<Server> {
+  setLocaleRoot(existsSync(join(config.resourceDir, 'locales')) ? join(config.resourceDir, 'locales') : join(config.resourceDir, '../../packages/i18n/locales'));
+  const { sqlite, db } = openDatabase(dbFile, join(config.resourceDir, 'migrations'));
+  const settings = new Settings(db);
+  if (!settings.has('serverId')) settings.set('serverId', newId());
+
+  const staff = baseServer(config);
+  const app = { config, sqlite, db, bus: new Bus(), settings, log: staff.log } as unknown as App;
+  app.printing = new PrintService(app);
+  app.fiscal = new FiscalService(app);
+  app.callerId = new CallerIdService(app);
+  app.push = new PushService(app);
+  const auth = new Auth(app);
+
+  await staff.register(cookie);
+  await staff.register(multipart);
+  await staff.register(websocket, { options: { maxPayload: 4096 } });
+  let live: ReturnType<typeof realtime> | undefined;
+  await staff.register(async (scope) => {
+    live = realtime(scope, app, auth);
+  });
+  const r = new Router(staff, app, auth.context);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes]) add(r);
+  authRoutes(r, auth);
+  await serveSpa(staff, config.webDir);
+
+  let sweep: NodeJS.Timeout | undefined;
+  return {
+    app, auth, staff,
+    start: async () => {
+      app.printing.start();
+      app.fiscal.start();
+      app.callerId.start();
+      app.push.start();
+      sweep = setInterval(() => db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run(), 3_600_000);
+      sweep.unref();
+      await staff.listen({ host: config.host, port: config.port });
+    },
+    stop: async () => {
+      clearInterval(sweep);
+      live?.close();
+      await staff.close();
+      await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop()]);
+      app.push.stop();
+      if (sqlite.open) {
+        sqlite.pragma('wal_checkpoint(TRUNCATE)');
+        sqlite.close();
+      }
+    },
+  };
+}

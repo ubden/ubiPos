@@ -1,0 +1,62 @@
+import {
+  type OrderSettings, type PrivacySettings, type ReceiptSettings, type VenueSettings, zOrderSettings, zPrivacySettings, zReceiptSettings,
+} from '@qr/contracts';
+import type { CountryCode } from '@qr/core';
+import { settings } from '../modules/system/schema.ts';
+import type { Db } from '../db/client.ts';
+
+export interface SettingsMap {
+  serverId: string;
+  setupDone: boolean;
+  country: CountryCode;
+  venue: VenueSettings;
+  receipt: ReceiptSettings;
+  orders: OrderSettings;
+  privacy: PrivacySettings;
+  fiscal: { adapter: string; config: Record<string, unknown> };
+  qrMenu: Record<string, unknown>;
+  callerId: Record<string, unknown>;
+  network: Record<string, unknown>;
+  push: { publicKey: string; privateKey: string } | null;
+  backup: { hour: number; keep: number; copyTo: string };
+}
+
+const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
+  setupDone: () => false,
+  receipt: () => zReceiptSettings.parse({}),
+  orders: () => zOrderSettings.parse({ voidReasons: [], compReasons: [] }),
+  privacy: () => zPrivacySettings.parse({}),
+  fiscal: () => ({ adapter: 'none', config: {} }),
+  qrMenu: () => ({}),
+  callerId: () => ({}),
+  network: () => ({}),
+  push: () => null,
+  backup: () => ({ hour: 4, keep: 14, copyTo: '' }),
+};
+
+export class Settings {
+  #cache = new Map<string, unknown>();
+  #db: Db;
+  constructor(db: Db) {
+    this.#db = db;
+    this.reload();
+  }
+  reload(): void {
+    this.#cache.clear();
+    for (const row of this.#db.select().from(settings).all()) this.#cache.set(row.key, row.value);
+  }
+  get<K extends keyof SettingsMap>(key: K): SettingsMap[K] {
+    if (this.#cache.has(key)) return this.#cache.get(key) as SettingsMap[K];
+    const make = DEFAULTS[key];
+    if (!make) throw new Error(`setting "${key}" is not set`);
+    return make();
+  }
+  has(key: keyof SettingsMap): boolean {
+    return this.#cache.has(key);
+  }
+  set<K extends keyof SettingsMap>(key: K, value: SettingsMap[K]): void {
+    const row = { key, value, updatedAt: Date.now() };
+    this.#db.insert(settings).values(row).onConflictDoUpdate({ target: settings.key, set: { value: row.value, updatedAt: row.updatedAt } }).run();
+    this.#cache.set(key, value);
+  }
+}

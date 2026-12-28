@@ -1,0 +1,12 @@
+{
+  "roles": { "owner": "Inhaber", "manager": "Leitung", "cashier": "Kasse", "waiter": "Service", "kitchen": "Küche", "courier": "Fahrer" },
+  "stations": { "kitchen": "Küche", "bar": "Theke" },
+  "register": "Kasse 1",
+  "warehouse": "Hauptlager",
+  "payments": { "cash": "Bar", "card": "Karte", "meal_card": "Essensgutschein", "transfer": "Überweisung", "account": "Auf Rechnung" },
+  "voidReasons": ["Falsch eingegeben", "Gast hat es sich anders überlegt", "Zu lange gewartet", "Nicht zufrieden", "Ausverkauft"],
+  "compReasons": ["Kulanz", "Entschuldigung für Wartezeit", "Besonderer Anlass", "Personalessen"],
+  "notes": ["Englisch", "Durchgebraten", "Ohne Zwiebeln", "Nicht scharf", "Wenig Salz", "Ohne Eis", "Ohne Zucker"],
+  "footer": "Vielen Dank für Ihren Besuch.",
+  "portion": "Portion"
+}

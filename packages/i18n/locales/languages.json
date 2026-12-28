@@ -1,0 +1,5 @@
+[
+  { "code": "tr", "name": "Türkçe", "locale": "tr-TR", "dir": "ltr" },
+  { "code": "en", "name": "English", "locale": "en-GB", "dir": "ltr" },
+  { "code": "de", "name": "Deutsch", "locale": "de-DE", "dir": "ltr" }
+]

@@ -1,0 +1,48 @@
+import { mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import Database from 'better-sqlite3';
+import { type BetterSQLite3Database, drizzle } from 'drizzle-orm/better-sqlite3';
+import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
+import * as schema from './schema.ts';
+
+export type Sqlite = Database.Database;
+export type Db = BetterSQLite3Database<typeof schema>;
+
+interface Journal {
+  entries: { when: number; tag: string }[];
+}
+
+function pending(sqlite: Sqlite, dir: string): { pending: number; newer: boolean; fresh: boolean } {
+  const journal = JSON.parse(readFileSync(join(dir, 'meta/_journal.json'), 'utf8')) as Journal;
+  const has = sqlite.prepare("select 1 from sqlite_master where name = '__drizzle_migrations'").get();
+  if (!has) return { pending: journal.entries.length, newer: false, fresh: true };
+  const last = (sqlite.prepare('select max(created_at) as at from __drizzle_migrations').get() as { at: number | null }).at ?? 0;
+  const latest = Math.max(...journal.entries.map((e) => e.when));
+  return { pending: journal.entries.filter((e) => e.when > last).length, newer: last > latest, fresh: false };
+}
+
+export function openDatabase(file: string, migrationsDir: string): { sqlite: Sqlite; db: Db } {
+  if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
+  const sqlite = new Database(file);
+  sqlite.pragma('journal_mode = WAL');
+  // Elektrik kesintisinde son satış kaybolmasın diye her işlem diske yazılır.
+  sqlite.pragma('synchronous = FULL');
+  sqlite.pragma('foreign_keys = ON');
+  sqlite.pragma('busy_timeout = 5000');
+  sqlite.pragma('cache_size = -32000');
+  sqlite.pragma('temp_store = MEMORY');
+  const db = drizzle(sqlite, { schema, casing: 'snake_case' });
+  const state = pending(sqlite, migrationsDir);
+  if (state.newer) {
+    sqlite.close();
+    throw new Error('Veritabanı bu programdan daha yeni bir sürümle açılmış. Lütfen programı güncelleyin.');
+  }
+  if (state.pending > 0) {
+    if (!state.fresh && file !== ':memory:') {
+      const copy = file.replace(/\.db$/, '') + `.guncelleme-oncesi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
+      sqlite.prepare('VACUUM INTO ?').run(copy);
+    }
+    migrate(db, { migrationsFolder: migrationsDir });
+  }
+  return { sqlite, db };
+}

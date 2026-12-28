@@ -1,0 +1,12 @@
+{
+  "roles": { "owner": "Owner", "manager": "Manager", "cashier": "Cashier", "waiter": "Waiter", "kitchen": "Kitchen", "courier": "Courier" },
+  "stations": { "kitchen": "Kitchen", "bar": "Bar" },
+  "register": "Register 1",
+  "warehouse": "Main storage",
+  "payments": { "cash": "Cash", "card": "Card", "meal_card": "Meal card", "transfer": "Bank transfer", "account": "On account" },
+  "voidReasons": ["Entered by mistake", "Guest changed mind", "Took too long", "Not satisfied", "Out of stock"],
+  "compReasons": ["Guest satisfaction", "Apology for delay", "Special occasion", "Staff meal"],
+  "notes": ["Rare", "Well done", "No onions", "Not spicy", "Less salt", "No ice", "No sugar"],
+  "footer": "Thank you for your visit.",
+  "portion": "Portion"
+}

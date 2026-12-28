@@ -1,0 +1,14 @@
+{
+  "notFiscal": "MALİ DEĞERİ YOKTUR - FİŞ YERİNE GEÇMEZ",
+  "copy": "TEKRAR",
+  "rerouted": "{{station}} için",
+  "kitchen": { "order": "SİPARİŞ", "void": "İPTAL", "move": "MASA DEĞİŞTİ", "held": "BEKLET", "course": "{{n}}. servis", "guests": "{{count}} kişi", "waiter": "Garson: {{name}}", "note": "Not: {{note}}", "movedFrom": "{{from}} masasından {{to}} masasına" },
+  "type": { "dine_in": "Masa", "takeaway": "Gel-al", "delivery": "Paket", "quick": "Hızlı satış" },
+  "preBill": { "title": "HESAP ÖZETİ" },
+  "receipt": { "title": "HESAP DÖKÜMÜ", "bill": "Hesap no", "order": "Sipariş no", "table": "Masa", "date": "Tarih", "waiter": "Garson", "cashier": "Kasiyer", "subtotal": "Ara toplam", "discount": "İndirim", "comp": "İkram", "total": "TOPLAM", "paid": "Ödenen", "remaining": "Kalan", "change": "Para üstü", "tip": "Bahşiş", "tax": "KDV %{{rate}}", "taxIncluded": "Fiyatlara KDV dahildir", "perGuest": "Kişi başı ({{count}})", "refund": "İADE", "training": "EĞİTİM - GEÇERSİZ", "wifi": "Wi-Fi: {{name}}  Şifre: {{password}}", "taxNumber": "VKN/TCKN: {{number}}", "taxOffice": "V.D.: {{name}}", "phone": "Tel: {{phone}}", "account": "Cari hesap: {{name}}" },
+  "fiscal": { "receiptNo": "Yazarkasa fiş no: {{no}}", "tseDown": "TSE devre dışı", "firstOrder": "İlk sipariş", "start": "Başlangıç", "end": "Bitiş", "transaction": "İşlem no", "counter": "İmza sayacı", "signature": "İmza", "tseSerial": "TSE seri no", "posSerial": "Kasa seri no" },
+  "delivery": { "title": "PAKET SERVİS", "address": "Adres", "directions": "Tarif", "courier": "Kurye: {{name}}", "collect": "Tahsil edilecek", "prepaid": "Ödendi" },
+  "z": { "title": "GÜN SONU RAPORU", "interim": "ARA RAPOR", "number": "Z no", "period": "Dönem", "sales": "SATIŞLAR", "orders": "Sipariş", "bills": "Hesap", "guests": "Kişi", "gross": "Brüt satış", "discounts": "İndirimler", "comps": "İkramlar", "voids": "İptaller", "refunds": "İadeler", "net": "NET CİRO", "tips": "Bahşişler", "taxes": "KDV DÖKÜMÜ", "taxBase": "Matrah %{{rate}}", "payments": "ÖDEMELER", "types": "SERVİS TÜRÜ", "staff": "PERSONEL", "cash": "KASA", "opening": "Açılış", "cashSales": "Nakit satış", "in": "Para girişi", "out": "Para çıkışı", "expenses": "Masraflar", "bank": "Bankaya", "expected": "Olması gereken", "counted": "Sayılan", "difference": "Fark", "accountCharges": "Cariye yazılan", "accountCollections": "Cari tahsilat", "signature": "İmza" },
+  "test": { "title": "Yazıcı hazır", "body": "Bu satırlar düzgün okunuyorsa kurulum tamamdır.", "chars": "ğ ü ş ı ö ç  Ğ Ü Ş İ Ö Ç  ä ß €  ₺1.234,50", "width": "Kâğıt genişliği" },
+  "priceList": { "title": "FİYAT LİSTESİ", "updated": "Güncelleme: {{date}}" }
+}
