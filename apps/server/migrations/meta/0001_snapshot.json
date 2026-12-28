@@ -1,6 +1,6 @@
 {
-  "id": "b3dbae1c-5a83-43af-a624-ff19b560c82d",
-  "prevId": "79093ede-e1b6-4fcb-8a44-e4e74602e894",
+  "id": "5e5c0322-9af6-4661-a752-46e0aaabbe95",
+  "prevId": "1bc0aac4-75cb-471e-9a6f-2747ac4cdb32",
   "version": "6",
   "dialect": "sqlite",
   "tables": {
@@ -5114,6 +5114,28 @@
           "notNull": false,
           "autoincrement": false
         },
+        "seated_at": {
+          "name": "seated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "seated_by": {
+          "name": "seated_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cancel_reason": {
+          "name": "cancel_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
         "created_by": {
           "name": "created_by",
           "type": "text",
@@ -5142,6 +5164,20 @@
           "columns": [
             "start_at",
             "status"
+          ],
+          "isUnique": false
+        },
+        "reservations_order": {
+          "name": "reservations_order",
+          "columns": [
+            "order_id"
+          ],
+          "isUnique": false
+        },
+        "reservations_phone": {
+          "name": "reservations_phone",
+          "columns": [
+            "normalized"
           ],
           "isUnique": false
         }

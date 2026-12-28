@@ -754,12 +754,17 @@ CREATE TABLE `reservations` (
 	`note` text DEFAULT '' NOT NULL,
 	`source` text DEFAULT 'staff' NOT NULL,
 	`order_id` text,
+	`seated_at` integer,
+	`seated_by` text,
+	`cancel_reason` text DEFAULT '' NOT NULL,
 	`created_by` text,
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL
 );
 --> statement-breakpoint
 CREATE INDEX `reservations_start` ON `reservations` (`start_at`,`status`);--> statement-breakpoint
+CREATE INDEX `reservations_order` ON `reservations` (`order_id`);--> statement-breakpoint
+CREATE INDEX `reservations_phone` ON `reservations` (`normalized`);--> statement-breakpoint
 CREATE TABLE `waitlist` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,

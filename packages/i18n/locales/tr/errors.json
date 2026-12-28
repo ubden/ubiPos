@@ -116,5 +116,11 @@
   "GUEST_ORDER_DECIDED": "Bu siparişe başka biri baktı.",
   "GUEST_ORDER_EMPTY": "Onaylanacak ürün kalmadı. Siparişi reddedin.",
   "GUEST_CALLS_OFF": "Telefondan çağrı şu an kapalı.",
-  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz."
+  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz.",
+  "RESERVATION_CONFLICT": "Masa {{table}}, {{from}}–{{to}} arasında {{name}} adına ayrılmış.",
+  "RESERVATION_CLOSED": "Bu rezervasyonun durumu az önce değişti.",
+  "RESERVATION_PAST": "Bu saat geçti. Daha ileri bir saat seçin.",
+  "RESERVATION_HAS_ORDER": "Adisyona ürün girilmiş. Önce adisyonu kapatın.",
+  "RESERVATION_NOT_TODAY": "Bu rezervasyon bugün için değil.",
+  "WAITING_GONE": "Bu misafir artık sırada değil."
 }
