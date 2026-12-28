@@ -6,14 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, globSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { kit } from '../scripts/windows.ts';
+import { kit, powershell as ps } from '../scripts/windows.ts';
 
 if (!process.env.GITHUB_ACTIONS) throw new Error('Yalnız GitHub Actions üzerinde çalışır.');
 const ok = (name: string, value: unknown) => {
   console.log(`${value ? 'tamam ' : 'HATA  '} ${name}`);
   if (!value) process.exitCode = 1;
 };
-const ps = (c: string) => execFileSync('powershell', ['-NoProfile', '-c', `$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; ${c}`], { encoding: 'utf8' }).trim();
 const healthy = () => fetch('http://localhost:4100/api/health', { signal: AbortSignal.timeout(1000) }).then((r) => r.ok, () => false);
 const until = async (want: boolean, ms: number) => {
   const t = Date.now();
@@ -41,7 +40,7 @@ ok(`çalışanlar: ${running()}`, /node\.exe/.test(running()));
 const boot = (await (await fetch('http://localhost:4100/api/bootstrap')).json()) as Record<string, unknown>;
 ok(`ilk kurulum bekliyor: ${JSON.stringify(boot).slice(0, 80)}`, boot);
 ok('kayıtlar kişinin klasöründe', existsSync(join(homedir(), 'ubiPos', 'ubipos.db')));
-const rules = ps("Get-NetFirewallRule -PolicyStore ActiveStore | Where-Object { $_.DisplayName -like '*ubiPos*' -or $_.PackageFamilyName -like '*ubiPos*' -or $_.Owner } | Get-NetFirewallPortFilter | ForEach-Object LocalPort | Sort-Object -Unique");
+const rules = ps("Get-NetFirewallApplicationFilter -PolicyStore ActiveStore | Where-Object Program -like '*ubiPos*' | Get-NetFirewallRule | ForEach-Object { ($_ | Get-NetFirewallPortFilter).LocalPort + ' ' + $_.Profile } | Sort-Object -Unique");
 ok(`güvenlik duvarı: ${rules.replace(/\s+/g, ' ')}`, /4100/.test(rules));
 
 ps(`Stop-Process -Name ubiPos -Force; Remove-AppxPackage '${pack.PackageFullName}'`);

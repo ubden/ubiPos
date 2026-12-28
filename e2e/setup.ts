@@ -5,13 +5,13 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, globSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { powershell as ps } from '../scripts/windows.ts';
 
 if (!process.env.GITHUB_ACTIONS) throw new Error('Yalnız GitHub Actions üzerinde çalışır.');
 const root = resolve(import.meta.dirname, '..');
 const [setup] = globSync('installer/output/ubiPos-Setup-*.exe', { cwd: root }).map((f) => resolve(root, f));
 if (!setup) throw new Error('Önce node scripts/build.ts');
 const silent = ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'];
-const ps = (c: string) => execFileSync('powershell', ['-NoProfile', '-c', c], { encoding: 'utf8' }).trim();
 const healthy = () => fetch('http://localhost:4100/api/health', { signal: AbortSignal.timeout(2000) }).then((r) => r.ok, () => false);
 const ok = (name: string, value: unknown) => {
   console.log(`${value ? 'tamam ' : 'HATA  '} ${name}`);

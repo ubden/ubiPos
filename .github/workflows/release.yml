@@ -41,6 +41,7 @@ jobs:
       - name: Store paketini kur ve dene
         run: node e2e/store.ts
       - name: Kurulum dosyasını kur ve dene
+        if: ${{ !cancelled() }}
         run: node e2e/setup.ts
       - uses: actions/upload-artifact@v7
         with:

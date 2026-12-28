@@ -3,6 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+/** Windows PowerShell 5.1; PowerShell 7 içinden açılınca onun modül yolunu devralıp sertifika ve paket komutlarını bulamaz. */
+export function powershell(command: string): string {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.toLowerCase() !== 'psmodulepath'));
+  return execFileSync('powershell', ['-NoProfile', '-c', `$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; ${command}`], { encoding: 'utf8', env }).trim();
+}
 const root = resolve(import.meta.dirname, '..');
 export function compile(out: string, kind: 'exe' | 'winexe', sources: string[], refs: string[]): void {
   const csc = join(process.env.WINDIR ?? 'C:\\Windows', 'Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe');
