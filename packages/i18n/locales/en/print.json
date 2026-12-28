@@ -112,7 +112,8 @@
   },
   "priceList": {
     "title": "PRICE LIST",
-    "updated": "Updated: {{date}}"
+    "updated": "Updated: {{date}}",
+    "valid": "Valid from: {{date}}"
   },
   "sample": {
     "note": "Birthday, dessert last",

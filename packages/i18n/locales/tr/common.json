@@ -94,7 +94,8 @@
     "title": "Değişiklikler kaydedilmedi",
     "body": "Bu sayfadan çıkarsanız yaptığınız değişiklikler kaybolur.",
     "leave": "Kaydetmeden çık",
-    "short": "Kaydedilmemiş değişiklik var"
+    "short": "Kaydedilmemiş değişiklik var",
+    "save": "Kaydet ve çık"
   },
   "sort": {
     "handle": "{{name}} yerini değiştir",

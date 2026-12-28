@@ -61,9 +61,9 @@ export default function FloorPage() {
     <>
       <PageHeader title={<span className="flex items-center gap-3">{t('common:nav.floor')}<Badge hue={busy ? 'primary' : 'gray'}>{t('busy', { n: busy, total: data.tables.length })}</Badge></span>}>
         <GuestOrdersButton count={data.tables.reduce((a, x) => a + x.pendingGuestOrders, 0)} />
-        <Segmented size="sm" label={t('filter.label')} value={filter} onChange={setFilter} className="max-sm:order-last max-sm:w-full" options={(['all', 'free', 'busy', 'mine'] as const).map((k) => ({ value: k, label: t(`filter.${k}`) }))} />
+        <Segmented size="sm" label={t('filter.label')} value={filter} onChange={setFilter} className="max-sm:order-1 max-sm:flex-1 max-sm:basis-3/4" options={(['all', 'free', 'busy', 'mine'] as const).map((k) => ({ value: k, label: t(`filter.${k}`) }))} />
         <Segmented size="sm" label={t('view')} value={view} onChange={setView} options={[{ value: 'plan', label: <span className="max-sm:sr-only">{t('plan')}</span>, icon: LayoutGrid }, { value: 'list', label: <span className="max-sm:sr-only">{t('list')}</span>, icon: List }]} />
-        {can('floor.manage') && wide ? <IconButton icon={PencilRuler} label={t('editPlan')} onClick={() => void go({ to: '/floor/edit' })} /> : null}
+        {can('floor.manage') ? <IconButton icon={PencilRuler} label={t('editPlan')} className="max-sm:order-2" onClick={() => void go({ to: '/floor/edit' })} /> : null}
       </PageHeader>
       <div className="no-bar flex shrink-0 items-center gap-2 overflow-x-auto px-4 pb-3 sm:px-6">
         {areas.length > 1 ? (
@@ -71,7 +71,7 @@ export default function FloorPage() {
           {view === 'list' ? <Chip on={showAll} onClick={() => setArea('all')}>{t('common:all')}</Chip> : null}
           {areas.map((a) => {
             const alert = data.tables.some((x) => x.areaId === a.id && (x.state === 'attention' || x.state === 'ready'));
-            return <Chip key={a.id} on={!showAll && a.id === area?.id} onClick={() => setArea(a.id)}>{a.name}{alert && a.id !== area?.id ? <span className="size-2.5 rounded-full bg-coral" /> : null}</Chip>;
+            return <Chip key={a.id} className="shrink-0 whitespace-nowrap" on={!showAll && a.id === area?.id} onClick={() => setArea(a.id)}>{a.name}{alert && a.id !== area?.id ? <span className="size-2.5 rounded-full bg-coral" /> : null}</Chip>;
           })}
           <span aria-hidden className="mx-1 h-7 w-px shrink-0 bg-line-strong" />
           </>

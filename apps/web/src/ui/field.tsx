@@ -46,7 +46,7 @@ export function MoneyInput({ value, onChange, className, nullable, ...p }: Omit<
   return (
     <span className={clsx('relative block', className)}>
       <input {...p} inputMode="decimal" value={text} className={clsx(inputClass, 'num pr-9 text-right text-[17px] font-semibold')}
-        onFocus={(e) => e.target.select()} onBlur={() => setText(show(value))}
+        onFocus={(e) => e.target.select()} onBlur={(e) => { setText(show(value)); p.onBlur?.(e); }}
         onChange={(e) => {
           setText(e.target.value);
           const v = e.target.value.trim() === '' ? (nullable ? null : 0) : parseMoney(e.target.value, currency);

@@ -112,7 +112,8 @@
   },
   "priceList": {
     "title": "PREISLISTE",
-    "updated": "Stand: {{date}}"
+    "updated": "Stand: {{date}}",
+    "valid": "Gültig ab: {{date}}"
   },
   "sample": {
     "note": "Geburtstag, Dessert zuletzt",
