@@ -1,0 +1,32 @@
+/* Meyhane: gece mavisi, meze tahtası gibi iki sütun sıkı yazı, ortada ince çizgi */
+[data-theme="meyhane"] {
+  --r: 4px; --rs: 3px; --gap: 18px;
+  .head { text-align: center; padding-bottom: 8px; }
+  .logo { margin: 0 auto 10px; border-radius: 50%; }
+  .venue { font-size: 2.7rem; font-weight: 500; letter-spacing: -.01em; }
+  .welcome { margin: 8px auto 0; }
+  .ornament { display: block; height: 15px; margin: 18px auto 0; background: radial-gradient(circle at 50% 10px, var(--accent) 0 3px, transparent 3.6px) 50% 0 / 34px 15px repeat-x, linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat, linear-gradient(90deg, transparent 16.5px, var(--line) 16.5px 17.5px, transparent 17.5px) 50% 0 / 34px 8px repeat-x; }
+  .nav-row button { font: 500 1.1rem/1 var(--display); color: var(--muted); padding: 0 11px; }
+  .nav-row [aria-current] { color: var(--accent-text); }
+  .cat-name { text-align: center; font-weight: 500; font-size: 1.7rem; padding: 34px 0 14px; color: var(--accent-text); }
+  .items { columns: 2; column-gap: 28px; column-rule: 1px solid var(--line); }
+  .item { break-inside: avoid; grid-template: "txt" auto "price" auto / minmax(0, 1fr); padding: 9px 0; }
+  .item[data-pic] { grid-template: "pic txt" auto "pic price" 1fr / 48px minmax(0, 1fr); column-gap: 10px; }
+  .item[data-pic]:has(.many) { grid-template: "pic txt" auto "price price" auto / 48px minmax(0, 1fr); align-items: center; }
+  .pic { width: 48px; height: 48px; border-radius: 50%; margin-top: 2px; }
+  .item[data-pic] .desc { display: none; }
+  .name { font-size: 1.08rem; font-weight: 500; line-height: 1.18; }
+  .desc { font-size: .84rem; -webkit-line-clamp: 2; }
+  .prices { margin-top: 2px; color: var(--accent-text); font-weight: 600; font-size: .95rem; }
+  .prices.many li { justify-content: space-between; }
+  .prices.many .por { font-size: .8rem; }
+  .item:has(> .add) { padding-bottom: 14px; min-height: 78px; }
+  .item:has(> .add) :is(.prices:not(.many)) { min-height: 34px; }
+  .item:has(> .add) .prices.many { padding-right: 44px; }
+  .add { background: none; color: var(--accent-text); }
+  .item > .add { right: -8px; bottom: 4px; }
+  .add::before { content: ""; position: absolute; inset: 7px; border: 1.5px solid; border-radius: 50%; }
+  .add[data-n]::before { background: var(--accent); border-color: var(--accent); z-index: -1; }
+  .add[data-n] { color: var(--on-accent); isolation: isolate; }
+}
+@media (max-width: 345px) { [data-theme="meyhane"] .items { columns: 1; } }

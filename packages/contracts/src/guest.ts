@@ -109,7 +109,11 @@ export interface GuestOrderView {
     problem: 'sold_out' | 'gone' | null;
   }[];
 }
-export interface QrMenuView { settings: QrMenuSettings; port: number; previewPort: number; addresses: { address: string; name: string }[] }
+export interface QrMenuView {
+  settings: QrMenuSettings;
+  /** İşletme logosu; menüye ayrı logo seçilmemişse kullanılır. */
+  venueLogo: string | null;
+  port: number; previewPort: number; addresses: { address: string; name: string }[] }
 export interface QrCardView { id: string; areaId: string; name: string; url: string; size: number; path: string }
 
 /** Önizleme çerçevesiyle yönetim ekranı arasındaki iletiler. */

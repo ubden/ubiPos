@@ -30,7 +30,7 @@ export function guestAdminRoutes(r: Router): void {
   const menu = new MenuCache(app);
 
   r.get('/qr-menu', manage, (): QrMenuView => ({
-    settings: qrMenu(app), port: app.config.guestPort, previewPort: Number(process.env.QR_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
+    settings: qrMenu(app), venueLogo: app.settings.get('venue').logoId, port: app.config.guestPort, previewPort: Number(process.env.QR_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
   }));
   r.put('/qr-menu', manage, zQrMenu, (ctx, { body }) => {
     app.settings.set('qrMenu', body);
@@ -39,8 +39,8 @@ export function guestAdminRoutes(r: Router): void {
     ctx.emit('settings');
     ctx.emit('guest');
   });
-  /** Önizleme, kapalı görsel ve fiyatları da taşır; gösterip göstermemeye ekrandaki ayar karar verir. */
-  r.get('/qr-menu/preview', manage, (_ctx, { query }) => buildMenu(app, languageOf(query.lang ?? app.settings.get('venue').language).code, { ...qrMenu(app), showImages: true, showPrices: true }, minuteOf(app)));
+  /** Önizleme, kapalı görsel ve fiyatları da taşır; gösterip göstermemeye ekrandaki ayar karar verir. Logo ve telefon işletmenin kendisininkidir. */
+  r.get('/qr-menu/preview', manage, (_ctx, { query }) => buildMenu(app, languageOf(query.lang ?? app.settings.get('venue').language).code, { ...qrMenu(app), showImages: true, showPrices: true, logoId: null, phone: '' }, minuteOf(app)));
   r.get('/qr-menu/cards', { anyPerm: ['floor.manage', 'catalog.manage'] }, (ctx): { base: string; cards: QrCardView[] } => {
     const base = menuAddress(app);
     const list = ctx.db.select().from(tables).where(isNull(tables.archivedAt)).all().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));

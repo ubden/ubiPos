@@ -1,0 +1,170 @@
+{
+  "title": "QR menu",
+  "openMenu": "Open menu",
+  "tab": {
+    "look": "Appearance",
+    "content": "Content",
+    "order": "Orders and calls",
+    "cards": "Table QR codes"
+  },
+  "off": {
+    "title": "QR menu is off",
+    "body": "No port is set for the guest menu on this computer. Set QR_GUEST_PORT to a number and restart the program."
+  },
+  "preview": {
+    "title": "Preview",
+    "httpsTitle": "The preview cannot open here",
+    "https": "You are connected through the secure address. Save, then open the menu in a new tab."
+  },
+  "theme": {
+    "label": "Theme",
+    "plain": "Plain",
+    "roast": "Coffee roaster",
+    "meyhane": "Meze house",
+    "grill": "Charcoal grill",
+    "fish": "Fish restaurant",
+    "brunch": "Breakfast café",
+    "patisserie": "Patisserie",
+    "burger": "Burger shop",
+    "trattoria": "Trattoria",
+    "tasting": "Fine dining",
+    "aperitivo": "Cocktail bar",
+    "hotel": "Hotel, classic"
+  },
+  "themeHint": {
+    "plain": "Rows with a picture on the right",
+    "roast": "Ruled grid, two columns",
+    "meyhane": "Two text columns for long lists",
+    "grill": "Portion prices side by side",
+    "fish": "Framed chalkboard",
+    "brunch": "Round pictures, bright header",
+    "patisserie": "Display shelves that slide",
+    "burger": "Categories on the left, big pictures",
+    "trattoria": "Categories that open",
+    "tasting": "Centred, for short menus",
+    "aperitivo": "Magazine layout, tall pictures",
+    "hotel": "Contents first, then sections"
+  },
+  "color": {
+    "own": "Use my own colour",
+    "hint": "When off, the theme colour is used.",
+    "label": "Main colour",
+    "exact": "Pick an exact colour",
+    "adjusted": "A darker or lighter shade is also used in this theme so text stays readable."
+  },
+  "font": {
+    "label": "Font",
+    "sample": "Soup of the day €6",
+    "theme": "Theme font"
+  },
+  "logo": "Logo",
+  "cover": "Cover picture",
+  "welcome": {
+    "title": "Welcome text",
+    "placeholder": "For example: Kitchen open until 11 pm"
+  },
+  "show": {
+    "title": "Shown on the menu",
+    "images": "Product pictures",
+    "prices": "Prices",
+    "noPrices": "A menu without prices may break local rules. Check them first."
+  },
+  "wifi": {
+    "show": "Show Wi-Fi details",
+    "hint": "Only guests who scan a table code see it. Leave empty to use the details from the receipt settings.",
+    "name": "Network name",
+    "password": "Wi-Fi password"
+  },
+  "contact": {
+    "title": "Contact",
+    "phone": "Phone",
+    "website": "Website"
+  },
+  "order": {
+    "title": "Ordering by phone",
+    "on": "Let guests order",
+    "onHint": "Orders wait for staff to accept them first.",
+    "auto": "Send to the kitchen without waiting",
+    "autoHint": "When off, wrong orders are stopped before they reach the kitchen.",
+    "autoRisk": "Anyone with a photo of the table code can send orders to the kitchen. Renew the codes from time to time.",
+    "tableOnly": "Ordering and calling only work on menus opened with a table code."
+  },
+  "call": {
+    "title": "Calls",
+    "waiter": "Call the waiter",
+    "bill": "Ask for the bill",
+    "billHint": "Shows as \"Bill requested\" on the floor plan."
+  },
+  "address": {
+    "title": "Menu address",
+    "auto": "This computer, automatic ({{address}})",
+    "custom": "Another address",
+    "customLabel": "Address",
+    "customHint": "If your menu is available on the internet, enter that address.",
+    "hint": "The guest's phone must be on your Wi-Fi. If this computer's address changes, printed codes stop working; give it a fixed address in your router.",
+    "saveFirst": "The address changed. Save it and the QR codes will use the new one.",
+    "localTitle": "These codes will not open on phones",
+    "local": "This address only works on this computer. Connect it to your network or choose another address."
+  },
+  "cards": {
+    "design": "Card design",
+    "size": "Card size",
+    "tables": "Tables",
+    "table": "Table {{name}}",
+    "hintMenu": "Scan with your phone for the menu",
+    "hintOrder": "Scan to see the menu and order",
+    "print_one": "Print {{count}} card",
+    "print_other": "Print {{count}} cards",
+    "png": "Download PNG",
+    "file": "table",
+    "a6Hint": "Each card is its own A6 page. Choose A6 paper in the printer dialog.",
+    "renew": "Renew codes",
+    "renewAsk_one": "Renew the code of {{count}} table?",
+    "renewAsk_other": "Renew the codes of {{count}} tables?",
+    "renewBody": "Printed codes on the tables stop working at once. You will need to print and replace them. This cannot be undone.",
+    "renewYes": "Renew",
+    "renewed": "Codes renewed. Print the new ones.",
+    "empty": "Add tables first",
+    "emptyBody": "Each table gets its own code. Add tables on the floor plan."
+  },
+  "design": {
+    "plain": "Plain",
+    "band": "Banner",
+    "full": "Full colour",
+    "number": "Big table number"
+  },
+  "size": {
+    "small": "9 on A4",
+    "medium": "4 on A4",
+    "a6": "A6 single"
+  },
+  "orders": {
+    "title": "QR orders",
+    "badge_one": "{{count}} QR order",
+    "badge_other": "{{count}} QR orders",
+    "none": "No orders waiting",
+    "table": "Table {{name}}",
+    "waiting": "Came in {{time}} ago",
+    "accept": "Accept",
+    "reject": "Decline",
+    "accepted": "Table {{table}}: order sent to the kitchen",
+    "rejected": "Table {{table}}: order declined",
+    "openBill": "Open bill",
+    "rejectTitle": "Why decline the order from table {{table}}?",
+    "rejectBody": "The guest sees this on their phone.",
+    "why": {
+      "soldOut": "Sold out",
+      "closed": "Kitchen is closed",
+      "nobody": "Nobody at the table"
+    },
+    "problem": {
+      "sold_out": "Sold out",
+      "gone": "No longer on the menu"
+    },
+    "priceChanged": "The guest saw {{was}}",
+    "takeOut": "Take out {{product}}",
+    "putBack": "Put back {{product}}",
+    "stuck": "Take out the item marked in red to accept.",
+    "justNow": "Just came in"
+  }
+}

@@ -1,0 +1,30 @@
+/* Kokteyl barı: dergi sayfası; iri ince harf, sağa sola kayan dikey görseller */
+[data-theme="aperitivo"] {
+  --r: 0px; --rs: 26px; --gap: 18px; --top: 68px;
+  .head { padding-bottom: 22px; }
+  .venue { font-size: clamp(3.4rem, 18vw, 5.4rem); font-weight: 300; line-height: .84; letter-spacing: -.055em; color: var(--accent-text); }
+  .welcome { margin-top: 14px; font-size: 1.1rem; }
+  .logo { margin-bottom: 14px; }
+  .cover { aspect-ratio: 1; max-height: 42vh; }
+  .nav { min-height: 60px; }
+  .nav-row { padding-left: 8px; }
+  .nav-row button { font-size: 1.45rem; font-weight: 300; letter-spacing: -.03em; color: var(--muted); padding: 0 10px; }
+  .nav-row [aria-current] { color: var(--ink); font-weight: 400; }
+  .cat-name { font-size: 3rem; font-weight: 300; letter-spacing: -.05em; line-height: .9; padding: 48px 0 20px; }
+  .item { grid-template: "txt price" auto / minmax(0, 1fr) auto; padding: 14px 0; column-gap: 18px; }
+  .item[data-pic] { grid-template: "pic txt" auto "pic price" 1fr / 48% minmax(0, 1fr); padding: 0 0 26px; }
+  .item[data-pic]:nth-child(even) { grid-template: "txt pic" auto "price pic" 1fr / minmax(0, 1fr) 48%; }
+  .pic { aspect-ratio: 3 / 4; }
+  .item[data-pic]:nth-child(odd) .pic { margin-left: calc(-1 * var(--gap)); }
+  .item[data-pic]:nth-child(even) .pic { margin-right: calc(-1 * var(--gap)); }
+  .name { font-size: 1.5rem; font-weight: 400; letter-spacing: -.03em; line-height: 1.04; }
+  .desc { margin-top: 6px; -webkit-line-clamp: 5; }
+  .prices { margin: 0; font-size: 1.25rem; font-weight: 400; color: var(--accent-text); }
+  .item[data-pic] .prices { margin-top: 10px; }
+  .item:not([data-pic]):has(.many) { grid-template: "txt" auto "price" auto / minmax(0, 1fr); }
+  .item:not([data-pic]) .many { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+  .item:not([data-pic]):has(> .add) { padding-right: 62px; min-height: 66px; }
+  .item[data-pic]:nth-child(even) > .add { right: calc(48% + 18px - var(--gap)); left: 0; }
+  .item[data-pic] > .add { bottom: 26px; }
+  .item[data-pic]:has(> .add) .prices { padding-bottom: 58px; }
+}

@@ -1,0 +1,35 @@
+/* İtalyan: mortadella pembesi, şişe yeşili, iri eğik harfli açılır kategoriler, tente */
+[data-theme="trattoria"] {
+  --r: 0px; --rs: 0px; --gap: 18px;
+  .head { padding-top: 26px; padding-bottom: 20px; }
+  .ornament { position: absolute; inset: 0 0 auto; height: 26px; background: repeating-linear-gradient(90deg, var(--ink) 0 22px, var(--surface) 22px 44px); }
+  .venue { font-size: clamp(3rem, 15vw, 4.4rem); font-weight: 500; line-height: .92; letter-spacing: -.03em; }
+  .welcome { margin-top: 12px; }
+  .logo { margin-bottom: 12px; }
+  .nav { min-height: 0; justify-content: flex-end; height: 48px; padding-right: 8px; }
+  .menu { padding-top: 4px; }
+  .cat { border-top: 1.5px solid var(--ink); }
+  .accordion .cat:last-child { border-bottom: 1.5px solid var(--ink); }
+  .cat-name { font-size: 2.15rem; font-weight: 500; letter-spacing: -.02em; }
+  .menu > .cat .cat-name { padding: 14px 0 4px; }
+  .cat-name button { min-height: 68px; }
+  .cat-name i { flex: none; position: relative; width: 20px; height: 20px; }
+  .cat-name i::before, .cat-name i::after { content: ""; position: absolute; inset: 9px 0; background: var(--accent-text); transition: transform .2s; }
+  .cat-name i::after { transform: rotate(90deg); }
+  [aria-expanded="true"] i::after { transform: none; }
+  .items { padding-bottom: 18px; }
+  .item { grid-template: "txt price" auto / minmax(0, 1fr) auto; padding: 11px 0; }
+  .item[data-pic] { grid-template: "pic txt price" auto / 84px minmax(0, 1fr) auto; column-gap: 14px; }
+  .pic { width: 84px; height: 104px; }
+  .name { font-family: var(--body); font-style: normal; font-weight: 600; font-size: 1.05rem; }
+  .prices { margin: 0; color: var(--accent-text); }
+  .item:has(.many) { grid-template: "txt" auto "price" auto / minmax(0, 1fr); }
+  .item[data-pic]:has(.many) { grid-template: "pic txt" auto "pic price" 1fr / 84px minmax(0, 1fr); }
+  .prices.many { margin-top: 6px; }
+  .prices.many li { justify-content: space-between; }
+  .item:has(> .add) { padding-bottom: 14px; min-height: 98px; }
+  .item:has(> .add) .prices.many { padding-right: 58px; }
+  .add { border-radius: 0; background: var(--ink); color: var(--surface); }
+  .add[data-n] { background: var(--accent); color: var(--on-accent); }
+  .item:has(> .add) .prices:not(.many) { min-height: 58px; min-width: 44px; text-align: right; }
+}

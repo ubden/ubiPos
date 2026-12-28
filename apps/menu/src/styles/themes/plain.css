@@ -1,0 +1,19 @@
+/* Sade: beyaz sayfa, sağda kare görsel, altı çizili sekmeler */
+[data-theme="plain"] {
+  --r: 16px;
+  .brand { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .logo { grid-row: span 2; border-radius: 12px; }
+  .venue, .welcome { grid-column: 2; }
+  .head:not([data-logo]) :is(.venue, .welcome) { grid-column: 1 / -1; }
+  .venue { font-size: 1.75rem; letter-spacing: -.02em; }
+  .sticky { border-bottom: 1px solid var(--line); }
+  .nav-row button { color: var(--muted); font-weight: 600; padding: 0 0; margin-left: 20px; border-bottom: 3px solid transparent; min-height: 52px; }
+  .nav-row button:first-child { margin-left: var(--gap); }
+  .nav-row [aria-current] { color: var(--ink); border-color: var(--accent); }
+  .item + .item { border-top: 1px solid var(--line); }
+  .item { padding: 16px 0; min-height: 76px; }
+  .item:not([data-pic]) { padding-right: 56px; }
+  .pic { width: 96px; height: 96px; border-radius: 12px; }
+  .item[data-pic] .add { bottom: 8px; right: -4px; box-shadow: 0 0 0 3px var(--bg); }
+  .item:not([data-pic]) .add { bottom: calc(50% - 22px); }
+}

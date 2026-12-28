@@ -1,0 +1,41 @@
+/* scripts/fonts.ts üretir; elle değiştirmeyin. Yazı tipleri SIL OFL 1.1 lisanslıdır, bkz. OFL.txt */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:swap;src:url(./figtree.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:swap;src:url(./figtree-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(./schibsted-grotesk.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(./schibsted-grotesk-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Martian Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(./martian-mono.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Martian Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(./martian-mono-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:400 700;font-display:swap;src:url(./brygada-1918.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:400 700;font-display:swap;src:url(./brygada-1918-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Rosario';font-style:normal;font-weight:400 700;font-display:swap;src:url(./rosario.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Rosario';font-style:normal;font-weight:400 700;font-display:swap;src:url(./rosario-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:500 900;font-display:swap;src:url(./sofia-sans-extra-condensed.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:500 900;font-display:swap;src:url(./sofia-sans-extra-condensed-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./sofia-sans.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./sofia-sans-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Playpen Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./playpen-sans.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Playpen Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./playpen-sans-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500 800;font-display:swap;src:url(./baloo-2.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500 800;font-display:swap;src:url(./baloo-2-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./nunito-sans.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./nunito-sans-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Sansita Swashed';font-style:normal;font-weight:500 800;font-display:swap;src:url(./sansita-swashed.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Sansita Swashed';font-style:normal;font-weight:500 800;font-display:swap;src:url(./sansita-swashed-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Mulish';font-style:normal;font-weight:400 700;font-display:swap;src:url(./mulish.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Mulish';font-style:normal;font-weight:400 700;font-display:swap;src:url(./mulish-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Phudu';font-style:normal;font-weight:500 900;font-display:swap;src:url(./phudu.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Phudu';font-style:normal;font-weight:500 900;font-display:swap;src:url(./phudu-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(./onest.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(./onest-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(./bodoni-moda.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(./bodoni-moda-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./instrument-sans.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(./instrument-sans-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:400 600;font-display:swap;src:url(./cormorant.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:400 600;font-display:swap;src:url(./cormorant-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(./hanken-grotesk.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(./hanken-grotesk-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300 600;font-display:swap;src:url(./jost.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300 600;font-display:swap;src:url(./jost-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 600;font-display:swap;src:url(./eb-garamond.woff2) format('woff2');unicode-range:U+0000-011D,U+0131,U+0152-0153,U+2000-20B9,U+20BB-2215}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 600;font-display:swap;src:url(./eb-garamond-ext.woff2) format('woff2');unicode-range:U+011E-011F,U+0130,U+015E-015F,U+1E9E,U+20BA}
