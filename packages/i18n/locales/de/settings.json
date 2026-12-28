@@ -324,7 +324,7 @@
       "WINDOWS_ONLY": "Anmeldung mit Benutzername geht nur unter Windows.",
       "SMB_PATH": "Der Pfad muss wie \\\\Server\\Ordner aussehen.",
       "SMB_DENIED": "Dieser Benutzer darf nicht in den Ordner schreiben.",
-      "SMB_UNREACHABLE": "NAS nicht gefunden. Adresse prüfen und ob es an ist.",
+      "SMB_UNREACHABLE": "Netzwerkordner nicht gefunden. Prüfen Sie Adresse, Freigabename und ob das Gerät eingeschaltet ist.",
       "SMB_NO_SHARE": "Freigabe nicht gefunden.",
       "SMB_LOGIN": "Benutzername oder Passwort falsch.",
       "S3_InvalidAccessKeyId": "Zugriffsschlüssel unbekannt.",
@@ -334,7 +334,9 @@
       "S3_RequestTimeTooSkewed": "Die Uhr des Computers geht falsch.",
       "S3_PermanentRedirect": "Falsche Region.",
       "S3_AuthorizationHeaderMalformed": "Falsche Region.",
-      "other": "Hat nicht geklappt ({{code}})."
+      "other": "Hat nicht geklappt ({{code}}).",
+      "FOLDER_DENIED": "QrAdisyon kann in diesen Ordner nicht schreiben. Desktop und Dokumente gehen nicht; geben Sie einen Ordner wie C:\\QrBackup an.",
+      "SMB_NEEDS_USER": "Dieser Ordner verlangt eine Anmeldung. Geben Sie Benutzername und Passwort ein."
     }
   },
   "mail": {

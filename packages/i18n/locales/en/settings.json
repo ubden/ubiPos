@@ -324,7 +324,7 @@
       "WINDOWS_ONLY": "Signing in with a user name works only on Windows.",
       "SMB_PATH": "The path must look like \\\\server\\folder.",
       "SMB_DENIED": "This user may not write to the folder.",
-      "SMB_UNREACHABLE": "NAS not found. Check the address and that it is on.",
+      "SMB_UNREACHABLE": "Network folder not found. Check the address, the share name and that the device is on.",
       "SMB_NO_SHARE": "The share name was not found.",
       "SMB_LOGIN": "Wrong user name or password.",
       "S3_InvalidAccessKeyId": "The access key was not recognised.",
@@ -334,7 +334,9 @@
       "S3_RequestTimeTooSkewed": "The computer clock is wrong.",
       "S3_PermanentRedirect": "Wrong region.",
       "S3_AuthorizationHeaderMalformed": "Wrong region.",
-      "other": "It did not work ({{code}})."
+      "other": "It did not work ({{code}}).",
+      "FOLDER_DENIED": "QrAdisyon cannot write to this folder. Desktop and Documents do not work; enter a folder such as C:\\QrBackup.",
+      "SMB_NEEDS_USER": "This folder needs a login. Enter a user name and password."
     }
   },
   "mail": {

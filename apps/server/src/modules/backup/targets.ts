@@ -1,5 +1,5 @@
-import { constants, existsSync } from 'node:fs';
-import { access, copyFile, mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { access, copyFile, mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { type RemoteFile, S3, type S3Config } from './s3.ts';
 import { connectShare, uncPath } from './smb.ts';
@@ -59,10 +59,20 @@ export async function openStore(t: TargetRow, secret: string): Promise<Store> {
   }
   const { path, user = '' } = t.config as { path: string; user?: string };
   if (t.kind === 'folder') {
-    // Takılı olmayan USB belleğin yerine sistem diskinde klasör açılmasın: kök yoksa durulur.
-    if (!existsSync(dirname(path)) && !existsSync(path)) throw new Error('FOLDER_MISSING');
-    await mkdir(path, { recursive: true });
-    await access(path, constants.W_OK);
+    try {
+      // Takılı olmayan USB belleğin yerine sistem diskinde klasör açılmasın: kök yoksa durulur.
+      await stat(path).catch(() => stat(dirname(path)));
+      await mkdir(path, { recursive: true });
+      await access(path, constants.W_OK);
+      // Windows'ta W_OK izinlere bakmaz; yazılabildiği ancak yazarak anlaşılır.
+      const probe = join(path, `.qradisyon-${process.pid}`);
+      await writeFile(probe, '');
+      await rm(probe, { force: true });
+    } catch (e) {
+      // Hizmet kendi hesabıyla çalışır: Masaüstü ve Belgeler gibi kişiye ait klasörleri göremez.
+      if (['EPERM', 'EACCES'].includes((e as NodeJS.ErrnoException).code ?? '')) throw new Error('FOLDER_DENIED');
+      throw e;
+    }
     return folderStore(path);
   }
   const unc = uncPath(path);
