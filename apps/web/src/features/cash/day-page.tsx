@@ -34,6 +34,8 @@ export default function DayPage() {
   const orders = d.issues.openOrders;
   const ready = !openOnes.length && (!orders.length || carry);
   const s = d.summary;
+  // Kasa hiç açılmadan alınan nakit; sayılacak kasa olmadığından kapanışı durdurmaz.
+  const loose = d.sessions.length ? 0 : s.payments.filter((p) => p.kind === 'cash').reduce((a, p) => a + p.amount, 0);
   return (
     <>
       <CashHeader><Button icon={Printer} onClick={() => print.mutate('/cash/day/print')}><span className="max-sm:hidden">{t('interimDay')}</span></Button></CashHeader>
@@ -45,7 +47,7 @@ export default function DayPage() {
               <Step ok={!orders.length} warn={carry} title={orders.length ? t('openOrders', { count: orders.length }) : t('noOpenOrders')}>
                 {orders.length ? <><ul className="mb-2 flex flex-wrap gap-2">{orders.slice(0, 12).map((o) => <li key={o.id}><Link to="/order/$id" params={{ id: o.id }} className="flex h-10 items-center gap-2 rounded-ctl border border-line-strong px-3 font-semibold hover:bg-sunk">{o.title}<span className="num text-muted">{f.short(o.total)}</span></Link></li>)}{orders.length > 12 ? <li className="self-center text-muted">+{orders.length - 12}</li> : null}</ul><Checkbox checked={carry} onChange={setCarry} label={t('carry')} /></> : null}
               </Step>
-              <Step ok={!openOnes.length} title={openOnes.length ? t('openSessions', { count: openOnes.length }) : t('allCounted')}>
+              <Step ok={!openOnes.length && !loose} warn={!!loose} title={openOnes.length ? t('openSessions', { count: openOnes.length }) : loose ? t('looseCash', { amount: f.money(loose) }) : t('allCounted')}>
                 {d.sessions.length ? <ul className="space-y-1.5">{d.sessions.map((x) => <li key={x.id} className="flex min-h-11 items-center gap-3"><span className="flex-1">{x.registerName}<span className="num ml-2 text-muted">{f.time(x.openedAt)}{x.closedAt ? `–${f.time(x.closedAt)}` : ''}</span></span>{x.closedAt ? <span className={clsx('num font-semibold', (x.counted ?? 0) < (x.expected ?? 0) ? 'text-coral-text' : 'text-green-text')}>{f.money((x.counted ?? 0) - (x.expected ?? 0))}</span> : <Button tone="primary" onClick={() => setCount(x)}>{t('countNow')}</Button>}</li>)}</ul> : null}
               </Step>
               {d.issues.courierCash ? <Step ok={false} warn title={t('courierCash', { amount: f.money(d.issues.courierCash) })}><Link to="/delivery" className="font-semibold text-primary-text underline underline-offset-2">{t('settleCouriers')}</Link></Step> : null}

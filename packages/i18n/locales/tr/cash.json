@@ -112,5 +112,6 @@
   "guestCount": "Kişi sayısı",
   "avgBill": "Hesap ortalaması",
   "courierCash": "Kuryelerin teslim etmediği nakit: {{amount}}",
-  "settleCouriers": "Hesaplaş"
+  "settleCouriers": "Hesaplaş",
+  "looseCash": "Kasa açılmadı, {{amount}} nakit sayılmadı"
 }
