@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
+  "author": "Ubden® <support@ubden.com> (https://www.ubden.com)",
   "description": "Yerel çalışan açık kaynak kafe ve restoran adisyon programı",
   "type": "module",
   "engines": {

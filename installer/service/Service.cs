@@ -8,6 +8,8 @@ using System.Threading;
 
 [assembly: AssemblyTitle("QrAdisyon")]
 [assembly: AssemblyProduct("QrAdisyon")]
+[assembly: AssemblyCompany("Ubden\u00AE")]
+[assembly: AssemblyCopyright("\u00A9 2026 Ubden\u00AE")]
 [assembly: AssemblyDescription("QrAdisyon sunucusunu Windows ile birlikte baslatir")]
 
 /// <summary>

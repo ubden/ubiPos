@@ -93,3 +93,7 @@ Kârlılık, reçetesi olan ürünlerde bugünkü malzeme fiyatıyla hesaplanır
 ## Personel ve yetkiler
 
 **Ayarlar › Personel** bölümünden kişi ekleyip görevini seçin. Görev yetmiyorsa kişiye özel yetki açıp kapatabilirsiniz. İptal, iade, indirim gibi işlemlerde kimin yaptığı ve kimin onayladığı **İşlem kayıtları**nda durur ve silinemez.
+
+## Destek
+
+Sürüm numarası, destek adresi ve lisans bilgileri **Ayarlar › Program hakkında** bölümündedir. Destek: Ubden®, [support@ubden.com](mailto:support@ubden.com), [www.ubden.com](https://www.ubden.com)

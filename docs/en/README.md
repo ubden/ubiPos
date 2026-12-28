@@ -2,6 +2,8 @@
 
 Open source point of sale for cafés and restaurants. It runs on your own Windows computer, keeps working without internet and stores all sales locally.
 
+Powered by [Ubden®](https://www.ubden.com)
+
 **Features:** floor plan and table service, waiter phones, kitchen display and tickets, split bills and mixed payments, end of day, QR menu with 12 themes and table ordering, delivery with caller ID, reservations, stock and recipes, reports (Excel, PDF), simple automation rules, backup to NAS or S3. Turkish, English and German; tax rules for Türkiye and Germany.
 
 ## Installation
@@ -18,6 +20,10 @@ The program runs as a Windows service. Data is kept in `C:\ProgramData\QrAdisyon
 - **Germany:** the program stays in training mode until a certified TSE is configured.
 - Tax and document rules here are a research summary. Ask your accountant before going live.
 
+## Support
+
+Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com)
+
 ## License
 
-[AGPL-3.0](../../LICENSE). The running version's source code is available at `/source.zip`.
+© 2026 Ubden®. [AGPL-3.0](../../LICENSE). The running version's source code is available at `/source.zip`.

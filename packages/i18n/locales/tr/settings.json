@@ -572,6 +572,14 @@
     "license": "Lisans",
     "licenseBody": "QrAdisyon özgür yazılımdır; AGPL-3.0 lisansıyla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsiniz. Garanti verilmez.",
     "source": "Kaynak kodunu indir",
-    "thirdParty": "Kullanılan bileşenlerin lisansları"
+    "thirdParty": "Kullanılan bileşenlerin lisansları",
+    "contact": "Destek ve iletişim",
+    "company": "Firma",
+    "email": "E-posta",
+    "website": "Web sitesi",
+    "licenseName": "GNU AGPL 3.0 veya sonrası",
+    "copyright": "Telif hakkı",
+    "licenseText": "Lisans metni",
+    "system": "Sistem"
   }
 }

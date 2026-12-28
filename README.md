@@ -2,6 +2,8 @@
 
 Kafe ve restoranlar için yerel çalışan, açık kaynak adisyon programı. İnternet kesilse de çalışır; satış kayıtları işletmenin kendi bilgisayarında durur.
 
+Powered by [Ubden®](https://www.ubden.com)
+
 [English](docs/en/README.md) · [Deutsch](docs/de/README.md)
 
 ## Neler var
@@ -30,6 +32,10 @@ Ayrıntılar: [Kullanım kılavuzu](docs/tr/kullanim.md) · [Kurulum ve bakım](
 - **Almanya:** Sertifikalı bir TSE tanımlanana kadar program eğitim modunda kalır.
 - Vergi ve belge kuralları araştırma özetidir; kullanmadan önce mali müşavirinize danışın.
 
+## Destek
+
+Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com)
+
 ## Lisans
 
-[AGPL-3.0](LICENSE). Programı değiştirip bir ağda kullandırıyorsanız değişikliklerinizin kaynağını da sunmanız gerekir.
+© 2026 Ubden®. [AGPL-3.0](LICENSE). Programı değiştirip bir ağda kullandırıyorsanız değişikliklerinizin kaynağını da sunmanız gerekir.

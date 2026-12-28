@@ -1,4 +1,5 @@
 export * from './bill.ts';
+export * from './brand.ts';
 export * from './business-day.ts';
 export * from './country.ts';
 export * from './fiscal/tse.ts';

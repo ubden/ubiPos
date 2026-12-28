@@ -572,6 +572,14 @@
     "license": "License",
     "licenseBody": "QrAdisyon is free software. You may use, study, change and share it under the AGPL-3.0 license. It comes without warranty.",
     "source": "Download source code",
-    "thirdParty": "Licenses of the components used"
+    "thirdParty": "Licenses of the components used",
+    "contact": "Support and contact",
+    "company": "Company",
+    "email": "Email",
+    "website": "Website",
+    "licenseName": "GNU AGPL 3.0 or later",
+    "copyright": "Copyright",
+    "licenseText": "License text",
+    "system": "System"
   }
 }

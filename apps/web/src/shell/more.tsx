@@ -7,7 +7,7 @@ import { useStored } from '../lib/hooks.ts';
 import { useLink } from '../lib/live.ts';
 import { lock, useSession } from '../lib/session.ts';
 import { setTheme, useTheme } from '../lib/theme.ts';
-import { Avatar, Badge, Button, Card, Page, PageHeader, Segmented, Switch } from '../ui/index.ts';
+import { Avatar, Badge, Button, Card, Page, PageHeader, PoweredBy, Segmented, Switch } from '../ui/index.ts';
 import { PushCard } from './push-card.tsx';
 import { useNav, usePrintProblems } from './shell.tsx';
 
@@ -40,6 +40,7 @@ export default function More() {
           </Card>
           {user ? <PushCard /> : null}
         </div>
+        <PoweredBy className="text-muted" />
       </Page>
     </>
   );

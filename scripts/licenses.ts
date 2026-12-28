@@ -1,6 +1,7 @@
 /** Dağıtıma giren paketlerin lisans metinleri. Tek başına çalışınca yalnız özet yazar: node scripts/licenses.ts */
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { BRAND } from '../packages/core/src/brand.ts';
 
 interface Package { name: string; version: string; license: string; url: string; text: string }
 interface Manifest { name: string; version: string; license?: string | { type: string }; repository?: string | { url?: string }; homepage?: string; dependencies?: Record<string, string>; optionalDependencies?: Record<string, string> }
@@ -38,6 +39,7 @@ export function collect(): Package[] {
 const FINE = /^(MIT|MIT-0|0BSD|ISC|BSD|BSD-2-Clause|BSD-3-Clause|Apache-2\.0|BlueOak-1\.0\.0|Unlicense|WTFPL|CC0-1\.0|CC-BY-4\.0|Zlib|Python-2\.0|OFL-1\.1|MPL-2\.0)$/;
 export const unfit = (list: Package[]): Package[] => list.filter((p) => !p.license.replace(/[()]/g, '').split(/ OR /).some((x) => x.split(/ AND /).every((y) => FINE.test(y.trim()))));
 export const notices = (list: Package[]): string => [
+  `QrAdisyon ${BRAND.copyright}, ${BRAND.url}, ${BRAND.email}`,
   'QrAdisyon, GNU Affero Genel Kamu Lisansı 3.0 ile dağıtılır. Aşağıdaki açık kaynak bileşenleri kullanır.',
   'QrAdisyon is distributed under the GNU Affero General Public License 3.0. It uses the open source components below.',
   '', ...list.map((p) => `${'='.repeat(78)}\n${p.name} ${p.version} (${p.license})\n${p.url}\n\n${p.text || `Lisans metni pakette yok: ${p.license}`}\n`),

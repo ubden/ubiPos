@@ -1,3 +1,4 @@
+import { BRAND } from '@qr/core';
 import { cartTotal, useModel } from '../model.ts';
 import { Icon } from './icons.tsx';
 import { Sheet } from './sheet.tsx';
@@ -22,7 +23,10 @@ export function Footer() {
         {c.website ? <a href={c.website} target="_blank" rel={rel}>{c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : null}
       </p>
       <p className="small">{c.showPrices ? `${t('taxIncluded')} ` : ''}{t('allergenNotice')}</p>
-      {import.meta.env.PROD ? <p className="small"><a href="/source.zip">{t('source')}</a></p> : null}
+      <p className="foot-links small">
+        <a href={BRAND.url} target="_blank" rel={rel} lang="en">{BRAND.line}</a>
+        {import.meta.env.PROD ? <a href="/source.zip">{t('source')}</a> : null}
+      </p>
     </footer>
   );
 }
