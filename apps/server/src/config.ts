@@ -26,8 +26,8 @@ export interface Config {
 
 function defaultDataDir(): string {
   if (process.env.NODE_ENV !== 'production') return resolve(here, '../../../data');
-  if (process.platform === 'win32') return join(process.env.ProgramData ?? 'C:\\ProgramData', 'QrAdisyon');
-  return join(homedir(), '.qradisyon');
+  if (process.platform === 'win32') return join(process.env.ProgramData ?? 'C:\\ProgramData', 'ubiPos');
+  return join(homedir(), '.ubipos');
 }
 
 export function loadConfig(overrides: Partial<Config> = {}): Config {
@@ -36,17 +36,17 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
   const env = process.env;
   return {
     version: (JSON.parse(readFileSync(bundled ? join(here, 'package.json') : resolve(here, '../../../package.json'), 'utf8')) as { version: string }).version,
-    dataDir: env.QR_DATA_DIR ? resolve(env.QR_DATA_DIR) : defaultDataDir(),
+    dataDir: env.UBIPOS_DATA_DIR ? resolve(env.UBIPOS_DATA_DIR) : defaultDataDir(),
     resourceDir,
     webDir: bundled ? join(here, 'web') : resolve(here, '../../web/dist'),
     menuDir: bundled ? join(here, 'menu') : resolve(here, '../../menu/dist'),
-    host: env.QR_HOST ?? '0.0.0.0',
-    port: Number(env.QR_PORT ?? 4100),
-    guestPort: Number(env.QR_GUEST_PORT ?? 4180),
-    httpsPort: Number(env.QR_HTTPS_PORT ?? 4143),
-    guestHttpsPort: Number(env.QR_GUEST_HTTPS_PORT ?? 4181),
-    logLevel: env.QR_LOG ?? 'warn',
-    allowLanSetup: env.QR_ALLOW_LAN_SETUP === '1',
+    host: env.UBIPOS_HOST ?? '0.0.0.0',
+    port: Number(env.UBIPOS_PORT ?? 4100),
+    guestPort: Number(env.UBIPOS_GUEST_PORT ?? 4180),
+    httpsPort: Number(env.UBIPOS_HTTPS_PORT ?? 4143),
+    guestHttpsPort: Number(env.UBIPOS_GUEST_HTTPS_PORT ?? 4181),
+    logLevel: env.UBIPOS_LOG ?? 'warn',
+    allowLanSetup: env.UBIPOS_ALLOW_LAN_SETUP === '1',
     ...overrides,
   };
 }

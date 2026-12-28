@@ -1,5 +1,5 @@
-import type { CourierAccount, DeliveryBoard, DeliveryCard, DeliveryLookup } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CourierAccount, DeliveryBoard, DeliveryCard, DeliveryLookup } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { printJobs } from '../src/integrations/printing/schema.ts';

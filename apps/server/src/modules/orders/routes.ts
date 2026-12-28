@@ -1,6 +1,6 @@
 import {
   zAddLines, zComp, zFire, zId, zJoin, zLineDiscount, zMove, zOpenOrder, zOrderDiscount, zSend, zUpdateLine, zUpdateOrder, zVoid,
-} from '@qr/contracts';
+} from '@ubipos/contracts';
 import { and, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import { conflict, must } from '../../kernel/errors.ts';

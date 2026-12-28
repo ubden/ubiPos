@@ -1,4 +1,4 @@
-import { CALL_STATUSES } from '@qr/contracts';
+import { CALL_STATUSES } from '@ubipos/contracts';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, money, ref, time } from '../../db/columns.ts';
 

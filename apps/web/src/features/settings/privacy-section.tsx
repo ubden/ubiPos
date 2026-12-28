@@ -1,5 +1,5 @@
-import type { PrivacySettings } from '@qr/contracts';
-import { privacyNotice } from '@qr/core';
+import type { PrivacySettings } from '@ubipos/contracts';
+import { privacyNotice } from '@ubipos/core';
 import { FileText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';

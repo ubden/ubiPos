@@ -1,5 +1,5 @@
-import type { CatalogView, FloorView, OrderView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, FloorView, OrderView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type Client, type Harness, harness } from './helpers.ts';
 

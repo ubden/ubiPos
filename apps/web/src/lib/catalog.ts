@@ -1,5 +1,5 @@
-import type { CatalogView, LineModifier, ModifierGroupView, PortionView, ProductView } from '@qr/contracts';
-import { clockAt, type OrderType, priceFor, promoFor, promoPrice } from '@qr/core';
+import type { CatalogView, LineModifier, ModifierGroupView, PortionView, ProductView } from '@ubipos/contracts';
+import { clockAt, type OrderType, priceFor, promoFor, promoPrice } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useNow } from './hooks.ts';

@@ -1,4 +1,4 @@
-import { GUEST_FONTS, GUEST_THEMES } from '@qr/contracts';
+import { GUEST_FONTS, GUEST_THEMES } from '@ubipos/contracts';
 import { describe, expect, it } from 'vitest';
 import { contrast, onColor, readable } from '../src/color.ts';
 import { FONT_PAIRS, paletteOf, THEMES } from '../src/themes.ts';

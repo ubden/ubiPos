@@ -335,7 +335,7 @@
       "S3_PermanentRedirect": "Falsche Region.",
       "S3_AuthorizationHeaderMalformed": "Falsche Region.",
       "other": "Hat nicht geklappt ({{code}}).",
-      "FOLDER_DENIED": "QrAdisyon kann in diesen Ordner nicht schreiben. Desktop und Dokumente gehen nicht; geben Sie einen Ordner wie C:\\QrBackup an.",
+      "FOLDER_DENIED": "ubiPos kann in diesen Ordner nicht schreiben. Desktop und Dokumente gehen nicht; geben Sie einen Ordner wie C:\\ubiPosBackup an.",
       "SMB_NEEDS_USER": "Dieser Ordner verlangt eine Anmeldung. Geben Sie Benutzername und Passwort ein."
     }
   },
@@ -570,7 +570,7 @@
     "size": "Datengröße",
     "started": "Läuft seit",
     "license": "Lizenz",
-    "licenseBody": "QrAdisyon ist freie Software. Sie dürfen sie unter der Lizenz AGPL-3.0 nutzen, prüfen, ändern und weitergeben. Ohne Gewährleistung.",
+    "licenseBody": "ubiPos ist freie Software. Sie dürfen sie unter der Lizenz AGPL-3.0 nutzen, prüfen, ändern und weitergeben. Ohne Gewährleistung.",
     "source": "Quellcode herunterladen",
     "thirdParty": "Lizenzen der verwendeten Komponenten",
     "contact": "Support und Kontakt",

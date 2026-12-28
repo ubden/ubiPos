@@ -1,4 +1,4 @@
-import { zAssign, zCourier, zDeliver, zEditDelivery, zMoveDelivery, zNewDelivery, zReturnDelivery, zSettleCourier } from '@qr/contracts';
+import { zAssign, zCourier, zDeliver, zEditDelivery, zMoveDelivery, zNewDelivery, zReturnDelivery, zSettleCourier } from '@ubipos/contracts';
 import { type Router, zEmpty } from '../../kernel/http.ts';
 import { courierAccount, settleCourier } from './account.ts';
 import { assign, board, createDelivery, deliver, editDelivery, lookup, move, printSlip, returnDelivery, saveCourier } from './service.ts';

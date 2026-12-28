@@ -1,20 +1,20 @@
 /**
  * Raporların yıllık veriyle hızı ve rapor hazırlanırken satış komutlarının gecikmesi.
- * Önce `QR_BENCH_DIR=<klasör> node apps/server/test/bench.ts 1` ile bir yıllık satış üretilir; bu dosya aynı klasöre indirim, iptal, paket, reçete ve stok hareketi ekleyip ölçer.
- * Kullanım: QR_BENCH_DIR=<klasör> node apps/server/test/bench-reports.ts
+ * Önce `UBIPOS_BENCH_DIR=<klasör> node apps/server/test/bench.ts 1` ile bir yıllık satış üretilir; bu dosya aynı klasöre indirim, iptal, paket, reçete ve stok hareketi ekleyip ölçer.
+ * Kullanım: UBIPOS_BENCH_DIR=<klasör> node apps/server/test/bench-reports.ts
  */
 import { type ChildProcess, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { REPORT_NAMES } from '@qr/contracts';
-import { addDays } from '@qr/core';
+import { REPORT_NAMES } from '@ubipos/contracts';
+import { addDays } from '@ubipos/core';
 import Database from 'better-sqlite3';
 
-const dir = process.env.QR_BENCH_DIR;
-if (!dir) throw new Error('QR_BENCH_DIR gerekir');
-const file = join(dir, 'qradisyon.db');
+const dir = process.env.UBIPOS_BENCH_DIR;
+if (!dir) throw new Error('UBIPOS_BENCH_DIR gerekir');
+const file = join(dir, 'ubipos.db');
 const PORT = 4198;
 const base = `http://127.0.0.1:${PORT}/api`;
 const seconds = (at: number) => ((performance.now() - at) / 1000).toFixed(2);
@@ -90,7 +90,7 @@ const show = (name: string, v: number[]) => {
 };
 
 enrich();
-const child: ChildProcess = spawn(process.execPath, [join(import.meta.dirname, '../src/main.ts')], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, QR_DATA_DIR: dir, QR_PORT: String(PORT), QR_GUEST_PORT: '0', QR_HOST: '127.0.0.1', QR_LOG: 'error' } });
+const child: ChildProcess = spawn(process.execPath, [join(import.meta.dirname, '../src/main.ts')], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, UBIPOS_DATA_DIR: dir, UBIPOS_PORT: String(PORT), UBIPOS_GUEST_PORT: '0', UBIPOS_HOST: '127.0.0.1', UBIPOS_LOG: 'error' } });
 try {
   for (let i = 0; i < 300 && !(await fetch(`${base}/health`).then((r) => r.ok, () => false)); i++) await sleep(150);
   await call('POST', '/auth/self-pair', { name: 'Ölçüm' });

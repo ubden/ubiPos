@@ -1,5 +1,5 @@
-import type { BackupFileView, BackupTargetInput, BackupTargetView, BackupView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { BackupFileView, BackupTargetInput, BackupTargetView, BackupView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Archive, Cloud, Download, FolderOpen, HardDrive, type LucideIcon, Plus, RefreshCw, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
@@ -75,7 +75,7 @@ function TargetPanel({ target, kind, onClose }: { target: BackupTargetView | nul
           </>
         ) : (
           <>
-            <Field label={t(f.kind === 'smb' ? 'backup.smbPath' : 'backup.folderPath')} hint={t(f.kind === 'smb' ? 'backup.smbPathHint' : 'backup.folderPathHint')}><Input value={f.path} autoComplete="off" spellCheck={false} placeholder={f.kind === 'smb' ? '\\\\192.168.1.20\\yedek' : 'E:\\QrAdisyon'} onChange={(e) => patch({ path: e.target.value })} /></Field>
+            <Field label={t(f.kind === 'smb' ? 'backup.smbPath' : 'backup.folderPath')} hint={t(f.kind === 'smb' ? 'backup.smbPathHint' : 'backup.folderPathHint')}><Input value={f.path} autoComplete="off" spellCheck={false} placeholder={f.kind === 'smb' ? '\\\\192.168.1.20\\yedek' : 'E:\\ubiPos'} onChange={(e) => patch({ path: e.target.value })} /></Field>
             {f.kind === 'smb' ? <><Field label={t('backup.user')} hint={t('backup.userHint')}><Input value={f.user} autoComplete="off" onChange={(e) => patch({ user: e.target.value })} /></Field>{f.user ? secretField(t('backup.password')) : null}</> : null}
           </>
         )}

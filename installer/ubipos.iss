@@ -1,20 +1,20 @@
-; QrAdisyon kurulum dosyası. scripts/build.ts çalıştırır; sürüm oradan gelir.
+; ubiPos kurulum dosyası. scripts/build.ts çalıştırır; sürüm oradan gelir.
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
-#define Service "QrAdisyon"
+#define Service "ubiPos"
 #define Ports "4100,4143,4180,4181"
 
 [Setup]
 AppId={{8E2C1B7A-4D0F-4F57-9A0B-6C0E5B1D7A31}
-AppName=QrAdisyon
+AppName=ubiPos
 AppVersion={#AppVersion}
 AppPublisher=Ubden®
 AppPublisherURL=https://www.ubden.com
 AppSupportURL=https://www.ubden.com
 AppContact=support@ubden.com
 AppCopyright=© 2026 Ubden®
-DefaultDirName={autopf}\QrAdisyon
+DefaultDirName={autopf}\ubiPos
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=admin
@@ -22,9 +22,10 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 OutputDir=output
-OutputBaseFilename=QrAdisyon-Kur-{#AppVersion}
-SetupIconFile=build\QrAdisyon.ico
-UninstallDisplayIcon={app}\QrAdisyon.ico
+OutputBaseFilename=ubiPos-Setup-{#AppVersion}
+SetupIconFile=build\ubiPos.ico
+UninstallDisplayName=ubiPos
+UninstallDisplayIcon={app}\ubiPos.ico
 LicenseFile=..\LICENSE
 Compression=lzma2/max
 SolidCompression=yes
@@ -43,9 +44,9 @@ BeveledLabel=Powered by Ubden®
 tr.Desktop=Masaüstüne kısayol koy
 en.Desktop=Put a shortcut on the desktop
 de.Desktop=Verknüpfung auf dem Desktop anlegen
-tr.OpenNow=QrAdisyon'u aç
-en.OpenNow=Open QrAdisyon
-de.OpenNow=QrAdisyon öffnen
+tr.OpenNow=ubiPos'u aç
+en.OpenNow=Open ubiPos
+de.OpenNow=ubiPos öffnen
 tr.Starting=Sunucu başlatılıyor
 en.Starting=Starting the server
 de.Starting=Server wird gestartet
@@ -71,8 +72,8 @@ Type: filesandordirs; Name: "{app}\node_modules"
 Source: "build\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\QrAdisyon"; Filename: "{code:Browser}"; Parameters: "{code:BrowserArgs}"; IconFilename: "{app}\QrAdisyon.ico"
-Name: "{autodesktop}\QrAdisyon"; Filename: "{code:Browser}"; Parameters: "{code:BrowserArgs}"; IconFilename: "{app}\QrAdisyon.ico"; Tasks: desktop
+Name: "{autoprograms}\ubiPos"; Filename: "{code:Browser}"; Parameters: "{code:BrowserArgs}"; IconFilename: "{app}\ubiPos.ico"
+Name: "{autodesktop}\ubiPos"; Filename: "{code:Browser}"; Parameters: "{code:BrowserArgs}"; IconFilename: "{app}\ubiPos.ico"; Tasks: desktop
 
 [Run]
 Filename: "{code:Browser}"; Parameters: "{code:BrowserArgs}"; Description: "{cm:OpenNow}"; Flags: postinstall nowait skipifsilent runasoriginaluser
@@ -83,7 +84,7 @@ const
 
 function DataDir: String;
 begin
-  Result := ExpandConstant('{commonappdata}\QrAdisyon');
+  Result := ExpandConstant('{commonappdata}\ubiPos');
 end;
 
 { Edge her Windows'ta vardır; uygulama penceresi gibi açılır. Yoksa varsayılan tarayıcı kullanılır. }
@@ -127,10 +128,10 @@ var
 begin
   Account := 'NT SERVICE\{#Service}';
   if not Installed then
-    Sys('sc.exe', 'create {#Service} binPath= "\"' + ExpandConstant('{app}\QrAdisyon.exe') + '\"" DisplayName= "QrAdisyon" start= auto obj= "' + Account + '"')
+    Sys('sc.exe', 'create {#Service} binPath= "\"' + ExpandConstant('{app}\ubiPos.exe') + '\"" DisplayName= "ubiPos" start= auto obj= "' + Account + '"')
   else
-    Sys('sc.exe', 'config {#Service} binPath= "\"' + ExpandConstant('{app}\QrAdisyon.exe') + '\"" start= auto');
-  Sys('sc.exe', 'description {#Service} "QrAdisyon adisyon sunucusu"');
+    Sys('sc.exe', 'config {#Service} binPath= "\"' + ExpandConstant('{app}\ubiPos.exe') + '\"" start= auto');
+  Sys('sc.exe', 'description {#Service} "ubiPos adisyon sunucusu"');
   Sys('sc.exe', 'failure {#Service} reset= 86400 actions= restart/2000/restart/5000/restart/30000');
 
   { Satış kayıtları, anahtarlar ve yedekler: bu bilgisayarın sıradan kullanıcıları okuyamaz. }

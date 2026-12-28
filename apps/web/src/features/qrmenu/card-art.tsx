@@ -1,4 +1,4 @@
-import type { QrCardView } from '@qr/contracts';
+import type { QrCardView } from '@ubipos/contracts';
 import type { ReactNode } from 'react';
 import { FONT_PAIRS, ITALIC, type Palette } from '../../../../menu/src/themes.ts';
 import { fileUrl } from '../../lib/api.ts';

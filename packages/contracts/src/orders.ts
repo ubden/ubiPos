@@ -1,4 +1,4 @@
-import { type BillStatus, type BillTotals, type DeliveryStatus, ORDER_TYPES, type OrderStatus, type OrderType, type TableState, type TaxPart, type TicketStatus } from '@qr/core';
+import { type BillStatus, type BillTotals, type DeliveryStatus, ORDER_TYPES, type OrderStatus, type OrderType, type TableState, type TaxPart, type TicketStatus } from '@ubipos/core';
 import { z } from 'zod';
 import { zId, zMoney, zPrice, zQty, zText } from './common.ts';
 

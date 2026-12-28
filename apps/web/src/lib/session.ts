@@ -1,5 +1,5 @@
-import type { Bootstrap, OrderSettings, Permission, PrivacySettings, ReceiptSettings, VenueInfo, VenueSettings } from '@qr/contracts';
-import type { CountryCode } from '@qr/core';
+import type { Bootstrap, OrderSettings, Permission, PrivacySettings, ReceiptSettings, VenueInfo, VenueSettings } from '@ubipos/contracts';
+import type { CountryCode } from '@ubipos/core';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { api } from './api.ts';
 import { queryClient } from './query.ts';

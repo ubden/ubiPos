@@ -1,4 +1,4 @@
-import { CARD_MS, type CallSourceId, type CallView } from '@qr/contracts';
+import { CARD_MS, type CallSourceId, type CallView } from '@ubipos/contracts';
 import { and, desc, eq, gt, isNull, lt } from 'drizzle-orm';
 import type { App, Ctx } from '../../kernel/app.ts';
 import { must } from '../../kernel/errors.ts';

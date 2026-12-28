@@ -1,4 +1,4 @@
-import type { CountryCode, VenueType } from '@qr/core';
+import type { CountryCode, VenueType } from '@ubipos/core';
 import { z } from 'zod';
 import { zColor, zId, zName, zPin } from './common.ts';
 import { PERMISSIONS, type Permission } from './permissions.ts';

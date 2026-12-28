@@ -1,4 +1,4 @@
-import { LANGUAGES } from '@qr/i18n';
+import { LANGUAGES } from '@ubipos/i18n';
 import { Link } from '@tanstack/react-router';
 import { LockKeyhole, LogOut, Moon, Printer, Sun, SunMoon, Wifi, WifiOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

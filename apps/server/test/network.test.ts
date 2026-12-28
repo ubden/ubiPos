@@ -30,14 +30,14 @@ const get = (port: number, path: string, o: { ca: string; host?: string; cookie?
 
 test('güvenli kapı ayardan açılır; aynı uçlar ve canlı bağlantı oradan da çalışır', async () => {
   const { app } = h.server;
-  expect((await h.owner.req('GET', '/trust/QrAdisyon.crt')).status).toBe(404);
+  expect((await h.owner.req('GET', '/trust/ubiPos.crt')).status).toBe(404);
   expect(await h.owner.get('/trust')).toMatchObject({ securePort: null });
   expect(await h.owner.put('/network', { secure: true, push: false })).toEqual({ state: 'on' });
   const { securePort, fingerprint } = await h.owner.get('/trust');
   expect(securePort).toBeGreaterThan(0);
   expect(fingerprint).toMatch(/^([0-9A-F]{2} ){7}[0-9A-F]{2}$/);
 
-  const crt = await h.owner.req('GET', '/trust/QrAdisyon.crt');
+  const crt = await h.owner.req('GET', '/trust/ubiPos.crt');
   expect(crt.headers['content-type']).toBe('application/x-x509-ca-cert');
   const root = new X509Certificate(crt.body as Buffer);
   expect(root.ca).toBe(true);

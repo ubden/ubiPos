@@ -1,5 +1,5 @@
 import { connect, type Socket } from 'node:net';
-import type { CallSourceId, SourceHealth } from '@qr/contracts';
+import type { CallSourceId, SourceHealth } from '@ubipos/contracts';
 import { type CallerSource, type Emit, Health, Retry } from './adapter.ts';
 
 const CODES: Record<string, string> = { ECONNREFUSED: 'REFUSED', ENOTFOUND: 'NOT_FOUND', EAI_AGAIN: 'NOT_FOUND', ETIMEDOUT: 'UNREACHABLE', EHOSTUNREACH: 'UNREACHABLE', ENETUNREACH: 'UNREACHABLE' };

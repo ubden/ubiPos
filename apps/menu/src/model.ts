@@ -1,5 +1,5 @@
-import type { GuestGroup, GuestMenu, GuestProduct, GuestTable } from '@qr/contracts';
-import { currencyDigits, formatMoney, newId } from '@qr/core';
+import type { GuestGroup, GuestMenu, GuestProduct, GuestTable } from '@ubipos/contracts';
+import { currencyDigits, formatMoney, newId } from '@ubipos/core';
 import { createContext, useContext } from 'react';
 import type { T } from './i18n.ts';
 import { languageOf, read, write } from './i18n.ts';

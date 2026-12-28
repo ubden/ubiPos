@@ -1,5 +1,5 @@
-import type { ReportMeta, ReportView } from '@qr/contracts';
-import { rangeText } from '@qr/contracts';
+import type { ReportMeta, ReportView } from '@ubipos/contracts';
+import { rangeText } from '@ubipos/contracts';
 import { Download, FileSpreadsheet, FileText } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

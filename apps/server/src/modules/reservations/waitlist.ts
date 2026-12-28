@@ -1,5 +1,5 @@
-import type { Seated, WaitingView, zSeat, zWaiting } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { Seated, WaitingView, zSeat, zWaiting } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, asc, eq, gte, inArray, isNull } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';

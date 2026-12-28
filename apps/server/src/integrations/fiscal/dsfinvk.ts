@@ -1,4 +1,4 @@
-import { allocate, mulDiv, sum, taxBreakdown, taxFromGross, type TaxPart, taxRateBp } from '@qr/core';
+import { allocate, mulDiv, sum, taxBreakdown, taxFromGross, type TaxPart, taxRateBp } from '@ubipos/core';
 import { and, asc, desc, eq, gt, gte, isNotNull, lt, lte, ne } from 'drizzle-orm';
 import { countryOf, type Ctx } from '../../kernel/app.ts';
 import { conflict } from '../../kernel/errors.ts';
@@ -339,7 +339,7 @@ export function auditArchive(ctx: Ctx, input: AuditInput, format: AuditFormat = 
       STNR: business.taxNumber || venue.taxNumber, USTID: business.vatId, Z_SE_ZAHLUNGEN: eur(sum(total.map((p) => p.amount))), Z_SE_BARZAHLUNGEN: eur(cash),
     });
     add('location', { LOC_NAME: venue.name, LOC_STRASSE: business.street, LOC_PLZ: business.zip, LOC_ORT: business.city, LOC_LAND: country, LOC_USTID: business.vatId });
-    add('cashregister', { KASSE_BRAND: 'QrAdisyon', KASSE_MODELL: 'QrAdisyon Server', KASSE_SERIENNR: serial, KASSE_SW_BRAND: 'QrAdisyon', KASSE_SW_VERSION: app.config.version, KASSE_BASISWAEH_CODE: currency, KEINE_UST_ZUORDNUNG: '0' });
+    add('cashregister', { KASSE_BRAND: 'ubiPos', KASSE_MODELL: 'ubiPos Server', KASSE_SERIENNR: serial, KASSE_SW_BRAND: 'ubiPos', KASSE_SW_VERSION: app.config.version, KASSE_BASISWAEH_CODE: currency, KEINE_UST_ZUORDNUNG: '0' });
     for (const v of VAT_KEYS) add('vat', { UST_SCHLUESSEL: v.key, UST_SATZ: eur(v.rateBp), UST_BESCHR: v.text });
     for (const [i, m] of used.entries()) {
       add('tse', { TSE_ID: i + 1, TSE_SERIAL: m.serial, TSE_SIG_ALGO: m.algorithm, TSE_ZEITFORMAT: m.timeFormat, TSE_PD_ENCODING: 'UTF-8', TSE_PUBLIC_KEY: m.publicKey, TSE_ZERTIFIKAT_I: m.certificate.slice(0, 1000), TSE_ZERTIFIKAT_II: m.certificate.slice(1000, 2000) });

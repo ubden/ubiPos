@@ -1,5 +1,5 @@
-import type { IngredientView, StockDocumentView, StockView } from '@qr/contracts';
-import { costPerThousandOf, mulDiv, newId, sum } from '@qr/core';
+import type { IngredientView, StockDocumentView, StockView } from '@ubipos/contracts';
+import { costPerThousandOf, mulDiv, newId, sum } from '@ubipos/core';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
 import { useState } from 'react';

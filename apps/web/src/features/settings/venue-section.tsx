@@ -1,6 +1,6 @@
-import type { VenueSettings } from '@qr/contracts';
-import { VENUE_TYPES } from '@qr/core';
-import { LANGUAGES } from '@qr/i18n';
+import type { VenueSettings } from '@ubipos/contracts';
+import { VENUE_TYPES } from '@ubipos/core';
+import { LANGUAGES } from '@ubipos/i18n';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
 import { SaveBar, useDraft } from '../../lib/draft.tsx';

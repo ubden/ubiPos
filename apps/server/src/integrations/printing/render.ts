@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { PrintBlock, PrintDocument } from '@qr/contracts';
+import type { PrintBlock, PrintDocument } from '@ubipos/contracts';
 import { type Canvas, createCanvas, GlobalFonts, type Image, loadImage, type SKRSContext2D } from '@napi-rs/canvas';
 import QRCode from 'qrcode';
 

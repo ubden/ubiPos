@@ -1,4 +1,4 @@
-import type { TrustView } from '@qr/contracts';
+import type { TrustView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Download, ShieldCheck } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
@@ -44,7 +44,7 @@ export function SecurePage() {
             <p className="mt-3 text-pretty">{t('secure.why')}</p>
             <div className="mt-5"><Segmented label={t('secure.device')} value={device} onChange={setDevice} options={(['android', 'ios', 'desktop'] as const).map((d) => ({ value: d, label: t(`secure.${d}`) }))} /></div>
             <ol className="mt-2 divide-y divide-line">
-              <Step n={1}><p>{t('secure.download')}</p><a href="/api/trust/QrAdisyon.crt" className="mt-3 flex h-12 items-center justify-center gap-2 rounded-ctl bg-primary px-4 font-bold text-white"><Download aria-hidden className="size-5" />{t('secure.downloadButton')}</a></Step>
+              <Step n={1}><p>{t('secure.download')}</p><a href="/api/trust/ubiPos.crt" className="mt-3 flex h-12 items-center justify-center gap-2 rounded-ctl bg-primary px-4 font-bold text-white"><Download aria-hidden className="size-5" />{t('secure.downloadButton')}</a></Step>
               {STEPS[device].map((s, i) => <Step key={s} n={i + 2}>{t(`secure.steps.${device}.${s}`)}</Step>)}
               <Step n={STEPS[device].length + 2}>
                 <p>{t('secure.checkBody')}</p>

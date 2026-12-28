@@ -1,4 +1,4 @@
-import { DEFAULT_STAY, type StaySettings } from '@qr/contracts';
+import { DEFAULT_STAY, type StaySettings } from '@ubipos/contracts';
 import { useTranslation } from 'react-i18next';
 import { Field, Select } from '../../ui/index.ts';
 import { Group } from '../settings/parts.tsx';

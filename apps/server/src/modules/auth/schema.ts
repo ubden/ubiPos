@@ -1,4 +1,4 @@
-import type { Permission } from '@qr/contracts';
+import type { Permission } from '@ubipos/contracts';
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, ref, time } from '../../db/columns.ts';
 

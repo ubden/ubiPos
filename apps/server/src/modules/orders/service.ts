@@ -1,5 +1,5 @@
-import type { LineModifier, OrderSummary, OrderView, zLineInput, zMove, zOpenOrder } from '@qr/contracts';
-import { blendShares, newId, type OrderType, promoPrice, sum, taxShares } from '@qr/core';
+import type { LineModifier, OrderSummary, OrderView, zLineInput, zMove, zOpenOrder } from '@ubipos/contracts';
+import { blendShares, newId, type OrderType, promoPrice, sum, taxShares } from '@ubipos/core';
 import { and, asc, desc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, countryOf, type Ctx } from '../../kernel/app.ts';

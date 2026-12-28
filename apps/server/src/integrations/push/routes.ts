@@ -1,4 +1,4 @@
-import { zPushGone, zPushSubscription } from '@qr/contracts';
+import { zPushGone, zPushSubscription } from '@ubipos/contracts';
 import type { Router } from '../../kernel/http.ts';
 import { zEmpty } from '../../kernel/http.ts';
 import { translator } from '../../kernel/i18n.ts';

@@ -1,4 +1,4 @@
-import { type Promo, TAX_CLASSES, type TaxClass } from '@qr/core';
+import { type Promo, TAX_CLASSES, type TaxClass } from '@ubipos/core';
 import { z } from 'zod';
 import { ALLERGENS, type Allergen, type Translations, zColor, zId, zName, zPrice, zText, zTranslations } from './common.ts';
 

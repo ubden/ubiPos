@@ -1,16 +1,16 @@
 {
-  "name": "qradisyon",
+  "name": "ubipos",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "author": "Ubden® <support@ubden.com> (https://www.ubden.com)",
   "description": "Yerel çalışan açık kaynak kafe ve restoran adisyon programı",
-  "homepage": "https://ubden.github.io/QrAdisyon/",
+  "homepage": "https://ubden.github.io/ubiPos/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ubden/QrAdisyon.git"
+    "url": "https://github.com/ubden/ubiPos.git"
   },
-  "bugs": "https://github.com/ubden/QrAdisyon/issues",
+  "bugs": "https://github.com/ubden/ubiPos/issues",
   "type": "module",
   "engines": {
     "node": ">=24.7"
@@ -24,8 +24,8 @@
     "format": "biome check --write --unsafe .",
     "test": "vitest run",
     "i18n:check": "node packages/i18n/src/check.ts",
-    "db:generate": "pnpm --filter @qr/server run db:generate",
-    "e2e": "pnpm --filter @qr/e2e run test"
+    "db:generate": "pnpm --filter @ubipos/server run db:generate",
+    "e2e": "pnpm --filter @ubipos/e2e run test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

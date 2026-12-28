@@ -1,4 +1,4 @@
-import type { DeliveryCard } from '@qr/contracts';
+import type { DeliveryCard } from '@ubipos/contracts';
 import clsx from 'clsx';
 import { Bike, Check, Clock, type LucideIcon, MapPin, ShoppingBag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

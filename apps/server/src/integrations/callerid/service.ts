@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
-import { CALLER_ID_DEFAULTS, type CallerIdSave, type CallerIdSettings, type CallerIdView, type CallSourceId, type SourceHealth, type zTestCall } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { CALLER_ID_DEFAULTS, type CallerIdSave, type CallerIdSettings, type CallerIdView, type CallSourceId, type SourceHealth, type zTestCall } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, desc, eq, gt, inArray, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, Ctx } from '../../kernel/app.ts';

@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer as tcp, type Server as Tcp } from 'node:net';
-import { newId } from '@qr/core';
+import { newId } from '@ubipos/core';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { billDocument, formatter, kitchenDocument } from '../src/integrations/printing/documents.ts';
@@ -54,7 +54,7 @@ const until = async (fn: () => boolean, ms = 8000) => {
 
 it('mutfak fişi ve hesap görüntü olarak çizilir', async () => {
   const { app } = h.server;
-  const out = process.env.QR_PREVIEW_DIR;
+  const out = process.env.UBIPOS_PREVIEW_DIR;
   const kitchen = await app.printing.canvas(doc(), 576);
   const taxes = [{ rateBp: 2000, gross: 29_000, net: 24_167, tax: 4833 }, { rateBp: 1000, gross: 85_000, net: 77_273, tax: 7727 }];
   const bill = billDocument(app, formatter(app), {

@@ -1,4 +1,4 @@
-import type { QrMenuSettings, QrMenuView } from '@qr/contracts';
+import type { QrMenuSettings, QrMenuView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink, Smartphone } from 'lucide-react';
 import { useState } from 'react';

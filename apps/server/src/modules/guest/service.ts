@@ -1,5 +1,5 @@
-import type { GuestOrderLine, GuestOrderStatus, GuestOrderView, GuestTable, zGuestOrder } from '@qr/contracts';
-import { newId, sum } from '@qr/core';
+import type { GuestOrderLine, GuestOrderStatus, GuestOrderView, GuestTable, zGuestOrder } from '@ubipos/contracts';
+import { newId, sum } from '@ubipos/core';
 import { and, asc, desc, eq, gte, isNull, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { App, Ctx } from '../../kernel/app.ts';

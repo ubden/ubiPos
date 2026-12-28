@@ -1,4 +1,4 @@
-import { zArea, zFloorPlan, zIdList } from '@qr/contracts';
+import { zArea, zFloorPlan, zIdList } from '@ubipos/contracts';
 import { and, eq, inArray, isNull, notInArray } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';

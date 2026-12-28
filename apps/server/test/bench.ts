@@ -15,15 +15,15 @@ const DEVICES = Number(process.argv[2] ?? 30);
 const PER_DAY = Number(process.argv[3] ?? 250);
 const PORT = 4199; // 4190 olmaz: fetch bu kapıyı yasaklı sayar
 const base = `http://127.0.0.1:${PORT}`;
-/** QR_BENCH_DIR verilirse bir yıllık veri orada saklanır ve sonraki ölçümde yeniden kullanılır. */
-const keep = process.env.QR_BENCH_DIR;
-const ready = !!keep && existsSync(join(keep, 'qradisyon.db'));
+/** UBIPOS_BENCH_DIR verilirse bir yıllık veri orada saklanır ve sonraki ölçümde yeniden kullanılır. */
+const keep = process.env.UBIPOS_BENCH_DIR;
+const ready = !!keep && existsSync(join(keep, 'ubipos.db'));
 const dir = keep ?? mkdtempSync(join(tmpdir(), 'qr-bench-'));
-const db = join(dir, 'qradisyon.db');
+const db = join(dir, 'ubipos.db');
 let child: ChildProcess;
 
 async function start(): Promise<void> {
-  child = spawn(process.execPath, [...(process.env.QR_BENCH_NODE?.split(' ') ?? []), join(import.meta.dirname, '../src/main.ts')], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, QR_DATA_DIR: dir, QR_PORT: String(PORT), QR_GUEST_PORT: '0', QR_HOST: '127.0.0.1', QR_LOG: 'error' } });
+  child = spawn(process.execPath, [...(process.env.UBIPOS_BENCH_NODE?.split(' ') ?? []), join(import.meta.dirname, '../src/main.ts')], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, UBIPOS_DATA_DIR: dir, UBIPOS_PORT: String(PORT), UBIPOS_GUEST_PORT: '0', UBIPOS_HOST: '127.0.0.1', UBIPOS_LOG: 'error' } });
   child.once('exit', (code) => code && console.log(`Sunucu kapandı: ${code}`));
   for (let i = 0; i < 300; i++) {
     if (await fetch(`${base}/api/health`).then((r) => r.ok, () => false)) return;

@@ -1,4 +1,4 @@
-import { zCollect, zCustomer } from '@qr/contracts';
+import { zCollect, zCustomer } from '@ubipos/contracts';
 import type { Router } from '../../kernel/http.ts';
 import { collect, customerView, eraseCustomer, saveCustomer, searchCustomers } from './service.ts';
 

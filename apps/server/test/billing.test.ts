@@ -1,5 +1,5 @@
-import type { BillView, CatalogView, CustomerView, DayView, FloorView, OrderView, Quote, SessionView } from '@qr/contracts';
-import { newId, splitEven, sum } from '@qr/core';
+import type { BillView, CatalogView, CustomerView, DayView, FloorView, OrderView, Quote, SessionView } from '@ubipos/contracts';
+import { newId, splitEven, sum } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type Client, type Harness, harness } from './helpers.ts';
 

@@ -1,5 +1,5 @@
-import type { StockView, SupplierView, WarehouseView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { StockView, SupplierView, WarehouseView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { Archive, Phone, Plus, Truck, Warehouse } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

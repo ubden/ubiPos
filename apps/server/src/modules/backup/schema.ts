@@ -1,4 +1,4 @@
-import type { BackupTarget } from '@qr/contracts';
+import type { BackupTarget } from '@ubipos/contracts';
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, time } from '../../db/columns.ts';
 

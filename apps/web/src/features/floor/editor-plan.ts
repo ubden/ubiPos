@@ -1,4 +1,4 @@
-import type { AreaView, FloorView } from '@qr/contracts';
+import type { AreaView, FloorView } from '@ubipos/contracts';
 import type { Plan } from './editor-geometry.ts';
 
 /** Sunucudaki masaların yalnız çizimle ilgili alanları; sipariş durumu değişince taslak değişmiş sayılmaz. */

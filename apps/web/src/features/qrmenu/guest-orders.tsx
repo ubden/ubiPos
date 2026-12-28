@@ -1,4 +1,4 @@
-import type { GuestOrderView } from '@qr/contracts';
+import type { GuestOrderView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import clsx from 'clsx';

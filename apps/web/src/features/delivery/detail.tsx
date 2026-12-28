@@ -1,4 +1,4 @@
-import type { DeliveryCard } from '@qr/contracts';
+import type { DeliveryCard } from '@ubipos/contracts';
 import { useNavigate } from '@tanstack/react-router';
 import { Bike, CircleX, ClipboardList, Pencil, Phone, Printer, RotateCcw, Undo2, Wallet } from 'lucide-react';
 import { type ReactNode, useState } from 'react';

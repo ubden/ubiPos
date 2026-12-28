@@ -1,5 +1,5 @@
-import type { FiscalResolveResult, zFiscalResolve, zRefund, zSettle } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { FiscalResolveResult, zFiscalResolve, zRefund, zSettle } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, eq, gt, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, Ctx } from '../../kernel/app.ts';

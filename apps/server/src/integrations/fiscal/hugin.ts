@@ -1,8 +1,8 @@
 import { X509Certificate } from 'node:crypto';
 import { request } from 'node:https';
 import { connect } from 'node:tls';
-import type { FiscalCheck } from '@qr/contracts';
-import { dot2, dotQty, sum } from '@qr/core';
+import type { FiscalCheck } from '@ubipos/contracts';
+import { dot2, dotQty, sum } from '@ubipos/core';
 import { type CardSlip, FiscalError, type Keep, type RefundDoc, type RegisterAdapter, type SaleDoc, type SalePaymentKind, type SaleState } from './adapter.ts';
 import type { FiscalConfig, HuginConfig } from './config.ts';
 

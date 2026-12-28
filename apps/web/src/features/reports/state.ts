@@ -1,4 +1,4 @@
-import { type CellEnv, type Period, REPORT_NAMES, reportFilters, type ReportName, type ReportQuery, REPORTS, zReportQuery } from '@qr/contracts';
+import { type CellEnv, type Period, REPORT_NAMES, reportFilters, type ReportName, type ReportQuery, REPORTS, zReportQuery } from '@ubipos/contracts';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

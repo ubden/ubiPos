@@ -1,4 +1,4 @@
-import type { KitchenTicketView } from '@qr/contracts';
+import type { KitchenTicketView } from '@ubipos/contracts';
 
 export type Tone = 'fresh' | 'warn' | 'late';
 export const tone = (ms: number, s: { warnAfterMin: number; lateAfterMin: number } | undefined): Tone => {

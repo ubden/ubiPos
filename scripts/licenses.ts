@@ -30,7 +30,7 @@ export function collect(more: string[] = []): Package[] {
     // Başka işletim sistemlerinin ikili paketleri kurulu değildir; bulunamayan atlanır.
     for (const name of Object.keys({ ...m.dependencies, ...m.optionalDependencies })) {
       const p = find(name, dir);
-      if (p) visit(p, name.startsWith('@qr/'));
+      if (p) visit(p, name.startsWith('@ubipos/'));
     }
   };
   for (const dir of ['apps/server', 'apps/web', 'apps/menu', ...more]) visit(join(root, dir), true);
@@ -40,9 +40,9 @@ export function collect(more: string[] = []): Package[] {
 const FINE = /^(MIT|MIT-0|0BSD|ISC|BSD|BSD-2-Clause|BSD-3-Clause|Apache-2\.0|BlueOak-1\.0\.0|Unlicense|WTFPL|CC0-1\.0|CC-BY-4\.0|Zlib|Python-2\.0|OFL-1\.1|MPL-2\.0)$/;
 export const unfit = (list: Package[]): Package[] => list.filter((p) => !p.license.replace(/[()]/g, '').split(/ OR /).some((x) => x.split(/ AND /).every((y) => FINE.test(y.trim()))));
 export const notices = (list: Package[]): string => [
-  `QrAdisyon ${BRAND.copyright}, ${BRAND.url}, ${BRAND.email}`,
-  'QrAdisyon, GNU Affero Genel Kamu Lisansı 3.0 ile dağıtılır. Aşağıdaki açık kaynak bileşenleri kullanır.',
-  'QrAdisyon is distributed under the GNU Affero General Public License 3.0. It uses the open source components below.',
+  `ubiPos ${BRAND.copyright}, ${BRAND.url}, ${BRAND.email}`,
+  'ubiPos, GNU Affero Genel Kamu Lisansı 3.0 ile dağıtılır. Aşağıdaki açık kaynak bileşenleri kullanır.',
+  'ubiPos is distributed under the GNU Affero General Public License 3.0. It uses the open source components below.',
   '', ...list.map((p) => `${'='.repeat(78)}\n${p.name} ${p.version} (${p.license})\n${p.url}\n\n${p.text || `Lisans metni pakette yok: ${p.license}`}\n`),
 ].join('\n');
 

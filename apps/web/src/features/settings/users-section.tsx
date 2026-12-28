@@ -1,6 +1,6 @@
-import { type FloorView, PERMISSION_GROUPS, type Permission, type PermissionGroup, type RoleView, type UserView } from '@qr/contracts';
-import { newId } from '@qr/core';
-import { LANGUAGES } from '@qr/i18n';
+import { type FloorView, PERMISSION_GROUPS, type Permission, type PermissionGroup, type RoleView, type UserView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
+import { LANGUAGES } from '@ubipos/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';

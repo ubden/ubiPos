@@ -1,4 +1,4 @@
-import { GUEST_FONTS, GUEST_THEMES } from '@qr/contracts';
+import { GUEST_FONTS, GUEST_THEMES } from '@ubipos/contracts';
 import clsx from 'clsx';
 import { Check } from 'lucide-react';
 import { useId } from 'react';

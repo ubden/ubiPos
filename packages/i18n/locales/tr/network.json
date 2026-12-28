@@ -43,12 +43,12 @@
     "steps": {
       "android": {
         "open": "Telefonun Ayarlar uygulamasını açın ve arama kutusuna \"CA sertifikası\" yazın.",
-        "pick": "\"CA sertifikası\"na dokunun, uyarıda \"Yine de yükle\"yi seçin ve indirilen QrAdisyon dosyasına dokunun."
+        "pick": "\"CA sertifikası\"na dokunun, uyarıda \"Yine de yükle\"yi seçin ve indirilen ubiPos dosyasına dokunun."
       },
       "ios": {
         "allow": "Safari sorunca \"İzin Ver\"e dokunun. Bu sayfayı Safari ile açmış olmalısınız.",
         "install": "Ayarlar'ı açın, en üstteki \"Profil İndirildi\"ye dokunup yükleyin.",
-        "trust": "Ayarlar, Genel, Hakkında, Sertifika Güven Ayarları bölümünde QrAdisyon'u açın."
+        "trust": "Ayarlar, Genel, Hakkında, Sertifika Güven Ayarları bölümünde ubiPos'u açın."
       },
       "desktop": {
         "open": "İnen dosyayı açın ve \"Sertifika Yükle\"ye basın.",

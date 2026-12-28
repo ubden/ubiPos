@@ -1,5 +1,5 @@
 import rateLimit from '@fastify/rate-limit';
-import { zCallerIdSave, zHandleCall, zTestCall } from '@qr/contracts';
+import { zCallerIdSave, zHandleCall, zTestCall } from '@ubipos/contracts';
 import { type Router, zEmpty } from '../../kernel/http.ts';
 import { handleCall, recentCalls } from './calls.ts';
 

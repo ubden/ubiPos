@@ -1,5 +1,5 @@
-import type { CatalogView, CategoryView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, CategoryView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

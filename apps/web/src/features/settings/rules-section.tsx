@@ -1,5 +1,5 @@
-import { type Rule, RULE_EXAMPLES, RULE_TRIGGERS, type RuleAction, type RulesView, type RuleTrigger, type RuleView, TRYABLE, triggerSpec, zRule } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { type Rule, RULE_EXAMPLES, RULE_TRIGGERS, type RuleAction, type RulesView, type RuleTrigger, type RuleView, TRYABLE, triggerSpec, zRule } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import clsx from 'clsx';

@@ -1,5 +1,5 @@
-import type { BillSummary, BillView, Quote, zPayment, zRefund, zSettle } from '@qr/contracts';
-import { type BillTotals, computeBill, type Discount, mulDiv, newId, sum, taxBreakdown } from '@qr/core';
+import type { BillSummary, BillView, Quote, zPayment, zRefund, zSettle } from '@ubipos/contracts';
+import { type BillTotals, computeBill, type Discount, mulDiv, newId, sum, taxBreakdown } from '@ubipos/core';
 import { and, asc, desc, eq, gt, inArray, like, or } from 'drizzle-orm';
 import type { z } from 'zod';
 import { countryOf, type Ctx } from '../../kernel/app.ts';

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { formatMoney, parseMoney } from '@qr/core';
+import { formatMoney, parseMoney } from '@ubipos/core';
 import { Check, ImagePlus, Search, Trash2, X } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

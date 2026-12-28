@@ -1,5 +1,5 @@
-import type { ServerMessage } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { ServerMessage } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { WebSocket } from 'ws';

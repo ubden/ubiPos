@@ -1,4 +1,4 @@
-import type { FloorView, ServerEvent, ServerMessage, TableView, Topic } from '@qr/contracts';
+import type { FloorView, ServerEvent, ServerMessage, TableView, Topic } from '@ubipos/contracts';
 import { create } from 'zustand';
 import { queryClient } from './query.ts';
 

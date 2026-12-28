@@ -1,4 +1,4 @@
-import { type Dict, LANGUAGES, languageOf, type Params, translate } from '@qr/i18n';
+import { type Dict, LANGUAGES, languageOf, type Params, translate } from '@ubipos/i18n';
 
 const files = import.meta.glob<Dict>('../../../packages/i18n/locales/*/menu.json', { import: 'default' });
 const loaded = new Map<string, Dict>();

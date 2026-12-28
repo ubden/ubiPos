@@ -1,5 +1,5 @@
-import type { CatalogView, LineModifier, OrderLineView, ProductView } from '@qr/contracts';
-import { type OrderType, priceFor, sum } from '@qr/core';
+import type { CatalogView, LineModifier, OrderLineView, ProductView } from '@ubipos/contracts';
+import { type OrderType, priceFor, sum } from '@ubipos/core';
 import clsx from 'clsx';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

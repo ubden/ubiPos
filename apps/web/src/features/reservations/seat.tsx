@@ -1,5 +1,5 @@
-import { type ReservationView, type Seated, stayMinutes, type WaitingView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { type ReservationView, type Seated, stayMinutes, type WaitingView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { type ReactNode, useState } from 'react';

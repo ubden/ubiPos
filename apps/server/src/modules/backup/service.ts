@@ -5,15 +5,15 @@ import { basename, join } from 'node:path';
 import type { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
-import { newId } from '@qr/core';
-import type { BackupFileView, BackupTarget, BackupTargetView } from '@qr/contracts';
+import { newId } from '@ubipos/core';
+import type { BackupFileView, BackupTarget, BackupTargetView } from '@ubipos/contracts';
 import { asc, eq } from 'drizzle-orm';
 import { type App, today } from '../../kernel/app.ts';
 import { backupTargets } from './schema.ts';
 import { openStore, type Store, targetError } from './targets.ts';
 
-const NAME = /^qradisyon-(\d{8}-\d{6})-([a-z_]+)\.db$/;
-const REMOTE = /^qradisyon-(\d{8}-\d{6})-([a-z_]+)\.db\.gz$/;
+const NAME = /^ubipos-(\d{8}-\d{6})-([a-z_]+)\.db$/;
+const REMOTE = /^ubipos-(\d{8}-\d{6})-([a-z_]+)\.db\.gz$/;
 const FILE_KEY = /^files\/[A-Za-z0-9._-]+$/;
 type Target = typeof backupTargets.$inferSelect;
 
@@ -21,7 +21,7 @@ type Target = typeof backupTargets.$inferSelect;
 export function expired(names: readonly string[], keep: number): string[] {
   const seen = new Set<string>();
   return [...names].sort().reverse().filter((name, i) => {
-    const month = name.slice(10, 16);
+    const month = name.split('-')[1]?.slice(0, 6) ?? '';
     const stays = i < keep || !seen.has(month);
     seen.add(month);
     return !stays;
@@ -102,7 +102,7 @@ export class BackupService {
     return this.#running;
   }
   async #backup(reason: string): Promise<BackupFileView> {
-    const name = `qradisyon-${stamp()}-${reason.replace(/[^a-z_]/g, '')}.db`;
+    const name = `ubipos-${stamp()}-${reason.replace(/[^a-z_]/g, '')}.db`;
     const tmp = join(this.dir, `${name}.tmp`);
     rmSync(tmp, { force: true });
     try {
@@ -161,7 +161,7 @@ export class BackupService {
       try {
         await store.put(`${name}.gz`, packed);
         await this.#sendImages(store);
-        const remote = (await store.list('qradisyon-')).map((f) => f.key).filter((k) => REMOTE.test(k));
+        const remote = (await store.list('ubipos-')).map((f) => f.key).filter((k) => REMOTE.test(k));
         for (const old of expired(remote, t.keep)) await store.remove(old);
       } finally {
         await store.close();
@@ -188,13 +188,13 @@ export class BackupService {
   /** Kaydetmeden önce dener: küçük bir dosya yazar, listeler, siler. */
   async test(t: Pick<BackupTarget, 'kind' | 'config'>, secret: string): Promise<void> {
     const probe = join(this.dir, `deneme-${process.pid}-${Date.now()}.tmp`);
-    writeFileSync(probe, 'QrAdisyon');
+    writeFileSync(probe, 'ubiPos');
     try {
       const store = await this.#open({ ...t, secret });
       try {
-        await store.put('qradisyon-deneme.txt', probe);
-        if (!(await store.list('qradisyon-deneme')).some((f) => f.key === 'qradisyon-deneme.txt' && f.size === 9)) throw new Error('COPY_INCOMPLETE');
-        await store.remove('qradisyon-deneme.txt');
+        await store.put('ubipos-deneme.txt', probe);
+        if (!(await store.list('ubipos-deneme')).some((f) => f.key === 'ubipos-deneme.txt' && f.size === statSync(probe).size)) throw new Error('COPY_INCOMPLETE');
+        await store.remove('ubipos-deneme.txt');
       } finally {
         await store.close();
       }
@@ -203,7 +203,7 @@ export class BackupService {
     }
   }
   async remoteFiles(id: string): Promise<BackupFileView[]> {
-    return this.#with(id, async (store) => (await store.list('qradisyon-')).flatMap((f) => {
+    return this.#with(id, async (store) => (await store.list('ubipos-')).flatMap((f) => {
       const m = REMOTE.exec(f.key);
       return m ? [{ name: f.key, size: f.size, at: f.at, reason: m[2] as string }] : [];
     }).sort((a, b) => b.name.localeCompare(a.name)));
@@ -244,7 +244,7 @@ export class BackupService {
       await (/\.gz$/i.test(original) ? pipeline(source, createGunzip(), createWriteStream(tmp)) : pipeline(source, createWriteStream(tmp)));
       await snapshot('--check', tmp);
       const keep = original.replace(/\.gz$/i, '');
-      const name = NAME.test(keep) && !existsSync(join(this.dir, keep)) ? keep : `qradisyon-${stamp()}-imported.db`;
+      const name = NAME.test(keep) && !existsSync(join(this.dir, keep)) ? keep : `ubipos-${stamp()}-imported.db`;
       renameSync(tmp, join(this.dir, name));
       return name;
     } catch (e) {

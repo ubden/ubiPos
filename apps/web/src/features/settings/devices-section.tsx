@@ -1,4 +1,4 @@
-import type { CatalogView, DeviceMode, DeviceView } from '@qr/contracts';
+import type { CatalogView, DeviceMode, DeviceView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { ChefHat, CircleCheck, type LucideIcon, Monitor, Plus, Smartphone, TabletSmartphone, Trash2 } from 'lucide-react';
 import { useState } from 'react';

@@ -2,7 +2,7 @@
  * Bir iş günü, gerçek ekranlarla: kurulum, kasa açma, garson telefonundan sipariş, mutfak, bölünmüş ödeme, gün sonu.
  * Düğmeler çeviri dosyasındaki adlarıyla aranır; aynı senaryo Türkiye (Türkçe) ve Almanya (Almanca) için çalışır.
  * Derlenmiş arayüz kullanılır: önce `pnpm build`.
- * QR_SERVICE=QrAdisyon verilirse bu bilgisayara yeni kurulmuş, henüz ayarlanmamış Windows hizmeti denenir (yönetici olarak; yalnız Türkiye).
+ * UBIPOS_SERVICE=ubiPos verilirse bu bilgisayara yeni kurulmuş, henüz ayarlanmamış Windows hizmeti denenir (yönetici olarak; yalnız Türkiye).
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -13,7 +13,7 @@ import { type BrowserContext, chromium, expect, type Page, test } from '@playwri
 import { DEMO_PINS } from './lib.ts';
 
 const root = resolve(import.meta.dirname, '..');
-const service = process.env.QR_SERVICE;
+const service = process.env.UBIPOS_SERVICE;
 const base = `http://localhost:${service ? 4100 : 4196}`;
 const PINS = { owner: DEMO_PINS.Deniz as string, waiter: DEMO_PINS.Elif as string, kitchen: DEMO_PINS.Mutfak as string };
 
@@ -24,7 +24,7 @@ async function serve(data: string) {
     await expect.poll(() => fetch(`${base}/api/health`).then((r) => r.ok, () => false), { timeout: 30_000 }).toBe(true);
     return async () => { if (running()) execFileSync('net.exe', ['stop', service]); };
   }
-  const env = { ...process.env, QR_DATA_DIR: data, QR_PORT: '4196', QR_GUEST_PORT: '4197', QR_HTTPS_PORT: '4198', QR_GUEST_HTTPS_PORT: '4199' };
+  const env = { ...process.env, UBIPOS_DATA_DIR: data, UBIPOS_PORT: '4196', UBIPOS_GUEST_PORT: '4197', UBIPOS_HTTPS_PORT: '4198', UBIPOS_GUEST_HTTPS_PORT: '4199' };
   const p = spawn(process.execPath, ['apps/server/src/main.ts'], { cwd: root, env, stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise<void>((ok) => p.stdout.on('data', (d) => String(d).includes('hazır') && ok()));
   return () => new Promise<void>((ok) => { if (p.exitCode !== null || p.signalCode) ok(); else p.once('exit', () => ok()).kill(); });
@@ -51,7 +51,7 @@ for (const country of service ? (['TR'] as const) : (['TR', 'DE'] as const)) {
     const tr = texts(country === 'TR' ? 'tr' : 'de');
     const data = mkdtempSync(join(tmpdir(), 'qr-gun-'));
     let stop = await serve(data);
-    const browser = await chromium.launch({ channel: process.env.QR_BROWSER ?? 'chrome' });
+    const browser = await chromium.launch({ channel: process.env.UBIPOS_BROWSER ?? 'chrome' });
     const errors: string[] = [];
     const device = async (name: string, width: number, height: number) => {
       const c = await browser.newContext({ baseURL: base, viewport: { width, height }, hasTouch: width < 900, isMobile: width < 900, locale: country === 'TR' ? 'tr-TR' : 'de-DE' });

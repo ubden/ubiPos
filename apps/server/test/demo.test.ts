@@ -35,7 +35,7 @@ describe.each([['TR', 'tr', 'restaurant'], ['DE', 'de', 'cafe']] as const)('demo
     await owner.post('/auth/self-pair', { name: 'Kasa' });
     const t = performance.now();
     ({ ownerId } = await owner.post('/setup/demo', { language, country, ownerName: 'Deniz', ownerPin: '9876', menu }));
-    if (process.env.QR_TEST_LOG) console.log(country, menu, Math.round(performance.now() - t), 'ms');
+    if (process.env.UBIPOS_TEST_LOG) console.log(country, menu, Math.round(performance.now() - t), 'ms');
     await owner.post('/auth/login', { userId: ownerId, pin: '9876' });
   }, 60_000);
   afterAll(async () => {
@@ -91,6 +91,6 @@ describe.each([['TR', 'tr', 'restaurant'], ['DE', 'de', 'cafe']] as const)('demo
     await open();
     const boot = await client(server).get('/bootstrap');
     expect(boot.setupDone).toBe(false);
-    expect((await import('node:fs')).readdirSync(dir).some((f) => /^qradisyon\.demo-.*\.db$/.test(f))).toBe(true);
+    expect((await import('node:fs')).readdirSync(dir).some((f) => /^ubipos\.demo-.*\.db$/.test(f))).toBe(true);
   });
 });

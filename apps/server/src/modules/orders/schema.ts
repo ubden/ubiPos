@@ -1,5 +1,5 @@
-import type { LineModifier } from '@qr/contracts';
-import { ORDER_STATUSES, ORDER_TYPES, TICKET_STATUSES, type TaxShare } from '@qr/core';
+import type { LineModifier } from '@ubipos/contracts';
+import { ORDER_STATUSES, ORDER_TYPES, TICKET_STATUSES, type TaxShare } from '@ubipos/core';
 import { sql } from 'drizzle-orm';
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, milli, money, ref, time } from '../../db/columns.ts';

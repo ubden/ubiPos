@@ -1,4 +1,4 @@
-import type { ApiErrorBody, GuestMenu, GuestOrderInput, GuestOrderStatus, GuestTable } from '@qr/contracts';
+import type { ApiErrorBody, GuestMenu, GuestOrderInput, GuestOrderStatus, GuestTable } from '@ubipos/contracts';
 
 export const token = /\/t\/([\w-]{6,64})\/?$/.exec(location.pathname)?.[1] ?? null;
 /** Yönetim ekranındaki çerçeve: veri iletiyle gelir, sunucuya hiçbir şey gönderilmez. */

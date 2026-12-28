@@ -1,4 +1,4 @@
-import { FALLBACK, LANGUAGES, languageOf } from '@qr/i18n';
+import { FALLBACK, LANGUAGES, languageOf } from '@ubipos/i18n';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 

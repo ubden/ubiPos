@@ -1,4 +1,4 @@
-import type { GuestMenu, QrMenuSettings } from '@qr/contracts';
+import type { GuestMenu, QrMenuSettings } from '@ubipos/contracts';
 
 export interface Tab { d: QrMenuSettings; set: (patch: Partial<QrMenuSettings>) => void }
 /** Kaydedilmemiş ayarı önizleme menüsünün üstüne yazar; sunucunun misafire yaptığının aynısıdır. */

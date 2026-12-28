@@ -1,24 +1,24 @@
-# QrAdisyon: Top #1 açık kaynak kafe ve restoran adisyon programı
+# ubiPos: Top #1 açık kaynak kafe ve restoran adisyon programı
 
 [English](README.md) | **Türkçe** | [Deutsch](README.de.md)
 
-<img src="docs/images/tr/hero.webp" alt="QrAdisyon: kasa bilgisayarında masa planı, garson telefonunda sipariş ekranı ve arayan numara" width="100%">
+<img src="docs/images/tr/hero.webp" alt="ubiPos: kasa bilgisayarında masa planı, garson telefonunda sipariş ekranı ve arayan numara" width="100%">
 
-[![Canlı demo](https://img.shields.io/badge/canl%C4%B1_demo-a%C3%A7-e07a00)](https://ubden.github.io/QrAdisyon/?lang=tr)
-[![Sürüm](https://img.shields.io/github/v/release/ubden/QrAdisyon?label=s%C3%BCr%C3%BCm&color=1b4aa8)](https://github.com/ubden/QrAdisyon/releases/latest)
-[![Denetim](https://github.com/ubden/QrAdisyon/actions/workflows/check.yml/badge.svg)](https://github.com/ubden/QrAdisyon/actions/workflows/check.yml)
+[![Canlı demo](https://img.shields.io/badge/canl%C4%B1_demo-a%C3%A7-e07a00)](https://ubden.github.io/ubiPos/?lang=tr)
+[![Sürüm](https://img.shields.io/github/v/release/ubden/ubiPos?label=s%C3%BCr%C3%BCm&color=1b4aa8)](https://github.com/ubden/ubiPos/releases/latest)
+[![Denetim](https://github.com/ubden/ubiPos/actions/workflows/check.yml/badge.svg)](https://github.com/ubden/ubiPos/actions/workflows/check.yml)
 [![AGPL-3.0](https://img.shields.io/badge/lisans-AGPL--3.0-1b4aa8)](LICENSE)
 [![Powered by Ubden®](https://img.shields.io/badge/powered%20by-Ubden%C2%AE-17325c)](https://www.ubden.com)
 
 **Masa, sipariş, mutfak, kasa, QR menü, paket servis, rezervasyon, stok ve raporlar tek programda.** Kasadaki Windows bilgisayarda çalışır. Telefon, tablet ve mutfak ekranı kendi Wi-Fi ağınızdan tarayıcıyla bağlanır. Hesap açmak, abonelik ve bulut yoktur: internet kesilince servis durmaz, satış kayıtları işletmenizde kalır.
 
-### [Tarayıcınızda deneyin](https://ubden.github.io/QrAdisyon/?lang=tr)
+### [Tarayıcınızda deneyin](https://ubden.github.io/ubiPos/?lang=tr)
 
 Kurulum ve üyelik gerekmez. Programın kendisi, uydurma bir lokantayla tarayıcınızın içinde çalışır. Garson telefonunu ve mutfak ekranını yan yana açıp sipariş gönderin. Yazdıklarınız tarayıcınızdan çıkmaz.
 
 [Kurulum](#kurulum) · [Özellikler](#özellikler) · [Karşılaştırma](#karşılaştırma) · [Satıştan önce](#satışa-başlamadan-önce) · [Sınırlar](#sınırlar) · [Geliştiriciler](#geliştiriciler)
 
-## Neden QrAdisyon
+## Neden ubiPos
 
 - **Her şey canlıdır.** Kasada kapanan masa bütün telefonlarda aynı anda boşalır, sayfa yenilenmez. 30 cihaz ve bir yıllık kayıtla bir sipariş, deneme bilgisayarımızda yaklaşık 20 ms sürdü.
 - **Sipariş kaybolmaz.** Telefon Wi-Fi'dan koparsa sipariş telefonda bekler ve bir kez gider. Yazıcıda kâğıt biterse fiş bekler, sonra basılır.
@@ -30,14 +30,15 @@ Kurulum ve üyelik gerekmez. Programın kendisi, uydurma bir lokantayla tarayıc
 
 | | |
 |---|---|
-| **1. İndirin** | [Son sürümden](https://github.com/ubden/QrAdisyon/releases/latest) `QrAdisyon-Kur-….exe` dosyasını; Windows 10 veya 11, 64 bit |
+| **1. İndirin** | [Son sürümden](https://github.com/ubden/ubiPos/releases/latest) `ubiPos-Setup-….exe` dosyasını; Windows 10 veya 11, 64 bit |
 | **2. Kurun** | Dosyayı kasa bilgisayarında çalıştırın. Program Windows hizmeti olarak kurulur ve bilgisayarla birlikte açılır. |
 | **3. Başlayın** | Açılan pencere nasıl başlayacağınızı sorar: **baştan kurun** veya önce **demo verisiyle deneyin**. |
 | **4. Cihazları bağlayın** | **Ayarlar › Cihazlar** bölümündeki QR kodu garson telefonlarına ve mutfak ekranına okutun. |
 
 - Kurulum dosyası henüz imzalı olmadığından Windows mavi bir uyarı gösterebilir. **Ek bilgi › Yine de çalıştır**'ı seçin.
 - Her satış anında diske yazıldığı için SSD önerilir. 4 GB bellek yeterlidir.
-- Kayıtlar `C:\ProgramData\QrAdisyon` klasöründedir ve program kaldırılınca silinmez. Güvenlik duvarı yalnız yerel ağa açılır.
+- Kayıtlar `C:\ProgramData\ubiPos` klasöründedir ve program kaldırılınca silinmez. Güvenlik duvarı yalnız yerel ağa açılır.
+- Winget ve Microsoft Store paketleri hazır, ama henüz oralarda yayında değil.
 - Güncellemek için yeni kurulum dosyasını gün sonundan sonra çalıştırın.
 
 Demo verisinde görselli menü, masalar, kişiler, stok ve 45 günlük satış vardır. Fişlerin üstünde DEMO yazar. Kendi kurulumunuza istediğiniz an geçersiniz.
@@ -79,7 +80,7 @@ Ayrıca:
 
 28 Aralık 2026 itibarıyla, firmaların kendi sayfalarına göre.
 
-| | QrAdisyon | SambaPOS V5 Pro | Adisyo | Loyverse | Odoo Restaurant | orderbird PRO |
+| | ubiPos | SambaPOS V5 Pro | Adisyo | Loyverse | Odoo Restaurant | orderbird PRO |
 |---|---|---|---|---|---|---|
 | Fiyat | **0 ₺** | bir kez 339 $ | ayda 1.250 ₺'den | ücretsiz, ekler ayda 5 $'dan | tek uygulama ücretsiz, sonrası pakete göre | ayda 99,90 €'dan ¹ |
 | Açık kaynak | **evet, AGPL-3.0** | hayır | hayır | hayır | Community sürümü | hayır |
@@ -96,7 +97,7 @@ Ayrıca:
 
 – : belirtilen sayfalarda yazmıyor. ¹ 12 ay taahhüt ve orderbird kart ödemesiyle. ² E-posta, kilitli telefona bildirim, bulut yedeği ve bulut TSE internet ister. ³ Gerçek cihazla henüz denenmedi, bkz. [Sınırlar](#sınırlar). Fiyatlar yayımlandığı gibidir; KDV eklenebilir.
 
-Kaynaklar: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https://sambapos.com/sambapos-kds/), [TSS](https://sambapos.com/regulation-tss-for-germany/), [Ingenico](https://sambapos.com/okc-for-ingenico-gmp3/)), Adisyo ([ürün](https://adisyo.com/), [fiyatlar](https://adisyo.com/adisyon-programi-pos-sistemi-fiyatlari)), Loyverse ([fiyatlar](https://loyverse.com/pricing), [restoran](https://loyverse.com/restaurants-pos), [mutfak ekranı](https://loyverse.com/kitchen-display-system)), Odoo ([restoran](https://www.odoo.com/app/point-of-sale-restaurant), [özellikler](https://www.odoo.com/app/point-of-sale-features), [sürümler](https://www.odoo.com/page/editions), [fiyatlar](https://www.odoo.com/pricing)), orderbird ([fiyatlar](https://www.orderbird.com/en/pricing), [mutfak ekranı](https://www.orderbird.com/de/kuechenmonitor)). Eskiyen bir bilgi görürseniz [bildirin](https://github.com/ubden/QrAdisyon/issues), düzeltelim.
+Kaynaklar: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https://sambapos.com/sambapos-kds/), [TSS](https://sambapos.com/regulation-tss-for-germany/), [Ingenico](https://sambapos.com/okc-for-ingenico-gmp3/)), Adisyo ([ürün](https://adisyo.com/), [fiyatlar](https://adisyo.com/adisyon-programi-pos-sistemi-fiyatlari)), Loyverse ([fiyatlar](https://loyverse.com/pricing), [restoran](https://loyverse.com/restaurants-pos), [mutfak ekranı](https://loyverse.com/kitchen-display-system)), Odoo ([restoran](https://www.odoo.com/app/point-of-sale-restaurant), [özellikler](https://www.odoo.com/app/point-of-sale-features), [sürümler](https://www.odoo.com/page/editions), [fiyatlar](https://www.odoo.com/pricing)), orderbird ([fiyatlar](https://www.orderbird.com/en/pricing), [mutfak ekranı](https://www.orderbird.com/de/kuechenmonitor)). Eskiyen bir bilgi görürseniz [bildirin](https://github.com/ubden/ubiPos/issues), düzeltelim.
 
 **Başka bir program ne zaman daha uygun:** Yemeksepeti gibi platform bağlantıları, tek yerden çok şube, online ödeme veya ilk günden yazarkasa bağlantılı ve destek sözleşmeli bir çözüm istiyorsanız. Adisyo gibi bulut hizmetleri bunun için yapılmıştır.
 
@@ -125,12 +126,16 @@ node scripts/demo.ts TR
 
 Tamamı TypeScript: Fastify, SQLite, React. Kurallar ve klasör düzeni [CLAUDE.md](CLAUDE.md), çalışma biçimi [docs/gelistirme.md](docs/gelistirme.md) dosyasındadır. Yeni dil eklemek için bir klasör JSON dosyasını çevirmek yeter. [Tarayıcı demosu](demo/README.md) aynı koddan üretilir.
 
+## Önceki ubiPos
+
+Bu depoda 2019'a kadar aynı adla başka bir program, SambaPOS 3'ün bir uyarlaması vardı. [`master`](https://github.com/ubden/ubiPos/tree/master) dalında duruyor. Bugünkü ubiPos sıfırdan yazıldı, onunla ortak kodu yoktur.
+
 ## Destek
 
-Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com) · [Sorun bildirin](https://github.com/ubden/QrAdisyon/issues)
+Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com) · [Sorun bildirin](https://github.com/ubden/ubiPos/issues)
 
-## Lisans
+## Lisans ve gizlilik
 
-© 2026 Ubden®. [AGPL-3.0](LICENSE). Programı değiştirip ağ üzerinden başkalarına kullandırıyorsanız kendi sürümünüzün kaynağını da sunmanız gerekir. Her kurulum kendi kaynağını `/source.zip` adresinde verir.
+© 2026 Ubden®. [AGPL-3.0](LICENSE). Programı değiştirip ağ üzerinden başkalarına kullandırıyorsanız kendi sürümünüzün kaynağını da sunmanız gerekir. Her kurulum kendi kaynağını `/source.zip` adresinde verir. Ubden® programdan hiçbir veri almaz, bkz. [Gizlilik](PRIVACY.md#türkçe).
 
 Ekran görüntülerinin hepsi demo verisidir; kişiler ve işletmeler uydurmadır. Örnek menünün ürün görselleri yapay zekâyla üretildi.

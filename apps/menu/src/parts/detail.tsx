@@ -1,4 +1,4 @@
-import type { GuestGroup, GuestProduct } from '@qr/contracts';
+import type { GuestGroup, GuestProduct } from '@ubipos/contracts';
 import { useState } from 'react';
 import { Price } from '../layouts/item.tsx';
 import { addToCart, type CartLine, defaultOptions, defaultPortion, groupsOf, linePrice, useModel } from '../model.ts';

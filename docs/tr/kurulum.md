@@ -9,11 +9,11 @@
 
 ## İlk kurulum
 
-1. `QrAdisyon-Kur-….exe` dosyasını çalıştırın. Kurulum şunları yapar:
-   - programı `C:\Program Files\QrAdisyon` klasörüne koyar,
-   - "QrAdisyon" adlı Windows hizmetini açar; bilgisayar açılınca kimse giriş yapmasa da program çalışır,
+1. `ubiPos-Setup-….exe` dosyasını çalıştırın. Kurulum şunları yapar:
+   - programı `C:\Program Files\ubiPos` klasörüne koyar,
+   - "ubiPos" adlı Windows hizmetini açar; bilgisayar açılınca kimse giriş yapmasa da program çalışır,
    - güvenlik duvarında 4100, 4143, 4180 ve 4181 numaralı kapıları yalnız yerel ağa açar,
-   - kayıtları `C:\ProgramData\QrAdisyon` klasöründe tutar; bu klasörü yalnız yönetici ve hizmet açabilir.
+   - kayıtları `C:\ProgramData\ubiPos` klasöründe tutar; bu klasörü yalnız yönetici ve hizmet açabilir.
 2. Açılan pencerede kurulum adımlarını tamamlayın. İlk kurulum yalnız bu bilgisayardan yapılabilir. "Nasıl başlayalım?" adımında iki yol vardır:
    - **Baştan kur:** işletme adı, masalar, menü ve yazıcı birkaç adımda girilir.
    - **Demo verisiyle dene:** görselli menü, masalar, kişiler, stok ve 45 günlük satışla hazır bir işletme açılır. Fişlerin üstünde DEMO yazar. Bitince üstteki şeritten kendi kurulumunuza geçersiniz; demo kayıtları silinir.
@@ -45,7 +45,7 @@ Yeni kurulum dosyasını çalıştırmanız yeterlidir. Hizmet durur, dosyalar y
 
 | Belirti | Bakılacak yer |
 |---|---|
-| Program açılmıyor | Windows **Hizmetler** ekranında "QrAdisyon" çalışıyor mu? Neden `C:\ProgramData\QrAdisyon\logs\server.log` dosyasında yazar. |
+| Program açılmıyor | Windows **Hizmetler** ekranında "ubiPos" çalışıyor mu? Neden `C:\ProgramData\ubiPos\logs\server.log` dosyasında yazar. |
 | Telefon bağlanmıyor | Telefon aynı Wi-Fi'da mı? Misafir ağı kasayı göremez. Bilgisayarın adresi değiştiyse **Ayarlar › Ağ ve bildirimler** ekranındaki adresi kullanın. |
 | Fiş çıkmıyor | Kâğıt, kapak ve ağ kablosu. Basılamayan fişler kaybolmaz; sol menüdeki yazıcı simgesinden yeniden basılır. |
 | Windows'a kurulu yazıcı listede yok | Yazıcıyı bütün kullanıcılar için kurun. Yalnız kendi oturumunuza ekli ağ yazıcısını hizmet göremez; ağ yazıcısını IP adresiyle eklemek daha sağlamdır. |
@@ -55,7 +55,7 @@ Yeni kurulum dosyasını çalıştırmanız yeterlidir. Hizmet durur, dosyalar y
 Bu bilgisayarda komut satırını **yönetici olarak** açıp yazın:
 
 ```
-cd "C:\Program Files\QrAdisyon"
+cd "C:\Program Files\ubiPos"
 node.exe server.js yeni-pin
 ```
 
@@ -63,4 +63,4 @@ Ekranda altı haneli yeni PIN çıkar. İşlem, işlem kayıtlarına yazılır.
 
 ## Kaldırma
 
-Windows **Uygulamalar** ekranından kaldırın. Satış kayıtlarınız silinmez, `C:\ProgramData\QrAdisyon` klasöründe kalır. Yasal saklama süresi dolmadan bu klasörü silmeyin.
+Windows **Uygulamalar** ekranından kaldırın. Satış kayıtlarınız silinmez, `C:\ProgramData\ubiPos` klasöründe kalır. Yasal saklama süresi dolmadan bu klasörü silmeyin.

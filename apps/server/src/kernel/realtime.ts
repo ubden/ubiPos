@@ -1,4 +1,4 @@
-import type { FloorView, ServerEvent, ServerMessage, TableView } from '@qr/contracts';
+import type { FloorView, ServerEvent, ServerMessage, TableView } from '@ubipos/contracts';
 import type { FastifyInstance } from 'fastify';
 import type { WebSocket } from 'ws';
 import { type Auth, DEVICE_COOKIE, SESSION_COOKIE } from '../modules/auth/service.ts';

@@ -1,8 +1,8 @@
 import { writeFileSync } from 'node:fs';
 import { type AddressInfo, createServer as tcp, type Server as TcpServer, type Socket } from 'node:net';
 import { join } from 'node:path';
-import type { CallerIdView, CallView, ServerEvent } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CallerIdView, CallView, ServerEvent } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { type CallEvent, cleanNumber } from '../src/integrations/callerid/adapter.ts';
 import { CidshowSource, dllPathOk } from '../src/integrations/callerid/cidshow.ts';
@@ -189,7 +189,7 @@ describe('sürekli bağlantılar', () => {
     const logins: string[] = [];
     const f = await fakeServer((s, n) => s.on('data', (d) => {
       logins.push(String(d));
-      s.write('{"response":"login","crm_id":"qradisyon","status":"success","message":"ok"}{"scenario":"Inbound');
+      s.write('{"response":"login","crm_id":"ubipos","status":"success","message":"ok"}{"scenario":"Inbound');
       setTimeout(() => {
         s.write(`toPBX","customer_num":"0532111223${n}","pbx_num":"0850","unique_id":"u${n}"}{"scenario":"Outbound_call","customer_num":"1","unique_id":"o"}{"scenario":"Hangup","customer_num":"0532111223${n}","unique_id":"u${n}"}`);
         if (n === 1) setTimeout(() => s.destroy(), 30);

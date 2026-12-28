@@ -1,5 +1,5 @@
-import type { ReservationDay, ReservationView, SavedReservation, WaitingView } from '@qr/contracts';
-import { addDays, businessDate, localParts, zonedTime } from '@qr/core';
+import type { ReservationDay, ReservationView, SavedReservation, WaitingView } from '@ubipos/contracts';
+import { addDays, businessDate, localParts, zonedTime } from '@ubipos/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

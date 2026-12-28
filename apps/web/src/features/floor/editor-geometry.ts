@@ -1,5 +1,5 @@
-import type { FloorPlanInput } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { FloorPlanInput } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 
 /** Masa planı editörünün hesapları. Yan etkisizdir; ekran yalnız sonucu çizer. */
 export const GRID = 8;

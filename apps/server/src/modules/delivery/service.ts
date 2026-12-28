@@ -1,5 +1,5 @@
-import { type DeliveryBoard, type DeliveryCard, type DeliveryLookup, type NewDeliveryResult, PAID_ON_PLATFORM, type zAssign, type zCourier, type zDeliver, type zEditDelivery, type zNewDelivery, zCustomer } from '@qr/contracts';
-import { canMoveDelivery, type DeliveryStatus, newId, sum, taxShares } from '@qr/core';
+import { type DeliveryBoard, type DeliveryCard, type DeliveryLookup, type NewDeliveryResult, PAID_ON_PLATFORM, type zAssign, type zCourier, type zDeliver, type zEditDelivery, type zNewDelivery, zCustomer } from '@ubipos/contracts';
+import { canMoveDelivery, type DeliveryStatus, newId, sum, taxShares } from '@ubipos/core';
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, ne, or } from 'drizzle-orm';
 import type { z } from 'zod';
 import { handleCall } from '../../integrations/callerid/calls.ts';

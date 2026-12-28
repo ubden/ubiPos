@@ -1,5 +1,5 @@
-import type { CustomerInput, CustomerSummary, CustomerView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CustomerInput, CustomerSummary, CustomerView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Download, HandCoins, MapPin, Pencil, Phone, Plus, Trash2, UserPlus, UserRound, X } from 'lucide-react';

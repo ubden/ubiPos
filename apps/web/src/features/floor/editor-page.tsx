@@ -1,4 +1,4 @@
-import type { FloorView } from '@qr/contracts';
+import type { FloorView } from '@ubipos/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CopyPlus, LayoutGrid, ListChecks, Plus, Redo2, RotateCw, Save, Settings2, SlidersHorizontal, Trash2, Undo2, X } from 'lucide-react';

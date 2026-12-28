@@ -1,4 +1,4 @@
-import type { Permission } from '@qr/contracts';
+import type { Permission } from '@ubipos/contracts';
 
 /** Kullanıcıya gösterilecek hata: kod arayüzde çevrilir. */
 export class AppError extends Error {

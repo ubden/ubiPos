@@ -1,4 +1,4 @@
-import { allocate, type OrderEntry, openQty, type ReceiptPayment, sum, unitWithModifiers } from '@qr/core';
+import { allocate, type OrderEntry, openQty, type ReceiptPayment, sum, unitWithModifiers } from '@ubipos/core';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Ctx } from '../../kernel/app.ts';
 import { must } from '../../kernel/errors.ts';

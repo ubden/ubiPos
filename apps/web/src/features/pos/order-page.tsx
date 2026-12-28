@@ -1,6 +1,6 @@
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { useMemo } from 'react';
-import type { OrderType } from '@qr/core';
+import type { OrderType } from '@ubipos/core';
 import type { OrderSeed } from '../../lib/order-queue.ts';
 import { useFloor } from '../floor/use-floor.ts';
 import { OrderScreen } from './order-screen.tsx';

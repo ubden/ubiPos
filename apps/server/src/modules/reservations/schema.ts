@@ -1,4 +1,4 @@
-import { RESERVATION_STATUSES } from '@qr/core';
+import { RESERVATION_STATUSES } from '@ubipos/core';
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { id, ref, time } from '../../db/columns.ts';
 

@@ -1,4 +1,4 @@
-import type { ServerEvent } from '@qr/contracts';
+import type { ServerEvent } from '@ubipos/contracts';
 import { useNavigate } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';

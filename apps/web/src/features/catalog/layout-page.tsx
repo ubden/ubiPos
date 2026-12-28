@@ -1,5 +1,5 @@
-import type { CatalogView, LayoutPage, ProductView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, LayoutPage, ProductView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { closestCenter, type CollisionDetection, DndContext, type DragEndEvent, DragOverlay, KeyboardSensor, type KeyboardCoordinateGetter, MouseSensor, pointerWithin, TouchSensor, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { useQuery, useQueryClient } from '@tanstack/react-query';

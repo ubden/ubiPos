@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { type RemoteFile, S3, type S3Config } from './s3.ts';
 import { connectShare, uncPath } from './smb.ts';
 
-/** Uzak kopyanın yazıldığı yer. Anahtarlar "/" ile ayrılır: "qradisyon-….db.gz", "files/<ad>". */
+/** Uzak kopyanın yazıldığı yer. Anahtarlar "/" ile ayrılır: "ubipos-….db.gz", "files/<ad>". */
 export interface Store {
   put: (key: string, file: string) => Promise<void>;
   get: (key: string, dest: string) => Promise<void>;
@@ -65,7 +65,7 @@ export async function openStore(t: TargetRow, secret: string): Promise<Store> {
       await mkdir(path, { recursive: true });
       await access(path, constants.W_OK);
       // Windows'ta W_OK izinlere bakmaz; yazılabildiği ancak yazarak anlaşılır.
-      const probe = join(path, `.qradisyon-${process.pid}`);
+      const probe = join(path, `.ubipos-${process.pid}`);
       await writeFile(probe, '');
       await rm(probe, { force: true });
     } catch (e) {

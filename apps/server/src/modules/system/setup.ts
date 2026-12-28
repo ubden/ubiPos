@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DEFAULT_ROLES, type Translations, zOrderSettings, presetTemplate, type zSetup } from '@qr/contracts';
-import { COUNTRIES, newId } from '@qr/core';
+import { DEFAULT_ROLES, type Translations, zOrderSettings, presetTemplate, type zSetup } from '@ubipos/contracts';
+import { COUNTRIES, newId } from '@ubipos/core';
 import type { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';
 import { seedText } from '../../kernel/i18n.ts';

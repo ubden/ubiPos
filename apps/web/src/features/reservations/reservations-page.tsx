@@ -1,4 +1,4 @@
-import type { ReservationView, WaitingView } from '@qr/contracts';
+import type { ReservationView, WaitingView } from '@ubipos/contracts';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { CalendarClock, ChartGantt, Hourglass, List, Plus, Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';

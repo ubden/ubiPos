@@ -1,4 +1,4 @@
-import type { GuestCategory, GuestProduct } from '@qr/contracts';
+import type { GuestCategory, GuestProduct } from '@ubipos/contracts';
 import { useModel } from '../model.ts';
 import { Item, Price } from './item.tsx';
 

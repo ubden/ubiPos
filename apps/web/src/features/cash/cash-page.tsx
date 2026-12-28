@@ -1,5 +1,5 @@
-import type { SessionView } from '@qr/contracts';
-import { newId, sum } from '@qr/core';
+import type { SessionView } from '@ubipos/contracts';
+import { newId, sum } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDownToLine, ArrowUpFromLine, Inbox, Landmark, LockKeyhole, Printer, ReceiptText, Wallet } from 'lucide-react';
 import { useState } from 'react';

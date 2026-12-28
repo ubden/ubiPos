@@ -1,7 +1,7 @@
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Bootstrap, CatalogView, FloorView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { Bootstrap, CatalogView, FloorView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config.ts';
 import { createServer } from '../src/server.ts';

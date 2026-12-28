@@ -1,5 +1,5 @@
-import type { FloorView, KnownGuest, OrderView, ReservationDay, ReservationView, SavedReservation, Seated, TableOptions, WaitingView } from '@qr/contracts';
-import { addDays, businessDate, localParts, newId, zonedTime } from '@qr/core';
+import type { FloorView, KnownGuest, OrderView, ReservationDay, ReservationView, SavedReservation, Seated, TableOptions, WaitingView } from '@ubipos/contracts';
+import { addDays, businessDate, localParts, newId, zonedTime } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { adjacent, type Seat, suggestTables } from '../src/modules/reservations/seating.ts';
 import { type Client, type Harness, harness } from './helpers.ts';

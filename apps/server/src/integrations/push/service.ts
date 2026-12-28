@@ -1,4 +1,4 @@
-import type { Permission, PushSubscriptionInput, ServerEvent } from '@qr/contracts';
+import type { Permission, PushSubscriptionInput, ServerEvent } from '@ubipos/contracts';
 import { and, eq, isNull, ne, sql } from 'drizzle-orm';
 import type { App, Ctx } from '../../kernel/app.ts';
 import { AppError } from '../../kernel/errors.ts';

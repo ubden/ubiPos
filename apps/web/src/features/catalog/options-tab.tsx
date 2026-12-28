@@ -1,5 +1,5 @@
-import type { CatalogView, ModifierGroupView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, ModifierGroupView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { ChevronRight, ListPlus, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

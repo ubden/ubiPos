@@ -3,7 +3,7 @@
  * Paketlemede ayrı giriş dosyasıdır (`reports-worker.js`), server.js'in yanında durur.
  */
 import { parentPort, workerData } from 'node:worker_threads';
-import { type CellEnv, columnTitle, rangeText, type ReportExport, type ReportView } from '@qr/contracts';
+import { type CellEnv, columnTitle, rangeText, type ReportExport, type ReportView } from '@ubipos/contracts';
 import Database from 'better-sqlite3';
 import { setLocaleRoot, translator } from '../../kernel/i18n.ts';
 import { buildReport } from './build.ts';

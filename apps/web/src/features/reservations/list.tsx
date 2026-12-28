@@ -1,4 +1,4 @@
-import type { ReservationDay, ReservationView } from '@qr/contracts';
+import type { ReservationDay, ReservationView } from '@ubipos/contracts';
 import clsx from 'clsx';
 import { Clock, StickyNote } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

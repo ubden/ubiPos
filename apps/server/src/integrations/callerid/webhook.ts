@@ -1,4 +1,4 @@
-import type { CallStatus, SourceHealth } from '@qr/contracts';
+import type { CallStatus, SourceHealth } from '@ubipos/contracts';
 import { type CallEvent, type CallerSource, cleanNumber, type Emit, Health } from './adapter.ts';
 
 const TYPES: Record<string, CallStatus> = {

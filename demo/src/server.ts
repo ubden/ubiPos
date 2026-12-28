@@ -41,7 +41,7 @@ export async function startServer(name: string, read: (url: string) => Promise<U
   for (const [f, u] of samples) putFar(`/app/assets/samples/${f}`, u);
   for (const [f, u] of fonts) putFar(`/app/assets/fonts/${f}`, u);
   if (db && note) {
-    putFile(`${DATA}/qradisyon.db`, db);
+    putFile(`${DATA}/ubipos.db`, db);
     const byName = new Map(samples);
     for (const [id, f] of Object.entries(note.files)) putFar(`${DATA}/files/${id}`, byName.get(f) as string);
     setShift(note.at - realNow());

@@ -1,8 +1,8 @@
 import {
   CALLER_ID_DEFAULTS, type CallerIdSettings, type MailSettings, type NetworkSettings, type OrderSettings, type PrivacySettings, presetTemplate, type QrMenuSettings, type ReceiptSettings, type Section, type TemplateKind, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings,
   zQrMenu, zReceiptSettings,
-} from '@qr/contracts';
-import type { CountryCode } from '@qr/core';
+} from '@ubipos/contracts';
+import type { CountryCode } from '@ubipos/core';
 import { settings } from '../modules/system/schema.ts';
 import type { Db } from '../db/client.ts';
 

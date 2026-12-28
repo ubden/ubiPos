@@ -1,5 +1,5 @@
-import type { BillView, FiscalView, Quote } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { BillView, FiscalView, Quote } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 import { fiscalConfig } from '../src/integrations/fiscal/config.ts';

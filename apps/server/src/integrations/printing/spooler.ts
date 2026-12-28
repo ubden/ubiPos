@@ -27,7 +27,7 @@ function print(name: string, data: Buffer): void {
   if (!OpenPrinter(name, handle, null)) throw new Fail('PRINTER_NOT_FOUND', false);
   const h = handle[0];
   try {
-    if (!StartDoc(h, 1, { pDocName: 'QrAdisyon', pOutputFile: null, pDatatype: 'RAW' })) throw new Fail('QUEUE_REFUSED', false);
+    if (!StartDoc(h, 1, { pDocName: 'ubiPos', pOutputFile: null, pDatatype: 'RAW' })) throw new Fail('QUEUE_REFUSED', false);
     try {
       if (!StartPage(h)) throw new Fail('QUEUE_REFUSED', false);
       const written: [number] = [0];

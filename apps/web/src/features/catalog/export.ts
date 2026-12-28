@@ -1,4 +1,4 @@
-import type { CatalogView } from '@qr/contracts';
+import type { CatalogView } from '@ubipos/contracts';
 import { useTranslation } from 'react-i18next';
 import { useFormat } from '../../lib/format.ts';
 import { catalogRows, csvMoney, FIELDS, toCsv } from './import-parse.ts';

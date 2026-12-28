@@ -1,4 +1,4 @@
-import type { QrCardView, QrMenuView } from '@qr/contracts';
+import type { QrCardView, QrMenuView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Download, Printer, QrCode, RefreshCw } from 'lucide-react';

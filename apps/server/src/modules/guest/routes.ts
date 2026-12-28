@@ -1,5 +1,5 @@
-import { type QrCardView, type QrMenuView, zGuestAccept, zGuestReject, zQrMenu } from '@qr/contracts';
-import { languageOf } from '@qr/i18n';
+import { type QrCardView, type QrMenuView, zGuestAccept, zGuestReject, zQrMenu } from '@ubipos/contracts';
+import { languageOf } from '@ubipos/i18n';
 import { isNull } from 'drizzle-orm';
 import QRCode from 'qrcode';
 import { type Router, zEmpty } from '../../kernel/http.ts';
@@ -31,7 +31,7 @@ export function guestAdminRoutes(r: Router): void {
 
   r.get('/qr-menu', manage, (_ctx, { req }): QrMenuView => ({
     settings: qrMenu(app), venueLogo: app.settings.get('venue').logoId, port: app.config.guestPort, // Güvenli açılan yönetim ekranı yalnız güvenli önizleme gösterebilir.
-    previewPort: req.protocol === 'https' ? (app.network.securePort ? app.config.guestHttpsPort : 0) : Number(process.env.QR_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
+    previewPort: req.protocol === 'https' ? (app.network.securePort ? app.config.guestHttpsPort : 0) : Number(process.env.UBIPOS_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
   }));
   r.put('/qr-menu', manage, zQrMenu, (ctx, { body }) => {
     app.settings.set('qrMenu', body);

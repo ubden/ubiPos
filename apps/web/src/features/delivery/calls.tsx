@@ -1,5 +1,5 @@
-import type { CallView } from '@qr/contracts';
-import { CARD_MS } from '@qr/contracts';
+import type { CallView } from '@ubipos/contracts';
+import { CARD_MS } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import clsx from 'clsx';

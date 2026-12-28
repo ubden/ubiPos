@@ -1,4 +1,4 @@
-import { type FloorView, type ReservationDay, type ReservationView, stayMinutes, type TableView } from '@qr/contracts';
+import { type FloorView, type ReservationDay, type ReservationView, stayMinutes, type TableView } from '@ubipos/contracts';
 import clsx from 'clsx';
 import { Clock, TriangleAlert, Users } from 'lucide-react';
 import { type KeyboardEvent, type PointerEvent as RPointerEvent, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';

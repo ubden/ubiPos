@@ -1,4 +1,4 @@
-import type { TableView } from '@qr/contracts';
+import type { TableView } from '@ubipos/contracts';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { ArrowRightLeft, CalendarClock, ChevronRight, Combine, Hand, type LucideIcon, ReceiptText, Smartphone, Unlink, Users, Wallet } from 'lucide-react';
 import { useState } from 'react';

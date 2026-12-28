@@ -1,4 +1,4 @@
-import type { TrustView } from '@qr/contracts';
+import type { TrustView } from '@ubipos/contracts';
 import { useEffect } from 'react';
 import { create } from 'zustand';
 import { api } from './api.ts';

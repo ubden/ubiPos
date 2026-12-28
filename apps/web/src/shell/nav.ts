@@ -1,4 +1,4 @@
-import type { Permission } from '@qr/contracts';
+import type { Permission } from '@ubipos/contracts';
 import { BarChart3, Bike, BookOpen, Boxes, CalendarDays, ChefHat, LayoutGrid, type LucideIcon, Settings, ShoppingBag, Users, Wallet } from 'lucide-react';
 
 export interface NavItem { to: string; key: string; icon: LucideIcon; perms: Permission[] }

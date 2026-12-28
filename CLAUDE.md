@@ -1,4 +1,4 @@
-# QrAdisyon geliştirme kuralları
+# ubiPos geliştirme kuralları
 
 Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu, mutfak ekranı tarayıcıyla bağlanır. İnternet gerekmez. Lisans AGPL-3.0. Kod adları İngilizce, yorumlar ve commit mesajları Türkçe.
 
@@ -35,18 +35,19 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - Yerel ağda sayfa `http://` ile açılır: `crypto.randomUUID`, pano, bildirim **yoktur**; kimlik için `newId()`.
 - Renkler yalnız değişkenlerden (`bg-card, bg-sunk, text-muted, border-line, primary, teal, amber, coral, green` ve `-soft/-text`); koyu tema kendiliğinden çalışır. Sayılar `num` sınıfıyla. Yarıçap `rounded-ctl`, `rounded-card`.
 - Dokunma alanı en az 44 px. Riskli olmayan işte onay sorma, "Geri al" sun. Her ekranın boş, yükleniyor ve hata hâli vardır. 375 px genişlikte de tam çalışır.
-- Marka adı, iletişim ve telif satırı yalnız `packages/core/src/brand.ts` içindedir (`BRAND`, ekranda `PoweredBy`); kurulum dosyasındaki karşılığı `installer/qradisyon.iss` ve `Service.cs`.
+- Marka adı, iletişim ve telif satırı yalnız `packages/core/src/brand.ts` içindedir (`BRAND`, ekranda `PoweredBy`); kurulum dosyasındaki karşılığı `installer/ubipos.iss` ve `installer/service/Server.cs`.
 - Tek seferde tek ana düğme (`tone="primary"`). Süs yok: geçiş rengi, parıltı, kenar şeridi, ortalanmış tanıtım bloğu, gereksiz simge ve açıklama eklenmez. Kısa, günlük dil; "Lütfen", ünlem ve teknik terim yok; hata metni ne yapılacağını söyler.
 
 ## Çeviri ekleme
 `node scripts/i18n-add.ts` standart girdiden `{ ns: { anahtar: ['tr', 'en', 'de'] } }` okur. Çoğul: `x_one`, `x_other` ve `{{count}}`. Yeni `ns` dosyası eklenince web sunucusunu yeniden başlat. Denetim: `pnpm i18n:check`.
 
 ## Çalıştırma ve denetim
-- `pnpm dev`; ayrı kopya için `QR_PORT`, `QR_GUEST_PORT`, `QR_HTTPS_PORT`, `QR_WEB_PORT` ver (veri `data/` klasöründedir, her çalışma kopyasının kendi verisi olur). `node scripts/demo.ts [TR|DE] http://localhost:<QR_PORT>` deneme verisi kurar.
+- `pnpm dev`; ayrı kopya için `UBIPOS_PORT`, `UBIPOS_GUEST_PORT`, `UBIPOS_HTTPS_PORT`, `UBIPOS_WEB_PORT` ver (veri `data/` klasöründedir, her çalışma kopyasının kendi verisi olur). `node scripts/demo.ts [TR|DE] http://localhost:<UBIPOS_PORT>` deneme verisi kurar.
 - `node e2e/shot.ts <yol> <çıktı.png> --size 375x812 --dark --lang de --do "click:…; fill:…=…"` ekran görüntüsü alır (yolu baştaki `/` olmadan yaz).
 - Bitmeden önce: `pnpm --filter <paket> exec tsc -p tsconfig.json`, `pnpm exec biome check .`, `pnpm exec vitest run`, `pnpm i18n:check`.
 - `node scripts/build.ts` kurulum dosyasını üretir (`installer/output`). Ana sürecin yanında açılan sunucu dosyalarının adı `*-worker.ts` veya `*-child.ts` ile biter ki pakete girsin; paketli hâlde yanındaki `.js` aranır. `node e2e/pwa.ts` güvenli bağlantıyı dener. `node e2e/bundle.ts` paketi kurmadan dener. Kurulumdan önce kaydet: pakete giren `source.zip` son git kaydındandır.
-- Kurulu hizmet: `QR_SERVICE=QrAdisyon pnpm --filter @qr/e2e exec playwright test`, sonra `node e2e/installed.ts [kurulum.exe]` (yönetici olarak, yalnız deneme kurulumunda). Hizmet `NT SERVICE\QrAdisyon` hesabıyla çalışır; kişinin klasörlerini ve ağ parolalarını görmez.
-- `node e2e/pages.ts [klasör]` tarayıcı demosunu dener (önce `pnpm --filter @qr/demo run bake`, `… run build`). `node e2e/readme.ts` README görüntülerini üretir. README üç dildedir, birlikte güncellenir.
+- Kurulu hizmet: `UBIPOS_SERVICE=ubiPos pnpm --filter @ubipos/e2e exec playwright test`, sonra `node e2e/installed.ts [kurulum.exe]` (yönetici olarak, yalnız deneme kurulumunda). Hizmet `NT SERVICE\ubiPos` hesabıyla çalışır; kişinin klasörlerini ve ağ parolalarını görmez.
+- `node e2e/pages.ts [klasör]` tarayıcı demosunu dener (önce `pnpm --filter @ubipos/demo run bake`, `… run build`). `node e2e/readme.ts` README görüntülerini üretir. README üç dildedir, birlikte güncellenir.
+- Yayın: `docs/yayin.md`. `scripts/winget.ts` ve `scripts/store.ts` winget bildirimlerini ve Microsoft Store paketini yazar; `e2e/setup.ts` ve `e2e/store.ts` onları yalnız GitHub'ın geçici makinesinde kurup dener.
 - Demo işletmesi `apps/server/src/modules/system/demo.ts` ile kurulur; yeni alan eklenince demo verisine de örnek ekle. Ürün görselleri `apps/server/assets/samples/`.
-- Depo: `github.com/ubden/QrAdisyon` (herkese açık). Yalnız istenince gönder; kişisel veri, parola ve yerel yol girmesin.
+- Depo: `github.com/ubden/ubiPos` (herkese açık). Yalnız istenince gönder; kişisel veri, parola ve yerel yol girmesin.

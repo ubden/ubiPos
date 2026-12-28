@@ -4,7 +4,7 @@ Bu sayfa araştırma özetidir, hukuki görüş değildir. Kullanmadan önce mal
 
 ## Türkiye
 
-- QrAdisyon'un bastığı adisyon ve bilgi fişi **mali belge değildir**. Satışın yazarkasadan (YN ÖKC) geçmesi gerekir.
+- ubiPos'un bastığı adisyon ve bilgi fişi **mali belge değildir**. Satışın yazarkasadan (YN ÖKC) geçmesi gerekir.
 - **Ayarlar › Mali cihaz** bölümünde Hugin için PC Link bağlantısı vardır. Canlı kullanım için üreticiyle entegrasyon sözleşmesi, güvenlik taahhütnamesi ve test cihazı gerekir. Pavo, Token (Beko) ve Ingenico için sözleşmeyle verilen belgeler gerekir; bağlantı yeri hazırdır.
 - Masa servisinde satırların en geç mutfağa giderken yazarkasaya işlenmesi istenir. İncelediğimiz açık belgelerde bu adımın nasıl yapılacağı yazmıyor. Üreticinize yazılı olarak sorun.
 - Yazarkasasız satışın cezası işletme kadar yazılımı sağlayanı da kapsar. Sözleşme tamamlanmadan programı ticari olarak dağıtmayın.

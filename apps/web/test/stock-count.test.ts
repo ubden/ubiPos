@@ -1,4 +1,4 @@
-import { zCount } from '@qr/contracts';
+import { zCount } from '@ubipos/contracts';
 import { expect, it } from 'vitest';
 import { countBody, setCount, startCount } from '../src/features/stock/count-draft.ts';
 

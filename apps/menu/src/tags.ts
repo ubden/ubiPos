@@ -1,4 +1,4 @@
-import type { DIET_TAGS } from '@qr/contracts';
+import type { DIET_TAGS } from '@ubipos/contracts';
 import { fold } from './model.ts';
 import type { T } from './i18n.ts';
 

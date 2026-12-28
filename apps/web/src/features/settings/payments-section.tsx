@@ -1,4 +1,4 @@
-import { newId } from '@qr/core';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, Wallet } from 'lucide-react';
 import { useState } from 'react';

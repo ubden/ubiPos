@@ -1,4 +1,4 @@
-import type { GuestMenu, PreviewMessage, QrMenuSettings } from '@qr/contracts';
+import type { GuestMenu, PreviewMessage, QrMenuSettings } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-import type { GuestOrderLine } from '@qr/contracts';
+import type { GuestOrderLine } from '@ubipos/contracts';
 import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { id, json, ref, time } from '../../db/columns.ts';
 

@@ -4,7 +4,7 @@ import { createServer, type Server as HttpsServer } from 'node:https';
 import { hostname } from 'node:os';
 import { join } from 'node:path';
 import { createSecureContext, type SecureContextOptions } from 'node:tls';
-import type { NetworkView } from '@qr/contracts';
+import type { NetworkView } from '@ubipos/contracts';
 import type { FastifyInstance } from 'fastify';
 import type { App } from '../../kernel/app.ts';
 import { lanAddresses } from '../../kernel/net.ts';
@@ -84,7 +84,7 @@ export class NetworkService {
     }
     const { privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
     const id = createHash('sha256').update(this.app.settings.get('serverId')).digest('hex').slice(0, 6).toUpperCase();
-    const name = `QrAdisyon ${id}`;
+    const name = `ubiPos ${id}`;
     const der = makeRoot(privateKey, name, Date.now() - DAY, Date.now() + ROOT_DAYS * DAY);
     mkdirSync(dir, { recursive: true });
     writeFileSync(keyFile, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });

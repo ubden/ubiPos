@@ -1,4 +1,4 @@
-import { newId } from '@qr/core';
+import { newId } from '@ubipos/core';
 import { and, asc, between, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import type { App, Ctx } from '../../kernel/app.ts';
 import { products } from '../catalog/schema.ts';

@@ -1,5 +1,5 @@
-import type { OrderView, Quote, SettleInput } from '@qr/contracts';
-import { COUNTRIES, newId, openQty, splitEven, sum, unitWithModifiers } from '@qr/core';
+import type { OrderView, Quote, SettleInput } from '@ubipos/contracts';
+import { COUNTRIES, newId, openQty, splitEven, sum, unitWithModifiers } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import clsx from 'clsx';

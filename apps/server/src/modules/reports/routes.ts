@@ -1,5 +1,5 @@
-import { type Period, previousPeriod, REPORT_NAMES, REPORTS, type ReportMeta, type ReportName, resolvePeriod, zReportExport, zReportFile, zReportQuery } from '@qr/contracts';
-import { languageOf } from '@qr/i18n';
+import { type Period, previousPeriod, REPORT_NAMES, REPORTS, type ReportMeta, type ReportName, resolvePeriod, zReportExport, zReportFile, zReportQuery } from '@ubipos/contracts';
+import { languageOf } from '@ubipos/i18n';
 import { asc, desc, eq, isNotNull, min } from 'drizzle-orm';
 import type { FastifyReply } from 'fastify';
 import { countryOf, type Ctx, today } from '../../kernel/app.ts';

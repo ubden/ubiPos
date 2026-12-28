@@ -1,4 +1,4 @@
-import type { GuestCategory } from '@qr/contracts';
+import type { GuestCategory } from '@ubipos/contracts';
 import { useEffect, useState } from 'react';
 import { useModel } from '../model.ts';
 import { Icon } from '../parts/icons.tsx';

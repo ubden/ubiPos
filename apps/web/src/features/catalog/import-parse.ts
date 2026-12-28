@@ -1,5 +1,5 @@
-import type { CatalogView } from '@qr/contracts';
-import { currencyDigits, parseMoney, TAX_CLASSES, type TaxClass } from '@qr/core';
+import type { CatalogView } from '@ubipos/contracts';
+import { currencyDigits, parseMoney, TAX_CLASSES, type TaxClass } from '@ubipos/core';
 import { defaultPortion, fold } from '../../lib/catalog.ts';
 
 /** Menü dosyasını okuma: CSV veya Excel → satırlar → sütun eşleme → denetlenmiş ürünler. */

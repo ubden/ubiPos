@@ -1,6 +1,6 @@
-import type { CatalogView } from '@qr/contracts';
-import { formatMoney, localDate } from '@qr/core';
-import { type Dict, LANGUAGES, languageOf, translate } from '@qr/i18n';
+import type { CatalogView } from '@ubipos/contracts';
+import { formatMoney, localDate } from '@ubipos/core';
+import { type Dict, LANGUAGES, languageOf, translate } from '@ubipos/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';

@@ -1,5 +1,5 @@
-import type { TableView } from '@qr/contracts';
-import type { TableState } from '@qr/core';
+import type { TableView } from '@ubipos/contracts';
+import type { TableState } from '@ubipos/core';
 import clsx from 'clsx';
 import { Bell, CalendarClock, Hand, Link2, PencilLine, ReceiptText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

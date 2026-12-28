@@ -1,5 +1,5 @@
-import type { CatalogView, FloorView, ServerEvent } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, FloorView, ServerEvent } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import Database from 'better-sqlite3';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Checkpointer } from '../src/db/checkpoint.ts';

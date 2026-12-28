@@ -1,4 +1,4 @@
-import type { CatalogView, LayoutPage } from '@qr/contracts';
+import type { CatalogView, LayoutPage } from '@ubipos/contracts';
 import { describe, expect, it } from 'vitest';
 import { pagesFromCategories, placeTile, removeTile, setTile, shownTiles } from '../src/features/catalog/layout-model.ts';
 

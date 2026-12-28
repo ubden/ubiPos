@@ -1,5 +1,5 @@
 import { hostname } from 'node:os';
-import { type NetworkView, type TrustView, zNetworkSettings } from '@qr/contracts';
+import { type NetworkView, type TrustView, zNetworkSettings } from '@ubipos/contracts';
 import { AppError } from '../../kernel/errors.ts';
 import type { Router } from '../../kernel/http.ts';
 import { lanAddresses } from '../../kernel/net.ts';
@@ -24,7 +24,7 @@ export function networkRoutes(r: Router): void {
 
   /** Telefon sertifikayı kurmadan önce giriş yapamayabilir; bu iki uç yalnız herkese açık bilgi verir. */
   r.get('/trust', { auth: 'none' }, (): TrustView => ({ securePort: app.network.securePort, fingerprint: app.network.fingerprint, name: app.settings.get('setupDone') ? app.settings.get('venue').name : '' }));
-  r.get('/trust/QrAdisyon.crt', { auth: 'none' }, async (_ctx, { reply }) => {
+  r.get('/trust/ubiPos.crt', { auth: 'none' }, async (_ctx, { reply }) => {
     if (!app.network.securePort) throw new AppError('NOT_FOUND', 404, { params: { entity: 'certificate' } });
     await reply.type('application/x-x509-ca-cert').header('cache-control', 'no-store').send(app.network.rootDer());
   });

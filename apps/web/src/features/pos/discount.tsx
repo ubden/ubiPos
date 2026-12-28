@@ -1,5 +1,5 @@
-import type { OrderView } from '@qr/contracts';
-import { percentOf } from '@qr/core';
+import type { OrderView } from '@ubipos/contracts';
+import { percentOf } from '@ubipos/core';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

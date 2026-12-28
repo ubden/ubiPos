@@ -1,5 +1,5 @@
-import type { AreaView, DecorView, TableView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { AreaView, DecorView, TableView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import clsx from 'clsx';

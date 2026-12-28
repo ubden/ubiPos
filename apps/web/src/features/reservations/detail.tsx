@@ -1,4 +1,4 @@
-import type { ReservationView } from '@qr/contracts';
+import type { ReservationView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { Armchair, CalendarClock, Pencil, Phone, StickyNote, Users } from 'lucide-react';

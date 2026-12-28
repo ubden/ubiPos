@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { FiscalBusiness } from '@qr/contracts';
+import type { FiscalBusiness } from '@ubipos/contracts';
 import type { App } from '../../kernel/app.ts';
 
 export interface HuginConfig {

@@ -1,5 +1,5 @@
-import type { CatalogView, LayoutPage, LayoutTile } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, LayoutPage, LayoutTile } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 
 type Products = Pick<CatalogView, 'products'>;
 /** Sayfada gerçekten görünen düğmeler: arşivlenen ürün düşer, bağlı kategorinin yeni ürünleri sona eklenir (satış ekranıyla aynı kural). */

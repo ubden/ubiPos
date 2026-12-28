@@ -1,4 +1,4 @@
-import { zId, zName } from '@qr/contracts';
+import { zId, zName } from '@ubipos/contracts';
 import { asc, desc, eq, inArray, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import { translator } from '../../kernel/i18n.ts';

@@ -1,4 +1,4 @@
-import type { PrintDocument } from '@qr/contracts';
+import type { PrintDocument } from '@ubipos/contracts';
 
 const ESC = 0x1b;
 const GS = 0x1d;

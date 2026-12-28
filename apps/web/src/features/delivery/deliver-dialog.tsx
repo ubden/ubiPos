@@ -1,5 +1,5 @@
-import type { DeliveryCard } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { DeliveryCard } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';

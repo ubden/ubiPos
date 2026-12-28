@@ -1,5 +1,5 @@
-import { type KnownGuest, type ReservationView, type SavedReservation, stayMinutes } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { type KnownGuest, type ReservationView, type SavedReservation, stayMinutes } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Armchair, Minus, Plus } from 'lucide-react';

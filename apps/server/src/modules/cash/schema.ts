@@ -1,4 +1,4 @@
-import type { DaySummary } from '@qr/contracts';
+import type { DaySummary } from '@ubipos/contracts';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, money, ref, time } from '../../db/columns.ts';
 

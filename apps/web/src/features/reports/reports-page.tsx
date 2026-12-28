@@ -1,5 +1,5 @@
-import { type Cell, cellText, type DateRange, type DaySummary, GROUPINGS, PERIODS, rangeText, type ReportMeta, type ReportName, type ReportTable as Table, type ReportTile, type ReportView, resolvePeriod } from '@qr/contracts';
-import { mulDiv, ORDER_TYPES } from '@qr/core';
+import { type Cell, cellText, type DateRange, type DaySummary, GROUPINGS, PERIODS, rangeText, type ReportMeta, type ReportName, type ReportTable as Table, type ReportTile, type ReportView, resolvePeriod } from '@ubipos/contracts';
+import { mulDiv, ORDER_TYPES } from '@ubipos/core';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import clsx from 'clsx';

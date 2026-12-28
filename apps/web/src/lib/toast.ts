@@ -1,4 +1,4 @@
-import { newId } from '@qr/core';
+import { newId } from '@ubipos/core';
 import i18next from 'i18next';
 import { create } from 'zustand';
 import { ApiError, Dismissed } from './api.ts';

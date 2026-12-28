@@ -1,5 +1,5 @@
-import type { OrderLineView, OrderView } from '@qr/contracts';
-import { openQty, unitWithModifiers } from '@qr/core';
+import type { OrderLineView, OrderView } from '@ubipos/contracts';
+import { openQty, unitWithModifiers } from '@ubipos/core';
 import { ArrowRightLeft, CircleX, Gift, Percent, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

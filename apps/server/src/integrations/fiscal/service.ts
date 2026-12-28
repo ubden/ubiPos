@@ -1,7 +1,7 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { FiscalView, PrintBlock, zRefund, zSettle } from '@qr/contracts';
-import { movementAmounts, newId, receiptAmounts, receiptQr } from '@qr/core';
+import type { FiscalView, PrintBlock, zRefund, zSettle } from '@ubipos/contracts';
+import { movementAmounts, newId, receiptAmounts, receiptQr } from '@ubipos/core';
 import { and, asc, eq, gt, inArray, isNotNull, or } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, countryOf, Ctx } from '../../kernel/app.ts';

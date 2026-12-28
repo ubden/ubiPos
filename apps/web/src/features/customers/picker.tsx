@@ -1,5 +1,5 @@
-import type { CustomerSummary } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CustomerSummary } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { UserPlus, UserRound } from 'lucide-react';
 import { useState } from 'react';

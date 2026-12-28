@@ -1,4 +1,4 @@
-import type { ReservationStatus } from '@qr/core';
+import type { ReservationStatus } from '@ubipos/core';
 import { z } from 'zod';
 import { zDate, zId, zName, zText } from './common.ts';
 

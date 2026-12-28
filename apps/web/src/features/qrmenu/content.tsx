@@ -1,4 +1,4 @@
-import { LANGUAGES } from '@qr/i18n';
+import { LANGUAGES } from '@ubipos/i18n';
 import { useTranslation } from 'react-i18next';
 import { useSession } from '../../lib/session.ts';
 import { Field, Input, Switch, Textarea } from '../../ui/index.ts';

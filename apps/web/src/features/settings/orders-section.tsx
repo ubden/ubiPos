@@ -1,4 +1,4 @@
-import type { OrderSettings } from '@qr/contracts';
+import type { OrderSettings } from '@ubipos/contracts';
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

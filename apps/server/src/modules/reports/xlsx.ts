@@ -1,5 +1,5 @@
-import { type Cell, type CellEnv, type CellKind, cellText, isNumber } from '@qr/contracts';
-import { currencyDigits, localParts } from '@qr/core';
+import { type Cell, type CellEnv, type CellKind, cellText, isNumber } from '@ubipos/contracts';
+import { currencyDigits, localParts } from '@ubipos/core';
 import { zip } from '../../kernel/zip.ts';
 
 export interface SheetColumn { title: string; kind: CellKind; width?: number }
@@ -129,7 +129,7 @@ export function xlsx(sheets: Sheet[], e: CellEnv, title: string): Buffer {
   return zip([
     { name: '[Content_Types].xml', data: `${X}<Types xmlns="${PKG}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${files.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
     { name: '_rels/.rels', data: `${X}<Relationships xmlns="${PKG}/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="${PKG}/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>` },
-    { name: 'docProps/core.xml', data: `${X}<cp:coreProperties xmlns:cp="${PKG}/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xml(title)}</dc:title><dc:creator>QrAdisyon</dc:creator></cp:coreProperties>` },
+    { name: 'docProps/core.xml', data: `${X}<cp:coreProperties xmlns:cp="${PKG}/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xml(title)}</dc:title><dc:creator>ubiPos</dc:creator></cp:coreProperties>` },
     { name: 'xl/workbook.xml', data: `${X}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${REL}"><sheets>${titles.map((t, i) => `<sheet name="${xml(t)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>` },
     { name: 'xl/_rels/workbook.xml.rels', data: `${X}<Relationships xmlns="${PKG}/relationships">${files.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${REL}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${files.length + 1}" Type="${REL}/styles" Target="styles.xml"/></Relationships>` },
     { name: 'xl/styles.xml', data: styles },

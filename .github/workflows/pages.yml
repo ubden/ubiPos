@@ -28,8 +28,8 @@ jobs:
       - run: |
           echo "DEMO_BASE=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
           echo "DEMO_URL=https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
-      - run: pnpm --filter @qr/demo run bake
-      - run: pnpm --filter @qr/demo run build
+      - run: pnpm --filter @ubipos/demo run bake
+      - run: pnpm --filter @ubipos/demo run build
       - run: node e2e/pages.ts
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

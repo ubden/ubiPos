@@ -1,5 +1,5 @@
-import type { CatalogView, StationView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, StationView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

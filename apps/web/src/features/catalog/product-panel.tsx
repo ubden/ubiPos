@@ -1,5 +1,5 @@
-import type { Allergen, CatalogView, PortionView, ProductView } from '@qr/contracts';
-import { newId, sum, type TaxClass } from '@qr/core';
+import type { Allergen, CatalogView, PortionView, ProductView } from '@ubipos/contracts';
+import { newId, sum, type TaxClass } from '@ubipos/core';
 import clsx from 'clsx';
 import { Archive, Plus, Trash2, X } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';

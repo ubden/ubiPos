@@ -1,6 +1,6 @@
-import { type DaySummary, type Rule, type RuleRunView, type RulesView, type RuleTrigger, type RuleView, TRYABLE } from '@qr/contracts';
-import { clockAt, formatMoney, newId, type Promo, promoFor, toMinutes } from '@qr/core';
-import { languageOf } from '@qr/i18n';
+import { type DaySummary, type Rule, type RuleRunView, type RulesView, type RuleTrigger, type RuleView, TRYABLE } from '@ubipos/contracts';
+import { clockAt, formatMoney, newId, type Promo, promoFor, toMinutes } from '@ubipos/core';
+import { languageOf } from '@ubipos/i18n';
 import { and, asc, desc, eq, inArray, isNotNull, isNull, lt, lte, sql } from 'drizzle-orm';
 import { formatter, summaryDocument } from '../../integrations/printing/documents.ts';
 import { type App, countryOf, Ctx, today } from '../../kernel/app.ts';

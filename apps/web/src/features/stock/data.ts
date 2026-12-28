@@ -1,5 +1,5 @@
-import type { CatalogView, IngredientView, RecipeItemView, RecipeOwner, RecipeView, StockView, SupplierView } from '@qr/contracts';
-import { COUNTRIES, localDate, recipeUse, stockCost, sum, taxBreakdown, taxShares } from '@qr/core';
+import type { CatalogView, IngredientView, RecipeItemView, RecipeOwner, RecipeView, StockView, SupplierView } from '@ubipos/contracts';
+import { COUNTRIES, localDate, recipeUse, stockCost, sum, taxBreakdown, taxShares } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { api } from '../../lib/api.ts';
