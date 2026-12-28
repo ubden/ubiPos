@@ -174,6 +174,14 @@ describe('menü', () => {
     const r = await send(s.g, s.token, [line('Künefe')]);
     expect(r.body).toMatchObject({ status: 'pending', total: null });
   });
+  it('yönetim önizlemesi kapalı fiyat ve görseli de taşır, misafir kapısında yoktur', async () => {
+    await settings({ showPrices: false, phone: '0212 555 01 23' });
+    const m = await o.get<GuestMenu>('/qr-menu/preview?lang=en');
+    expect(m.lang).toBe('en');
+    expect(m.categories.flatMap((c) => c.products).every((x) => x.portions.every((y) => typeof y.price === 'number'))).toBe(true);
+    expect(JSON.stringify(m)).not.toContain('0212 555 01 23');
+    expect((await phone().req('GET', '/api/qr-menu/preview')).status).toBe(404);
+  });
 });
 
 describe('masa kodu', () => {

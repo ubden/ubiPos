@@ -1,0 +1,35 @@
+/* Kahveci: torba etiketi gibi çizgili ızgara, köşesiz, fiyat daktilo yazısı */
+[data-theme="roast"] {
+  --r: 0px; --rs: 0px; --gap: 14px;
+  .head { padding-bottom: 14px; }
+  .brand { position: relative; border: 1.5px solid var(--ink); padding: 14px 14px 42px; background: var(--surface); }
+  .logo { float: right; margin-left: 12px; }
+  .venue { font-size: 2.5rem; font-weight: 800; letter-spacing: -.045em; line-height: .95; }
+  .welcome { font-size: .95rem; }
+  .ornament { position: absolute; left: 15px; right: 15px; bottom: 15px; height: 26px; border-top: 1.5px solid var(--ink); background: linear-gradient(var(--accent), var(--accent)) 0 0 / 34% 100% no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 12.5%); }
+  .cover { filter: saturate(.8); }
+  .nav { padding: 0 0 0 var(--gap); }
+  .nav-row { border: 1.5px solid var(--ink); }
+  .nav-row button { font-size: .92rem; font-weight: 600; }
+  .nav-row button + button { border-left: 1.5px solid var(--ink); }
+  .nav-row [aria-current] { background: var(--ink); color: var(--bg); }
+  .sticky { padding: 8px 0; }
+  --top: 66px;
+  .cat-name { font-size: 1.55rem; font-weight: 800; letter-spacing: -.03em; padding: 30px 0 10px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+  .item { grid-template: "pic" auto "txt" 1fr "price" auto / minmax(0, 1fr); padding: 0; border: 0 solid var(--ink); border-width: 0 1.5px 1.5px 0; min-height: 132px; }
+  .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .item:last-child:nth-child(odd)[data-pic] { grid-template: "pic txt" 1fr "pic price" auto / 50% minmax(0, 1fr); column-gap: 0; }
+  .pic { aspect-ratio: 1; border-bottom: 1.5px solid var(--ink); }
+  .item:last-child:nth-child(odd) .pic { border-bottom: 0; border-right: 1.5px solid var(--ink); }
+  .txt { padding: 10px 10px 0; }
+  .name { font-weight: 700; letter-spacing: -.02em; font-size: 1.05rem; }
+  .desc { font-size: .84rem; }
+  .prices { padding: 8px 10px 12px; margin: 0; font-size: .84rem; font-weight: 500; }
+  .prices.many .por { font-size: .78rem; white-space: nowrap; }
+  .prices.many li { justify-content: space-between; }
+  .item:has(> .add) .prices { padding-right: 50px; min-height: 44px; align-content: end; }
+  .add { border-radius: 0; background: var(--ink); color: var(--bg); }
+  .item > .add { right: 0; bottom: 0; }
+  .add[data-n] { background: var(--accent); color: var(--on-accent); }
+}

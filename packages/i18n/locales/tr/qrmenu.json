@@ -1,0 +1,170 @@
+{
+  "title": "QR menü",
+  "openMenu": "Menüyü aç",
+  "tab": {
+    "look": "Görünüm",
+    "content": "İçerik",
+    "order": "Sipariş ve çağrı",
+    "cards": "Masa QR'ları"
+  },
+  "off": {
+    "title": "QR menü kapalı",
+    "body": "Bu bilgisayarda misafir menüsü için kapı tanımlı değil. QR_GUEST_PORT ayarına bir numara yazıp programı yeniden başlatın."
+  },
+  "preview": {
+    "title": "Önizleme",
+    "httpsTitle": "Önizleme burada açılamıyor",
+    "https": "Güvenli adresle bağlandınız. Kaydedip menüyü yeni sekmede açın."
+  },
+  "theme": {
+    "label": "Tema",
+    "plain": "Sade",
+    "roast": "Kahveci",
+    "meyhane": "Meyhane",
+    "grill": "Ocakbaşı",
+    "fish": "Balıkçı",
+    "brunch": "Kahvaltıcı",
+    "patisserie": "Pastane",
+    "burger": "Burgerci",
+    "trattoria": "İtalyan",
+    "tasting": "Fine dining",
+    "aperitivo": "Kokteyl barı",
+    "hotel": "Otel, klasik"
+  },
+  "themeHint": {
+    "plain": "Satırlar, sağda görsel",
+    "roast": "Çizgili ızgara, iki sütun",
+    "meyhane": "Uzun listeler için iki sütun yazı",
+    "grill": "Porsiyon fiyatları yan yana",
+    "fish": "Çerçeveli kara tahta",
+    "brunch": "Yuvarlak görseller, renkli başlık",
+    "patisserie": "Yana kayan vitrin rafları",
+    "burger": "Solda kategoriler, iri görsel",
+    "trattoria": "Açılır kategoriler",
+    "tasting": "Ortalı, az ürüne uygun",
+    "aperitivo": "Dergi düzeni, dikey görseller",
+    "hotel": "Önce içindekiler, sonra bölüm"
+  },
+  "color": {
+    "own": "Kendi rengimi kullan",
+    "hint": "Kapalıyken temanın rengi kullanılır.",
+    "label": "Ana renk",
+    "exact": "Tam rengi seç",
+    "adjusted": "Bu temada yazılar okunsun diye rengin daha koyu veya daha açık tonu da kullanılır."
+  },
+  "font": {
+    "label": "Yazı tipi",
+    "sample": "Günün çorbası ₺95",
+    "theme": "Temanın yazı tipi"
+  },
+  "logo": "Logo",
+  "cover": "Kapak görseli",
+  "welcome": {
+    "title": "Karşılama yazısı",
+    "placeholder": "Örneğin: Mutfağımız 23.00'e kadar açık"
+  },
+  "show": {
+    "title": "Menüde görünenler",
+    "images": "Ürün görselleri",
+    "prices": "Fiyatlar",
+    "noPrices": "Fiyatsız menü mevzuata uymayabilir. Yerel kuralı kontrol edin."
+  },
+  "wifi": {
+    "show": "Wi-Fi bilgisini göster",
+    "hint": "Yalnız masadaki QR kodu okutanlar görür. Boş bırakırsanız fiş ayarındaki bilgi kullanılır.",
+    "name": "Ağ adı",
+    "password": "Wi-Fi şifresi"
+  },
+  "contact": {
+    "title": "İletişim",
+    "phone": "Telefon",
+    "website": "Web sitesi"
+  },
+  "order": {
+    "title": "Telefondan sipariş",
+    "on": "Misafir sipariş verebilsin",
+    "onHint": "Sipariş önce personelin onayına düşer.",
+    "auto": "Onay beklemeden mutfağa gönder",
+    "autoHint": "Kapalıyken yanlış siparişler mutfağa gitmeden durdurulur.",
+    "autoRisk": "Masadaki QR kodun fotoğrafı olan herkes mutfağa sipariş gönderebilir. Kodları arada bir yenileyin.",
+    "tableOnly": "Sipariş ve çağrı yalnız masa QR'ıyla açılan menüde çalışır."
+  },
+  "call": {
+    "title": "Çağrılar",
+    "waiter": "Garson çağırma",
+    "bill": "Hesap isteme",
+    "billHint": "Masa planında \"Hesap istendi\" olarak görünür."
+  },
+  "address": {
+    "title": "Menü adresi",
+    "auto": "Bu bilgisayar, kendiliğinden ({{address}})",
+    "custom": "Başka adres",
+    "customLabel": "Adres",
+    "customHint": "Menüyü internete açtıysanız onun adresini yazın.",
+    "hint": "Misafirin telefonu işletmenin Wi-Fi ağına bağlı olmalı. Bilgisayarın adresi değişirse basılı kodlar çalışmaz; modemden bu bilgisayara sabit adres verin.",
+    "saveFirst": "Adres değişti. QR'lar kaydettikten sonra yeni adresle hazırlanır.",
+    "localTitle": "Bu kodlar telefonda açılmaz",
+    "local": "Adres yalnız bu bilgisayarda çalışıyor. Bilgisayarı ağa bağlayın veya başka adres seçin."
+  },
+  "cards": {
+    "design": "Kart tasarımı",
+    "size": "Kart boyu",
+    "tables": "Masalar",
+    "table": "Masa {{name}}",
+    "hintMenu": "Menü için telefonunuzla okutun",
+    "hintOrder": "Menü ve sipariş için okutun",
+    "print_one": "{{count}} kartı yazdır",
+    "print_other": "{{count}} kartı yazdır",
+    "png": "PNG indir",
+    "file": "masa",
+    "a6Hint": "Her kart ayrı A6 sayfadır. Yazıcıda A6 kâğıt seçin.",
+    "renew": "QR'ları yenile",
+    "renewAsk_one": "{{count}} masanın QR'ı yenilensin mi?",
+    "renewAsk_other": "{{count}} masanın QR'ı yenilensin mi?",
+    "renewBody": "Masalardaki basılı kodlar hemen çalışmaz olur. Yenilerini yazdırıp değiştirmeniz gerekir. Bu geri alınamaz.",
+    "renewYes": "Yenile",
+    "renewed": "Kodlar yenilendi. Yenilerini yazdırın.",
+    "empty": "Önce masa ekleyin",
+    "emptyBody": "Her masanın kendi QR'ı olur. Masaları masa planından ekleyebilirsiniz."
+  },
+  "design": {
+    "plain": "Sade",
+    "band": "Şeritli",
+    "full": "Renkli",
+    "number": "Büyük masa no"
+  },
+  "size": {
+    "small": "A4'te 9",
+    "medium": "A4'te 4",
+    "a6": "A6 tek kart"
+  },
+  "orders": {
+    "title": "QR siparişleri",
+    "badge_one": "{{count}} QR siparişi",
+    "badge_other": "{{count}} QR siparişi",
+    "none": "Bekleyen sipariş yok",
+    "table": "Masa {{name}}",
+    "waiting": "{{time}} önce geldi",
+    "accept": "Onayla",
+    "reject": "Reddet",
+    "accepted": "Masa {{table}} siparişi mutfağa gitti",
+    "rejected": "Masa {{table}} siparişi reddedildi",
+    "openBill": "Adisyonu aç",
+    "rejectTitle": "Masa {{table}} siparişi neden reddediliyor?",
+    "rejectBody": "Bu yazıyı misafir telefonunda görür.",
+    "why": {
+      "soldOut": "Ürün kalmadı",
+      "closed": "Mutfak kapandı",
+      "nobody": "Masada kimse yok"
+    },
+    "problem": {
+      "sold_out": "Tükendi",
+      "gone": "Artık menüde yok"
+    },
+    "priceChanged": "Misafir {{was}} görmüştü",
+    "takeOut": "{{product}} çıkar",
+    "putBack": "{{product}} geri koy",
+    "stuck": "Onaylamak için kırmızı işaretli ürünü çıkarın.",
+    "justNow": "Şimdi geldi"
+  }
+}

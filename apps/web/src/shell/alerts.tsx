@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { onEvent } from '../lib/live.ts';
+import { GuestOrdersHost, openGuestOrders } from '../features/qrmenu/guest-orders.tsx';
 import { useSession } from '../lib/session.ts';
 import { buzz, play } from '../lib/sound.ts';
 import { toast } from '../lib/toast.ts';
@@ -29,12 +30,12 @@ export function LiveAlerts() {
     } else if (e.type === 'guest_call' && takes) {
       play('ready');
       buzz([200, 100, 200]);
-      toast(t(d.kind === 'bill' ? 'alerts.guestBill' : 'alerts.guestCall', { table: d.table ?? '' }), { tone: 'warn', ms: 12_000 });
+      toast(t(d.kind === 'bill' ? 'alerts.guestBill' : 'alerts.guestCall', { table: t('floor:table', { name: d.table ?? '' }) }), { tone: 'warn', ms: 12_000 });
     } else if (e.type === 'guest_order' && can('guest.manage')) {
       play('order');
       buzz();
-      toast(t('alerts.guestOrder', { table: d.table ?? '' }), { tone: 'info', ms: 12_000, action: { label: t('alerts.look'), run: () => void go({ to: '/floor' }) } });
+      toast(t('alerts.guestOrder', { table: t('floor:table', { name: d.table ?? '' }) }), { tone: 'info', ms: 12_000, ...(d.auto ? {} : { action: { label: t('alerts.look'), run: openGuestOrders } }) });
     }
   }), [t, go, uid, takes, cooks, handles, can, device.mode]);
-  return null;
+  return <GuestOrdersHost />;
 }
