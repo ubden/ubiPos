@@ -20,7 +20,7 @@ export const ticketItem = (l: LineRow, qty = l.qty - l.voidedQty): TicketItem =>
 export function orderTitle(ctx: Ctx, o: OrderRow): { title: string; subtitle: string } {
   if (o.tableName) return { title: o.tableName, subtitle: '' };
   const f = formatter(ctx.app);
-  const d = o.type === 'delivery' ? ctx.db.select({ name: deliveries.customerName, platform: deliveries.platform }).from(deliveries).where(eq(deliveries.orderId, o.id)).get() : undefined;
+  const d = ctx.db.select({ name: deliveries.customerName, platform: deliveries.platform }).from(deliveries).where(eq(deliveries.orderId, o.id)).get();
   return { title: `#${o.number}`, subtitle: [f.t(`type.${o.type}`), d?.platform, d?.name].filter(Boolean).join(' · ') };
 }
 
@@ -77,12 +77,13 @@ export function moveTicket(ctx: Ctx, id: string, to: TicketStatus): Ticket {
     const station = ctx.db.select({ name: stations.name }).from(stations).where(eq(stations.id, t.stationId)).get();
     const data = { ticketId: t.id, orderId: t.orderId, title: t.title, station: station?.name ?? '', waiterId: o?.waiterId ?? null };
     ctx.emit('kitchen', undefined, { type: 'ticket_ready', data });
-    if (o?.type === 'delivery') {
+    if (o && (o.type === 'delivery' || o.type === 'takeaway')) {
       const waiting = ctx.db.select({ id: kitchenTickets.id }).from(kitchenTickets).where(and(eq(kitchenTickets.orderId, o.id), inArray(kitchenTickets.status, ['held', 'new', 'preparing']), eq(kitchenTickets.kind, 'order'))).get();
       if (!waiting) ctx.db.update(deliveries).set({ status: 'ready' }).where(and(eq(deliveries.orderId, o.id), inArray(deliveries.status, ['new', 'preparing']))).run();
       ctx.emit('delivery', o.id);
     }
   }
+  if (to === 'preparing') ctx.db.update(deliveries).set({ status: 'preparing' }).where(and(eq(deliveries.orderId, t.orderId), eq(deliveries.status, 'new'))).run();
   return next;
 }
 

@@ -181,6 +181,8 @@ export const zPayment = z.object({
   tip: zPrice.default(0),
   tipFor: z.enum(['staff', 'owner']).default('staff'),
   reference: zText.max(60).optional(),
+  /** Parayı alan kurye. Nakit, kurye hesabı kapanana kadar kasada sayılmaz. */
+  courierId: zId.optional(),
 });
 export const zSettle = z.object({
   billId: zId,

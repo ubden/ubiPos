@@ -265,12 +265,14 @@ CREATE TABLE `payments` (
 	`business_date` text NOT NULL,
 	`at` integer NOT NULL,
 	`reference` text,
+	`courier_id` text,
 	FOREIGN KEY (`bill_id`) REFERENCES `bills`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
 CREATE INDEX `payments_bill` ON `payments` (`bill_id`);--> statement-breakpoint
 CREATE INDEX `payments_date` ON `payments` (`business_date`,`kind`);--> statement-breakpoint
 CREATE INDEX `payments_session` ON `payments` (`session_id`);--> statement-breakpoint
+CREATE INDEX `payments_courier` ON `payments` (`courier_id`);--> statement-breakpoint
 CREATE TABLE `cash_movements` (
 	`id` text PRIMARY KEY NOT NULL,
 	`session_id` text NOT NULL,
@@ -452,6 +454,7 @@ CREATE TABLE `calls` (
 	`normalized` text,
 	`name` text,
 	`customer_id` text,
+	`status` text DEFAULT 'ringing' NOT NULL,
 	`at` integer NOT NULL,
 	`handled_at` integer,
 	`handled_by` text,
@@ -460,6 +463,7 @@ CREATE TABLE `calls` (
 --> statement-breakpoint
 CREATE INDEX `calls_at` ON `calls` (`at`);--> statement-breakpoint
 CREATE INDEX `calls_external` ON `calls` (`source`,`external_id`);--> statement-breakpoint
+CREATE INDEX `calls_number` ON `calls` (`normalized`,`at`);--> statement-breakpoint
 CREATE TABLE `customer_addresses` (
 	`id` text PRIMARY KEY NOT NULL,
 	`customer_id` text NOT NULL,
@@ -553,6 +557,7 @@ CREATE TABLE `deliveries` (
 	`platform_ref` text DEFAULT '' NOT NULL,
 	`expected_method_id` text,
 	`fee` integer DEFAULT 0 NOT NULL,
+	`fee_line_id` text,
 	`promised_at` integer,
 	`assigned_at` integer,
 	`left_at` integer,

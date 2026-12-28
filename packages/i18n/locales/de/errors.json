@@ -116,5 +116,17 @@
   "GUEST_ORDER_DECIDED": "Diese Bestellung wurde schon bearbeitet.",
   "GUEST_ORDER_EMPTY": "Es ist nichts mehr zum Annehmen übrig. Lehnen Sie die Bestellung ab.",
   "GUEST_CALLS_OFF": "Rufen per Handy ist gerade ausgeschaltet.",
-  "GUEST_CALL_WAIT": "Ihr Ruf ist angekommen. In {{seconds}} Sekunden können Sie erneut rufen."
+  "GUEST_CALL_WAIT": "Ihr Ruf ist angekommen. In {{seconds}} Sekunden können Sie erneut rufen.",
+  "ADDRESS_REQUIRED": "Lieferadresse eingeben.",
+  "FEE_NOT_ALLOWED": "Für diese Bestellung ist keine Liefergebühr möglich.",
+  "NOT_YOUR_DELIVERY": "Diese Lieferung ist Ihnen nicht zugeteilt.",
+  "DELIVERY_PAID": "An der Tür wurde bezahlt. Zum Korrigieren die Rechnung unter Kasse > Rechnungen erstatten oder die Zahlungsart ändern.",
+  "COURIER_HAS_CASH": "{{name}} hat noch Bargeld. Zuerst abrechnen.",
+  "COURIER_USER_TAKEN": "Dieser Benutzer ist schon mit {{name}} verknüpft.",
+  "NOTHING_TO_SETTLE": "Für {{name}} gibt es nichts abzurechnen.",
+  "SESSION_NEEDED": "Die Kasse ist geschlossen. Zum Annehmen des Geldes zuerst öffnen.",
+  "BAD_DLL_PATH": "Den vollständigen Pfad eingeben. Die Datei muss auf diesem Computer liegen und auf .dll enden.",
+  "ADDRESS_MISSING": "Adresse des Geräts eingeben.",
+  "LOGIN_MISSING": "Benutzername und Passwort eingeben.",
+  "DELIVERY_MOVED": "Der Status der Lieferung hat sich gerade geändert. Bitte erneut prüfen."
 }

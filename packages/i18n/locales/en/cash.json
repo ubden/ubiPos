@@ -22,7 +22,8 @@
     "expense": "Expense",
     "in": "Cash in",
     "out": "Cash out",
-    "bank": "Bank deposit"
+    "bank": "Bank deposit",
+    "courier": "Courier handover"
   },
   "kindHint": {
     "expense": "Paid from the drawer",
@@ -109,5 +110,8 @@
   "voids": "Voided",
   "billCount": "Bills",
   "guestCount": "Guests",
-  "avgBill": "Average bill"
+  "avgBill": "Average bill",
+  "courier": "With couriers",
+  "courierCash": "Cash not yet handed over by couriers: {{amount}}",
+  "settleCouriers": "Settle"
 }

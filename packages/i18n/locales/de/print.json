@@ -67,7 +67,11 @@
     "directions": "Wegbeschreibung",
     "courier": "Fahrer: {{name}}",
     "collect": "Zu kassieren",
-    "prepaid": "Bezahlt"
+    "prepaid": "Bezahlt",
+    "collectWith": "Zahlung an der Tür: {{method}}",
+    "promised": "Zugesagt für {{at}}",
+    "fee": "Liefergebühr",
+    "feeChanged": "Liefergebühr geändert"
   },
   "z": {
     "title": "TAGESABSCHLUSS",
@@ -102,7 +106,8 @@
     "difference": "Differenz",
     "accountCharges": "Auf Rechnung",
     "accountCollections": "Zahlungen auf Rechnung",
-    "signature": "Unterschrift"
+    "signature": "Unterschrift",
+    "courier": "Bei Kurieren"
   },
   "test": {
     "title": "Drucker bereit",

@@ -1,3 +1,4 @@
+import { CALL_STATUSES } from '@qr/contracts';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, money, ref, time } from '../../db/columns.ts';
 
@@ -59,12 +60,14 @@ export const calls = sqliteTable('calls', {
   source: text().notNull(),
   externalId: text(),
   line: text().notNull().default(''),
+  /** Gizli numarada boştur. */
   number: text(),
   normalized: text(),
   name: text(),
   customerId: ref(),
+  status: text({ enum: CALL_STATUSES }).notNull().default('ringing'),
   at: time().notNull(),
   handledAt: time(),
   handledBy: ref(),
   orderId: ref(),
-}, (t) => [index('calls_at').on(t.at), index('calls_external').on(t.source, t.externalId)]);
+}, (t) => [index('calls_at').on(t.at), index('calls_external').on(t.source, t.externalId), index('calls_number').on(t.normalized, t.at)]);

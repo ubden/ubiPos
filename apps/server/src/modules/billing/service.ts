@@ -10,6 +10,8 @@ import { currentSession } from '../cash/session.ts';
 import { dayClosures } from '../cash/schema.ts';
 import { balanceOf } from '../customers/service.ts';
 import { customerLedger, customers } from '../customers/schema.ts';
+import { courierSettled } from '../delivery/account.ts';
+import { couriers } from '../delivery/schema.ts';
 import { fireHeld } from '../kitchen/service.ts';
 import { orderLines, orders } from '../orders/schema.ts';
 import { closeOrder, getOrder, linesOf, sendLines, touch } from '../orders/service.ts';
@@ -64,6 +66,9 @@ export const quote = (ctx: Ctx, orderId: string, selection?: Selection): Quote =
 function insertPayment(ctx: Ctx, bill: Pick<BillRow, 'id' | 'customerId' | 'number'>, p: PaymentInput, sessionId: string | null): { kind: string; opensDrawer: boolean } {
   const m = must(ctx.db.select().from(paymentMethods).where(eq(paymentMethods.id, p.methodId)).get(), 'payment_method');
   if (!m.active) throw conflict('METHOD_DISABLED');
+  if (p.courierId) must(ctx.db.select({ id: couriers.id }).from(couriers).where(eq(couriers.id, p.courierId)).get(), 'courier');
+  // Kapıda alınan nakit çekmecede değildir: kurye hesabı kapanana kadar hiçbir kasa oturumuna yazılmaz.
+  const held = !!p.courierId && m.kind === 'cash';
   let change = 0;
   if (p.tendered !== undefined && m.kind === 'cash') {
     change = p.tendered - p.amount - p.tip;
@@ -79,9 +84,9 @@ function insertPayment(ctx: Ctx, bill: Pick<BillRow, 'id' | 'customerId' | 'numb
     ctx.emit('customers', c.id);
   }
   ctx.db.insert(payments).values({
-    id: p.id, billId: bill.id, methodId: m.id, kind: m.kind, methodName: m.name, amount: p.amount, tendered: p.tendered ?? null, change, tip: p.tip, tipFor: p.tipFor, userId: ctx.user?.id ?? null, sessionId, businessDate: ctx.businessDate, at: ctx.now, reference: p.reference ?? null,
+    id: p.id, billId: bill.id, methodId: m.id, kind: m.kind, methodName: m.name, amount: p.amount, tendered: p.tendered ?? null, change, tip: p.tip, tipFor: p.tipFor, userId: ctx.user?.id ?? null, sessionId: held ? null : sessionId, businessDate: ctx.businessDate, at: ctx.now, reference: p.reference ?? null, courierId: p.courierId ?? null,
   }).run();
-  return m;
+  return held ? { kind: m.kind, opensDrawer: false } : m;
 }
 
 export interface SettleResult { billId: string; closed: boolean; orderClosed: boolean; change: number; remaining: number }
@@ -186,11 +191,13 @@ export function reversePayment(ctx: Ctx, billId: string, paymentId: string, to: 
   if (b.status !== 'open' && !to) throw conflict('BILL_CLOSED');
   if (b.status !== 'open' && (b.kind === 'refund' || dayClosed(ctx, p.at) || ctx.app.fiscal.locksBills)) throw conflict('BILL_LOCKED');
   const session = currentSession(ctx);
-  ctx.db.insert(payments).values({ ...p, id: newId(), amount: -p.amount, tip: -p.tip, change: 0, tendered: null, reference: `rev:${p.id}`, at: ctx.now, businessDate: ctx.businessDate, userId: ctx.user?.id ?? null, sessionId: session?.id ?? null }).run();
+  // Kuryenin hesabı kapanmadıysa düzeltme onun borcunu değiştirir; kapandıysa para kasadadır.
+  const courierId = p.courierId && !courierSettled(ctx, b.orderId) ? p.courierId : null;
+  ctx.db.insert(payments).values({ ...p, id: newId(), amount: -p.amount, tip: -p.tip, change: 0, tendered: null, reference: `rev:${p.id}`, at: ctx.now, businessDate: ctx.businessDate, userId: ctx.user?.id ?? null, sessionId: courierId && p.kind === 'cash' ? null : (session?.id ?? null), courierId }).run();
   if (p.kind === 'account' && b.customerId) {
     ctx.db.insert(customerLedger).values({ id: newId(), customerId: b.customerId, kind: 'adjust', amount: -(p.amount + p.tip), billId: b.id, methodId: p.methodId, sessionId: null, note: `#${b.number}`, userId: ctx.user?.id ?? null, at: ctx.now, businessDate: ctx.businessDate }).run();
   }
-  if (to) insertPayment(ctx, b, { id: to.id, methodId: to.methodId, amount: p.amount, tip: p.tip, tipFor: p.tipFor }, session?.id ?? null);
+  if (to) insertPayment(ctx, b, { id: to.id, methodId: to.methodId, amount: p.amount, tip: p.tip, tipFor: p.tipFor, ...(courierId ? { courierId } : {}) }, session?.id ?? null);
   const rows = ctx.db.select().from(payments).where(eq(payments.billId, b.id)).all();
   ctx.db.update(bills).set({ paid: sum(rows.map((x) => x.amount)), tips: sum(rows.map((x) => x.tip)) }).where(eq(bills.id, b.id)).run();
   ctx.audit(to ? 'payment.change' : 'payment.reverse', 'bill', b.id, { number: b.number, amount: p.amount, from: p.methodName, reason });
@@ -198,6 +205,7 @@ export function reversePayment(ctx: Ctx, billId: string, paymentId: string, to: 
   ctx.emit('orders', b.orderId);
   ctx.emit('floor');
   ctx.emit('cash');
+  if (p.courierId) ctx.emit('delivery', b.orderId);
 }
 
 export interface RefundPlan { bill: BillRow; lines: { row: typeof billLines.$inferSelect; qty: number; total: number }[]; total: number; taxes: BillRow['taxes']; full: boolean }
