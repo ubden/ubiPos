@@ -48,6 +48,7 @@ export function CustomerForm({ customer, name = '', onClose, onSaved }: { custom
             <div key={a.id} className="space-y-2 rounded-card border border-line p-3">
               <div className="flex gap-2"><Input aria-label={t('addressLabel')} placeholder={t('addressLabel')} value={a.label} maxLength={40} onChange={(e) => address(i, { label: e.target.value })} /><IconButton icon={Trash2} label={t('common:delete')} onClick={() => patch({ addresses: f.addresses.filter((_, k) => k !== i) })} /></div>
               <Textarea rows={2} aria-label={t('address')} placeholder={t('address')} value={a.text} maxLength={400} onChange={(e) => address(i, { text: e.target.value })} />
+              <Input aria-label={t('district')} placeholder={t('district')} value={a.district} maxLength={80} onChange={(e) => address(i, { district: e.target.value })} />
               <Input aria-label={t('directions')} placeholder={t('directions')} value={a.directions} maxLength={300} onChange={(e) => address(i, { directions: e.target.value })} />
               {f.addresses.length > 1 ? <Switch label={t('defaultAddress')} checked={a.isDefault} onChange={(isDefault) => address(i, { isDefault })} /> : null}
             </div>
@@ -128,7 +129,7 @@ function Detail({ id, onGone }: { id: string; onGone: () => void }) {
         {c.phones.length || c.addresses.length || c.note ? (
           <ul className="mt-5 space-y-2 border-t border-line pt-4">
             {c.phones.map((p) => <li key={p}><a href={`tel:${p.replace(/[^\d+]/g, '')}`} className="num inline-flex min-h-11 items-center gap-3 font-semibold"><Phone aria-hidden className="size-5 text-muted" />{p}</a></li>)}
-            {c.addresses.map((a) => <li key={a.id} className="flex gap-3"><MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" /><span>{a.label ? <b>{a.label}: </b> : null}{a.text}{a.directions ? <span className="block text-[15px] text-muted">{a.directions}</span> : null}</span></li>)}
+            {c.addresses.map((a) => <li key={a.id} className="flex gap-3"><MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" /><span>{a.label ? <b>{a.label}: </b> : null}{[a.text, a.district].filter(Boolean).join(', ')}{a.directions ? <span className="block text-[15px] text-muted">{a.directions}</span> : null}</span></li>)}
             {c.note ? <li className="text-pretty text-muted">{c.note}</li> : null}
           </ul>
         ) : null}

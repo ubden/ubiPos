@@ -15,6 +15,8 @@ import { play } from '../../lib/sound.ts';
 import { Badge, Button, Empty, Failed, IconButton, Loading, Modal } from '../../ui/index.ts';
 import { openNewDelivery, tel, useNewDelivery } from './data.ts';
 
+/** Konuşma başlamadıysa kart bu süreden sonra tek satıra iner, ekranın üstünü kapatmaz. */
+const FULL_MS = 30_000;
 const seedOf = (c: CallView) => ({ callId: c.id, ...(c.customer ? { customerId: c.customer.id } : {}), ...(c.number ? { phone: c.number } : {}) });
 const useHandle = () => useCommand((id: string) => api.post(`/calls/${id}/handle`, {}), { refresh: [['calls']] });
 /** Paketleri yöneten kişi mi; kurye aramaları görmez. */
@@ -44,7 +46,7 @@ export function CallCards() {
   const list = on ? (data?.filter((c) => now - c.at < CARD_MS && c.id !== taking?.callId) ?? []) : [];
   if (!list.length) return null;
   // Yandan açılan pencerenin üstünü kapatmasın: pencere açıkken kartlar onun soluna geçer.
-  return <section aria-label={t('incoming')} aria-live="assertive" className="no-print pointer-events-none fixed inset-x-0 top-0 z-[60] flex flex-col gap-2 p-2 sm:right-3 sm:left-auto sm:w-[396px] lg:[body:has(.animate-sheet)_&]:right-[568px]">{list.map((c, i) => <CallCard key={c.id} c={c} brief={i > 0 || !!taking} busy={!!taking} />)}</section>;
+  return <section aria-label={t('incoming')} aria-live="assertive" className="no-print pointer-events-none fixed inset-x-0 top-0 z-[60] flex flex-col gap-2 p-2 sm:right-3 sm:left-auto sm:w-[396px] lg:[body:has(.animate-sheet)_&]:right-[568px]">{list.map((c, i) => <CallCard key={c.id} c={c} brief={i > 0 || !!taking || (c.status !== 'answered' && now - c.at > FULL_MS)} busy={!!taking} />)}</section>;
 }
 
 /** En yeni arama ayrıntılı, öncekiler tek satırdır. Sipariş yazılırken gelen arama pencereyi değiştirmez, yalnız görünür. */

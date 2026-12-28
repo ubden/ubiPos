@@ -58,5 +58,6 @@
   "noDebtors": "Borcu olan müşteri yok",
   "empty": "Henüz müşteri yok",
   "emptyBody": "Paket siparişte ve rezervasyonda girilen müşteriler de burada toplanır.",
-  "pick": "Listeden müşteri seçin"
+  "pick": "Listeden müşteri seçin",
+  "district": "Mahalle"
 }

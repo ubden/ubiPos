@@ -58,5 +58,6 @@
   "noDebtors": "No customers owe money",
   "empty": "No customers yet",
   "emptyBody": "Customers entered for deliveries and reservations also appear here.",
-  "pick": "Choose a customer from the list"
+  "pick": "Choose a customer from the list",
+  "district": "District"
 }
