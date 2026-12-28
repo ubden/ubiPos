@@ -52,7 +52,7 @@
   },
   "col": {
     "period": "Period",
-    "net": "Net sales",
+    "net": "Revenue",
     "bills": "Bills",
     "prevNet": "Previous period",
     "hour": "Hour",
@@ -66,7 +66,7 @@
     "amount": "Amount",
     "avgBill": "Average bill",
     "guests": "Guests",
-    "gross": "Gross sales",
+    "gross": "Before discounts",
     "discounts": "Discounts",
     "comps": "Comps",
     "refunds": "Refunds",
@@ -134,7 +134,7 @@
     "tax": "Tax {{rate}}"
   },
   "tile": {
-    "net": "Net sales",
+    "net": "Revenue (incl. tax)",
     "guests": "Guests",
     "perGuest": "Per guest",
     "avgBill": "Average bill",
@@ -169,7 +169,7 @@
     "withTax": "Total with tax"
   },
   "table": {
-    "series": "Net sales",
+    "series": "Revenue",
     "top": "Best sellers",
     "methods": "Payment methods",
     "types": "Order types",
@@ -216,7 +216,7 @@
     "stock": "Quantity and value in stock are as of now; other columns cover the chosen period.",
     "corrections": "Discounts and comps count on the day the bill closed, voids on the day they were made.",
     "hours": "By the hour the bill was closed.",
-    "grid": "Average net sales of one day.",
+    "grid": "Average revenue of one day.",
     "payments": "By the day the money was received. Tips are not included in the amount."
   },
   "compared": "Compared with {{range}}",

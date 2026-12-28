@@ -52,7 +52,7 @@
   },
   "col": {
     "period": "Dönem",
-    "net": "Net satış",
+    "net": "Ciro",
     "bills": "Hesap",
     "prevNet": "Önceki dönem",
     "hour": "Saat",
@@ -66,7 +66,7 @@
     "amount": "Tutar",
     "avgBill": "Hesap ortalaması",
     "guests": "Kişi",
-    "gross": "Brüt satış",
+    "gross": "İndirimden önce",
     "discounts": "İndirim",
     "comps": "İkram",
     "refunds": "İade",
@@ -134,7 +134,7 @@
     "tax": "Vergi {{rate}}"
   },
   "tile": {
-    "net": "Net satış",
+    "net": "Ciro (vergi dahil)",
     "guests": "Kişi",
     "perGuest": "Kişi başı",
     "avgBill": "Hesap ortalaması",
@@ -169,7 +169,7 @@
     "withTax": "Vergili tutar"
   },
   "table": {
-    "series": "Net satış",
+    "series": "Ciro",
     "top": "En çok satanlar",
     "methods": "Ödeme türleri",
     "types": "Sipariş türleri",
@@ -216,7 +216,7 @@
     "stock": "Eldeki miktar ve değer şu ana, diğer sütunlar seçilen döneme aittir.",
     "corrections": "İndirim ve ikram hesabın kapandığı güne, iptal yapıldığı güne yazılır.",
     "hours": "Hesabın kapandığı saate göre.",
-    "grid": "Bir günün ortalama net satışı.",
+    "grid": "Bir günün ortalama cirosu.",
     "payments": "Paranın alındığı güne göre. Bahşiş tutara dahil değildir."
   },
   "compared": "Karşılaştırma: {{range}}",
