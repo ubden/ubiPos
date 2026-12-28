@@ -11,6 +11,7 @@ import { AppError, must } from '../../kernel/errors.ts';
 import { type Router, zEmpty } from '../../kernel/http.ts';
 import { lanAddresses } from '../../kernel/net.ts';
 import { isLocalConsole } from '../auth/service.ts';
+import { scaledImage } from '../guest/images.ts';
 import { fileInfo, readStoredFile, storeImage } from './files.ts';
 import { START_FRESH } from '../../db/client.ts';
 import { runDemo } from './demo.ts';
@@ -85,11 +86,13 @@ export function systemRoutes(r: Router): void {
     if (!part) throw new AppError('BAD_IMAGE', 400);
     return { id: await storeImage(ctx, part.filename, await part.toBuffer()) };
   });
-  r.get('/files/:id', { auth: 'none' }, async (_ctx, { params, reply }) => {
+  r.get('/files/:id', { auth: 'none' }, async (_ctx, { params, query, reply }) => {
     const id = params.id as string;
-    const info = must(fileInfo(app, id), 'file');
-    const data = must(readStoredFile(app, id), 'file');
-    await reply.header('cache-control', 'public, max-age=31536000, immutable').header('x-content-type-options', 'nosniff').type(info.mime).send(data);
+    // Düğme ve listelerde küçük hâli yeter; personel telefonu tam boy indirmesin.
+    const small = query.w ? must(await scaledImage(app, id, Number(query.w) || 0), 'file') : null;
+    const { mime } = small ?? must(fileInfo(app, id), 'file');
+    const data = small?.data ?? must(readStoredFile(app, id), 'file');
+    await reply.header('cache-control', 'public, max-age=31536000, immutable').header('x-content-type-options', 'nosniff').type(mime).send(data);
   });
 
   r.get('/audit', { perm: 'audit.view' }, (ctx, { query }) => {

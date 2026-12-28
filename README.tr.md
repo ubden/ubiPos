@@ -49,7 +49,7 @@ Ayrıntılar: [Kullanım kılavuzu](docs/tr/kullanim.md) · [Kurulum ve bakım](
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/tr/order.webp" alt="Renkli ürün düğmeleri ve açık adisyonla sipariş ekranı"><br><b>Sipariş</b><br>Sürükle-bırak masa planı, porsiyon, seçenek, not ve servis sırası. Masa taşıma, birleştirme, ayırma. Tezgâh için hızlı satış.</td>
+<td width="50%"><img src="docs/images/tr/order.webp" alt="Görselli ürün düğmeleri ve açık adisyonla sipariş ekranı"><br><b>Sipariş</b><br>Sürükle-bırak masa planı, görselli ürün düğmeleri, porsiyon, seçenek, not ve servis sırası. Masa taşıma, birleştirme, ayırma. Tezgâh için hızlı satış.</td>
 <td width="50%"><img src="docs/images/tr/kitchen.webp" alt="Bekleme süresine göre renklenen mutfak ekranı"><br><b>Mutfak</b><br>Sipariş istasyonlara ekranda veya fiş olarak dağılır. Renkler bekleme süresini gösterir, "Hazır" garsonun telefonuna düşer.</td>
 </tr>
 <tr>

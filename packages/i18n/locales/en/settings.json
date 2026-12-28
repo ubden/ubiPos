@@ -61,7 +61,9 @@
     "voidReasons": "Void reasons",
     "compReasons": "Comp reasons",
     "newReason": "New reason",
-    "removeReason": "Remove \"{{reason}}\""
+    "removeReason": "Remove \"{{reason}}\"",
+    "tilePhotos": "Show product pictures",
+    "tilePhotosHint": "On the buttons of the order screen. When off, more items fit on the screen."
   },
   "payments": {
     "new": "New payment method",

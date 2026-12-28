@@ -26,7 +26,7 @@ if (!file) throw new Error('Önce node scripts/store.ts');
 const signed = join(process.env.RUNNER_TEMP as string, 'deneme.msix');
 copyFileSync(file, signed);
 const publisher = ps(`Add-Type -A System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead('${file}'); $r=New-Object IO.StreamReader($z.GetEntry('AppxManifest.xml').Open()); ([xml]$r.ReadToEnd()).Package.Identity.Publisher`);
-const thumb = ps(`$c=New-SelfSignedCertificate -Type Custom -Subject '${publisher}' -KeyUsage DigitalSignature -CertStoreLocation Cert:\\CurrentUser\\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}'; Export-Certificate $c -FilePath $env:RUNNER_TEMP\\d.cer | Out-Null; Import-Certificate $env:RUNNER_TEMP\\d.cer -CertStoreLocation Cert:\\LocalMachine\\TrustedPeople | Out-Null; $c.Thumbprint`);
+const thumb = ps(`$c=New-SelfSignedCertificate -Type Custom -Subject '${publisher}' -KeyUsage DigitalSignature -CertStoreLocation Cert:\\CurrentUser\\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}'; Export-Certificate -Cert $c -FilePath $env:RUNNER_TEMP\\d.cer | Out-Null; Import-Certificate $env:RUNNER_TEMP\\d.cer -CertStoreLocation Cert:\\LocalMachine\\TrustedPeople | Out-Null; $c.Thumbprint`);
 execFileSync(kit('signtool.exe'), ['sign', '/fd', 'SHA256', '/sha1', thumb, signed], { stdio: 'inherit' });
 
 ps(`Add-AppxPackage '${signed}'`);

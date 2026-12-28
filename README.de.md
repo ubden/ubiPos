@@ -49,7 +49,7 @@ Die Demodaten enthalten eine bebilderte Speisekarte, Tische, Personal, Lager und
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/de/order.webp" alt="Bestellung mit farbigen Artikeltasten und offener Rechnung"><br><b>Bestellung</b><br>Tischplan per Drag-and-drop, Portionen, Extras, Notizen und Gänge. Tische umsetzen, zusammenlegen, trennen. Schnellverkauf an der Theke.</td>
+<td width="50%"><img src="docs/images/de/order.webp" alt="Bestellbildschirm mit Bildern auf den Artikeltasten und offener Rechnung"><br><b>Bestellung</b><br>Tischplan per Drag-and-drop, Artikeltasten mit Bildern, Portionen, Extras, Notizen und Gänge. Tische umsetzen, zusammenlegen, trennen. Schnellverkauf an der Theke.</td>
 <td width="50%"><img src="docs/images/de/kitchen.webp" alt="Küchenmonitor mit wartenden Bestellungen"><br><b>Küche</b><br>Bestellungen gehen an die richtige Station, am Bildschirm oder als Bon. Farben zeigen die Wartezeit, „Fertig“ kommt auf dem Kellner-Telefon an.</td>
 </tr>
 <tr>

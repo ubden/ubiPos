@@ -54,6 +54,19 @@ test('demo verisiyle kurulum ve baştan kurma', async () => {
     await page.waitForLoadState('networkidle');
     await shot(page, 'rapor');
 
+    // Ürün görselleri sipariş düğmelerinde de çıkar, kapatılınca iner.
+    const photos = page.locator('button.tint img');
+    await page.goto('/quick');
+    await expect.poll(() => photos.first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(200);
+    await shot(page, 'siparis');
+    await page.goto('/settings/orders');
+    await page.getByText(text('settings', 'orders.tilePhotos'), { exact: true }).click();
+    await page.getByRole('button', { name: text('common', 'save'), exact: true }).click();
+    await expect(page.getByRole('button', { name: text('common', 'save'), exact: true })).toHaveCount(0);
+    await page.goto('/quick');
+    await expect(page.locator('button.tint').first()).toBeVisible();
+    await expect(photos).toHaveCount(0);
+
     const waiter = await (await browser.newContext({ baseURL: base, viewport: { width: 390, height: 844 }, locale: 'tr-TR', storageState: await page.context().storageState() })).newPage();
     await waiter.request.post('/api/auth/logout', { data: {}, headers: { 'x-command-id': crypto.randomUUID() } });
     await waiter.goto('/');

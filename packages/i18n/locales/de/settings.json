@@ -61,7 +61,9 @@
     "voidReasons": "Stornogründe",
     "compReasons": "Gründe für Einladungen",
     "newReason": "Neuer Grund",
-    "removeReason": "„{{reason}}“ entfernen"
+    "removeReason": "„{{reason}}“ entfernen",
+    "tilePhotos": "Artikelbilder anzeigen",
+    "tilePhotosHint": "Auf den Tasten im Bestellbildschirm. Ausgeschaltet passen mehr Artikel auf den Bildschirm."
   },
   "payments": {
     "new": "Neue Zahlungsart",

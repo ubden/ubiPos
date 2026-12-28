@@ -122,7 +122,7 @@ describe('sağlamlık', () => {
     expect(c.products.find((p) => p.name === 'Lahmacun')?.portions[0]?.price).toBe(13_000);
   });
   it('görsel küçültülüp saklanır, sahte görsel reddedilir', async () => {
-    const { createCanvas } = await import('@napi-rs/canvas');
+    const { createCanvas, loadImage } = await import('@napi-rs/canvas');
     const send = (data: Buffer) => {
       const b = '----sinir';
       const payload = Buffer.concat([Buffer.from(`--${b}\r\nContent-Disposition: form-data; name="file"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n`), data, Buffer.from(`\r\n--${b}--\r\n`)]);
@@ -131,6 +131,9 @@ describe('sağlamlık', () => {
     const res = await send(createCanvas(3000, 1500).toBuffer('image/png'));
     const file = await h.owner.req('GET', `/files/${res.json().id}`);
     expect(file.headers['content-type']).toBe('image/webp');
+    const small = await h.server.staff.inject({ url: `/api/files/${res.json().id}?w=150`, headers: { host: 'localhost:4100' } });
+    expect((await loadImage(small.rawPayload)).width).toBe(200);
+    expect((await h.owner.req('GET', '/files/yok?w=150')).status).toBe(404);
     expect((await send(Buffer.from('<svg onload=alert(1)>'))).json()).toMatchObject({ error: 'BAD_IMAGE' });
   });
   it('yeni sürüm açılmadan önce veritabanı yedeklenir; daha yeni veritabanı açılmaz', async () => {
