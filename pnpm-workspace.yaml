@@ -6,3 +6,6 @@ packages:
 allowBuilds:
   esbuild: false
   koffi: false
+# drizzle-kit'in kullandığı eski parça, açığı bilinen esbuild 0.18'i istiyor.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': ^0.25.12
