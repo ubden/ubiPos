@@ -1,7 +1,7 @@
-import { currencyDigits, formatMoney, formatQty } from '@qr/core';
-import { languageOf } from '@qr/i18n';
+import { currencyDigits, formatMoney, formatQty } from '@ubipos/core';
+import { languageOf } from '@ubipos/i18n';
 import { useQueryClient } from '@tanstack/react-query';
-import type { Bootstrap } from '@qr/contracts';
+import type { Bootstrap } from '@ubipos/contracts';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

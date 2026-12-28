@@ -1,5 +1,5 @@
-import type { CatalogView, IngredientView, PortionView, ProductView, RecipeItemView, StockView } from '@qr/contracts';
-import { marginBp, newId, recipeUse, stockCost } from '@qr/core';
+import type { CatalogView, IngredientView, PortionView, ProductView, RecipeItemView, StockView } from '@ubipos/contracts';
+import { marginBp, newId, recipeUse, stockCost } from '@ubipos/core';
 import clsx from 'clsx';
 import { ClipboardCopy, NotebookPen, X } from 'lucide-react';
 import { useState } from 'react';

@@ -1,0 +1,51 @@
+# Sürüm yayımlama
+
+Bir etiket göndermek yeter; gerisini `.github/workflows/release.yml` yapar: kurulum dosyasını, winget bildirimlerini ve Store paketini derler, geçici bir Windows'a kurup dener, GitHub'da sürümü yayımlar.
+
+1. `package.json` içindeki `version` değerini artırın, `CHANGELOG.md` dosyasına `## <sürüm>` başlığıyla değişiklikleri yazın, kaydedin.
+2. Önce denemek için GitHub'da **Actions › Release › Run workflow**. Dosyalar çalışmanın sonunda indirilebilir, hiçbir şey yayımlanmaz.
+3. `git tag v<sürüm>` ve `git push origin main v<sürüm>`.
+
+Yayımlanan `.exe` dosyasını sonradan değiştirmeyin: winget özeti tutmaz. Hata varsa yeni sürüm çıkarın.
+
+Bu bilgisayarda aynı dosyalar:
+
+```
+node scripts/build.ts     # kurulum dosyası
+node scripts/winget.ts    # installer/output/winget
+node scripts/store.ts     # installer/output/store (Windows SDK ister)
+```
+
+## Winget
+
+Paket adı `Ubden.ubiPos`. Kabul edilince `winget install Ubden.ubiPos` çalışır.
+
+**İlk başvuru (bir kez, elle):**
+
+1. Sürümdeki `ubiPos-winget-<sürüm>.zip` dosyasını açın.
+2. Windows 10/11 bir bilgisayarda deneyin: `winget settings --enable LocalManifestFiles`, sonra `winget install --manifest <klasör>`.
+3. [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) deposunu çatallayın, `manifests` klasörünü aynı yere koyun, "New package: Ubden.ubiPos version <sürüm>" başlığıyla birleştirme isteği açın. Microsoft'un katkı sözleşmesini (CLA) ilk seferde onaylamanız istenir.
+
+**Sonraki sürümler kendiliğinden:** GitHub'da `public_repo` yetkili bir erişim anahtarı oluşturup depoya **Settings › Secrets › Actions** altında `WINGET_TOKEN` adıyla ekleyin. Anahtar yoksa bu adım atlanır.
+
+## Microsoft Store
+
+Store paketinde Windows hizmeti yoktur; Microsoft bunu çoğu durumda kabul etmez. Sunucu, oturum açılınca başlayan ve saatin yanında duran bir programın içinde çalışır.
+
+| | Kurulum dosyası, winget | Microsoft Store |
+|---|---|---|
+| Sunucu | Windows hizmeti, kimse oturum açmadan çalışır | Oturum açılınca başlar |
+| Kayıtlar | `C:\ProgramData\ubiPos` | `C:\Users\<ad>\ubiPos` |
+| Ağ | Yerel ağa açık | Yalnız "Özel" ağa açık; Wi-Fi "Ortak" ise telefon bağlanamaz |
+| Güncelleme | Yeni kurulum dosyası veya winget | Store kendiliğinden |
+| İmza | Yok (mavi uyarı çıkabilir) | Microsoft imzalar, uyarı çıkmaz |
+
+**İlk başvuru:**
+
+1. [Partner Center](https://partner.microsoft.com/dashboard) hesabında **ubiPos** adını ayırın.
+2. **Ürün kimliği** sayfasındaki üç değeri depoya **Settings › Secrets and variables › Actions › Variables** altında ekleyin: `STORE_NAME` (Package/Identity/Name), `STORE_PUBLISHER` (`CN=…`), `STORE_PUBLISHER_NAME`. Bunlar gizli değildir ama harfi harfine aynı olmalıdır.
+3. **Release** iş akışını çalıştırın ve `microsoft-store` dosyasını indirin. İçindeki `.msix` dosyasını yükleyin; `screens/` klasöründe üç dilde ekran görüntüleri vardır.
+4. Gizlilik adresi: `https://github.com/ubden/ubiPos/blob/main/PRIVACY.md`. Sayfa metinleri: [installer/store/sayfa.md](../installer/store/sayfa.md).
+5. `runFullTrust` için sorulan gerekçe: "ubiPos is a desktop application. It runs a local web server (Node.js) that phones and kitchen screens on the same network connect to, and prints to receipt printers."
+
+Store ilk sayısı 0 olan sürümü kabul etmez; paket sürümünün ilk sayısı bir fazladır (0.1.0 → 1.1.0.0).

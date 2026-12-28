@@ -1,4 +1,4 @@
-import { BRAND } from '@qr/core';
+import { BRAND } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,14 +21,14 @@ export default function AboutSection() {
       <Group>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <img src="/icon.svg" alt="" className="size-14 shrink-0" />
-          <div className="mr-auto"><h2 className="text-2xl leading-tight font-extrabold tracking-[-0.01em]">QrAdisyon</h2><p className="text-muted">{t('about.version')} <span className="num">{data.version}</span></p></div>
+          <div className="mr-auto"><h2 className="text-2xl leading-tight font-extrabold tracking-[-0.01em]">ubiPos</h2><p className="text-muted">{t('about.version')} <span className="num">{data.version}</span></p></div>
           <PoweredBy className="font-semibold" />
         </div>
       </Group>
       <Group title={t('about.contact')}>
         <dl>
           <Line label={t('about.company')}>{BRAND.name}</Line>
-          <Line label={t('about.email')}><a href={`mailto:${BRAND.email}?subject=${encodeURIComponent(`QrAdisyon ${data.version}`)}`} className={LINK}>{BRAND.email}</a></Line>
+          <Line label={t('about.email')}><a href={`mailto:${BRAND.email}?subject=${encodeURIComponent(`ubiPos ${data.version}`)}`} className={LINK}>{BRAND.email}</a></Line>
           <Line label={t('about.website')}><a href={BRAND.url} target="_blank" rel="noreferrer" className={LINK}>{BRAND.site}</a></Line>
         </dl>
       </Group>

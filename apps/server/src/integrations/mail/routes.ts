@@ -1,4 +1,4 @@
-import { zMailSave } from '@qr/contracts';
+import { zMailSave } from '@ubipos/contracts';
 import { AppError } from '../../kernel/errors.ts';
 import { translator } from '../../kernel/i18n.ts';
 import type { Router } from '../../kernel/http.ts';

@@ -1,5 +1,5 @@
-import type { IngredientView } from '@qr/contracts';
-import { formatMeasure, parseMeasure, PRICE_SCALE, SCALES, type Scale, stockCost, type StockUnit } from '@qr/core';
+import type { IngredientView } from '@ubipos/contracts';
+import { formatMeasure, parseMeasure, PRICE_SCALE, SCALES, type Scale, stockCost, type StockUnit } from '@ubipos/core';
 import clsx from 'clsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

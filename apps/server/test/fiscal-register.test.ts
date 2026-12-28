@@ -1,5 +1,5 @@
-import type { BillView, FiscalView, OrderView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { BillView, FiscalView, OrderView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Ctx } from '../src/kernel/app.ts';

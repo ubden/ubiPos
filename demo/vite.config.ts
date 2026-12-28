@@ -11,7 +11,7 @@ const here = slash(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(here);
 const server = `${root}/apps/server/src/`;
 /** Depo adı; sayfa https://ubden.github.io/<ad>/ altında açılır. */
-const base = process.env.DEMO_BASE ?? '/QrAdisyon/';
+const base = process.env.DEMO_BASE ?? '/ubiPos/';
 
 const REST = `${here}/src/node/rest.ts`;
 const NET = `${here}/src/node/net.ts`;
@@ -31,7 +31,7 @@ const INSTEAD: Record<string, string> = { 'integrations/printing/render.ts': 're
 
 export function inBrowser(): Plugin {
   return {
-    name: 'qradisyon-tarayicida', enforce: 'pre',
+    name: 'ubipos-tarayicida', enforce: 'pre',
     resolveId(source, importer) {
       const stand = STANDIN[source];
       if (stand) return stand;
@@ -54,7 +54,7 @@ export function inBrowser(): Plugin {
 }
 /** GitHub Pages bilmediği adreste 404.html gösterir; /floor gibi adresler de programı açar. */
 const pages: Plugin = {
-  name: 'qradisyon-sayfalar', apply: 'build',
+  name: 'ubipos-sayfalar', apply: 'build',
   closeBundle() {
     const out = `${here}/dist`;
     copyFileSync(`${out}/index.html`, `${out}/404.html`);

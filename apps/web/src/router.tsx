@@ -1,7 +1,7 @@
-import type { Permission } from '@qr/contracts';
+import type { Permission } from '@ubipos/contracts';
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, redirect } from '@tanstack/react-router';
 import type { ComponentType } from 'react';
-import type { Bootstrap } from '@qr/contracts';
+import type { Bootstrap } from '@ubipos/contracts';
 import { queryClient } from './lib/query.ts';
 import { Forbidden, NotFound, RouteCrash, Shell } from './shell/shell.tsx';
 import { Loading } from './ui/index.ts';

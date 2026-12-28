@@ -1,5 +1,5 @@
-import type { ArchivedProductView, CatalogView, FloorView, LayoutPage, ProductInput } from '@qr/contracts';
-import { adjustPrice, newId } from '@qr/core';
+import type { ArchivedProductView, CatalogView, FloorView, LayoutPage, ProductInput } from '@ubipos/contracts';
+import { adjustPrice, newId } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type Harness, harness } from './helpers.ts';
 

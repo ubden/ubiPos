@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Dict, FALLBACK, languageOf, type Params, translate } from '@qr/i18n';
+import { type Dict, FALLBACK, languageOf, type Params, translate } from '@ubipos/i18n';
 
 export type T = (key: string, params?: Params) => string;
 const cache = new Map<string, Dict | undefined>();

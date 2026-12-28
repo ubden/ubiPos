@@ -1,5 +1,5 @@
-import type { ApiErrorBody } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { ApiErrorBody } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { askApproval } from './approval.ts';
 import { queryClient } from './query.ts';
 

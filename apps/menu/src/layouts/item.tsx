@@ -1,4 +1,4 @@
-import type { GuestPortion, GuestProduct } from '@qr/contracts';
+import type { GuestPortion, GuestProduct } from '@ubipos/contracts';
 import { addToCart, defaultOptions, defaultPortion, groupsOf, needsChoice, useModel } from '../model.ts';
 import { Icon } from '../parts/icons.tsx';
 import { Picture } from '../parts/picture.tsx';

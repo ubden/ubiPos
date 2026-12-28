@@ -51,13 +51,13 @@ ${training ? '<p class="note">Zurzeit ist keine zertifizierte TSE in Betrieb. Al
 <h3>Steuerpflichtiger und Betriebsstätte</h3>
 ${table([['Name', value(venue.legalName || venue.name)], ['Steuernummer', value(business.taxNumber || venue.taxNumber)], ['USt-IdNr.', value(business.vatId)], ['Bezeichnung der Betriebsstätte', value(venue.name)], ['Anschrift der Betriebsstätte', value(address)]])}
 <h3>Elektronisches Aufzeichnungssystem</h3>
-${table([['Art', 'Computergestütztes Kassensystem'], ['Anzahl der Systeme in der Betriebsstätte', '1 (ein Server; Bediengeräte greifen nur per Browser zu)'], ['Hersteller / Modell', 'QrAdisyon / QrAdisyon Server'], ['Software und Version', `QrAdisyon ${esc(app.config.version)}`], ['Seriennummer', esc(posSerial(app))], ['Datum der Anschaffung', OPEN], ['Datum der Außerbetriebnahme', '–']])}
+${table([['Art', 'Computergestütztes Kassensystem'], ['Anzahl der Systeme in der Betriebsstätte', '1 (ein Server; Bediengeräte greifen nur per Browser zu)'], ['Hersteller / Modell', 'ubiPos / ubiPos Server'], ['Software und Version', `ubiPos ${esc(app.config.version)}`], ['Seriennummer', esc(posSerial(app))], ['Datum der Anschaffung', OPEN], ['Datum der Außerbetriebnahme', '–']])}
 <h3>Technische Sicherheitseinrichtung (TSE)</h3>
 ${modules.length ? modules.map((m) => table([['Art der TSE', esc(TSE_NAMES[m.adapter] ?? m.adapter)], ['Seriennummer der TSE', esc(m.serial)], ['BSI-Zertifizierungs-ID', OPEN], ['In Betrieb seit', value(date(first(m.adapter)))], ['Aktuell in Benutzung', m.adapter === adapter ? 'ja' : 'nein']])).join('') : `<p>${esc(TSE_NAMES[adapter] ?? adapter)}</p>`}
 
 <h2>Teil B: Verfahrensdokumentation (Entwurf)</h2>
 <h3>1. Allgemeine Beschreibung</h3>
-<p>Der Betrieb erfasst Bestellungen, Zahlungen und Kassenbewegungen mit QrAdisyon. Das Programm läuft auf einem Computer im Betrieb. Kasse, Bediengeräte und Küchenbildschirme verbinden sich über das lokale Netz. Die Daten liegen in einer Datenbank auf diesem Computer.</p>
+<p>Der Betrieb erfasst Bestellungen, Zahlungen und Kassenbewegungen mit ubiPos. Das Programm läuft auf einem Computer im Betrieb. Kasse, Bediengeräte und Küchenbildschirme verbinden sich über das lokale Netz. Die Daten liegen in einer Datenbank auf diesem Computer.</p>
 ${table([['Verantwortlich für die Kasse', OPEN], ['Kassenplätze', esc(db.select().from(registers).all().filter((r) => !r.archivedAt).map((r) => r.name).join(', '))], ['Rollen (Personen)', esc(staff.map((r) => `${r.name} (${r.n})`).join(', '))], ['Beginn des Geschäftstags', `${String(Math.floor(venue.dayStartMinutes / 60)).padStart(2, '0')}:${String(venue.dayStartMinutes % 60).padStart(2, '0')} Uhr`]])}
 <h3>2. Anwenderdokumentation</h3>
 ${list([

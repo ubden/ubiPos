@@ -1,4 +1,4 @@
-import type { PrintDocument } from '@qr/contracts';
+import type { PrintDocument } from '@ubipos/contracts';
 import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, ref, time } from '../../db/columns.ts';
 

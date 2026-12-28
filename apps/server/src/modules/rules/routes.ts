@@ -1,4 +1,4 @@
-import { zRule } from '@qr/contracts';
+import { zRule } from '@ubipos/contracts';
 import { asc, eq, isNull } from 'drizzle-orm';
 import { must } from '../../kernel/errors.ts';
 import type { Router } from '../../kernel/http.ts';

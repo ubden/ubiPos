@@ -1,5 +1,5 @@
-import type { BillSummary, BillView } from '@qr/contracts';
-import { newId, sum } from '@qr/core';
+import type { BillSummary, BillView } from '@ubipos/contracts';
+import { newId, sum } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowRight, Minus, Plus, Printer, ReceiptText, RefreshCw, Undo2 } from 'lucide-react';

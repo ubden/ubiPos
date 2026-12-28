@@ -1,4 +1,4 @@
-import { type Permission, PERMISSIONS } from '@qr/contracts';
+import { type Permission, PERMISSIONS } from '@ubipos/contracts';
 import { and, eq, gt, isNull, lt, sql } from 'drizzle-orm';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { relaxed } from '../../db/client.ts';

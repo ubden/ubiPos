@@ -1,5 +1,5 @@
-import type { MailSettings, MailView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { MailSettings, MailView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, asc, desc, eq, lt, lte, ne, sql } from 'drizzle-orm';
 import nodemailer from 'nodemailer';
 import type { App, Ctx } from '../../kernel/app.ts';

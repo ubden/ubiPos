@@ -1,5 +1,5 @@
-import type { DeviceMode, FloorView, Permission, ServerEvent, Topic } from '@qr/contracts';
-import { businessDate, COUNTRIES, type CountryProfile } from '@qr/core';
+import type { DeviceMode, FloorView, Permission, ServerEvent, Topic } from '@ubipos/contracts';
+import { businessDate, COUNTRIES, type CountryProfile } from '@ubipos/core';
 import { sql } from 'drizzle-orm';
 import type { Config } from '../config.ts';
 import type { Db, Sqlite } from '../db/client.ts';

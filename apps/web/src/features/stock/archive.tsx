@@ -1,4 +1,4 @@
-import type { StockArchiveView } from '@qr/contracts';
+import type { StockArchiveView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Archive, ArchiveRestore } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import type { PrintDocument } from '@qr/contracts';
+import type { PrintDocument } from '@ubipos/contracts';
 
 const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 /** Fiş belgesinin e-postaya uygun hâli: düz metin ve sade tablo. */

@@ -6,7 +6,7 @@ import { hashPin } from '../../kernel/crypto.ts';
 
 /** PIN unutulunca: `node server.js yeni-pin`. Veri klasörünü yalnız Windows yöneticisi açabildiği için başka kimse kullanamaz. */
 export async function resetOwnerPin(dataDir: string): Promise<{ name: string; pin: string }> {
-  const file = join(dataDir, 'qradisyon.db');
+  const file = join(dataDir, 'ubipos.db');
   if (!existsSync(file)) throw new Error(`Kayıt bulunamadı: ${file}`);
   const db = new Database(file, { fileMustExist: true });
   try {

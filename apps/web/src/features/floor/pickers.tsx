@@ -1,4 +1,4 @@
-import type { TableView } from '@qr/contracts';
+import type { TableView } from '@ubipos/contracts';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
-import { applyPreset, LOCKED, PRESETS, type ReceiptSettings, type Section, SECTION_ALIGNS, SECTION_SIZES, type SectionType, styleOf, TEMPLATE_KINDS, type TemplateKind, type TemplatesView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { applyPreset, LOCKED, PRESETS, type ReceiptSettings, type Section, SECTION_ALIGNS, SECTION_SIZES, type SectionType, styleOf, TEMPLATE_KINDS, type TemplateKind, type TemplatesView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { AlignCenter, AlignLeft, AlignRight, ChevronDown, Lock, Plus, Printer, Trash2 } from 'lucide-react';

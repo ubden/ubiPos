@@ -1,4 +1,4 @@
-import type { DeliveryStatus, OrderType } from '@qr/core';
+import type { DeliveryStatus, OrderType } from '@ubipos/core';
 import { z } from 'zod';
 import { zId, zName, zPrice, zText } from './common.ts';
 

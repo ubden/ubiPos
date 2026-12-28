@@ -1,4 +1,4 @@
-import { zChangeMethod, zId, zName, zRefund, zSettle } from '@qr/contracts';
+import { zChangeMethod, zId, zName, zRefund, zSettle } from '@ubipos/contracts';
 import { asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from '../../kernel/errors.ts';

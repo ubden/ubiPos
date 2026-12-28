@@ -18,7 +18,7 @@ async function run(): Promise<void> {
     await run();
   }, 300);
   await server.start();
-  console.log(`QrAdisyon ${config.version} hazır: http://localhost:${config.port}`);
+  console.log(`ubiPos ${config.version} hazır: http://localhost:${config.port}`);
 }
 await run();
 
@@ -32,4 +32,4 @@ const stop = async () => {
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
 // Windows hizmeti sinyal gönderemez; giriş akışını kapatarak durdurur. Hizmet çökerse de sunucu geride kalmaz.
-if (process.env.QR_STDIN_STOP) process.stdin.on('end', stop).on('error', stop).resume();
+if (process.env.UBIPOS_STDIN_STOP) process.stdin.on('end', stop).on('error', stop).resume();

@@ -1,4 +1,4 @@
-import { mulDiv, recipeUse, stockCost, sum } from '@qr/core';
+import { mulDiv, recipeUse, stockCost, sum } from '@ubipos/core';
 import { or } from 'drizzle-orm';
 import type { Ctx } from '../../kernel/app.ts';
 import type { LineRow } from '../orders/totals.ts';

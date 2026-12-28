@@ -1,5 +1,5 @@
-import type { OrderLineView, OrderView } from '@qr/contracts';
-import { openQty, sum, unitWithModifiers } from '@qr/core';
+import type { OrderLineView, OrderView } from '@ubipos/contracts';
+import { openQty, sum, unitWithModifiers } from '@ubipos/core';
 import clsx from 'clsx';
 import { BellRing, CheckCheck, ChefHat, Flame, Gift, Hourglass, Minus, Pause, Plus, SendHorizontal, ShoppingBasket, Trash2, Wallet } from 'lucide-react';
 import { Fragment, useEffect, useRef } from 'react';

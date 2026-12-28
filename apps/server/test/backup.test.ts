@@ -5,8 +5,8 @@ import { createServer as tcp } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { BackupView, MailView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { BackupView, MailView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { mails } from '../src/integrations/mail/schema.ts';
 import { Ctx } from '../src/kernel/app.ts';
@@ -86,8 +86,8 @@ test('ağ yolu her yazımda aynı paylaşıma gider', () => {
   for (const p of ['nas', '\\\\nas', 'nas/yedek/../gizli', 'nas/ye|dek']) expect(uncPath(p)).toBeNull();
 });
 test('eski yedeklerden son N ve her ayın en yenisi kalır', () => {
-  const names = ['20260101', '20260115', '20260131', '20260203', '20260210', '20260301', '20260302'].map((d) => `qradisyon-${d}-040000-daily.db`);
-  expect(expired(names, 2).map((n) => n.slice(10, 18)).sort()).toEqual(['20260101', '20260115', '20260203']);
+  const names = ['20260101', '20260115', '20260131', '20260203', '20260210', '20260301', '20260302'].map((d) => `ubipos-${d}-040000-daily.db`);
+  expect(expired(names, 2).map((n) => n.split('-')[1]).sort()).toEqual(['20260101', '20260115', '20260203']);
 });
 test('parola başka anahtarla açılmaz', () => {
   const [a, b] = ['a', 'b'].map((d) => {

@@ -1,6 +1,6 @@
-import type { DeliveryCard, DeliveryTarget } from '@qr/contracts';
-import { PAID_ON_PLATFORM } from '@qr/contracts';
-import { COUNTRIES } from '@qr/core';
+import type { DeliveryCard, DeliveryTarget } from '@ubipos/contracts';
+import { PAID_ON_PLATFORM } from '@ubipos/contracts';
+import { COUNTRIES } from '@ubipos/core';
 import { useTranslation } from 'react-i18next';
 import { useSession } from '../../lib/session.ts';
 import { Button, Chip, Field, Input, MoneyInput, Textarea } from '../../ui/index.ts';

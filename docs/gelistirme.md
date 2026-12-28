@@ -62,4 +62,4 @@ pnpm e2e
 
 ## Kurulum dosyası
 
-`node scripts/build.ts` Windows x64'te `installer/output` altına kurulum dosyasını koyar. Lisansı AGPL ile bağdaşmayan bir paket eklenirse derleme durur. Çalışan sürümün kaynağı `/source.zip`, bileşen lisansları `/licenses.txt` adresinden indirilir.
+`node scripts/build.ts` Windows x64'te `installer/output` altına kurulum dosyasını koyar. Lisansı AGPL ile bağdaşmayan bir paket eklenirse derleme durur. Çalışan sürümün kaynağı `/source.zip`, bileşen lisansları `/licenses.txt` adresinden indirilir. Winget, Microsoft Store ve sürüm yayımlama: [yayin.md](yayin.md).

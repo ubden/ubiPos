@@ -1,5 +1,5 @@
-import type { ProductView } from '@qr/contracts';
-import { adjustPrice, currencyDigits } from '@qr/core';
+import type { ProductView } from '@ubipos/contracts';
+import { adjustPrice, currencyDigits } from '@ubipos/core';
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

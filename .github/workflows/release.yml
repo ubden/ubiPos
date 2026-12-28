@@ -1,0 +1,94 @@
+# Kurulum dosyasını, winget bildirimlerini ve Microsoft Store paketini hazırlar, gerçek Windows'a kurup dener.
+# v1.2.3 gibi bir etiket gönderilince sürümü yayımlar; elle çalıştırılınca yalnız hazırlayıp dener. Ayrıntı: docs/yayin.md
+name: Release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@12.31.0
+      - run: pnpm install --frozen-lockfile
+      - name: Etiket ile sürüm aynı mı
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: node scripts/build.ts
+      - run: node scripts/store.ts
+        env:
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+      - run: node scripts/winget.ts
+      - name: Winget bildirimini denetle
+        run: |
+          if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Write-Output '::warning::Bu makinede winget yok, bildirim denetlenmedi'; exit 0 }
+          $dir = (Get-ChildItem installer/output/winget -Recurse -Filter *.installer.yaml).DirectoryName
+          winget validate --manifest $dir --disable-interactivity
+          # 0x8A150020: bildirim geçerli, yalnız uyarı var.
+          if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne -1978335192) { exit 1 } else { exit 0 }
+      - name: Store paketini kur ve dene
+        run: node e2e/store.ts
+      - name: Kurulum dosyasını kur ve dene
+        run: node e2e/setup.ts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            installer/output/ubiPos-Setup-*.exe
+            installer/output/winget
+      # Store dışında kurulamaz, bu yüzden sürüme değil yalnız buraya konur.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store
+          path: installer/output/store
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      - run: |
+          version=${GITHUB_REF_NAME#v}
+          (cd release/winget && zip -qr "../ubiPos-winget-$version.zip" .)
+          (cd release && sha256sum ./*.exe | sed 's#\./##' > SHA256SUMS.txt)
+          awk -v v="## $version" 'index($0, v) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" release/*.exe release/*.zip release/SHA256SUMS.txt --verify-tag --title "ubiPos $version" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+  # İlk başvuru elle yapılır (docs/yayin.md). WINGET_TOKEN gizli değeri eklenince sonraki sürümler buradan gider.
+  winget:
+    needs: publish
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      - name: Winget deposuna gönder
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          if (-not $env:WINGET_TOKEN) { Write-Output 'WINGET_TOKEN yok, gönderilmedi.'; exit 0 }
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          $dir = (Get-ChildItem release/winget -Recurse -Filter *.installer.yaml).DirectoryName
+          ./wingetcreate.exe submit --token $env:WINGET_TOKEN --prtitle "New version: Ubden.ubiPos version $("$env:GITHUB_REF_NAME".TrimStart('v'))" $dir

@@ -1,5 +1,5 @@
-import type { Bootstrap, LineModifier, OrderLineView, OrderView } from '@qr/contracts';
-import { dueTotals, newId, type OrderType } from '@qr/core';
+import type { Bootstrap, LineModifier, OrderLineView, OrderView } from '@ubipos/contracts';
+import { dueTotals, newId, type OrderType } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { create } from 'zustand';

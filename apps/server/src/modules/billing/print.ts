@@ -1,5 +1,5 @@
-import type { PrintBlock } from '@qr/contracts';
-import { computeBill, newId, sum, taxShares } from '@qr/core';
+import type { PrintBlock } from '@ubipos/contracts';
+import { computeBill, newId, sum, taxShares } from '@ubipos/core';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 import { countryOf, type Ctx } from '../../kernel/app.ts';
 import { must } from '../../kernel/errors.ts';

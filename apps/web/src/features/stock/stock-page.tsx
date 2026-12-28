@@ -1,4 +1,4 @@
-import type { StockView } from '@qr/contracts';
+import type { StockView } from '@ubipos/contracts';
 import { Link, useSearch } from '@tanstack/react-router';
 import clsx from 'clsx';
 import { useEffect, useRef, useState } from 'react';

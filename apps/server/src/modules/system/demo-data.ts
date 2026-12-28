@@ -1,4 +1,4 @@
-import type { StockUnit } from '@qr/core';
+import type { StockUnit } from '@ubipos/core';
 
 /** Demo verisinin içeriği. Kişiler, adresler ve numaralar uydurmadır; metinler [tr, en, de] sırasındadır. */
 export type L = readonly [tr: string, en: string, de: string];

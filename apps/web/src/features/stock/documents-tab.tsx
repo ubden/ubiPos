@@ -1,5 +1,5 @@
-import type { StockDocumentKind, StockDocumentSummary, StockDocumentView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { StockDocumentKind, StockDocumentSummary, StockDocumentView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowRight, FileStack, Undo2 } from 'lucide-react';

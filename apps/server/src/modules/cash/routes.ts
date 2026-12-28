@@ -1,4 +1,4 @@
-import { type ClosureView, zCashMovement, zCloseSession, zDayClose, zId, zName, zOpenSession } from '@qr/contracts';
+import { type ClosureView, zCashMovement, zCloseSession, zDayClose, zId, zName, zOpenSession } from '@ubipos/contracts';
 import { asc, desc, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import { countryOf } from '../../kernel/app.ts';

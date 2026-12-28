@@ -1,4 +1,4 @@
-import { VENUE_TYPES } from '@qr/core';
+import { VENUE_TYPES } from '@ubipos/core';
 import { z } from 'zod';
 import { zId, zName, zPin, zText } from './common.ts';
 import { DEFAULT_STAY, zStaySettings } from './reservations.ts';

@@ -1,4 +1,4 @@
-import type { NetworkSettings, NetworkView } from '@qr/contracts';
+import type { NetworkSettings, NetworkView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';

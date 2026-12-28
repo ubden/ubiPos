@@ -1,4 +1,4 @@
-import { BRAND } from '@qr/core';
+import { BRAND } from '@ubipos/core';
 import clsx from 'clsx';
 
 /** Marka imzası. Düz yazıdır: kasada yanlışlıkla dokunulup başka sayfa açılmasın. Bağlantısı Hakkında sayfasındadır. */

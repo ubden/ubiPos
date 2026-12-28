@@ -11,6 +11,8 @@ playwright-report/
 *.log
 .env
 installer/build/
+installer/build-store/
+installer/build-store-index*
 installer/output/
 .claude/settings.local.json
 e2e/.state/

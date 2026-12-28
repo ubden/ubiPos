@@ -12,9 +12,9 @@ export interface Session { browser: Browser; context: BrowserContext; page: Page
 
 /** Kurulu tarayıcıyı (Chrome veya Edge) açar, bu bilgisayarı eşler ve kişiyi içeri alır. */
 export async function open(o: OpenOptions = {}): Promise<Session> {
-  const base = o.base ?? process.env.QR_BASE ?? `http://localhost:${process.env.QR_WEB_PORT ?? 5173}`;
+  const base = o.base ?? process.env.UBIPOS_BASE ?? `http://localhost:${process.env.UBIPOS_WEB_PORT ?? 5173}`;
   const user = o.user === undefined ? 'Deniz' : o.user;
-  const browser = await chromium.launch({ channel: process.env.QR_BROWSER ?? 'chrome' });
+  const browser = await chromium.launch({ channel: process.env.UBIPOS_BROWSER ?? 'chrome' });
   const file = join(STATE, `${new URL(base).port}-${user ?? 'yok'}.json`);
   const [width, height] = o.size ?? [1366, 768];
   const context = await browser.newContext({

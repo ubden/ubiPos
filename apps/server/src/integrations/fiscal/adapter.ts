@@ -1,5 +1,5 @@
-import type { FiscalCheck } from '@qr/contracts';
-import type { OrderEntry, ReceiptAmounts } from '@qr/core';
+import type { FiscalCheck } from '@ubipos/contracts';
+import type { OrderEntry, ReceiptAmounts } from '@ubipos/core';
 
 /** Cihazdan dönen sorun. `certain` ise cihazda satış oluşmadığı kesindir; değilse sonucu sormak gerekir. */
 export class FiscalError extends Error {

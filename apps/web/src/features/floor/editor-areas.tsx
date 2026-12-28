@@ -1,5 +1,5 @@
-import type { AreaView, FloorView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { AreaView, FloorView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

@@ -1,5 +1,5 @@
 {
-  "name": "@qr/demo",
+  "name": "@ubipos/demo",
   "version": "0.0.0",
   "private": true,
   "description": "GitHub Pages demosu: program, sunucusuyla birlikte tarayıcıda çalışır. Kuruluma girmez.",
@@ -14,7 +14,7 @@
   "devDependencies": {
     "@noble/ciphers": "^2.5.0",
     "@noble/hashes": "^2.5.1",
-    "@qr/contracts": "workspace:*",
+    "@ubipos/contracts": "workspace:*",
     "@sqlite.org/sqlite-wasm": "3.55.0-build1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/better-sqlite3": "^9.6.0",

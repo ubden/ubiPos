@@ -1,6 +1,6 @@
 /**
  * Bu bilgisayara kurulmuş Windows hizmetini dener (yönetici olarak). Önce boş kurulumda iş günü senaryosu:
- * `QR_SERVICE=QrAdisyon pnpm --filter @qr/e2e exec playwright test`, sonra `node e2e/installed.ts [kurulum.exe]`.
+ * `UBIPOS_SERVICE=ubiPos pnpm --filter @ubipos/e2e exec playwright test`, sonra `node e2e/installed.ts [kurulum.exe]`.
  * Yalnız deneme verisi olan kurulumda çalıştırılır: süreçleri öldürür, dosya verilirse üstüne kurar.
  */
 import { execFileSync } from 'node:child_process';
@@ -16,7 +16,7 @@ const ok = (name: string, value: unknown) => {
   if (!value) process.exitCode = 1;
 };
 const ps = (c: string) => execFileSync('powershell', ['-NoProfile', '-c', c], { encoding: 'utf8' }).trim();
-const pids = () => ps("Get-CimInstance Win32_Process | Where-Object ExecutablePath -like '*\\QrAdisyon\\*' | ForEach-Object { $_.Name + '=' + $_.ProcessId }").split(/\s+/).filter(Boolean).map((x) => x.split('=') as [string, string]);
+const pids = () => ps("Get-CimInstance Win32_Process | Where-Object ExecutablePath -like '*\\ubiPos\\*' | ForEach-Object { $_.Name + '=' + $_.ProcessId }").split(/\s+/).filter(Boolean).map((x) => x.split('=') as [string, string]);
 const pid = (name: string) => pids().find(([n]) => n === name)?.[1];
 const healthy = () => fetch(`${base}/api/health`, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok, () => false);
 const up = async (ms = 40_000) => {
@@ -52,7 +52,7 @@ await call('POST', '/backups', {});
 ok('yedek alındı', (await call('GET', '/backups')).files.length > 0);
 for (const [format, sign] of [['xlsx', 'PK'], ['pdf', '%PDF']] as const) ok(`rapor ${format}`, (await call('GET', `/reports/products/file?period=today&format=${format}`)).subarray(0, sign.length).toString('latin1') === sign);
 
-const folder = `C:\\QrAdisyon-deneme-${process.pid}`;
+const folder = `C:\\ubiPos-deneme-${process.pid}`;
 const target = randomUUID();
 const config = { kind: 'folder', name: 'Deneme', active: true, keep: 5, config: { path: folder } };
 const tried = await raw('POST', `/backup-targets/${target}/test`, config);
@@ -84,7 +84,7 @@ process.kill(Number(old));
 await down();
 ok(`sunucu çöktü, ${await up()} ms sonra açıldı`, (await healthy()) && pid('node.exe') !== old);
 old = pid('node.exe');
-process.kill(Number(pid('QrAdisyon.exe')));
+process.kill(Number(pid('ubiPos.exe')));
 await down();
 ok(`hizmet programı çöktü, ${await up()} ms sonra açıldı`, (await healthy()) && pid('node.exe') !== old);
 ok('tek sunucu çalışıyor', pids().filter(([n]) => n === 'node.exe').length === 1);

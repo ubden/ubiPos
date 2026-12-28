@@ -9,7 +9,7 @@
   },
   "off": {
     "title": "QR menü kapalı",
-    "body": "Bu bilgisayarda misafir menüsü için kapı tanımlı değil. QR_GUEST_PORT ayarına bir numara yazıp programı yeniden başlatın."
+    "body": "Bu bilgisayarda misafir menüsü için kapı tanımlı değil. UBIPOS_GUEST_PORT ayarına bir numara yazıp programı yeniden başlatın."
   },
   "preview": {
     "title": "Önizleme",

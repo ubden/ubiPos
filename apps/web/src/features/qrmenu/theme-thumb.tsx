@@ -1,4 +1,4 @@
-import type { GuestThemeId } from '@qr/contracts';
+import type { GuestThemeId } from '@ubipos/contracts';
 import type { ReactNode } from 'react';
 import '../../../../menu/src/fonts/fonts.css';
 import { FONT_PAIRS, ITALIC, type Palette, paletteOf, THEMES } from '../../../../menu/src/themes.ts';

@@ -1,4 +1,4 @@
-import { addDays, localParts, zonedTime } from '@qr/core';
+import { addDays, localParts, zonedTime } from '@ubipos/core';
 import { describe, expect, it } from 'vitest';
 import { HOUR, lanes, lateBy, marks, MIN, parseClock, retable, snap } from '../src/features/reservations/model.ts';
 

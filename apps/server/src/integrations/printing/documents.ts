@@ -1,6 +1,6 @@
-import { type DaySummary, normalizeTemplate, type PrintBlock, type PrintDocument, type PrintSize, type ReceiptSettings, type Section, type SectionType, type TemplateKind, type TicketItem, type VenueSettings } from '@qr/contracts';
-import { type BillTotals, formatMoney, formatQty, type OrderType, splitEven } from '@qr/core';
-import { languageOf } from '@qr/i18n';
+import { type DaySummary, normalizeTemplate, type PrintBlock, type PrintDocument, type PrintSize, type ReceiptSettings, type Section, type SectionType, type TemplateKind, type TicketItem, type VenueSettings } from '@ubipos/contracts';
+import { type BillTotals, formatMoney, formatQty, type OrderType, splitEven } from '@ubipos/core';
+import { languageOf } from '@ubipos/i18n';
 import type { App } from '../../kernel/app.ts';
 import { countryOf } from '../../kernel/app.ts';
 import { type T, translator } from '../../kernel/i18n.ts';

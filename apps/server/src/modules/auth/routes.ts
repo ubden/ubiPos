@@ -1,7 +1,7 @@
 import {
   APPROVABLE, type Bootstrap, DEFAULT_ROLES, type DeviceView, OWNER_LOCKED, type Permission, type RoleView, type UserView, zApprove, zLogin, zPairClaim, zPairCreate, zRoleInput, zUserInput,
-} from '@qr/contracts';
-import { newId } from '@qr/core';
+} from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, asc, desc, eq, gt, isNull, lt } from 'drizzle-orm';
 import { z } from 'zod';
 import { countryOf, type Ctx } from '../../kernel/app.ts';

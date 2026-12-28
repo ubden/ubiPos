@@ -1,4 +1,4 @@
-import type { TaxPart } from '@qr/core';
+import type { TaxPart } from '@ubipos/core';
 import { z } from 'zod';
 import { zId, zPrice, zText } from './common.ts';
 

@@ -1,5 +1,5 @@
-import { type KnownGuest, type ReservationDay, type ReservationView, type SavedReservation, type Seated, stayMinutes, type TableOptions, type zMoveReservation, type zReservation, type zReservationStatus, type zSeat, type zTableQuery } from '@qr/contracts';
-import { addDays, canMoveReservation, type ReservationStatus, zonedTime } from '@qr/core';
+import { type KnownGuest, type ReservationDay, type ReservationView, type SavedReservation, type Seated, stayMinutes, type TableOptions, type zMoveReservation, type zReservation, type zReservationStatus, type zSeat, type zTableQuery } from '@ubipos/contracts';
+import { addDays, canMoveReservation, type ReservationStatus, zonedTime } from '@ubipos/core';
 import { and, asc, desc, eq, gt, gte, inArray, isNull, lt, or } from 'drizzle-orm';
 import type { z } from 'zod';
 import { formatter } from '../../integrations/printing/documents.ts';

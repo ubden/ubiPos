@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { type CellEnv, cellText, columnTitle, isNumber, type ReportColumn, type ReportTable, type ReportView, rowName } from '@qr/contracts';
+import { type CellEnv, cellText, columnTitle, isNumber, type ReportColumn, type ReportTable, type ReportView, rowName } from '@ubipos/contracts';
 import { GlobalFonts, PDFDocument } from '@napi-rs/canvas';
 
 type Pen = ReturnType<PDFDocument['beginPage']> & { fontVariantLigatures?: string };
@@ -20,7 +20,7 @@ export interface PdfHead { venue: string; title: string; period: string; notes: 
 export function pdf(v: ReportView, e: CellEnv, head: PdfHead, resourceDir: string): Buffer {
   if (!ready) GlobalFonts.registerFromPath(join(resourceDir, 'assets/fonts/Commissioner.ttf'), FONT);
   ready = true;
-  const doc = new PDFDocument({ title: `${head.title} – ${head.venue}`, creator: 'QrAdisyon' });
+  const doc = new PDFDocument({ title: `${head.title} – ${head.venue}`, creator: 'ubiPos' });
   const pages: ((c: Pen) => void)[][] = [];
   // Sayfa sayısı baştan bilinsin diye önce ölçülüp dizilir, sonra çizilir.
   const ruler = new PDFDocument().beginPage(10, 10);

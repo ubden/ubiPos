@@ -1,5 +1,5 @@
-import type { DaySummary, DayView, SessionView, zCashMovement, zCloseSession, zDayClose, zOpenSession } from '@qr/contracts';
-import { newId, sum, type TaxPart } from '@qr/core';
+import type { DaySummary, DayView, SessionView, zCashMovement, zCloseSession, zDayClose, zOpenSession } from '@ubipos/contracts';
+import { newId, sum, type TaxPart } from '@ubipos/core';
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, type SQL, sql } from 'drizzle-orm';
 import type { SQLiteColumn } from 'drizzle-orm/sqlite-core';
 import type { z } from 'zod';

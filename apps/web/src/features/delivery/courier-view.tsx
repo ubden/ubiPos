@@ -1,4 +1,4 @@
-import type { DeliveryBoard, DeliveryCard } from '@qr/contracts';
+import type { DeliveryBoard, DeliveryCard } from '@ubipos/contracts';
 import { Bike, Check, Navigation, PackageCheck, Phone, RotateCcw, UserRoundX } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

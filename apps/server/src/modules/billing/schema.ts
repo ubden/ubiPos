@@ -1,4 +1,4 @@
-import { BILL_STATUSES, type TaxPart, type TaxShare } from '@qr/core';
+import { BILL_STATUSES, type TaxPart, type TaxShare } from '@ubipos/core';
 import { sql } from 'drizzle-orm';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, milli, money, ref, time } from '../../db/columns.ts';

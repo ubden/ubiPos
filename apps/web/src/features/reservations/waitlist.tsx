@@ -1,5 +1,5 @@
-import type { WaitingView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { WaitingView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { BellRing, Hourglass, Minus, Phone, Plus, Undo2 } from 'lucide-react';

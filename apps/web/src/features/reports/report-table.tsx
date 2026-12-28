@@ -1,4 +1,4 @@
-import { type Cell, cellText, columnTitle, isNumber, type ReportColumn, type ReportTable as Table, rowName } from '@qr/contracts';
+import { type Cell, cellText, columnTitle, isNumber, type ReportColumn, type ReportTable as Table, rowName } from '@ubipos/contracts';
 import clsx from 'clsx';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight } from 'lucide-react';
 import { Fragment, useState } from 'react';

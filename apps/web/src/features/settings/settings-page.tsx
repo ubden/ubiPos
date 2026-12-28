@@ -1,4 +1,4 @@
-import type { Permission } from '@qr/contracts';
+import type { Permission } from '@ubipos/contracts';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
 import clsx from 'clsx';
 import {

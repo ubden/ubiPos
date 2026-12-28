@@ -10,6 +10,7 @@ import { basename, join, resolve } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { collect, find, notices, unfit } from './licenses.ts';
+import { compile } from './windows.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'installer/build');
@@ -27,8 +28,8 @@ if (bad.length) throw new Error(`AGPL ile dağıtılamayan paket: ${bad.map((p) 
 step('Arayüzler');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-run('pnpm', ['--filter', '@qr/web', 'run', 'build']);
-run('pnpm', ['--filter', '@qr/menu', 'run', 'build']);
+run('pnpm', ['--filter', '@ubipos/web', 'run', 'build']);
+run('pnpm', ['--filter', '@ubipos/menu', 'run', 'build']);
 for (const [from, to] of [['web', 'web'], ['menu', 'menu']] as const) cpSync(join(root, 'apps', from, 'dist'), join(out, to), { recursive: true });
 
 step('Sunucu');
@@ -41,7 +42,7 @@ await build({
   banner: { js: "import { createRequire as __cr } from 'node:module'; import { fileURLToPath as __fp } from 'node:url'; import { dirname as __dn } from 'node:path'; const require = __cr(import.meta.url); const __filename = __fp(import.meta.url); const __dirname = __dn(__filename);" },
   define: { 'process.env.NODE_ENV': '"production"' },
 });
-writeFileSync(join(out, 'package.json'), `${JSON.stringify({ name: 'qradisyon', version, private: true, type: 'module', license: 'AGPL-3.0-or-later' }, null, 2)}\n`);
+writeFileSync(join(out, 'package.json'), `${JSON.stringify({ name: 'ubipos', version, private: true, type: 'module', license: 'AGPL-3.0-or-later' }, null, 2)}\n`);
 for (const [from, to] of [['apps/server/migrations', 'migrations'], ['apps/server/assets', 'assets'], ['packages/i18n/locales', 'locales']] as const) cpSync(join(root, from), join(out, to), { recursive: true });
 
 step('İkili paketler');
@@ -59,10 +60,8 @@ copyPackage('@napi-rs/canvas-win32-x64-msvc', canvas, () => true);
 copyFileSync(process.execPath, join(out, 'node.exe'));
 
 step('Windows hizmeti ve simge');
-const icon = join(out, 'QrAdisyon.ico');
-copyFileSync(join(root, 'installer/QrAdisyon.ico'), icon);
-const csc = join(process.env.WINDIR ?? 'C:\\Windows', 'Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe');
-run(csc, ['/nologo', '/optimize+', '/target:exe', '/platform:x64', `/win32icon:${icon}`, `/out:${join(out, 'QrAdisyon.exe')}`, '/r:System.ServiceProcess.dll', join(root, 'installer/service/Service.cs')]);
+copyFileSync(join(root, 'installer/ubiPos.ico'), join(out, 'ubiPos.ico'));
+compile(join(out, 'ubiPos.exe'), 'exe', ['Server.cs', 'Service.cs'], ['System.ServiceProcess.dll']);
 
 step('Kaynak kodu ve bildirimler');
 const text = `${notices(packages)}\n${'='.repeat(78)}\nNode.js ${process.version} (MIT)\nhttps://github.com/nodejs/node/blob/${process.version}/LICENSE\n`;
@@ -89,7 +88,7 @@ if (!process.argv.includes('--no-setup')) {
   step('Kurulum dosyası');
   const iscc = [process.env.ISCC, 'C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe', 'C:\\Program Files\\Inno Setup 7\\ISCC.exe', join(root, 'node_modules/innosetup/bin/ISCC.exe')].find((p) => p && existsSync(p));
   if (!iscc) throw new Error('Inno Setup bulunamadı. https://jrsoftware.org/isdl.php adresinden kurun veya ISCC değişkeninde ISCC.exe yolunu verin.');
-  run(iscc, ['/Q', `/DAppVersion=${version}`, 'qradisyon.iss'], join(root, 'installer'));
-  const file = join(root, `installer/output/QrAdisyon-Kur-${version}.exe`);
+  run(iscc, ['/Q', `/DAppVersion=${version}`, 'ubipos.iss'], join(root, 'installer'));
+  const file = join(root, `installer/output/ubiPos-Setup-${version}.exe`);
   console.log(`\n${file} (${(statSync(file).size / 1_048_576).toFixed(1)} MB)`);
 }

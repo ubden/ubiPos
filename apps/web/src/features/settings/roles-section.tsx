@@ -1,5 +1,5 @@
-import { APPROVABLE, PERMISSION_GROUPS, PERMISSIONS, type Permission, type PermissionGroup, type RoleView, type UserView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { APPROVABLE, PERMISSION_GROUPS, PERMISSIONS, type Permission, type PermissionGroup, type RoleView, type UserView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { KeyRound, Plus, RotateCcw, Trash2, UserRoundCog } from 'lucide-react';
 import { useState } from 'react';

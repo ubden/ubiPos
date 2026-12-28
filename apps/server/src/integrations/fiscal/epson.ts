@@ -1,7 +1,7 @@
 import { createHash, randomInt } from 'node:crypto';
 import { open } from 'node:fs/promises';
 import { connect, type Socket } from 'node:net';
-import type { FiscalCheck, FiscalStep } from '@qr/contracts';
+import type { FiscalCheck, FiscalStep } from '@ubipos/contracts';
 import { FiscalError, type TseAdapter, type TseSignature, type TseTransaction } from './adapter.ts';
 import type { EpsonConfig, FiscalConfig, TseModule } from './config.ts';
 

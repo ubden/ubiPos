@@ -1,6 +1,6 @@
-import type { Cell, CellEnv, ReportExport } from '@qr/contracts';
-import { cellText, columnTitle, type ReportColumn } from '@qr/contracts';
-import { allocate, currencyDigits, type TaxPart, type TaxShare } from '@qr/core';
+import type { Cell, CellEnv, ReportExport } from '@ubipos/contracts';
+import { cellText, columnTitle, type ReportColumn } from '@ubipos/contracts';
+import { allocate, currencyDigits, type TaxPart, type TaxShare } from '@ubipos/core';
 import type { Source } from './source.ts';
 import { col } from './table.ts';
 import { currencySymbol, decimal, localClock } from './xlsx.ts';

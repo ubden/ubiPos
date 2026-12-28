@@ -1,4 +1,4 @@
-import type { MailView } from '@qr/contracts';
+import type { MailView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Send } from 'lucide-react';
 import { useState } from 'react';

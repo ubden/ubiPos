@@ -1,4 +1,4 @@
-import type { UserView } from '@qr/contracts';
+import type { UserView } from '@ubipos/contracts';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { FileClock } from 'lucide-react';
 import { useState } from 'react';

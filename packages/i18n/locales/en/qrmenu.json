@@ -9,7 +9,7 @@
   },
   "off": {
     "title": "QR menu is off",
-    "body": "No port is set for the guest menu on this computer. Set QR_GUEST_PORT to a number and restart the program."
+    "body": "No port is set for the guest menu on this computer. Set UBIPOS_GUEST_PORT to a number and restart the program."
   },
   "preview": {
     "title": "Preview",

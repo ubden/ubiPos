@@ -1,5 +1,5 @@
-import type { FloorView, TableView } from '@qr/contracts';
-import type { TableState } from '@qr/core';
+import type { FloorView, TableView } from '@ubipos/contracts';
+import type { TableState } from '@ubipos/core';
 import { and, asc, eq, gte, inArray, isNull, lte } from 'drizzle-orm';
 import type { App } from '../../kernel/app.ts';
 import { LiveView } from '../../kernel/live-view.ts';

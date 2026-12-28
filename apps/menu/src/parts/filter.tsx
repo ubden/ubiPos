@@ -1,4 +1,4 @@
-import type { Allergen } from '@qr/contracts';
+import type { Allergen } from '@ubipos/contracts';
 import { type Filters, useModel } from '../model.ts';
 import { tagKey, tagLabel } from '../tags.ts';
 import { Sheet } from './sheet.tsx';

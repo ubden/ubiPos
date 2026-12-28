@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import type { FiscalCheck } from '@qr/contracts';
+import type { FiscalCheck } from '@ubipos/contracts';
 import { type App, Ctx } from '../../kernel/app.ts';
 import { type CardSlip, FiscalError, type Keep, type RefundDoc, type RegisterAdapter, type SaleDoc, type SaleState, type TseAdapter, type TseSignature, type TseTransaction } from './adapter.ts';
 import { fiscalConfig } from './config.ts';

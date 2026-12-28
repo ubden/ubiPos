@@ -1,5 +1,5 @@
-import type { CustomerSummary, CustomerView, zCollect, zCustomer } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CustomerSummary, CustomerView, zCollect, zCustomer } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, asc, desc, eq, inArray, isNull, like, or, sql } from 'drizzle-orm';
 import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
 import type { z } from 'zod';

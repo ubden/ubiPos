@@ -3,7 +3,7 @@ import type { Link } from './link.ts';
 import type { Door } from './wire.ts';
 
 const base = import.meta.env.BASE_URL;
-const REPO = 'https://github.com/ubden/QrAdisyon';
+const REPO = 'https://github.com/ubden/ubiPos';
 
 export function rewire(link: Link, menu: boolean): void {
   const ours = (v: unknown): URL | null => {
@@ -113,7 +113,7 @@ export function rewire(link: Link, menu: boolean): void {
     if (!(show && r.headers.get('content-type')?.startsWith('text/html') && window.open(file))) {
       const a = document.createElement('a');
       a.href = file;
-      a.download = /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? 'QrAdisyon';
+      a.download = /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? 'ubiPos';
       a.click();
     }
     setTimeout(() => URL.revokeObjectURL(file), 60_000);

@@ -1,5 +1,5 @@
-import { type DateRange, daysBetween, type Grouping, monthStart, type ReportName, weekStart } from '@qr/contracts';
-import { localParts, mulDiv, type OrderType } from '@qr/core';
+import { type DateRange, daysBetween, type Grouping, monthStart, type ReportName, weekStart } from '@ubipos/contracts';
+import { localParts, mulDiv, type OrderType } from '@ubipos/core';
 import type Database from 'better-sqlite3';
 
 /** Raporun ihtiyaç duyduğu her şey ana süreçte çözülür; iş parçacığı ayarları okumaz. */

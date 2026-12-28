@@ -1,6 +1,6 @@
 /**
  * Derlenmiş demo sayfasını (demo/dist) gerçek tarayıcıda dolaşır: sahip, garson, mutfak ve misafir ayrı sekmelerde aynı sunucuyu görür, bütün ekranlar açılır, kurulum sihirbazı biter.
- * Kullanım: node e2e/pages.ts [ekran görüntüsü klasörü]   (önce: pnpm --filter @qr/demo run bake, sonra run build)
+ * Kullanım: node e2e/pages.ts [ekran görüntüsü klasörü]   (önce: pnpm --filter @ubipos/demo run bake, sonra run build)
  */
 import assert from 'node:assert/strict';
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { extname, join, resolve } from 'node:path';
 import { chromium, expect, type Page } from '@playwright/test';
 
 const dist = resolve(import.meta.dirname, '../demo/dist');
-const BASE = process.env.DEMO_BASE ?? '/QrAdisyon/';
+const BASE = process.env.DEMO_BASE ?? '/ubiPos/';
 const shots = process.argv[2];
 if (shots) mkdirSync(shots, { recursive: true });
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain' };
@@ -33,7 +33,7 @@ const text = (key: string, lang = 'tr'): string => {
 const errors: string[] = [];
 const started = performance.now();
 const tell = (what: string) => console.log(`${((performance.now() - started) / 1000).toFixed(1)} sn  ${what}`);
-const browser = await chromium.launch({ channel: process.env.QR_BROWSER ?? 'chrome' });
+const browser = await chromium.launch({ channel: process.env.UBIPOS_BROWSER ?? 'chrome' });
 /** Her ziyaretçinin kendi tarayıcısı, kendi demo sunucusu vardır. */
 async function visitor(locale: string) {
   const ctx = await browser.newContext({ locale, viewport: { width: 1366, height: 768 }, acceptDownloads: true });

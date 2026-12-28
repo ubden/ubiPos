@@ -1,4 +1,4 @@
-import type { Topic } from '@qr/contracts';
+import type { Topic } from '@ubipos/contracts';
 import type { App } from './app.ts';
 
 /**

@@ -1,6 +1,6 @@
-import type { CatalogView, ProductView, Translations } from '@qr/contracts';
-import { COUNTRIES, localDate, TAX_CLASSES, type TaxClass, taxRateBp } from '@qr/core';
-import { LANGUAGES } from '@qr/i18n';
+import type { CatalogView, ProductView, Translations } from '@ubipos/contracts';
+import { COUNTRIES, localDate, TAX_CLASSES, type TaxClass, taxRateBp } from '@ubipos/core';
+import { LANGUAGES } from '@ubipos/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ChevronDown } from 'lucide-react';

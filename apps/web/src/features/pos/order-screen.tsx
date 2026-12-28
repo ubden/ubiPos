@@ -1,5 +1,5 @@
-import type { OrderLineView, OrderView, ProductView } from '@qr/contracts';
-import { openQty, priceFor } from '@qr/core';
+import type { OrderLineView, OrderView, ProductView } from '@ubipos/contracts';
+import { openQty, priceFor } from '@ubipos/core';
 import { useNavigate } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRightLeft, ChevronUp, CircleX, Combine, Ellipsis, Flame, Percent, ReceiptText, SendHorizontal, StickyNote, UserRound, Users, Wallet } from 'lucide-react';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';

@@ -1,4 +1,4 @@
-import type { FiscalRecordView, FiscalView } from '@qr/contracts';
+import type { FiscalRecordView, FiscalView } from '@ubipos/contracts';
 import { and, desc, eq, gt, inArray, sql } from 'drizzle-orm';
 import { countryOf, type Ctx } from '../../kernel/app.ts';
 import { users } from '../../modules/auth/schema.ts';

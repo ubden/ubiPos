@@ -1,5 +1,5 @@
-import type { FloorView, OrderSummary, TableView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { FloorView, OrderSummary, TableView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api.ts';
 

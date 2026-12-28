@@ -1,4 +1,4 @@
-import { BRAND } from '@qr/core';
+import { BRAND } from '@ubipos/core';
 import { cartTotal, useModel } from '../model.ts';
 import { Icon } from './icons.tsx';
 import { Sheet } from './sheet.tsx';

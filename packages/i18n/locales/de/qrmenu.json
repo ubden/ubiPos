@@ -9,7 +9,7 @@
   },
   "off": {
     "title": "QR-Karte ist aus",
-    "body": "Für die Gästekarte ist auf diesem Computer kein Port festgelegt. Tragen Sie bei QR_GUEST_PORT eine Nummer ein und starten Sie das Programm neu."
+    "body": "Für die Gästekarte ist auf diesem Computer kein Port festgelegt. Tragen Sie bei UBIPOS_GUEST_PORT eine Nummer ein und starten Sie das Programm neu."
   },
   "preview": {
     "title": "Vorschau",

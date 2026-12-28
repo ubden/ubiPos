@@ -1,24 +1,24 @@
-# QrAdisyon: Top #1 open-source POS for cafés and restaurants
+# ubiPos: Top #1 open-source POS for cafés and restaurants
 
 **English** | [Türkçe](README.tr.md) | [Deutsch](README.de.md)
 
-<img src="docs/images/en/hero.webp" alt="QrAdisyon: the floor plan on the counter computer and the order screen with caller ID on a waiter's phone" width="100%">
+<img src="docs/images/en/hero.webp" alt="ubiPos: the floor plan on the counter computer and the order screen with caller ID on a waiter's phone" width="100%">
 
-[![Live demo](https://img.shields.io/badge/live_demo-open-e07a00)](https://ubden.github.io/QrAdisyon/?lang=en)
-[![Version](https://img.shields.io/github/v/release/ubden/QrAdisyon?label=version&color=1b4aa8)](https://github.com/ubden/QrAdisyon/releases/latest)
-[![Check](https://github.com/ubden/QrAdisyon/actions/workflows/check.yml/badge.svg)](https://github.com/ubden/QrAdisyon/actions/workflows/check.yml)
+[![Live demo](https://img.shields.io/badge/live_demo-open-e07a00)](https://ubden.github.io/ubiPos/?lang=en)
+[![Version](https://img.shields.io/github/v/release/ubden/ubiPos?label=version&color=1b4aa8)](https://github.com/ubden/ubiPos/releases/latest)
+[![Check](https://github.com/ubden/ubiPos/actions/workflows/check.yml/badge.svg)](https://github.com/ubden/ubiPos/actions/workflows/check.yml)
 [![AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-1b4aa8)](LICENSE)
 [![Powered by Ubden®](https://img.shields.io/badge/powered%20by-Ubden%C2%AE-17325c)](https://www.ubden.com)
 
 **Tables, orders, kitchen, payments, QR menu, delivery, reservations, stock and reports in one program.** It runs on the Windows computer at your counter. Phones, tablets and the kitchen screen join over your own Wi-Fi with a browser. There is no account, no subscription and no cloud: service goes on when the internet is down, and your sales stay in your venue.
 
-### [Try it in your browser](https://ubden.github.io/QrAdisyon/?lang=en)
+### [Try it in your browser](https://ubden.github.io/ubiPos/?lang=en)
 
 No installation and no sign-up. The real program runs inside your browser with an invented restaurant. Open a waiter phone and the kitchen screen next to each other and send an order. Nothing you enter leaves your browser.
 
 [Install](#installation) · [Features](#features) · [Comparison](#comparison) · [Before you sell](#before-you-sell) · [Limits](#limits) · [Developers](#developers)
 
-## Why QrAdisyon
+## Why ubiPos
 
 - **Everything is live.** Close a table at the till and it is free on every phone at once, without reloading. With 30 devices and a year of data, an order took about 20 ms on our test computer.
 - **Orders do not get lost.** If a phone drops off the Wi-Fi, the order waits on the phone and is sent exactly once. If the printer runs out of paper, the ticket waits and is printed later.
@@ -30,14 +30,15 @@ No installation and no sign-up. The real program runs inside your browser with a
 
 | | |
 |---|---|
-| **1. Download** | `QrAdisyon-Kur-….exe` from the [latest version](https://github.com/ubden/QrAdisyon/releases/latest), for Windows 10 or 11, 64 bit |
+| **1. Download** | `ubiPos-Setup-….exe` from the [latest version](https://github.com/ubden/ubiPos/releases/latest), for Windows 10 or 11, 64 bit |
 | **2. Install** | Run the file on the counter computer. The program is installed as a Windows service and starts with the computer. |
 | **3. Set up** | A window opens and asks how you would like to start: **from scratch**, or **with demo data** to look around first. |
 | **4. Connect devices** | Open **Settings › Devices** and scan the QR code with the waiter phones and the kitchen screen. |
 
 - The installer is not signed yet, so Windows may show a blue notice. Choose **More info › Run anyway**.
 - An SSD is recommended, because every sale is written to disk at once. 4 GB of memory is enough.
-- Data is kept in `C:\ProgramData\QrAdisyon` and stays there when you uninstall. The firewall is opened for the local network only.
+- Data is kept in `C:\ProgramData\ubiPos` and stays there when you uninstall. The firewall is opened for the local network only.
+- Packages for winget and the Microsoft Store are prepared but not listed there yet.
 - To update, run the new installer. Do it after the end of day.
 
 The demo data brings a menu with pictures, tables, staff, stock and 45 days of sales. Its receipts are marked DEMO, and you can switch to your own setup at any time.
@@ -77,7 +78,7 @@ Also included:
 
 As of 28 December 2026, from the vendors' own pages.
 
-| | QrAdisyon | SambaPOS V5 Pro | Adisyo | Loyverse | Odoo Restaurant | orderbird PRO |
+| | ubiPos | SambaPOS V5 Pro | Adisyo | Loyverse | Odoo Restaurant | orderbird PRO |
 |---|---|---|---|---|---|---|
 | Price | **€0** | $339 once | from ₺1,250 a month | free, add-ons from $5 a month | one app free, then by plan | from €99.90 a month ¹ |
 | Open source | **yes, AGPL-3.0** | no | no | no | Community edition | no |
@@ -94,7 +95,7 @@ As of 28 December 2026, from the vendors' own pages.
 
 – : not stated on the pages listed. ¹ 12-month term with orderbird card payment. ² Email, push messages to locked phones, cloud backup and cloud TSE need internet. ³ Not yet tested with real devices, see [Limits](#limits). Prices as published; VAT may be added.
 
-Sources: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https://sambapos.com/sambapos-kds/), [TSS](https://sambapos.com/regulation-tss-for-germany/), [Ingenico](https://sambapos.com/okc-for-ingenico-gmp3/)), Adisyo ([product](https://adisyo.com/), [prices](https://adisyo.com/adisyon-programi-pos-sistemi-fiyatlari)), Loyverse ([prices](https://loyverse.com/pricing), [restaurants](https://loyverse.com/restaurants-pos), [kitchen display](https://loyverse.com/kitchen-display-system)), Odoo ([restaurant](https://www.odoo.com/app/point-of-sale-restaurant), [features](https://www.odoo.com/app/point-of-sale-features), [editions](https://www.odoo.com/page/editions), [prices](https://www.odoo.com/pricing)), orderbird ([prices](https://www.orderbird.com/en/pricing), [kitchen monitor](https://www.orderbird.com/de/kuechenmonitor)). Something out of date? Please open an [issue](https://github.com/ubden/QrAdisyon/issues) and we will correct it.
+Sources: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https://sambapos.com/sambapos-kds/), [TSS](https://sambapos.com/regulation-tss-for-germany/), [Ingenico](https://sambapos.com/okc-for-ingenico-gmp3/)), Adisyo ([product](https://adisyo.com/), [prices](https://adisyo.com/adisyon-programi-pos-sistemi-fiyatlari)), Loyverse ([prices](https://loyverse.com/pricing), [restaurants](https://loyverse.com/restaurants-pos), [kitchen display](https://loyverse.com/kitchen-display-system)), Odoo ([restaurant](https://www.odoo.com/app/point-of-sale-restaurant), [features](https://www.odoo.com/app/point-of-sale-features), [editions](https://www.odoo.com/page/editions), [prices](https://www.odoo.com/pricing)), orderbird ([prices](https://www.orderbird.com/en/pricing), [kitchen monitor](https://www.orderbird.com/de/kuechenmonitor)). Something out of date? Please open an [issue](https://github.com/ubden/ubiPos/issues) and we will correct it.
 
 **When another program fits better:** you need delivery platforms connected, several branches in one place, online payment, or a certified solution with a support contract from day one. Cloud services such as Adisyo and orderbird are made for that.
 
@@ -123,12 +124,16 @@ node scripts/demo.ts DE
 
 TypeScript throughout: Fastify, SQLite, React. Start with [CLAUDE.md](CLAUDE.md) for the rules and the folder layout and [docs/gelistirme.md](docs/gelistirme.md) for how it works (both in Turkish). Adding a language means translating one folder of JSON files. The [browser demo](demo/README.md) is built from the same code.
 
+## The earlier ubiPos
+
+Until 2019 this repository held a different program of the same name, a variant of SambaPOS 3. It is still in the branch [`master`](https://github.com/ubden/ubiPos/tree/master). Today's ubiPos was written from scratch and shares no code with it.
+
 ## Support
 
-Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com) · [Report a problem](https://github.com/ubden/QrAdisyon/issues)
+Ubden® · [support@ubden.com](mailto:support@ubden.com) · [www.ubden.com](https://www.ubden.com) · [Report a problem](https://github.com/ubden/ubiPos/issues)
 
-## Licence
+## Licence and privacy
 
-© 2026 Ubden®. [AGPL-3.0](LICENSE). If you change the program and let others use it over a network, you must offer them the source code of your version. Every installation offers its own source code under `/source.zip`.
+© 2026 Ubden®. [AGPL-3.0](LICENSE). If you change the program and let others use it over a network, you must offer them the source code of your version. Every installation offers its own source code under `/source.zip`. Ubden® receives no data from the program, see [Privacy](PRIVACY.md).
 
 All screenshots show demo data; people and businesses are invented. The product pictures of the sample menu were made with AI.

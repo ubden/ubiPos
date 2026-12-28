@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { networkInterfaces } from 'node:os';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
-import { type CategoryView, type GuestConfig, type GuestMenu, type GuestProduct, type ProductView, type QrMenuSettings, type Translations, zQrMenu } from '@qr/contracts';
-import { localParts, priceFor, promoPrice } from '@qr/core';
-import { languageOf } from '@qr/i18n';
+import { type CategoryView, type GuestConfig, type GuestMenu, type GuestProduct, type ProductView, type QrMenuSettings, type Translations, zQrMenu } from '@ubipos/contracts';
+import { localParts, priceFor, promoPrice } from '@ubipos/core';
+import { languageOf } from '@ubipos/i18n';
 import { type App, countryOf } from '../../kernel/app.ts';
 import { catalogView } from '../catalog/routes.ts';
 

@@ -1,4 +1,4 @@
-import type { OrderView, TableView } from '@qr/contracts';
+import type { OrderView, TableView } from '@ubipos/contracts';
 import { useTranslation } from 'react-i18next';
 import { ApiError, api } from '../../lib/api.ts';
 import { showError, toast } from '../../lib/toast.ts';

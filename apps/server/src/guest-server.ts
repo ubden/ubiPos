@@ -1,7 +1,7 @@
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
-import { zGuestCall, zGuestOrder } from '@qr/contracts';
-import { languageOf } from '@qr/i18n';
+import { zGuestCall, zGuestOrder } from '@ubipos/contracts';
+import { languageOf } from '@ubipos/i18n';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { type App, Ctx } from './kernel/app.ts';
 import { sha256, token } from './kernel/crypto.ts';
@@ -41,7 +41,7 @@ export async function createGuestServer(app: App): Promise<FastifyInstance | nul
   // Yönetim ekranındaki önizleme dışında menü başka sayfanın içine konamaz.
   const staffOrigins = (req: FastifyRequest) => {
     const h = hostname(req);
-    const dev = process.env.QR_WEB_PORT;
+    const dev = process.env.UBIPOS_WEB_PORT;
     return [`http://${h}:${app.config.port}`, `https://${h}:${app.network.securePort ?? app.config.httpsPort}`, ...(dev ? [`http://${h}:${dev}`] : [])].join(' ');
   };
   f.addHook('onSend', async (req, reply) => {

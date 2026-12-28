@@ -2,8 +2,8 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import type { FiscalCheck, FiscalStep } from '@qr/contracts';
-import { dot2, dotQty } from '@qr/core';
+import type { FiscalCheck, FiscalStep } from '@ubipos/contracts';
+import { dot2, dotQty } from '@ubipos/core';
 import { type FiscalError as Failure, FiscalError, type TseAdapter, type TseSignature, type TseTransaction } from './adapter.ts';
 import type { FiscalConfig, FiskalyConfig, TseModule } from './config.ts';
 

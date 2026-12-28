@@ -1,5 +1,5 @@
-import type { TicketItem } from '@qr/contracts';
-import { TICKET_STATUSES } from '@qr/core';
+import type { TicketItem } from '@ubipos/contracts';
+import { TICKET_STATUSES } from '@ubipos/core';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { id, json, ref, time } from '../../db/columns.ts';
 

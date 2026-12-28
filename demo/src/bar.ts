@@ -3,7 +3,7 @@ import type { Link } from './link.ts';
 
 export type Lang = 'tr' | 'en' | 'de';
 const base = import.meta.env.BASE_URL;
-const REPO = 'https://github.com/ubden/QrAdisyon';
+const REPO = 'https://github.com/ubden/ubiPos';
 
 export const TEXT = {
   tr: {

@@ -1,5 +1,5 @@
-import type { OrderView, RulesView } from '@qr/contracts';
-import { clockAt, inHours, newId, type Promo, promoFor } from '@qr/core';
+import type { OrderView, RulesView } from '@ubipos/contracts';
+import { clockAt, inHours, newId, type Promo, promoFor } from '@ubipos/core';
 import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { mails } from '../src/integrations/mail/schema.ts';

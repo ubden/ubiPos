@@ -1,6 +1,6 @@
-import type { DemoSetupInput, SetupInput } from '@qr/contracts';
-import { type VenueType, VENUE_TYPES } from '@qr/core';
-import { LANGUAGES } from '@qr/i18n';
+import type { DemoSetupInput, SetupInput } from '@ubipos/contracts';
+import { type VenueType, VENUE_TYPES } from '@ubipos/core';
+import { LANGUAGES } from '@ubipos/i18n';
 import { useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Check, Coffee, Eye, EyeOff, FlaskConical, Hamburger, Minus, NotebookPen, Plus, Printer, Search, Store, Trash2, Utensils } from 'lucide-react';
@@ -109,7 +109,7 @@ export function Setup() {
   return (
     <div className="grid min-h-full lg:grid-cols-[300px_1fr]">
       <aside className="flex flex-col gap-8 bg-rail p-6 text-white lg:p-9">
-        <div className="flex items-center gap-3 text-xl font-extrabold"><img src="/icon.svg" alt="" className="size-10" />QrAdisyon<PoweredBy className="ml-auto font-normal text-rail-text lg:hidden" /></div>
+        <div className="flex items-center gap-3 text-xl font-extrabold"><img src="/icon.svg" alt="" className="size-10" />ubiPos<PoweredBy className="ml-auto font-normal text-rail-text lg:hidden" /></div>
         <ol className="flex gap-2 lg:flex-col lg:gap-1">
           {steps.map((s, i) => (
             <li key={s} aria-current={i === step ? 'step' : undefined} className={clsx('flex flex-1 items-center gap-3 rounded-ctl lg:flex-none lg:px-3 lg:py-2.5', i === step ? 'lg:bg-white/12' : 'text-rail-text')}>

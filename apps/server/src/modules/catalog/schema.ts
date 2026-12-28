@@ -1,5 +1,5 @@
-import type { ClassShare, TaxClass } from '@qr/core';
-import type { Allergen, LayoutPage, Translations } from '@qr/contracts';
+import type { ClassShare, TaxClass } from '@ubipos/core';
+import type { Allergen, LayoutPage, Translations } from '@ubipos/contracts';
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, json, milli, money, ref, time } from '../../db/columns.ts';
 

@@ -1,4 +1,4 @@
-import { DELIVERY_STATUSES } from '@qr/core';
+import { DELIVERY_STATUSES } from '@ubipos/core';
 import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { bool, id, money, ref, time } from '../../db/columns.ts';
 

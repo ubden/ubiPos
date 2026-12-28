@@ -1,7 +1,7 @@
 import { existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { PrintDocument } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { PrintDocument } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, asc, eq, inArray, isNull, lt, lte, sql } from 'drizzle-orm';
 import { relaxed } from '../../db/client.ts';
 import { type App, Ctx } from '../../kernel/app.ts';

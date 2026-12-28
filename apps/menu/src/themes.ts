@@ -1,4 +1,4 @@
-import type { GuestFontId, GuestThemeId } from '@qr/contracts';
+import type { GuestFontId, GuestThemeId } from '@ubipos/contracts';
 import { onColor, readable } from './color.ts';
 
 /**

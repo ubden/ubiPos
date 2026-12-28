@@ -1,4 +1,4 @@
-import type { ServerEvent } from '@qr/contracts';
+import type { ServerEvent } from '@ubipos/contracts';
 
 type Listener = (events: ServerEvent[], seq: number) => void;
 

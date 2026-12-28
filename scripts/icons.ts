@@ -27,7 +27,7 @@ await save('icon-512.png', 512);
 await save('icon-maskable.png', 512, { square: true, pad: 0.08 });
 await save('apple-touch-icon.png', 180, { square: true });
 await save('badge.png', 96, { mono: true });
-writeFileSync(new URL('../installer/QrAdisyon.ico', import.meta.url), ico(await Promise.all([16, 24, 32, 48, 64, 256].map((n) => draw(n)))));
+writeFileSync(new URL('../installer/ubiPos.ico', import.meta.url), ico(await Promise.all([16, 24, 32, 48, 64, 256].map((n) => draw(n)))));
 
 /** PNG dosyalarını .ico kabına koyar (Windows Vista ve sonrası PNG içeren simgeleri açar). */
 function ico(pngs: Buffer[]): Buffer {

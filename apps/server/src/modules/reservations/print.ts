@@ -1,6 +1,6 @@
-import type { PrintBlock, PrintDocument } from '@qr/contracts';
-import { newId } from '@qr/core';
-import { languageOf } from '@qr/i18n';
+import type { PrintBlock, PrintDocument } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
+import { languageOf } from '@ubipos/i18n';
 import { inArray } from 'drizzle-orm';
 import { formatter } from '../../integrations/printing/documents.ts';
 import type { Ctx } from '../../kernel/app.ts';

@@ -15,7 +15,7 @@ const LANGS = { tr: ['TR', 'Europe/Istanbul', 'Deniz'], en: ['DE', 'Europe/Berli
 type Lang = keyof typeof LANGS;
 /** Masaların dolu, mutfağın çalıştığı saat. */
 const EVENING = 19 * 60 + 40;
-const ADDRESS = process.env.DEMO_URL ?? 'https://ubden.github.io/QrAdisyon/';
+const ADDRESS = process.env.DEMO_URL ?? 'https://ubden.github.io/ubiPos/';
 /** Raporlarda son 30 gün dolu görünür; daha uzunu sayfayı ağırlaştırır. */
 const DAYS = 32;
 const digest = (b: Buffer) => createHash('sha256').update(b).digest('hex');
@@ -59,7 +59,7 @@ async function bake(lang: Lang): Promise<string> {
     app.sqlite.pragma('journal_mode = DELETE');
     app.sqlite.exec('VACUUM');
     await stop();
-    const db = readFileSync(join(dir, 'qradisyon.db'));
+    const db = readFileSync(join(dir, 'ubipos.db'));
     const small = gzipSync(db, { level: 9 });
     mkdirSync(join(here, '.data'), { recursive: true });
     writeFileSync(join(here, '.data', `${lang}.bin`), small);

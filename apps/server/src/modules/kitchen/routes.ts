@@ -1,5 +1,5 @@
-import { zId } from '@qr/contracts';
-import { TICKET_STATUSES } from '@qr/core';
+import { zId } from '@ubipos/contracts';
+import { TICKET_STATUSES } from '@ubipos/core';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { must } from '../../kernel/errors.ts';

@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { collect, notices } from '../../scripts/licenses.ts';
 
-const server = process.env.QR_SERVER ?? `http://localhost:${process.env.QR_PORT ?? 4100}`;
+const server = process.env.UBIPOS_SERVER ?? `http://localhost:${process.env.UBIPOS_PORT ?? 4100}`;
 const root = fileURLToPath(new URL('../../', import.meta.url));
 /** Hakkında sayfasının dosyaları: pakette scripts/build.ts koyar, geliştirmede istenince hazırlanır. */
 const LEGAL: Record<string, [type: string, body: () => string | Buffer]> = {
@@ -26,7 +26,7 @@ const legal: Plugin = {
 export default defineConfig({
   plugins: [react(), tailwindcss(), legal],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { port: Number(process.env.QR_WEB_PORT ?? 5173), strictPort: true, proxy: { '/api': { target: server, changeOrigin: false, ws: true }, '/ws': { target: server, changeOrigin: false, ws: true } } },
+  server: { port: Number(process.env.UBIPOS_WEB_PORT ?? 5173), strictPort: true, proxy: { '/api': { target: server, changeOrigin: false, ws: true }, '/ws': { target: server, changeOrigin: false, ws: true } } },
   build: {
     target: 'es2022', chunkSizeWarningLimit: 700,
     // Bir dilin bütün metinleri tek dosyada iner.

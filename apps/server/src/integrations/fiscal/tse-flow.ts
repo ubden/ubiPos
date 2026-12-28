@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { newId, type OrderEntry, orderProcessData, type ReceiptAmounts, receiptProcessData } from '@qr/core';
+import { newId, type OrderEntry, orderProcessData, type ReceiptAmounts, receiptProcessData } from '@ubipos/core';
 import { and, eq, gt, inArray, isNull } from 'drizzle-orm';
 import { type App, Ctx } from '../../kernel/app.ts';
 import { printBill } from '../../modules/billing/print.ts';

@@ -1,6 +1,6 @@
 /**
  * Güvenli bağlantı ve çevrimdışı açılış denemesi: kendi sunucusunu boş bir klasörde açar, derlenmiş arayüzü kullanır.
- *   pnpm --filter @qr/web build && node e2e/pwa.ts [görüntü klasörü] [--push]
+ *   pnpm --filter @ubipos/web build && node e2e/pwa.ts [görüntü klasörü] [--push]
  * --push gerçek tarayıcı bildirim sunucusuna deneme bildirimi yollar (internet gerekir).
  */
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ import { DEMO_PINS } from './lib.ts';
 const shots = process.argv[2]?.startsWith('--') ? undefined : process.argv[2];
 const dir = mkdtempSync(join(tmpdir(), 'qr-pwa-'));
 const [port, tls] = [4196, 4197];
-const env = { ...process.env, QR_DATA_DIR: join(dir, 'data'), QR_PORT: String(port), QR_GUEST_PORT: '4198', QR_HTTPS_PORT: String(tls), QR_GUEST_HTTPS_PORT: '4199' };
+const env = { ...process.env, UBIPOS_DATA_DIR: join(dir, 'data'), UBIPOS_PORT: String(port), UBIPOS_GUEST_PORT: '4198', UBIPOS_HTTPS_PORT: String(tls), UBIPOS_GUEST_HTTPS_PORT: '4199' };
 const http = `http://localhost:${port}`;
 const serve = async () => {
   const p = spawn(process.execPath, ['apps/server/src/main.ts'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
@@ -26,7 +26,7 @@ const run = (args: string[]) => new Promise<void>((ok, fail) => spawn(process.ex
 let server = await serve();
 await run(['scripts/demo.ts', 'TR', http]);
 // Sınama kökü bu bilgisayara kurulmaz; Chrome'a yalnız bu oturum için güven denir.
-const context = await chromium.launchPersistentContext(join(dir, 'profil'), { channel: process.env.QR_BROWSER ?? 'chrome', headless: true, args: ['--ignore-certificate-errors'], viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, permissions: ['notifications'] });
+const context = await chromium.launchPersistentContext(join(dir, 'profil'), { channel: process.env.UBIPOS_BROWSER ?? 'chrome', headless: true, args: ['--ignore-certificate-errors'], viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, permissions: ['notifications'] });
 const shot = async (name: string) => { if (shots) await page.screenshot({ path: join(shots, `${name}.png`) }); };
 const page = await context.newPage();
 const say = (text: string) => console.log(`✓ ${text}`);

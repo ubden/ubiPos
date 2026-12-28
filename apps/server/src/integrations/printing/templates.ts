@@ -1,5 +1,5 @@
-import { type Section, TEMPLATE_KINDS, type TemplateKind, type TemplatesView, zReceiptSettings, zTemplate } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { type Section, TEMPLATE_KINDS, type TemplateKind, type TemplatesView, zReceiptSettings, zTemplate } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';

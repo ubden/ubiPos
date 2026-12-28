@@ -1,4 +1,4 @@
-import type { CatalogView } from '@qr/contracts';
+import type { CatalogView } from '@ubipos/contracts';
 import { describe, expect, it } from 'vitest';
 import { cellsToRows, compare, csvMoney, decodeText, guessMapping, parseCsv, parsePrice, readRows, taxFromText, tidyRows, toCsv } from '../src/features/catalog/import-parse.ts';
 

@@ -1,5 +1,5 @@
-import type { Cell, Grouping, ReportChart, ReportColumn, ReportTable, ReportTile, ReportView } from '@qr/contracts';
-import { mulDiv, sum } from '@qr/core';
+import type { Cell, Grouping, ReportChart, ReportColumn, ReportTable, ReportTile, ReportView } from '@ubipos/contracts';
+import { mulDiv, sum } from '@ubipos/core';
 import type Database from 'better-sqlite3';
 import { closures, corrections, payments, staff, taxes } from './financial.ts';
 import { profit } from './profit.ts';

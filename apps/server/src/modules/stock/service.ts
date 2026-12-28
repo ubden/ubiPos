@@ -1,5 +1,5 @@
-import type { IngredientDetail, RecipeOwner, RecipeView, StockArchiveView, StockView, SupplierView, zIngredient, zRecipe, zSupplier, zWarehouse } from '@qr/contracts';
-import { stockCost, sum } from '@qr/core';
+import type { IngredientDetail, RecipeOwner, RecipeView, StockArchiveView, StockView, SupplierView, zIngredient, zRecipe, zSupplier, zWarehouse } from '@ubipos/contracts';
+import { stockCost, sum } from '@ubipos/core';
 import { and, asc, desc, eq, inArray, isNotNull, isNull, ne, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';

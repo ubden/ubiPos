@@ -1,4 +1,4 @@
-import { newId } from '@qr/core';
+import { newId } from '@ubipos/core';
 import { useState } from 'react';
 import { ApiError, preview, sendOrder } from '../api.ts';
 import { cartTotal, lineDetails, lineProblem, linePrice, productOf, useModel } from '../model.ts';

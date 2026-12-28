@@ -1,4 +1,4 @@
-import { newId } from '@qr/core';
+import { newId } from '@ubipos/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OrderScreen } from './order-screen.tsx';

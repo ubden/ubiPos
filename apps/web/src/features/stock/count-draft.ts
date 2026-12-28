@@ -1,5 +1,5 @@
-import type { CountInput, IngredientView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CountInput, IngredientView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 
 /** Sayım bitene kadar cihazda durur; sayfa kapansa da kaldığı yerden sürer. */
 export interface CountLine {

@@ -1,5 +1,5 @@
-import type { DeliveryBoard, DeliveryCard } from '@qr/contracts';
-import type { DeliveryStatus } from '@qr/core';
+import type { DeliveryBoard, DeliveryCard } from '@ubipos/contracts';
+import type { DeliveryStatus } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { create } from 'zustand';

@@ -1,6 +1,6 @@
 import { inflateRawSync } from 'node:zlib';
-import type { BillView, ClosureView, OrderView, Quote, SessionView } from '@qr/contracts';
-import { newId, sum } from '@qr/core';
+import type { BillView, ClosureView, OrderView, Quote, SessionView } from '@ubipos/contracts';
+import { newId, sum } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { zip } from '../src/kernel/zip.ts';
 import { DSFINVK_24 } from '../src/integrations/fiscal/dsfinvk-tables.ts';

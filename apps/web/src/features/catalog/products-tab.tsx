@@ -1,4 +1,4 @@
-import type { ArchivedProductView, CatalogView, CategoryView, ProductView } from '@qr/contracts';
+import type { ArchivedProductView, CatalogView, CategoryView, ProductView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Archive, ArchiveRestore, Download, Ellipsis, Eye, EyeOff, FileUp, FolderInput, ListChecks, Pencil, Percent, Plus, Printer, Search, SearchX, UtensilsCrossed, X } from 'lucide-react';

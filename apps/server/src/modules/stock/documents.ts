@@ -1,5 +1,5 @@
-import type { StockDocumentKind, StockDocumentSummary, StockDocumentView, zCount, zPurchase, zTransfer, zWaste } from '@qr/contracts';
-import { costPerThousandOf, newId, stockCost, sum } from '@qr/core';
+import type { StockDocumentKind, StockDocumentSummary, StockDocumentView, zCount, zPurchase, zTransfer, zWaste } from '@ubipos/contracts';
+import { costPerThousandOf, newId, stockCost, sum } from '@ubipos/core';
 import { and, asc, desc, eq, gt, inArray, like, lt, ne, not, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import type { z } from 'zod';

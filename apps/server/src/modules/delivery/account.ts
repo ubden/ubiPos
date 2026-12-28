@@ -1,5 +1,5 @@
-import type { CourierAccount, zSettleCourier } from '@qr/contracts';
-import { sum } from '@qr/core';
+import type { CourierAccount, zSettleCourier } from '@ubipos/contracts';
+import { sum } from '@ubipos/core';
 import { and, desc, eq, isNotNull, isNull } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';

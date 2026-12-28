@@ -43,12 +43,12 @@
     "steps": {
       "android": {
         "open": "Öffnen Sie die Einstellungen des Telefons und suchen Sie nach \"CA-Zertifikat\".",
-        "pick": "Tippen Sie auf \"CA-Zertifikat\", wählen Sie \"Trotzdem installieren\" und dann die Datei QrAdisyon."
+        "pick": "Tippen Sie auf \"CA-Zertifikat\", wählen Sie \"Trotzdem installieren\" und dann die Datei ubiPos."
       },
       "ios": {
         "allow": "Tippen Sie in Safari auf \"Zulassen\". Diese Seite muss in Safari geöffnet sein.",
         "install": "Öffnen Sie die Einstellungen, tippen Sie oben auf \"Profil geladen\" und installieren Sie es.",
-        "trust": "Schalten Sie unter Einstellungen, Allgemein, Info, Zertifikatsvertrauenseinstellungen QrAdisyon ein."
+        "trust": "Schalten Sie unter Einstellungen, Allgemein, Info, Zertifikatsvertrauenseinstellungen ubiPos ein."
       },
       "desktop": {
         "open": "Öffnen Sie die Datei und klicken Sie auf \"Zertifikat installieren\".",

@@ -1,4 +1,4 @@
-import type { Bootstrap } from '@qr/contracts';
+import type { Bootstrap } from '@ubipos/contracts';
 import { FlaskConical } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

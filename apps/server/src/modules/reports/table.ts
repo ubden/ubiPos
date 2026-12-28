@@ -1,5 +1,5 @@
-import { type Cell, daysBetween, type ReportColumn, type ReportView } from '@qr/contracts';
-import { addDays, sum } from '@qr/core';
+import { type Cell, daysBetween, type ReportColumn, type ReportView } from '@ubipos/contracts';
+import { addDays, sum } from '@ubipos/core';
 
 export type Part = Pick<ReportView, 'tiles' | 'tables'> & { chart?: ReportView['chart'] };
 export const col = (key: string, kind: ReportColumn['kind'], extra: Partial<ReportColumn> = {}): ReportColumn => ({ key, kind, ...extra });

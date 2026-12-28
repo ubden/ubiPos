@@ -1,4 +1,4 @@
-import type { CallSourceId, CallStatus, SourceHealth, SourceState } from '@qr/contracts';
+import type { CallSourceId, CallStatus, SourceHealth, SourceState } from '@ubipos/contracts';
 
 /** Bütün kaynakların ortak dili. Yalnız gelen aramalar bildirilir. */
 export interface CallEvent {

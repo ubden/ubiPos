@@ -1,4 +1,4 @@
-import type { FiscalCheck, FiscalRecordView, FiscalResolveResult, FiscalView } from '@qr/contracts';
+import type { FiscalCheck, FiscalRecordView, FiscalResolveResult, FiscalView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Check, Download, FileText, PlugZap, RefreshCw } from 'lucide-react';

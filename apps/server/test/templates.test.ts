@@ -1,5 +1,5 @@
-import { applyPreset, normalizeTemplate, presetTemplate, type Section, type TemplatesView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import { applyPreset, normalizeTemplate, presetTemplate, type Section, type TemplatesView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { printJobs } from '../src/integrations/printing/schema.ts';
 import { type Harness, harness } from './helpers.ts';

@@ -1,4 +1,4 @@
-import type { Bootstrap } from '@qr/contracts';
+import type { Bootstrap } from '@ubipos/contracts';
 import { useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowLeft } from 'lucide-react';

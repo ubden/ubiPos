@@ -1,4 +1,4 @@
-import { type StockDocumentKind, zCount, zId, zIngredient, zPurchase, zRecipe, zSupplier, zTransfer, zWarehouse, zWaste } from '@qr/contracts';
+import { type StockDocumentKind, zCount, zId, zIngredient, zPurchase, zRecipe, zSupplier, zTransfer, zWarehouse, zWaste } from '@ubipos/contracts';
 import { z } from 'zod';
 import { type Router, zEmpty } from '../../kernel/http.ts';
 import { count, documentList, documentView, purchase, reverse, transfer, waste } from './documents.ts';

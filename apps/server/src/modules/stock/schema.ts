@@ -1,4 +1,4 @@
-import { STOCK_UNITS } from '@qr/core';
+import { STOCK_UNITS } from '@ubipos/core';
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { bool, id, milli, money, ref, time } from '../../db/columns.ts';
 

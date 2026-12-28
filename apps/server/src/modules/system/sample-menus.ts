@@ -1,5 +1,5 @@
-import type { Allergen, SAMPLE_MENUS } from '@qr/contracts';
-import type { TaxClass } from '@qr/core';
+import type { Allergen, SAMPLE_MENUS } from '@ubipos/contracts';
+import type { TaxClass } from '@ubipos/core';
 
 type L = [tr: string, en: string, de: string];
 interface SampleProduct {

@@ -1,6 +1,6 @@
 import { existsSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { zOrderSettings, zPrivacySettings, zDemoSetup, zReceiptSettings, zSetup, zVenueSettings } from '@qr/contracts';
+import { zOrderSettings, zPrivacySettings, zDemoSetup, zReceiptSettings, zSetup, zVenueSettings } from '@ubipos/contracts';
 import { and, desc, eq, gte, lt, lte, or, sql } from 'drizzle-orm';
 import QRCode from 'qrcode';
 import type { FastifyRequest } from 'fastify';
@@ -67,7 +67,7 @@ export function systemRoutes(r: Router): void {
   }
 
   r.get('/system/info', { auth: 'user' }, () => {
-    const db = join(app.config.dataDir, 'qradisyon.db');
+    const db = join(app.config.dataDir, 'ubipos.db');
     return {
       version: app.config.version, node: process.version, port: app.config.port, guestPort: app.config.guestPort, addresses: lanAddresses(), dataDir: app.config.dataDir,
       dbSize: [db, `${db}-wal`].reduce((sum, f) => sum + (existsSync(f) ? statSync(f).size : 0), 0), startedAt: Math.round(Date.now() - process.uptime() * 1000),

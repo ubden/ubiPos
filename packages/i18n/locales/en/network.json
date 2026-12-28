@@ -43,12 +43,12 @@
     "steps": {
       "android": {
         "open": "Open the phone's Settings app and search for \"CA certificate\".",
-        "pick": "Tap \"CA certificate\", choose \"Install anyway\" and pick the downloaded QrAdisyon file."
+        "pick": "Tap \"CA certificate\", choose \"Install anyway\" and pick the downloaded ubiPos file."
       },
       "ios": {
         "allow": "Tap \"Allow\" when Safari asks. This page has to be open in Safari.",
         "install": "Open Settings, tap \"Profile Downloaded\" at the top and install it.",
-        "trust": "In Settings, General, About, Certificate Trust Settings, switch QrAdisyon on."
+        "trust": "In Settings, General, About, Certificate Trust Settings, switch ubiPos on."
       },
       "desktop": {
         "open": "Open the downloaded file and press \"Install Certificate\".",

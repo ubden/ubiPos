@@ -1,7 +1,7 @@
 import {
   type ArchivedProductView, type CatalogView, type LayoutPage, zBulkPrice, zCategory, zGroupProducts, zIdList, zImport, zLayout, zModifierGroup, zNoteTemplates, zPortionPrices, zProduct, zProductsBulk, zSoldOut, zStation,
-} from '@qr/contracts';
-import { addDays, adjustPrice, newId } from '@qr/core';
+} from '@ubipos/contracts';
+import { addDays, adjustPrice, newId } from '@ubipos/core';
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, notInArray, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { App, Ctx } from '../../kernel/app.ts';

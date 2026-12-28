@@ -1,5 +1,5 @@
-import type { TicketItem } from '@qr/contracts';
-import { canMoveTicket, newId, type TicketStatus } from '@qr/core';
+import type { TicketItem } from '@ubipos/contracts';
+import { canMoveTicket, newId, type TicketStatus } from '@ubipos/core';
 import { and, asc, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 import type { Ctx } from '../../kernel/app.ts';
 import { conflict, must } from '../../kernel/errors.ts';

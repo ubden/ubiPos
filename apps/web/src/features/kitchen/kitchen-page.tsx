@@ -1,4 +1,4 @@
-import type { KitchenTicketView, KitchenView } from '@qr/contracts';
+import type { KitchenTicketView, KitchenView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Ban, BellRing, Check, ChefHat, CircleSlash, Flame, History, ListOrdered, Moon, Printer, Sun, Undo2, Volume2, VolumeX } from 'lucide-react';

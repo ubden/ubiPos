@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
-import { daysBetween } from '@qr/contracts';
+import { daysBetween } from '@ubipos/contracts';
 import type { App } from '../../kernel/app.ts';
 import { AppError } from '../../kernel/errors.ts';
 import type { Job, WorkerReply, WorkerSetup } from './reports-worker.ts';

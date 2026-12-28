@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { CatalogView, FloorView, GuestMenu, GuestOrderView, GuestTable, OrderView, QrCardView, ServerEvent } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, FloorView, GuestMenu, GuestOrderView, GuestTable, OrderView, QrCardView, ServerEvent } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadConfig } from '../src/config.ts';
 import { openAt } from '../src/modules/guest/menu.ts';
@@ -99,7 +99,7 @@ describe('misafir kapısı', () => {
     await settings({ coverId: seen });
     expect((await phone().req('GET', `/api/image/${seen}?w=200`)).headers['content-type']).toBe('image/webp');
     expect((await phone().req('GET', `/api/image/${hidden}`)).status).toBe(404);
-    expect((await phone().req('GET', '/api/image/..%2F..%2Fqradisyon.db')).status).toBe(404);
+    expect((await phone().req('GET', '/api/image/..%2F..%2Fubipos.db')).status).toBe(404);
   });
 });
 

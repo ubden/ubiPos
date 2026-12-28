@@ -1,4 +1,4 @@
-import type { ReservationView } from '@qr/contracts';
+import type { ReservationView } from '@ubipos/contracts';
 
 export const MIN = 60_000;
 export const HOUR = 60 * MIN;

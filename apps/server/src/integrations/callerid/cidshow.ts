@@ -2,7 +2,7 @@ import { type ChildProcess, fork } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { SourceHealth } from '@qr/contracts';
+import type { SourceHealth } from '@ubipos/contracts';
 import { type CallerSource, cleanNumber, type Emit, Health, Retry } from './adapter.ts';
 
 /** Ayrı süreçten gelen iletiler. */

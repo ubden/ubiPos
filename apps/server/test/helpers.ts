@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { SetupInput } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { SetupInput } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { loadConfig } from '../src/config.ts';
 import { createServer, type Server } from '../src/server.ts';
 
@@ -53,7 +53,7 @@ export interface Harness {
 
 export async function harness(setup: Partial<SetupInput> = {}): Promise<Harness> {
   const dir = mkdtempSync(join(tmpdir(), 'qr-test-'));
-  const server = await createServer(loadConfig({ dataDir: dir, webDir: join(dir, 'yok'), menuDir: join(dir, 'yok'), logLevel: process.env.QR_TEST_LOG ?? 'error' }));
+  const server = await createServer(loadConfig({ dataDir: dir, webDir: join(dir, 'yok'), menuDir: join(dir, 'yok'), logLevel: process.env.UBIPOS_TEST_LOG ?? 'error' }));
   await server.staff.ready();
   server.app.printing.start();
   const owner = client(server);

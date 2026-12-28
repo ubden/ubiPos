@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const dir = join(root, 'installer/build');
 const data = mkdtempSync(join(tmpdir(), 'qr-paket-'));
-const env = { ...process.env, QR_DATA_DIR: data, QR_PORT: '4196', QR_GUEST_PORT: '4197', QR_HTTPS_PORT: '4198', QR_GUEST_HTTPS_PORT: '4199' };
+const env = { ...process.env, UBIPOS_DATA_DIR: data, UBIPOS_PORT: '4196', UBIPOS_GUEST_PORT: '4197', UBIPOS_HTTPS_PORT: '4198', UBIPOS_GUEST_HTTPS_PORT: '4199' };
 const base = 'http://localhost:4196';
 const ok = (name: string, value: unknown) => {
   console.log(`${value ? 'tamam ' : 'HATA  '} ${name}`);
@@ -22,7 +22,7 @@ const up = async (want = true, ms = 30_000) => {
 };
 const children = (pid: number) => execFileSync('powershell', ['-NoProfile', '-c', `(Get-CimInstance Win32_Process -Filter "ParentProcessId=${pid}").ProcessId`], { encoding: 'utf8' }).split(/\s+/).filter(Boolean).map(Number);
 const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
-const start = (): ChildProcess => spawn(join(dir, 'QrAdisyon.exe'), ['--console'], { env, stdio: ['pipe', 'inherit', 'inherit'], cwd: tmpdir() });
+const start = (): ChildProcess => spawn(join(dir, 'ubiPos.exe'), ['--console'], { env, stdio: ['pipe', 'inherit', 'inherit'], cwd: tmpdir() });
 
 let host = start();
 try {
@@ -69,7 +69,7 @@ try {
   const [again] = children(host.pid as number);
   host.stdin?.end();
   await new Promise((r) => host.once('exit', r));
-  ok('düzgün durdu', !alive(again as number) && !existsSync(join(data, 'qradisyon.db-wal')));
+  ok('düzgün durdu', !alive(again as number) && !existsSync(join(data, 'ubipos.db-wal')));
 
   host = start();
   await up();

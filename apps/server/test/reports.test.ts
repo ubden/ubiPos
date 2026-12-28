@@ -1,6 +1,6 @@
 import { inflateRawSync } from 'node:zlib';
-import type { BillView, CatalogView, DayView, FloorView, OrderView, ReportName, ReportTable, ReportView } from '@qr/contracts';
-import { newId, splitEven, sum } from '@qr/core';
+import type { BillView, CatalogView, DayView, FloorView, OrderView, ReportName, ReportTable, ReportView } from '@ubipos/contracts';
+import { newId, splitEven, sum } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { type Client, type Harness, harness } from './helpers.ts';
 

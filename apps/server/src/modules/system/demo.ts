@@ -1,5 +1,5 @@
-import { DEFAULT_ROLES, type Permission, PERMISSIONS, type SetupInput, type zDemoSetup, zLineInput, zNewDelivery, zSetup } from '@qr/contracts';
-import { addDays, blendShares, computeBill, newId, sum, taxShares, zonedTime } from '@qr/core';
+import { DEFAULT_ROLES, type Permission, PERMISSIONS, type SetupInput, type zDemoSetup, zLineInput, zNewDelivery, zSetup } from '@ubipos/contracts';
+import { addDays, blendShares, computeBill, newId, sum, taxShares, zonedTime } from '@ubipos/core';
 import { and, asc, eq, gt, isNull, sql } from 'drizzle-orm';
 import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import type { z } from 'zod';

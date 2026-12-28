@@ -1,4 +1,4 @@
-import { addDays, formatMoney, ORDER_TYPES } from '@qr/core';
+import { addDays, formatMoney, ORDER_TYPES } from '@ubipos/core';
 import { z } from 'zod';
 import { zDate, zId } from './common.ts';
 import type { Permission } from './permissions.ts';

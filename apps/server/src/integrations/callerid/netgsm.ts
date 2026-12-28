@@ -1,4 +1,4 @@
-import type { CallStatus } from '@qr/contracts';
+import type { CallStatus } from '@ubipos/contracts';
 import { cleanNumber } from './adapter.ts';
 import { SocketSource } from './socket.ts';
 
@@ -41,7 +41,7 @@ export class NetgsmSource extends SocketSource {
   }
   protected opened(write: (text: string) => void): void {
     this.#rest = '';
-    write(JSON.stringify({ command: 'login', crm_id: 'qradisyon', username: this.#user, password: this.#password }));
+    write(JSON.stringify({ command: 'login', crm_id: 'ubipos', username: this.#user, password: this.#password }));
   }
   protected received(text: string): void {
     const { items, rest } = splitJson(this.#rest + text);

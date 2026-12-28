@@ -1,5 +1,5 @@
 import { createReadStream } from 'node:fs';
-import { zAuditExport, zEpsonConnect, zEpsonSetup, zFiscalAdapter, zFiscalBusiness, zFiscalResolve, zFiscalSimulator, zFiskalyKeys, zHuginPair, zRegisterOptions } from '@qr/contracts';
+import { zAuditExport, zEpsonConnect, zEpsonSetup, zFiscalAdapter, zFiscalBusiness, zFiscalResolve, zFiscalSimulator, zFiskalyKeys, zHuginPair, zRegisterOptions } from '@ubipos/contracts';
 import { countryOf, Ctx } from '../../kernel/app.ts';
 import { conflict } from '../../kernel/errors.ts';
 import { type Guard, type Router, zEmpty } from '../../kernel/http.ts';

@@ -1,4 +1,4 @@
-import type { CallerIdSave, CallerIdView, SourceHealth } from '@qr/contracts';
+import type { CallerIdSave, CallerIdView, SourceHealth } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { PhoneIncoming, RefreshCw } from 'lucide-react';
 import { type ReactNode, useState } from 'react';

@@ -1,5 +1,5 @@
-import type { Cell } from '@qr/contracts';
-import { mulDiv, sum, type TaxShare, taxBreakdown } from '@qr/core';
+import type { Cell } from '@ubipos/contracts';
+import { mulDiv, sum, type TaxShare, taxBreakdown } from '@ubipos/core';
 import { share, type Source } from './source.ts';
 import { bar, col, main, type Part, totalRow } from './table.ts';
 

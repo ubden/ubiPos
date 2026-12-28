@@ -1,5 +1,5 @@
-import type { CatalogView, IngredientDetail, OrderView, StockDocumentView, StockView } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { CatalogView, IngredientDetail, OrderView, StockDocumentView, StockView } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { eq, inArray, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { orderLines } from '../src/modules/orders/schema.ts';

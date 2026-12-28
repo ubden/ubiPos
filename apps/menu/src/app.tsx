@@ -1,4 +1,4 @@
-import type { GuestMenu, GuestTable, PreviewMessage } from '@qr/contracts';
+import type { GuestMenu, GuestTable, PreviewMessage } from '@ubipos/contracts';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ApiError, callStaff, getMenu, getTable, preview, token } from './api.ts';
 import { languageOf, loadLanguage, preferredLanguage, rememberLanguage, translator } from './i18n.ts';

@@ -1,5 +1,5 @@
 import { createReadStream } from 'node:fs';
-import { type BackupView, zBackupSettings, zBackupTarget, zRestoreRemote } from '@qr/contracts';
+import { type BackupView, zBackupSettings, zBackupTarget, zRestoreRemote } from '@ubipos/contracts';
 import { eq } from 'drizzle-orm';
 import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';

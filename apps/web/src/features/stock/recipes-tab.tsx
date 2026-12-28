@@ -1,4 +1,4 @@
-import type { StockView } from '@qr/contracts';
+import type { StockView } from '@ubipos/contracts';
 import { ChevronRight, NotebookPen, SearchX } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

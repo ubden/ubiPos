@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0
+
+First public version.
+
+- Floor plan, orders, kitchen display, payments with bill splitting, end of day
+- QR menu with 12 themes and ordering from the table
+- Delivery with caller ID, reservations, stock and recipes, reports as Excel and PDF
+- Receipt editor, ready-made rules, email, backup to a folder, NAS or S3
+- Demo data at first start: a complete sample restaurant with pictures and 45 days of sales
+- Turkish, English and German; tax rules for Türkiye and Germany
+
+**Install:** download `ubiPos-Setup-0.1.0.exe` and run it on the counter computer (Windows 10 or 11, 64 bit). The file is not signed yet, so Windows may show a blue notice: choose **More info › Run anyway**. Compare the checksum with `SHA256SUMS.txt` if you like.
+
+Please read [Before you sell](https://github.com/ubden/ubiPos#before-you-sell) and [Limits](https://github.com/ubden/ubiPos#limits) first: fiscal devices, TSE, printers and caller ID boxes were tested with simulators only.
+
+[Türkçe](https://github.com/ubden/ubiPos/blob/main/README.tr.md) · [Deutsch](https://github.com/ubden/ubiPos/blob/main/README.de.md) · [Demo](https://ubden.github.io/ubiPos/)

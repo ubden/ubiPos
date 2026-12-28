@@ -2,6 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "server", "runtimeExecutable": "node", "runtimeArgs": ["--watch-path=apps/server/src", "--watch-path=packages", "apps/server/src/main.ts"], "port": 4100 },
-    { "name": "web", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@qr/web", "run", "dev"], "port": 5173 }
+    { "name": "web", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@ubipos/web", "run", "dev"], "port": 5173 }
   ]
 }

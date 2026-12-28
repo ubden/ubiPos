@@ -1,5 +1,5 @@
-import type { IngredientDetail, IngredientView, StockView } from '@qr/contracts';
-import { isLow, sum } from '@qr/core';
+import type { IngredientDetail, IngredientView, StockView } from '@ubipos/contracts';
+import { isLow, sum } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Archive, ArrowLeftRight, Boxes, Pencil, Plus, SearchX, ShoppingBasket, Trash2 } from 'lucide-react';

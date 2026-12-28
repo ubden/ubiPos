@@ -1,4 +1,4 @@
-import type { TableOptions } from '@qr/contracts';
+import type { TableOptions } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Users } from 'lucide-react';

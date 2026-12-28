@@ -335,7 +335,7 @@
       "S3_PermanentRedirect": "Bölge yanlış.",
       "S3_AuthorizationHeaderMalformed": "Bölge yanlış.",
       "other": "Olmadı ({{code}}).",
-      "FOLDER_DENIED": "QrAdisyon bu klasöre yazamıyor. Masaüstü ve Belgeler olmaz; C:\\QrYedek gibi bir klasör yazın.",
+      "FOLDER_DENIED": "ubiPos bu klasöre yazamıyor. Masaüstü ve Belgeler olmaz; C:\\ubiPosYedek gibi bir klasör yazın.",
       "SMB_NEEDS_USER": "Bu klasör kullanıcı adı istiyor. Kullanıcı adı ve parola yazın."
     }
   },
@@ -570,7 +570,7 @@
     "size": "Veri boyutu",
     "started": "Çalışmaya başladı",
     "license": "Lisans",
-    "licenseBody": "QrAdisyon özgür yazılımdır; AGPL-3.0 lisansıyla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsiniz. Garanti verilmez.",
+    "licenseBody": "ubiPos özgür yazılımdır; AGPL-3.0 lisansıyla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsiniz. Garanti verilmez.",
     "source": "Kaynak kodunu indir",
     "thirdParty": "Kullanılan bileşenlerin lisansları",
     "contact": "Destek ve iletişim",

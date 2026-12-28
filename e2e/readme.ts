@@ -20,7 +20,7 @@ const PORTS: Record<Lang, number> = { tr: 4310, en: 4320, de: 4330 };
 const THEMES = ['roast', 'meyhane', 'patisserie', 'burger'];
 
 async function serve(data: string, port: number) {
-  const env = { ...process.env, QR_DATA_DIR: data, QR_PORT: String(port), QR_GUEST_PORT: String(port + 1), QR_HTTPS_PORT: String(port + 2), QR_GUEST_HTTPS_PORT: String(port + 3), QR_HOST: '127.0.0.1', QR_LOG: 'error' };
+  const env = { ...process.env, UBIPOS_DATA_DIR: data, UBIPOS_PORT: String(port), UBIPOS_GUEST_PORT: String(port + 1), UBIPOS_HTTPS_PORT: String(port + 2), UBIPOS_GUEST_HTTPS_PORT: String(port + 3), UBIPOS_HOST: '127.0.0.1', UBIPOS_LOG: 'error' };
   const p = spawn(process.execPath, ['apps/server/src/main.ts'], { cwd: root, env, stdio: ['ignore', 'ignore', 'inherit'] });
   for (let i = 0; !(await fetch(`http://127.0.0.1:${port}/api/health`).then((r) => r.ok, () => false)); i++) {
     if (i > 200) throw new Error('sunucu açılmadı');

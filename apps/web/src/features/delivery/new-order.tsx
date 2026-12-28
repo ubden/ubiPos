@@ -1,6 +1,6 @@
-import type { DeliveryLookup, DeliveryTarget, NewDeliveryResult } from '@qr/contracts';
-import { PAID_ON_PLATFORM } from '@qr/contracts';
-import { COUNTRIES, newId } from '@qr/core';
+import type { DeliveryLookup, DeliveryTarget, NewDeliveryResult } from '@ubipos/contracts';
+import { PAID_ON_PLATFORM } from '@ubipos/contracts';
+import { COUNTRIES, newId } from '@ubipos/core';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import clsx from 'clsx';

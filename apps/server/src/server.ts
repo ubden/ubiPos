@@ -4,8 +4,8 @@ import cookie from '@fastify/cookie';
 import multipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import websocket from '@fastify/websocket';
-import type { ApiErrorBody } from '@qr/contracts';
-import { newId } from '@qr/core';
+import type { ApiErrorBody } from '@ubipos/contracts';
+import { newId } from '@ubipos/core';
 import { lt } from 'drizzle-orm';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
@@ -106,7 +106,7 @@ export function baseServer(config: Config): FastifyInstance {
   return f;
 }
 
-export async function createServer(config: Config, dbFile = join(config.dataDir, 'qradisyon.db')): Promise<Server> {
+export async function createServer(config: Config, dbFile = join(config.dataDir, 'ubipos.db')): Promise<Server> {
   setLocaleRoot(existsSync(join(config.resourceDir, 'locales')) ? join(config.resourceDir, 'locales') : join(config.resourceDir, '../../packages/i18n/locales'));
   const { sqlite, db } = openDatabase(dbFile, join(config.resourceDir, 'migrations'));
   const settings = new Settings(db);

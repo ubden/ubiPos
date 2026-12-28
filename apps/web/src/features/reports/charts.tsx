@@ -1,5 +1,5 @@
-import { cellText, rangeText, type ReportChart, type ReportTable, type ReportView } from '@qr/contracts';
-import { formatMoney } from '@qr/core';
+import { cellText, rangeText, type ReportChart, type ReportTable, type ReportView } from '@ubipos/contracts';
+import { formatMoney } from '@ubipos/core';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

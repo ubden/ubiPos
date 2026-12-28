@@ -1,5 +1,5 @@
-import type { CatalogView, ProductView } from '@qr/contracts';
-import type { OrderType } from '@qr/core';
+import type { CatalogView, ProductView } from '@ubipos/contracts';
+import type { OrderType } from '@ubipos/core';
 import clsx from 'clsx';
 import { Search, X } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';

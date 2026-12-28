@@ -1,4 +1,4 @@
-import { zDate, zMoveReservation, zReservation, zReservationDay, zReservationStatus, zSeat, zTableQuery, zWaiting, zWaitingStatus } from '@qr/contracts';
+import { zDate, zMoveReservation, zReservation, zReservationDay, zReservationStatus, zSeat, zTableQuery, zWaiting, zWaitingStatus } from '@ubipos/contracts';
 import type { Router } from '../../kernel/http.ts';
 import { printDay } from './print.ts';
 import { dayView, knownGuest, moveReservation, reservationView, saveReservation, seat, setStatus, tableOptions } from './service.ts';

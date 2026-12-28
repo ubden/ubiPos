@@ -1,4 +1,4 @@
-import { MAX_WASTE_BP, STOCK_UNITS, type StockUnit } from '@qr/core';
+import { MAX_WASTE_BP, STOCK_UNITS, type StockUnit } from '@ubipos/core';
 import { z } from 'zod';
 import { zId, zName, zPrice, zText } from './common.ts';
 

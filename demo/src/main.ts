@@ -1,6 +1,6 @@
 /** Demo sayfası: tarayıcı içindeki sunucuya bağlanır, ziyaretçiyi içeri alır ve programı açar. */
 import './demo.css';
-import type { Bootstrap } from '@qr/contracts';
+import type { Bootstrap } from '@ubipos/contracts';
 import { bar, type Lang, TEXT } from './bar.ts';
 import { moveClock, setShift } from './clock.ts';
 import { connect, emptyJar, type Link } from './link.ts';

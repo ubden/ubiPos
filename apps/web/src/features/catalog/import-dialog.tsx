@@ -1,5 +1,5 @@
-import type { CatalogView } from '@qr/contracts';
-import type { TaxClass } from '@qr/core';
+import type { CatalogView } from '@ubipos/contracts';
+import type { TaxClass } from '@ubipos/core';
 import clsx from 'clsx';
 import { ArrowRight, Download, FileUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
