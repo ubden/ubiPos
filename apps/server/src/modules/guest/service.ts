@@ -130,11 +130,11 @@ export function callStaff(ctx: Ctx, token: string, kind: 'waiter' | 'bill'): voi
   const last = ctx.db.select({ at: serviceCalls.createdAt }).from(serviceCalls).where(and(eq(serviceCalls.tableId, t.id), eq(serviceCalls.kind, kind))).orderBy(desc(serviceCalls.createdAt)).get();
   if (last && ctx.now - last.at < CALL_WAIT_MS) throw new AppError('GUEST_CALL_WAIT', 429, { params: { seconds: Math.ceil((CALL_WAIT_MS - (ctx.now - last.at)) / 1000) } });
   ctx.db.insert(serviceCalls).values({ id: newId(), tableId: t.id, kind, createdAt: ctx.now }).run();
+  const o = openOrderAt(ctx, rootTable(ctx, t.id).id);
   if (kind === 'bill') {
-    const o = openOrderAt(ctx, rootTable(ctx, t.id).id);
     if (o && !o.billRequestedAt) touch(ctx, o, { billRequestedAt: ctx.now });
   }
-  ctx.emit('guest', undefined, { type: 'guest_call', data: { kind, table: t.name } });
+  ctx.emit('guest', undefined, { type: 'guest_call', data: { kind, table: t.name, waiterId: o?.waiterId ?? null } });
   ctx.emit('floor');
 }
 export function answerCalls(ctx: Ctx, tableId: string): void {

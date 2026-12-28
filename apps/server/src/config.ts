@@ -16,7 +16,9 @@ export interface Config {
   port: number;
   /** Misafir menüsü ayrı kapıdan sunulur: tünel açılsa bile personel arayüzü dışarı çıkmaz. */
   guestPort: number;
+  /** Güvenli kapılar ayardan açılır; 0 hiç açılmaz, -1 boş bir kapı seçer (test). */
   httpsPort: number;
+  guestHttpsPort: number;
   logLevel: string;
   /** Sunucunun kendisi dışındaki bir cihazdan ilk kuruluma izin ver. */
   allowLanSetup: boolean;
@@ -42,6 +44,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
     port: Number(env.QR_PORT ?? 4100),
     guestPort: Number(env.QR_GUEST_PORT ?? 4180),
     httpsPort: Number(env.QR_HTTPS_PORT ?? 4143),
+    guestHttpsPort: Number(env.QR_GUEST_HTTPS_PORT ?? 4181),
     logLevel: env.QR_LOG ?? 'warn',
     allowLanSetup: env.QR_ALLOW_LAN_SETUP === '1',
     ...overrides,

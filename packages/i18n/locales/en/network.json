@@ -1,0 +1,73 @@
+{
+  "fingerprint": "Certificate fingerprint",
+  "address": {
+    "title": "Connection address",
+    "hint": "Phones and tablets on the same network reach this computer at this address.",
+    "others": "Other addresses",
+    "fixed": "Give this computer a fixed address in your router. If the address changes, devices have to be connected again.",
+    "none": "This computer does not seem to be on a local network. Check the cable or Wi-Fi."
+  },
+  "https": {
+    "title": "Secure connection",
+    "hint": "Needed to install the program on phones like an app and to get alerts while the screen is locked.",
+    "qr": "QR code of the setup address",
+    "scan": "Scan this code once on every phone and follow the steps on the screen.",
+    "failed": "The secure connection could not be opened",
+    "busy": "Another program is using port {{port}}. Close it; the connection is tried again within a minute.",
+    "failedBody": "Switch it off and on again. If that does not help, restart the computer."
+  },
+  "push": {
+    "title": "Alerts on locked phones",
+    "hint": "Sent when an order is ready, a guest calls or one of your rules runs. Needs internet; the content travels encrypted through Google, Apple or Mozilla.",
+    "how": "Everyone turns alerts on in their own phone by tapping their name.",
+    "needsHttps": "Turn on the secure connection as well, so it works on phones.",
+    "devices_one": "{{count}} device",
+    "devices_other": "{{count}} devices"
+  },
+  "guest": {
+    "title": "Let guests open the menu without your Wi-Fi",
+    "hint": "Optional. Cloudflare Tunnel puts only the guest menu on the internet; staff screens stay invisible from outside.",
+    "step1": "Create a tunnel in your Cloudflare account and run the command it gives you on this computer.",
+    "step2": "Enter this as the target of the tunnel:",
+    "step3": "Enter the address you get under Menu, QR menu, Table QR codes and print the codes again."
+  },
+  "secure": {
+    "title": "Set up the secure connection",
+    "why": "Install the venue's certificate once to use the program like an app on this device and to get alerts while the screen is locked.",
+    "device": "Device",
+    "android": "Android",
+    "ios": "iPhone, iPad",
+    "desktop": "Computer",
+    "download": "Download the certificate.",
+    "downloadButton": "Download certificate",
+    "steps": {
+      "android": {
+        "open": "Open the phone's Settings app and search for \"CA certificate\".",
+        "pick": "Tap \"CA certificate\", choose \"Install anyway\" and pick the downloaded QrAdisyon file."
+      },
+      "ios": {
+        "allow": "Tap \"Allow\" when Safari asks. This page has to be open in Safari.",
+        "install": "Open Settings, tap \"Profile Downloaded\" at the top and install it.",
+        "trust": "In Settings, General, About, Certificate Trust Settings, switch QrAdisyon on."
+      },
+      "desktop": {
+        "open": "Open the downloaded file and press \"Install Certificate\".",
+        "store": "Choose \"Place all certificates in the following store\" and select \"Trusted Root Certification Authorities\".",
+        "restart": "Close the browser and open it again."
+      }
+    },
+    "checkBody": "Come back to this page and check the connection.",
+    "check": "Check",
+    "notYet": "This device does not trust the certificate yet. Check the steps and try again.",
+    "scope": "The certificate is valid only for local network addresses and does not affect other sites. Android may show a \"Network may be monitored\" note afterwards.",
+    "okTitle": "This device is ready",
+    "okBody": {
+      "android": "On the page that opens, tap your name to install the app and turn on alerts.",
+      "ios": "On the page that opens, tap Share, then \"Add to Home Screen\", and open the program from there. The device code is asked once more.",
+      "desktop": "On the page that opens, click your name to install the app and turn on alerts."
+    },
+    "go": "Open the secure address",
+    "offTitle": "The secure connection is off",
+    "offBody": "A manager can turn it on under Settings, Network and alerts."
+  }
+}

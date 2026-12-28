@@ -33,6 +33,8 @@ export interface Bootstrap {
   device: { id: string; name: string; mode: DeviceMode; stationId: string | null; registerId: string | null } | null;
   /** Yeni cihaz ancak sunucunun kendisinden veya eşleme koduyla açılır. */
   canSelfPair: boolean;
+  /** Güvenli kapı açıksa numarası; kilitli ekran bildirimi açık mı. */
+  securePort: number | null; push: boolean;
   user: { id: string; name: string; color: string; language: string | null; permissions: Permission[]; isOwner: boolean; areaIds: string[] } | null;
   users: { id: string; name: string; color: string; roleName: string; roleKey: string | null; pinLength: number }[];
 }

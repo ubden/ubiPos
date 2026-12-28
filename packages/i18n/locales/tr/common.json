@@ -15,7 +15,6 @@
   "search": "Ara",
   "all": "Tümü",
   "none": "Yok",
-  "yes": "Evet",
   "no": "Hayır",
   "more": "Daha fazla",
   "name": "Ad",
@@ -104,5 +103,18 @@
     "over": "{{name}}, {{n}}. sıra",
     "dropped": "{{name}}, {{n}}. sıraya bırakıldı",
     "cancelled": "{{name}} yerinde kaldı"
+  },
+  "push": {
+    "title": "Telefon kilitliyken haber ver",
+    "hint": "Siparişiniz hazır olduğunda ve müşteri çağırdığında bildirim gelir.",
+    "test": "Deneme bildirimi gönder",
+    "sent": "Gönderildi. Birkaç saniye içinde gelir.",
+    "testTitle": "Bildirimler çalışıyor",
+    "testBody": "Ekran kilitliyken de böyle haber alırsınız.",
+    "install": "Uygulama olarak kur",
+    "iosInstall": "Bildirim almak için Paylaş düğmesinden \"Ana Ekrana Ekle\"yi seçin ve programı ana ekrandan açın.",
+    "denied": "Bu cihazda bildirim izni kapalı. Tarayıcının site ayarlarından bildirime izin verin.",
+    "secureFirst": "Kilitli ekran bildirimi ve uygulama kurulumu için bu cihazda güvenli bağlantıyı bir kez kurun.",
+    "secureGo": "Güvenli bağlantıyı kur"
   }
 }

@@ -45,20 +45,28 @@ const sources = globSync('{apps,packages}/*/src/**/*.{ts,tsx}', { cwd: root }).m
 const all = sources.map((x) => x.s).join('\n');
 for (const { f, s } of sources.filter((x) => /apps[\\/](web|menu)/.test(x.f))) {
   // Misafir menüsünün tek çeviri alanı vardır.
-  const def = /apps[\\/]menu/.test(f) ? 'menu' : (/useTranslation\(\s*'(\w+)'/.exec(s)?.[1] ?? 'common');
+  const menu = /apps[\\/]menu/.test(f);
+  const hooks = [...s.matchAll(/useTranslation\((?:\s*'(\w+)')?/g)].map((m) => ({ at: m.index, ns: m[1] ?? 'common' }));
   for (const m of s.matchAll(/(?<![\w.])t\(\s*'([\w:.-]+)'/g)) {
     const raw = m[1] as string;
-    const key = raw.includes(':') ? raw : `${def}:${raw}`;
+    // Aynı dosyada birden çok bileşen olabilir; en yakın useTranslation geçerlidir.
+    const ns = menu ? 'menu' : (hooks.findLast((h) => h.at < m.index) ?? hooks[0])?.ns ?? 'common';
+    const key = raw.includes(':') ? raw : `${ns}:${raw}`;
     if (!keys.has(key)) problems.push(`${f}: "${key}" çevirilerde yok`);
   }
 }
 const whole = new Set([...all.matchAll(/`(\w+):\$\{/g)].map((m) => m[1] as string));
 /** Dinamik anahtarlar: `a.${x}` kalıbındaki sabit önek kullanılmış sayılır. */
 const prefixes = [...all.matchAll(/`((?:\w+:)?[\w.]+\.)\$\{/g)].map((m) => (m[1] as string).replace(/^\w+:/, ''));
+/** `${adım}.title` kalıbı: yalnız o dosyanın çeviri alanındaki aynı biten anahtarlar kullanılmış sayılır. */
+const suffixes = sources.flatMap(({ s }) => {
+  const ns = /useTranslation\(\s*'(\w+)'/.exec(s)?.[1];
+  return ns ? [...s.matchAll(/t\(`\$\{\w+\}(\.[\w.]+)`/g)].map((m) => ({ ns, end: m[1] as string })) : [];
+});
 for (const k of keys) {
   const [ns, path] = k.split(/:(.*)/s) as [string, string];
   if (ns === 'seed' || ns === 'errors' || whole.has(ns)) continue;
-  if (all.includes(`'${path}'`) || all.includes(`'${ns}:${path}'`) || all.includes(`"${path}"`) || prefixes.some((p) => path.startsWith(p))) continue;
+  if (all.includes(`'${path}'`) || all.includes(`'${ns}:${path}'`) || all.includes(`"${path}"`) || prefixes.some((p) => path.startsWith(p)) || suffixes.some((x) => x.ns === ns && path.split('.').length === 2 && path.endsWith(x.end))) continue;
   problems.push(`${ns}: "${path}" kullanılmıyor`);
 }
 /** Sunucunun döndürdüğü her hata kodunun çevirisi olmalı. */

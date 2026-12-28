@@ -42,7 +42,7 @@ export async function createGuestServer(app: App): Promise<FastifyInstance | nul
   const staffOrigins = (req: FastifyRequest) => {
     const h = hostname(req);
     const dev = process.env.QR_WEB_PORT;
-    return [`http://${h}:${app.config.port}`, `https://${h}:${app.config.httpsPort}`, ...(dev ? [`http://${h}:${dev}`] : [])].join(' ');
+    return [`http://${h}:${app.config.port}`, `https://${h}:${app.network.securePort ?? app.config.httpsPort}`, ...(dev ? [`http://${h}:${dev}`] : [])].join(' ');
   };
   f.addHook('onSend', async (req, reply) => {
     const preview = (req.query as Record<string, unknown> | undefined)?.preview !== undefined;

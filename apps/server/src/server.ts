@@ -39,6 +39,8 @@ import { customerRoutes } from './modules/customers/routes.ts';
 import { deliveryRoutes } from './modules/delivery/routes.ts';
 import { guestAdminRoutes } from './modules/guest/routes.ts';
 import { kitchenRoutes } from './modules/kitchen/routes.ts';
+import { networkRoutes } from './modules/network/routes.ts';
+import { NetworkService } from './modules/network/service.ts';
 import { orderRoutes } from './modules/orders/routes.ts';
 import { reportRoutes } from './modules/reports/routes.ts';
 import { reservationRoutes } from './modules/reservations/routes.ts';
@@ -114,6 +116,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   app.fiscal = new FiscalService(app);
   app.callerId = new CallerIdService(app);
   app.push = new PushService(app);
+  app.network = new NetworkService(app);
   app.mail = new MailService(app);
   app.backup = new BackupService(app);
   app.rules = new RuleService(app);
@@ -128,10 +131,11 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
     live = realtime(scope, app, auth);
   });
   const r = new Router(staff, app, auth.context);
-  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, templateRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, mailRoutes, ruleRoutes]) add(r);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, templateRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, networkRoutes, mailRoutes, ruleRoutes]) add(r);
   authRoutes(r, auth);
   await serveSpa(staff, config.webDir);
   const guest = await createGuestServer(app);
+  app.network.attach(staff, guest);
 
   let sweep: NodeJS.Timeout | undefined;
   return {
@@ -154,10 +158,12 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       sweep.unref();
       await staff.listen({ host: config.host, port: config.port });
       if (guest && config.guestPort) await guest.listen({ host: config.host, port: config.guestPort });
+      await app.network.start();
     },
     stop: async () => {
       clearInterval(sweep);
       live?.close();
+      await app.network.stop();
       await staff.close();
       await guest?.close();
       await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop(), app.mail.stop()]);

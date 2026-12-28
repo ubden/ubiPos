@@ -38,6 +38,7 @@ export function authRoutes(r: Router, auth: Auth): void {
         dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training, collectAll: app.fiscal.collectsAtOnce,
       } : null,
       device: ctx.device,
+      securePort: app.network.securePort, push: app.push.enabled,
       canSelfPair: isLocalConsole(req) || (!setupDone && app.config.allowLanSetup),
       user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, color: ctx.db.select({ c: users.color }).from(users).where(eq(users.id, ctx.user.id)).get()?.c ?? '#1746a2', language: ctx.user.language, permissions: [...ctx.user.permissions], isOwner: ctx.user.isOwner, areaIds: ctx.user.areaIds } : null,
       // Kişi listesi yalnızca eşlenmiş cihaza görünür.

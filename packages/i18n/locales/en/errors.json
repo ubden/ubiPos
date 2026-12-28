@@ -116,5 +116,6 @@
   "GUEST_ORDER_DECIDED": "Someone else has already handled this order.",
   "GUEST_ORDER_EMPTY": "No items left to accept. Decline the order instead.",
   "GUEST_CALLS_OFF": "Calling by phone is off right now.",
-  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds."
+  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds.",
+  "PUSH_OFF": "Alerts are off. A manager can turn them on under Settings, Network and alerts."
 }

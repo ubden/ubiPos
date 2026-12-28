@@ -232,7 +232,8 @@
       "QUEUE_REFUSED": "Von Windows abgelehnt",
       "WRITE_FAILED": "Senden fehlgeschlagen",
       "other": "Problem"
-    }
+    },
+    "preview": "Bonansicht"
   },
   "backup": {
     "here": "Sicherung auf diesem Computer",

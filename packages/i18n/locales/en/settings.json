@@ -232,7 +232,8 @@
       "QUEUE_REFUSED": "Refused by Windows",
       "WRITE_FAILED": "Could not send",
       "other": "Problem"
-    }
+    },
+    "preview": "Receipt image"
   },
   "backup": {
     "here": "Backup on this computer",

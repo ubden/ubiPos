@@ -10,6 +10,7 @@ import type { PrintService } from '../integrations/printing/service.ts';
 import type { PushService } from '../integrations/push/service.ts';
 import { auditLog, counters } from '../modules/system/schema.ts';
 import type { BackupService } from '../modules/backup/service.ts';
+import type { NetworkService } from '../modules/network/service.ts';
 import type { RuleService } from '../modules/rules/service.ts';
 import type { Bus } from './bus.ts';
 import { AppError } from './errors.ts';
@@ -35,6 +36,7 @@ export interface App {
   fiscal: FiscalService;
   callerId: CallerIdService;
   push: PushService;
+  network: NetworkService;
   mail: MailService;
   backup: BackupService;
   rules: RuleService;

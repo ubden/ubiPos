@@ -3,6 +3,7 @@ import { Component, type ReactNode, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Login } from './features/auth/login.tsx';
 import { Pair } from './features/auth/pair.tsx';
+import { SecurePage } from './features/network/secure-page.tsx';
 import { Setup } from './features/setup/setup.tsx';
 import { setLanguage, storedLanguage } from './lib/i18n.ts';
 import { connect } from './lib/live.ts';
@@ -38,6 +39,7 @@ function Gate() {
     if (language) void setLanguage(language);
   }, [language]);
   if (!data) return <div className="grid h-full place-content-center justify-items-center gap-4 text-muted"><Spinner className="size-10" /><p>{t('connecting')}</p></div>;
+  if (data.setupDone && location.pathname === '/secure') return <SecurePage />;
   if (!data.setupDone) return data.canSelfPair ? <Setup /> : <div className="grid h-full place-items-center p-6"><div className="max-w-md"><Notice title={t('setupRemote.title')}>{t('setupRemote.body')}</Notice></div></div>;
   if (!data.device) return <Pair canSelfPair={data.canSelfPair} />;
   if (!data.user && data.device.mode !== 'kitchen') return <Login key={data.users.length} data={data} />;

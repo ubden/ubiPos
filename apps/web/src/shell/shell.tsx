@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../lib/api.ts';
 import { useLink } from '../lib/live.ts';
+import { pushOn, pushState, useAwake } from '../lib/pwa.ts';
 import { lock, useSession, useSettings } from '../lib/session.ts';
 import { Avatar, Button, Empty, Notice } from '../ui/index.ts';
 import { LiveAlerts } from './alerts.tsx';
@@ -29,6 +30,11 @@ export function Shell() {
   const problems = usePrintProblems();
   const go = useNavigate();
   const full = device.mode === 'kitchen' && !user;
+  useAwake(device.mode !== 'waiter');
+  // Aynı telefonda kişi değişince bildirim yeni kişiye döner.
+  useEffect(() => {
+    if (user?.id) void pushState().then((s) => (s === 'on' ? pushOn() : undefined)).catch(() => {});
+  }, [user?.id]);
   const mobile = MOBILE.map((k) => nav.find((n) => n.key === k)).filter((n) => !!n).slice(0, 4);
   // Sipariş ekranında alt çubuk yerini "gönder" düğmesine bırakır.
   const hideMobileNav = /^\/order\//.test(path) || full;

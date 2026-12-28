@@ -14,7 +14,7 @@ const [W, H] = [390, 844];
  */
 export function Preview({ draft, port }: { draft: QrMenuSettings; port: number }) {
   const { t, i18n } = useTranslation('qrmenu');
-  const origin = `http://${location.hostname}:${port}`;
+  const origin = `${location.protocol}//${location.hostname}:${port}`;
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -40,7 +40,7 @@ export function Preview({ draft, port }: { draft: QrMenuSettings; port: number }
     return () => ro.disconnect();
   }, []);
   // https sayfa http çerçeve gösteremez.
-  if (location.protocol === 'https:') return <Notice title={t('preview.httpsTitle')} action={<a className="flex min-h-11 items-center gap-2 font-semibold text-primary-text" href={origin} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-5" />{t('openMenu')}</a>}>{t('preview.https')}</Notice>;
+  if (!port) return <Notice title={t('preview.httpsTitle')} action={<a className="flex min-h-11 items-center gap-2 font-semibold text-primary-text" href={`http://${location.hostname}`} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-5" />{t('openMenu')}</a>}>{t('preview.https')}</Notice>;
   return (
     <div ref={box} className="relative h-full min-h-0 w-full">
       {scale ? (
