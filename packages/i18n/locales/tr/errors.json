@@ -75,5 +75,14 @@
   "BACKUP_FOREIGN": "Bu dosya bu programın yedeği değil.",
   "entity": {
     "order": "adisyon"
-  }
+  },
+  "TABLE_CODE_INVALID": "Bu QR kod artık geçerli değil. Personelden yenisini isteyin.",
+  "GUEST_ORDERING_OFF": "Telefondan sipariş şu an kapalı.",
+  "GUEST_TOO_MANY_ORDERS": "Bu masanın onay bekleyen siparişleri var. Önce personel onlara baksın.",
+  "GUEST_PRODUCT_GONE": "Bu ürün artık menüde yok.",
+  "GUEST_PRICE_CHANGED": "Fiyat az önce değişti. Yeni tutara bakın.",
+  "GUEST_ORDER_DECIDED": "Bu siparişe başka biri baktı.",
+  "GUEST_ORDER_EMPTY": "Onaylanacak ürün kalmadı. Siparişi reddedin.",
+  "GUEST_CALLS_OFF": "Telefondan çağrı şu an kapalı.",
+  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz."
 }
