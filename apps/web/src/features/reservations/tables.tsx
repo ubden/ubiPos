@@ -51,11 +51,13 @@ export function TableChooser({ title, ask, value, yes, now, notice, busy, onNone
                   {list.map((x) => {
                     const i = info.get(x.id);
                     const on = ids.includes(x.id);
-                    const state = i?.conflict ? `${f.time(i.conflict.from)} ${i.conflict.name}` : i?.occupiedUntil ? t('occupied') : t('free');
+                    // Hemen oturtulacaksa adisyonu açık masa seçilemez; ileri saat için yalnız uyarıdır.
+                    const full = !!now && !!(tables.find((y) => y.id === x.joinedToId) ?? x).order;
+                    const state = !full && i?.conflict ? `${f.time(i.conflict.from)} ${i.conflict.name}` : full || i?.occupiedUntil ? t('occupied') : t('free');
                     return (
-                      <button key={x.id} type="button" aria-pressed={on} disabled={!!now && !!i?.occupiedUntil} onClick={() => flip(x.id)} className={clsx('flex min-h-[68px] min-w-0 flex-col justify-between rounded-ctl border-2 px-2.5 py-2 text-left disabled:opacity-45', on ? 'border-primary bg-primary text-white' : i?.conflict || i?.occupiedUntil ? 'border-line bg-sunk' : 'border-line-strong bg-card hover:border-primary')}>
+                      <button key={x.id} type="button" aria-pressed={on} disabled={full} onClick={() => flip(x.id)} className={clsx('flex min-h-[68px] min-w-0 flex-col justify-between rounded-ctl border-2 px-2.5 py-2 text-left disabled:opacity-45', on ? 'border-primary bg-primary text-white' : i?.conflict || i?.occupiedUntil ? 'border-line bg-sunk' : 'border-line-strong bg-card hover:border-primary')}>
                         <span className="flex items-center justify-between gap-1"><span className="num truncate text-xl leading-none font-bold">{x.name}</span><span className="flex items-center gap-1 text-[13px] opacity-80"><Users aria-hidden className="size-3.5" /><span className="num">{x.seats}</span></span></span>
-                        <span className={clsx('truncate text-[13px]', !on && (i?.conflict ? 'text-coral-text' : i?.occupiedUntil ? 'text-amber-text' : 'text-green-text'))}>{state}</span>
+                        <span className={clsx('truncate text-[13px]', !on && (!full && i?.conflict ? 'text-coral-text' : full || i?.occupiedUntil ? 'text-amber-text' : 'text-green-text'))}>{state}</span>
                       </button>
                     );
                   })}

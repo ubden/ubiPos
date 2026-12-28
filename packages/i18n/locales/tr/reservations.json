@@ -32,7 +32,7 @@
   "suggest": "Boş masa bul",
   "suggested": "önerilen",
   "chooseTable": "Masa seç",
-  "noneFree": "Bu saatte uygun masa yok",
+  "noneFree": "Uygun masa yok",
   "savedWithout": "Masasız kaydedilir",
   "freeAt": "Boş saatler",
   "seats_one": "{{count}} kişilik",
@@ -67,7 +67,7 @@
     "no_show": "Gelmedi"
   },
   "late": "{{time}} gecikti",
-  "goneTitle": "Gelmeyen ve iptal edilen",
+  "goneTitle": "Biten, gelmeyen ve iptal edilen",
   "noShows_one": "{{count}} kez gelmedi",
   "noShows_other": "{{count}} kez gelmedi",
   "visits_one": "{{count}} kez geldi",
@@ -122,5 +122,6 @@
     "two": "1–2 kişi",
     "four": "3–4 kişi",
     "more": "5 kişi ve üstü"
-  }
+  },
+  "called": "Çağrıldı"
 }

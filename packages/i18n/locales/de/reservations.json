@@ -32,7 +32,7 @@
   "suggest": "Freien Tisch suchen",
   "suggested": "Vorschlag",
   "chooseTable": "Tisch wählen",
-  "noneFree": "Kein passender Tisch zu dieser Zeit",
+  "noneFree": "Kein passender Tisch",
   "savedWithout": "Wird ohne Tisch gespeichert",
   "freeAt": "Frei um",
   "seats_one": "{{count}} Platz",
@@ -67,15 +67,15 @@
     "no_show": "Nicht erschienen"
   },
   "late": "{{time}} zu spät",
-  "goneTitle": "Nicht erschienen und storniert",
+  "goneTitle": "Beendet, nicht erschienen und storniert",
   "noShows_one": "{{count}}-mal nicht erschienen",
   "noShows_other": "{{count}}-mal nicht erschienen",
   "visits_one": "{{count}} Besuch",
   "visits_other": "{{count}} Besuche",
   "blocked": "Gesperrter Gast",
   "arrived": "Ist da",
-  "arrivedSeat": "Ist da, Platz geben",
-  "seat": "Platz geben",
+  "arrivedSeat": "Ist da, platzieren",
+  "seat": "Platzieren",
   "seatWhere": "Wohin mit {{name}}?",
   "unseat": "Platzierung zurücknehmen",
   "restore": "Wiederherstellen",
@@ -101,7 +101,7 @@
   "callUndo": "Ruf zurücknehmen",
   "callPhone": "{{phone}} anrufen",
   "calledFor": "Vor {{time}} gerufen",
-  "left": "Gegangen",
+  "left": "Weg",
   "waited": "Wartet {{time}}",
   "waitedOf": "Wartet {{time}}, angesagt {{quoted}}",
   "estimate": "Geschätzte Wartezeit",
@@ -122,5 +122,6 @@
     "two": "1–2 Personen",
     "four": "3–4 Personen",
     "more": "Ab 5 Personen"
-  }
+  },
+  "called": "Gerufen"
 }

@@ -32,7 +32,7 @@
   "suggest": "Find a free table",
   "suggested": "suggested",
   "chooseTable": "Choose a table",
-  "noneFree": "No suitable table at this time",
+  "noneFree": "No suitable table",
   "savedWithout": "Will be saved without a table",
   "freeAt": "Free at",
   "seats_one": "{{count}} seat",
@@ -67,7 +67,7 @@
     "no_show": "No-show"
   },
   "late": "{{time}} late",
-  "goneTitle": "No-shows and cancelled",
+  "goneTitle": "Finished, no-shows and cancelled",
   "noShows_one": "{{count}} no-show",
   "noShows_other": "{{count}} no-shows",
   "visits_one": "{{count}} visit",
@@ -122,5 +122,6 @@
     "two": "1–2 guests",
     "four": "3–4 guests",
     "more": "5 guests or more"
-  }
+  },
+  "called": "Called"
 }
