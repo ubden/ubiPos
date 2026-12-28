@@ -819,6 +819,7 @@ CREATE TABLE `recipe_items` (
 	`ingredient_id` text NOT NULL,
 	`qty` integer NOT NULL,
 	`waste_bp` integer DEFAULT 0 NOT NULL,
+	`sort` integer DEFAULT 0 NOT NULL,
 	FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
@@ -831,11 +832,14 @@ CREATE TABLE `stock_document_lines` (
 	`qty` integer NOT NULL,
 	`expected` integer,
 	`cost` integer DEFAULT 0 NOT NULL,
+	`previous_cost` integer,
+	`sort` integer DEFAULT 0 NOT NULL,
 	FOREIGN KEY (`document_id`) REFERENCES `stock_documents`(`id`) ON UPDATE no action ON DELETE no action,
 	FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
 CREATE INDEX `stock_document_lines_doc` ON `stock_document_lines` (`document_id`);--> statement-breakpoint
+CREATE INDEX `stock_document_lines_ingredient` ON `stock_document_lines` (`ingredient_id`);--> statement-breakpoint
 CREATE TABLE `stock_documents` (
 	`id` text PRIMARY KEY NOT NULL,
 	`kind` text NOT NULL,
@@ -846,12 +850,15 @@ CREATE TABLE `stock_documents` (
 	`invoice_no` text DEFAULT '' NOT NULL,
 	`reason` text DEFAULT '' NOT NULL,
 	`total` integer DEFAULT 0 NOT NULL,
+	`reverses_id` text,
+	`reversed_by_id` text,
 	`user_id` text,
 	`at` integer NOT NULL,
 	`business_date` text NOT NULL
 );
 --> statement-breakpoint
 CREATE INDEX `stock_documents_date` ON `stock_documents` (`business_date`,`kind`);--> statement-breakpoint
+CREATE INDEX `stock_documents_at` ON `stock_documents` (`at`);--> statement-breakpoint
 CREATE TABLE `stock_levels` (
 	`ingredient_id` text NOT NULL,
 	`warehouse_id` text NOT NULL,
@@ -868,6 +875,7 @@ CREATE TABLE `stock_movements` (
 	`kind` text NOT NULL,
 	`qty` integer NOT NULL,
 	`cost` integer DEFAULT 0 NOT NULL,
+	`units` integer,
 	`event_key` text NOT NULL,
 	`document_id` text,
 	`reason` text DEFAULT '' NOT NULL,
@@ -879,7 +887,7 @@ CREATE TABLE `stock_movements` (
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `stock_event` ON `stock_movements` (`event_key`);--> statement-breakpoint
-CREATE INDEX `stock_ingredient` ON `stock_movements` (`ingredient_id`,`warehouse_id`);--> statement-breakpoint
+CREATE INDEX `stock_ingredient` ON `stock_movements` (`ingredient_id`,`at`);--> statement-breakpoint
 CREATE INDEX `stock_date` ON `stock_movements` (`business_date`,`kind`);--> statement-breakpoint
 CREATE TABLE `suppliers` (
 	`id` text PRIMARY KEY NOT NULL,

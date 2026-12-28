@@ -529,6 +529,22 @@
         "create": "Person angelegt",
         "update": "Person geändert",
         "pin_reset": "PIN des Inhabers an diesem Computer zurückgesetzt"
+      },
+      "stock": {
+        "ingredient_new": "Zutat hinzugefügt",
+        "ingredient": "Zutat geändert",
+        "ingredient_delete": "Zutat archiviert",
+        "recipe": "Rezept gespeichert",
+        "purchase": "Einkauf gebucht",
+        "waste": "Schwund gebucht",
+        "transfer": "Zwischen Lagerorten umgelagert",
+        "count": "Inventur gebucht",
+        "reverse": "Lagerbeleg storniert",
+        "warehouse": "Lagerort gespeichert",
+        "warehouse_delete": "Lagerort geschlossen",
+        "supplier": "Lieferant gespeichert",
+        "supplier_delete": "Lieferant archiviert",
+        "restore": "Lagereintrag wiederhergestellt"
       }
     }
   },

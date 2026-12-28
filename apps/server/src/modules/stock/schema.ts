@@ -1,7 +1,7 @@
+import { STOCK_UNITS } from '@qr/core';
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 import { bool, id, milli, money, ref, time } from '../../db/columns.ts';
 
-export const UNITS = ['g', 'ml', 'pcs'] as const;
 export const warehouses = sqliteTable('warehouses', {
   id: id(),
   name: text().notNull(),
@@ -13,7 +13,7 @@ export const warehouses = sqliteTable('warehouses', {
 export const ingredients = sqliteTable('ingredients', {
   id: id(),
   name: text().notNull(),
-  unit: text({ enum: UNITS }).notNull(),
+  unit: text({ enum: STOCK_UNITS }).notNull(),
   group: text().notNull().default(''),
   /** 1000 temel birimin (1 kg, 1 L, 1000 adet) son alış maliyeti, kuruş. */
   costPerThousand: money().notNull().default(0),
@@ -32,17 +32,25 @@ export const recipeItems = sqliteTable('recipe_items', {
   qty: milli().notNull(),
   /** Hazırlık kaybı, on binde bir. */
   wasteBp: integer().notNull().default(0),
+  sort: integer().notNull().default(0),
 }, (t) => [index('recipe_owner').on(t.ownerKind, t.ownerId), index('recipe_ingredient').on(t.ingredientId)]);
 
 export const MOVEMENT_KINDS = ['sale', 'sale_void', 'purchase', 'waste', 'count', 'transfer_in', 'transfer_out', 'adjust'] as const;
-/** Stok defteri: yalnızca eklenir. eventKey aynı olayın iki kez düşmesini engeller. */
+/**
+ * Stok defteri: yalnızca eklenir. eventKey aynı olayın iki kez düşmesini engeller.
+ * qty ve cost aynı işarettedir: depoya giren artı, çıkan eksi. Satılan malın maliyeti = -(sale + sale_void toplamı).
+ * İptal belgesi aynı türde ters işaretli satır yazar; toplamlar kendiliğinden doğru kalır.
+ */
 export const stockMovements = sqliteTable('stock_movements', {
   id: id(),
   ingredientId: ref().notNull().references(() => ingredients.id),
   warehouseId: ref().notNull().references(() => warehouses.id),
   kind: text({ enum: MOVEMENT_KINDS }).notNull(),
   qty: milli().notNull(),
+  /** Hareketin o anki maliyeti; sonradan değişmez. */
   cost: money().notNull().default(0),
+  /** Satışta düşümün kaç adet için yapıldığı (binde bir); kısmi iptal bu orana göre döner. */
+  units: milli(),
   eventKey: text().notNull(),
   documentId: ref(),
   reason: text().notNull().default(''),
@@ -51,7 +59,7 @@ export const stockMovements = sqliteTable('stock_movements', {
   businessDate: text().notNull(),
 }, (t) => [
   uniqueIndex('stock_event').on(t.eventKey),
-  index('stock_ingredient').on(t.ingredientId, t.warehouseId),
+  index('stock_ingredient').on(t.ingredientId, t.at),
   index('stock_date').on(t.businessDate, t.kind),
 ]);
 
@@ -79,11 +87,15 @@ export const stockDocuments = sqliteTable('stock_documents', {
   targetWarehouseId: ref(),
   invoiceNo: text().notNull().default(''),
   reason: text().notNull().default(''),
+  /** Alışta ödenen tutar; fire ve sayımda malın değeri (eksik eksidir). İptal belgesinde ters işaretlidir. */
   total: money().notNull().default(0),
+  /** İptal belgesi hangi belgeyi düzeltiyor; düzeltilen belge de iptalini gösterir. */
+  reversesId: ref(),
+  reversedById: ref(),
   userId: ref(),
   at: time().notNull(),
   businessDate: text().notNull(),
-}, (t) => [index('stock_documents_date').on(t.businessDate, t.kind)]);
+}, (t) => [index('stock_documents_date').on(t.businessDate, t.kind), index('stock_documents_at').on(t.at)]);
 
 export const stockDocumentLines = sqliteTable('stock_document_lines', {
   id: id(),
@@ -93,4 +105,7 @@ export const stockDocumentLines = sqliteTable('stock_document_lines', {
   /** Sayımda beklenen miktar. */
   expected: milli(),
   cost: money().notNull().default(0),
-}, (t) => [index('stock_document_lines_doc').on(t.documentId)]);
+  /** Alıştan önceki maliyet; alış iptal edilirse geri gelir. */
+  previousCost: money(),
+  sort: integer().notNull().default(0),
+}, (t) => [index('stock_document_lines_doc').on(t.documentId), index('stock_document_lines_ingredient').on(t.ingredientId)]);

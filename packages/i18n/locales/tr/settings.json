@@ -529,6 +529,22 @@
         "create": "Personel eklendi",
         "update": "Personel bilgisi değişti",
         "pin_reset": "Sahip PIN'i bu bilgisayardan yenilendi"
+      },
+      "stock": {
+        "ingredient_new": "Malzeme eklendi",
+        "ingredient": "Malzeme değişti",
+        "ingredient_delete": "Malzeme arşivlendi",
+        "recipe": "Reçete kaydedildi",
+        "purchase": "Alış girildi",
+        "waste": "Fire yazıldı",
+        "transfer": "Depolar arası taşındı",
+        "count": "Sayım yapıldı",
+        "reverse": "Stok belgesi iptal edildi",
+        "warehouse": "Depo kaydedildi",
+        "warehouse_delete": "Depo kapatıldı",
+        "supplier": "Tedarikçi kaydedildi",
+        "supplier_delete": "Tedarikçi arşivlendi",
+        "restore": "Stok kaydı arşivden döndü"
       }
     }
   },

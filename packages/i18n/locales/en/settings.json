@@ -529,6 +529,22 @@
         "create": "Staff added",
         "update": "Staff changed",
         "pin_reset": "Owner PIN reset on this computer"
+      },
+      "stock": {
+        "ingredient_new": "Ingredient added",
+        "ingredient": "Ingredient changed",
+        "ingredient_delete": "Ingredient archived",
+        "recipe": "Recipe saved",
+        "purchase": "Purchase recorded",
+        "waste": "Waste recorded",
+        "transfer": "Moved between storages",
+        "count": "Stock counted",
+        "reverse": "Stock document cancelled",
+        "warehouse": "Storage saved",
+        "warehouse_delete": "Storage closed",
+        "supplier": "Supplier saved",
+        "supplier_delete": "Supplier archived",
+        "restore": "Stock record restored"
       }
     }
   },
