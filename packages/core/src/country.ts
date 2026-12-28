@@ -23,6 +23,10 @@ export interface CountryProfile {
   rates: readonly RateRow[];
   /** Yönetmelik gereği servis, kuver ve masa ücreti alınamaz. */
   serviceChargeAllowed: boolean;
+  /** Teslimat ücreti alınabilir mi. Yemeğin yan edimi sayılır: vergisi siparişteki malların oranlarına paylaştırılır. */
+  deliveryFeeAllowed: boolean;
+  /** Yaygın paket platformları; elle girilen siparişte tek dokunuşla seçilir. */
+  deliveryPlatforms: readonly string[];
   /** Mutfak fişine fiyat yazılamaz. */
   kitchenSlipPrices: boolean;
   /** Hesap kapanmadan parça parça tahsilat yapılabilir. */
@@ -54,6 +58,8 @@ export const COUNTRIES: Record<CountryCode, CountryProfile> = {
       { taxClass: 'exempt', rateBp: 0, from: '2000-01-01' },
     ],
     serviceChargeAllowed: false,
+    deliveryFeeAllowed: true,
+    deliveryPlatforms: ['Yemeksepeti', 'Getir', 'Trendyol Go'],
     kitchenSlipPrices: false,
     partialPayments: true,
     trainingWithoutFiscal: false,
@@ -75,6 +81,8 @@ export const COUNTRIES: Record<CountryCode, CountryProfile> = {
       { taxClass: 'exempt', rateBp: 0, from: '2000-01-01' },
     ],
     serviceChargeAllowed: false,
+    deliveryFeeAllowed: true,
+    deliveryPlatforms: ['Lieferando', 'Uber Eats', 'Wolt'],
     kitchenSlipPrices: false,
     partialPayments: false,
     trainingWithoutFiscal: true,

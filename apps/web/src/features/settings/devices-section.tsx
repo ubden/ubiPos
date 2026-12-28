@@ -11,7 +11,7 @@ import { Row, Rows } from './parts.tsx';
 
 const ICON: Record<DeviceMode, LucideIcon> = { register: Monitor, waiter: Smartphone, kitchen: ChefHat, terminal: TabletSmartphone };
 const MODES: DeviceMode[] = ['waiter', 'terminal', 'kitchen', 'register'];
-interface Info { addresses: string[]; port: number }
+export interface Info { addresses: string[]; port: number }
 
 /** Telefonun açacağı adres. Geliştirme sırasında sayfanın kendi kapısı kullanılır. */
 function useBase(): string | null {

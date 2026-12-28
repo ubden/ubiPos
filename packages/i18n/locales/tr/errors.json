@@ -132,5 +132,17 @@
   "DEFAULT_WAREHOUSE": "Satışlar bu depodan düşüyor. Önce başka bir depo seçin.",
   "WAREHOUSE_CLOSED": "{{name}} kapalı. Önce Depolar bölümünden yeniden açın.",
   "SAME_WAREHOUSE": "Çıkan ve giren depo aynı. Birini değiştirin.",
-  "DOCUMENT_REVERSED": "Bu belge zaten iptal edilmiş."
+  "DOCUMENT_REVERSED": "Bu belge zaten iptal edilmiş.",
+  "ADDRESS_REQUIRED": "Teslimat adresini yazın.",
+  "FEE_NOT_ALLOWED": "Bu siparişe teslimat ücreti eklenemez.",
+  "NOT_YOUR_DELIVERY": "Bu paket size verilmemiş.",
+  "DELIVERY_PAID": "Kapıda ödeme alındı. Düzeltmek için Kasa > Hesaplar bölümünden iade edin veya ödeme türünü değiştirin.",
+  "COURIER_HAS_CASH": "{{name}} üstündeki parayı henüz teslim etmedi. Önce hesabını kapatın.",
+  "COURIER_USER_TAKEN": "Bu kullanıcı {{name}} adlı kuryeye bağlı.",
+  "NOTHING_TO_SETTLE": "{{name}} için kapatılacak teslimat yok.",
+  "SESSION_NEEDED": "Kasa kapalı. Parayı teslim almak için önce kasayı açın.",
+  "BAD_DLL_PATH": "Dosyanın tam yolunu yazın. Bu bilgisayarda olmalı ve .dll ile bitmeli.",
+  "ADDRESS_MISSING": "Cihazın adresini yazın.",
+  "LOGIN_MISSING": "Kullanıcı adını ve parolayı yazın.",
+  "DELIVERY_MOVED": "Paketin durumu az önce değişti. Ekrana yeniden bakın."
 }

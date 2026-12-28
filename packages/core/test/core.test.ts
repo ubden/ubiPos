@@ -1,7 +1,7 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
-  allocate, businessDate, COUNTRIES, computeBill, formatMoney, formatQty, mulDiv, newId, parseMoney, percentOf,
+  allocate, blendShares, businessDate, canMoveDelivery, COUNTRIES, computeBill, formatMoney, formatQty, mulDiv, newId, parseMoney, percentOf,
   splitEven, sum, taxBreakdown, taxFromGross, taxRateBp, taxShares, zonedTime,
 } from '../src/index.ts';
 
@@ -68,6 +68,21 @@ describe('hesap', () => {
     const s = [{ rateBp: 1000, shareBp: 10_000 }];
     const b = computeBill([{ id: 'a', unitPrice: 5000, qty: 1500, taxShares: s }, { id: 'b', unitPrice: 3000, qty: 1000, comped: true, taxShares: s }], { kind: 'amount', amount: 999_999 });
     expect(b).toMatchObject({ subtotal: 10_500, comps: 3000, billDiscount: 7500, total: 0 });
+  });
+});
+
+describe('paket servis', () => {
+  it('teslimat ücretinin vergisi malların oranlarına bölünür', () => {
+    const one = (rateBp: number) => [{ rateBp, shareBp: 10_000 }];
+    expect(blendShares([{ gross: 3000, shares: one(700) }, { gross: 1000, shares: one(1900) }], one(700))).toEqual([{ rateBp: 1900, shareBp: 2500 }, { rateBp: 700, shareBp: 7500 }]);
+    expect(blendShares([], one(1000))).toEqual(one(1000));
+    fc.assert(fc.property(fc.array(fc.record({ gross: amount, shares }), { maxLength: 8 }), (lines) => {
+      expect(sum(blendShares(lines, one(700)).map((s) => s.shareBp))).toBe(10_000);
+    }));
+  });
+  it('durum ileri gider, yanlış dokunuş geri alınır', () => {
+    expect([canMoveDelivery('new', 'on_way'), canMoveDelivery('on_way', 'delivered'), canMoveDelivery('on_way', 'preparing'), canMoveDelivery('delivered', 'on_way'), canMoveDelivery('returned', 'ready')]).toEqual([true, true, true, true, true]);
+    expect([canMoveDelivery('new', 'delivered'), canMoveDelivery('delivered', 'returned'), canMoveDelivery('returned', 'delivered')]).toEqual([false, false, false]);
   });
 });
 

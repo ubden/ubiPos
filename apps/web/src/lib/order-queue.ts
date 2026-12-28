@@ -91,12 +91,16 @@ const blank = (s: OrderSeed): OrderView => ({
   billRequestedAt: null, openedAt: Date.now(), version: 0, lines: [], due: dueTotals({ discount: null }, []), paid: 0, remaining: 0, openBillId: null, payments: [], heldCourses: [],
 });
 const me = (): string | null => queryClient.getQueryData<Bootstrap>(['bootstrap'])?.user?.id ?? null;
-/** Gönderilmemiş satırlar: `own` kişinin kendi ekledikleri, `others` aynı masada başkasının yazdıkları, `next` "Gönder" ile gidecekler. */
-export function draftsOf(o: OrderView): { own: OrderLineView[]; others: OrderLineView[]; next: OrderLineView[] } {
+/**
+ * Gönderilmemiş satırlar: `own` kişinin kendi ekledikleri, `others` aynı masada başkasının yazdıkları, `next` "Gönder" ile gidecekler,
+ * `goods` onların ürün olanları. Teslimat ücreti (ürünsüz satır) kimin yazdığına bakılmadan ürünlerle birlikte gider.
+ */
+export function draftsOf(o: OrderView): { own: OrderLineView[]; others: OrderLineView[]; next: OrderLineView[]; goods: OrderLineView[] } {
   const user = me();
   const all = o.lines.filter((l) => l.status === 'draft');
-  const own = all.filter((l) => !l.createdBy || l.createdBy === user);
-  return { own, others: all.filter((l) => !own.includes(l)), next: own.length ? own : all };
+  const own = all.filter((l) => !l.productId || !l.createdBy || l.createdBy === user);
+  const next = own.some((l) => l.productId) ? own : all;
+  return { own, others: all.filter((l) => !own.includes(l)), next, goods: next.filter((l) => l.productId) };
 }
 const total = (o: OrderView): OrderView => {
   const due = dueTotals(o, o.lines);

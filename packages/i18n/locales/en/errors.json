@@ -132,5 +132,17 @@
   "DEFAULT_WAREHOUSE": "Sales use this storage. Choose another one for sales first.",
   "WAREHOUSE_CLOSED": "{{name}} is closed. Reopen it under Storage first.",
   "SAME_WAREHOUSE": "Both storages are the same. Change one.",
-  "DOCUMENT_REVERSED": "This document is already cancelled."
+  "DOCUMENT_REVERSED": "This document is already cancelled.",
+  "ADDRESS_REQUIRED": "Enter the delivery address.",
+  "FEE_NOT_ALLOWED": "A delivery fee cannot be added to this order.",
+  "NOT_YOUR_DELIVERY": "This delivery is not assigned to you.",
+  "DELIVERY_PAID": "Payment was taken at the door. To correct it, refund the bill or change its payment type under Cash > Bills.",
+  "COURIER_HAS_CASH": "{{name}} still holds cash. Settle the account first.",
+  "COURIER_USER_TAKEN": "This user is already linked to {{name}}.",
+  "NOTHING_TO_SETTLE": "There is nothing to settle for {{name}}.",
+  "SESSION_NEEDED": "The till is closed. Open it before taking the money.",
+  "BAD_DLL_PATH": "Enter the full path of the file. It must be on this computer and end in .dll.",
+  "ADDRESS_MISSING": "Enter the address of the device.",
+  "LOGIN_MISSING": "Enter the user name and password.",
+  "DELIVERY_MOVED": "The delivery status has just changed. Check the screen again."
 }

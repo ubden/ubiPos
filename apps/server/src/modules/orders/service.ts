@@ -1,5 +1,5 @@
 import type { LineModifier, OrderSummary, OrderView, zLineInput, zMove, zOpenOrder } from '@qr/contracts';
-import { newId, type OrderType, promoPrice, sum, taxShares } from '@qr/core';
+import { blendShares, newId, type OrderType, promoPrice, sum, taxShares } from '@qr/core';
 import { and, asc, desc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, countryOf, type Ctx } from '../../kernel/app.ts';
@@ -147,17 +147,22 @@ export function addLines(ctx: Ctx, o: OrderRow, inputs: ParsedLine[], opts: { me
 export function sendLines(ctx: Ctx, o: OrderRow, opts: { lineIds?: string[] | undefined; hold: boolean; ownFirst?: boolean }): number {
   const all = linesOf(ctx, o.id).filter((l) => l.status === 'draft' && (!opts.lineIds || opts.lineIds.includes(l.id)));
   // Aynı masaya yazan başka garsonun bitmemiş satırları birlikte gitmez; kendi satırı olmayan kişi bekleyenlerin hepsini gönderebilir.
-  const own = opts.ownFirst ? all.filter((l) => !l.createdBy || l.createdBy === ctx.user?.id) : [];
-  const drafts = own.length ? own : all;
+  const own = opts.ownFirst ? all.filter((l) => !l.productId || !l.createdBy || l.createdBy === ctx.user?.id) : [];
+  const drafts = own.some((l) => l.productId) ? own : all;
   if (!drafts.length) return 0;
   const byTicket = Map.groupBy(drafts.filter((l) => l.stationId), (l) => `${l.stationId}|${l.course}`);
   for (const [key, ls] of [...byTicket].sort(([a], [b]) => (a.split('|')[1] ?? '').localeCompare(b.split('|')[1] ?? ''))) {
     const [stationId, course] = key.split('|') as [string, string];
     createTicket(ctx, o, { stationId, kind: 'order', course: Number(course), held: opts.hold, items: ls.map((l) => ticketItem(l)) });
   }
-  const ids = drafts.map((l) => l.id);
-  ctx.db.update(orderLines).set({ status: opts.hold ? 'held' : 'sent', kitchen: opts.hold ? 'held' : 'new', sentAt: opts.hold ? null : ctx.now }).where(inArray(orderLines.id, ids)).run();
-  stockHooks.consume(ctx, drafts);
+  // Ürünü olmayan satır teslimat ücretidir: mutfağa gitmez, vergisi malların oranlarına bölünür.
+  const [goods, fees] = [drafts.filter((l) => l.productId), drafts.filter((l) => !l.productId)];
+  ctx.db.update(orderLines).set({ status: opts.hold ? 'held' : 'sent', kitchen: opts.hold ? 'held' : 'new', sentAt: opts.hold ? null : ctx.now }).where(inArray(orderLines.id, goods.map((l) => l.id))).run();
+  for (const l of fees) {
+    l.taxShares = blendShares(linesOf(ctx, o.id).filter((x) => x.productId && openQty(x) > 0).map((x) => ({ gross: Math.round((unitWithModifiers(x) * openQty(x)) / 1000), shares: x.taxShares })), l.taxShares);
+    ctx.db.update(orderLines).set({ status: 'sent', sentAt: ctx.now, taxShares: l.taxShares }).where(eq(orderLines.id, l.id)).run();
+  }
+  stockHooks.consume(ctx, goods);
   ctx.app.fiscal.linesSent(ctx, o, drafts);
   touch(ctx, o);
   return drafts.length;
@@ -201,7 +206,7 @@ export function voidLine(ctx: Ctx, o: OrderRow, id: string, reason: string, qty?
   event(ctx, l, 'void', n, amount, reason);
   ctx.audit('line.void', 'order', o.id, { line: l.name, qty: n, amount, reason });
   voidOnTicket(ctx, o, l, n, reason);
-  stockHooks.release(ctx, l, n);
+  if (l.productId) stockHooks.release(ctx, l, n);
   ctx.app.fiscal.lineVoided(ctx, o, l, n);
   touch(ctx, o);
 }

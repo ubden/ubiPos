@@ -9,6 +9,7 @@ import { users } from '../auth/schema.ts';
 import { registers } from '../cash/schema.ts';
 import { portions, products } from '../catalog/schema.ts';
 import { customers } from '../customers/schema.ts';
+import { deliveryParty } from '../delivery/party.ts';
 import { orderLines, orders } from '../orders/schema.ts';
 import { dueTotals, openQty, type OrderRow, unitWithModifiers } from '../orders/totals.ts';
 import { billLines, bills, paymentMethods, payments } from './schema.ts';
@@ -41,7 +42,7 @@ export function preBillDocument(ctx: Ctx, o: OrderRow) {
   });
   return billDocument(ctx.app, formatter(ctx.app), {
     kind: 'pre_bill', billNo: null, orderNo: o.number, table: o.tableName, type: o.type, waiter: userName(ctx, o.waiterId), cashier: null, guests: o.guests, at: ctx.now,
-    lines: [...merged.values()], totals, payments: [], paidBefore: open?.paid ?? 0, account: null, training: ctx.app.fiscal.training,
+    lines: [...merged.values()], totals, payments: [], paidBefore: open?.paid ?? 0, account: null, training: ctx.app.fiscal.training, customer: deliveryParty(ctx, o.id, totals.total - (open?.paid ?? 0)),
   });
 }
 export function printPreBill(ctx: Ctx, o: OrderRow, printerId?: string): boolean {
@@ -65,7 +66,7 @@ export function receiptDocument(ctx: Ctx, billId: string, opts: { openDrawer?: b
     kind: b.kind === 'refund' ? 'refund' : 'receipt', billNo: b.number, orderNo: o.number, table: o.tableName, type: o.type, waiter: userName(ctx, b.waiterId), cashier: userName(ctx, b.userId), guests: o.guests, at: b.closedAt ?? b.createdAt,
     lines: ls.map(({ b: x, l }) => ({ name: x.name, portion: x.portionName, qty: x.qty, list: x.list, total: x.total, comped: x.comp !== 0, modifiers: (l?.modifiers ?? []).map((m) => m.name) })),
     totals: { subtotal: b.subtotal, lineDiscounts: 0, billDiscount: b.discount, comps: b.comps, total: b.total, taxes: b.taxes },
-    payments: net, paidBefore: 0, account: onAccount ?? null, training: b.training, fiscal: extra.blocks, isFiscal: extra.isFiscal, openDrawer: opts.openDrawer ?? false,
+    payments: net, paidBefore: 0, account: onAccount ?? null, training: b.training, fiscal: extra.blocks, isFiscal: extra.isFiscal, openDrawer: opts.openDrawer ?? false, customer: b.kind === 'sale' ? deliveryParty(ctx, o.id, null) : null,
   });
 }
 /** Şablon önizlemesi: menüdeki ilk ürünlerle örnek bir satış. */

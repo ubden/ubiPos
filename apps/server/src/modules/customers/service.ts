@@ -9,6 +9,7 @@ import { bills, paymentMethods } from '../billing/schema.ts';
 import { currentSession } from '../cash/session.ts';
 import { deliveries } from '../delivery/schema.ts';
 import { orderLines, orders } from '../orders/schema.ts';
+import { dueTotals, type LineRow } from '../orders/totals.ts';
 import { reservations } from '../reservations/schema.ts';
 import { calls, customerAddresses, customerLedger, customerPhones, customers } from './schema.ts';
 
@@ -54,13 +55,15 @@ export function customerView(ctx: Ctx, id: string): CustomerView {
   const { db } = ctx;
   const c = must(db.select().from(customers).where(eq(customers.id, id)).get(), 'customer');
   const recent = db.select({ o: orders, total: sql<number>`coalesce((select sum(b.total) from bills b where b.order_id = orders.id and b.status in ('paid','refunded')), 0)` }).from(orders).where(and(eq(orders.customerId, id), inArray(orders.status, ['open', 'closed']))).orderBy(desc(orders.openedAt)).limit(15).all();
-  const items = recent.length ? Map.groupBy(db.select({ orderId: orderLines.orderId, name: orderLines.name, qty: orderLines.qty }).from(orderLines).where(inArray(orderLines.orderId, recent.map((r) => r.o.id))).all(), (l) => l.orderId) : new Map<string, { name: string; qty: number }[]>();
+  const lines = recent.length ? Map.groupBy(db.select().from(orderLines).where(inArray(orderLines.orderId, recent.map((r) => r.o.id))).all(), (l) => l.orderId) : new Map<string, LineRow[]>();
+  // İptal edilen ürün ve teslimat ücreti ürün sayılmaz.
+  const items = (id: string) => (lines.get(id) ?? []).filter((l) => l.productId && l.qty > l.voidedQty).map((l) => (l.qty - l.voidedQty === 1000 ? l.name : `${(l.qty - l.voidedQty) / 1000}× ${l.name}`)).join(', ');
   const stats = db.select({ orders: sql<number>`count(distinct ${bills.orderId})`, total: sql<number>`coalesce(sum(${bills.total}), 0)` }).from(bills).where(and(eq(bills.customerId, id), eq(bills.training, false))).get();
   return {
     id: c.id, name: c.name, company: c.company, taxNumber: c.taxNumber, taxOffice: c.taxOffice, email: c.email, note: c.note, creditLimit: c.creditLimit, discountBp: c.discountBp, blocked: c.blocked, lastOrderAt: c.lastOrderAt, marketingConsentAt: c.marketingConsentAt, createdAt: c.createdAt,
     balance: balanceOf(ctx, id), phones: db.select().from(customerPhones).where(eq(customerPhones.customerId, id)).all().map((p) => p.raw), addresses: db.select().from(customerAddresses).where(eq(customerAddresses.customerId, id)).all().map(({ customerId: _, ...a }) => a),
     ledger: db.select().from(customerLedger).where(eq(customerLedger.customerId, id)).orderBy(desc(customerLedger.at)).limit(200).all().map((l) => ({ id: l.id, kind: l.kind, amount: l.amount, note: l.note, at: l.at, billId: l.billId })),
-    orders: recent.map(({ o, total }) => ({ id: o.id, number: o.number, type: o.type, openedAt: o.openedAt, total, items: (items.get(o.id) ?? []).map((l) => (l.qty === 1000 ? l.name : `${l.qty / 1000}× ${l.name}`)).join(', ') })),
+    orders: recent.map(({ o, total }) => ({ id: o.id, number: o.number, type: o.type, openedAt: o.openedAt, total: total + (o.status === 'open' ? dueTotals(o, lines.get(o.id) ?? []).total : 0), items: items(o.id) })),
     stats: { orders: stats?.orders ?? 0, total: stats?.total ?? 0 },
   };
 }
@@ -105,9 +108,10 @@ export function eraseCustomer(ctx: Ctx, id: string): void {
   if (balanceOf(ctx, id) !== 0) throw conflict('CUSTOMER_HAS_BALANCE');
   if (db.select({ id: orders.id }).from(orders).where(and(eq(orders.customerId, id), eq(orders.status, 'open'))).get()) throw conflict('CUSTOMER_HAS_ORDER');
   db.update(customers).set({ name: '—', company: '', taxNumber: '', taxOffice: '', email: '', note: '', marketingConsentAt: null, creditLimit: null, erasedAt: ctx.now }).where(eq(customers.id, id)).run();
+  // Kişi kaydedilmeden önceki aramaları da aynı numaradan bulunur.
+  db.update(calls).set({ number: null, normalized: null, name: null }).where(or(eq(calls.customerId, id), inArray(calls.normalized, db.select({ n: customerPhones.normalized }).from(customerPhones).where(eq(customerPhones.customerId, id))))).run();
   db.delete(customerPhones).where(eq(customerPhones.customerId, id)).run();
   db.delete(customerAddresses).where(eq(customerAddresses.customerId, id)).run();
-  db.update(calls).set({ number: null, normalized: null, name: null }).where(eq(calls.customerId, id)).run();
   db.update(deliveries).set({ customerName: '—', phone: '', address: '', directions: '' }).where(inArray(deliveries.orderId, db.select({ id: orders.id }).from(orders).where(eq(orders.customerId, id)))).run();
   db.update(reservations).set({ name: '—', phone: '', normalized: '', note: '' }).where(eq(reservations.customerId, id)).run();
   ctx.audit('customer.erase', 'customer', id);

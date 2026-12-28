@@ -31,6 +31,8 @@ export function billingRoutes(r: Router): void {
 
   r.get('/orders/:id/quote', pay, (ctx, { params, query }) => quote(ctx, id(params), query.lines ? zPick.parse(query.lines) : undefined));
   r.action('POST', '/orders/:id/settle', pay, zSettle, async (ctx, { body, params }) => {
+    // Kapıda alınan para yalnız teslim ekranından yazılır.
+    for (const p of body.payments) delete p.courierId;
     const out = await app.fiscal.settle(ctx, id(params), body, () => settle(ctx, id(params), body));
     return { ...out, order: orderView(app, id(params)) };
   });

@@ -62,11 +62,14 @@
   },
   "delivery": {
     "title": "PAKET SERVİS",
-    "address": "Adres",
     "directions": "Tarif",
     "courier": "Kurye: {{name}}",
     "collect": "Tahsil edilecek",
-    "prepaid": "Ödendi"
+    "prepaid": "Ödendi",
+    "collectWith": "Kapıda ödeme: {{method}}",
+    "promised": "Söz verilen saat: {{at}}",
+    "fee": "Teslimat ücreti",
+    "feeChanged": "Teslimat ücreti değişti"
   },
   "z": {
     "title": "GÜN SONU RAPORU",
@@ -101,7 +104,8 @@
     "difference": "Fark",
     "accountCharges": "Cariye yazılan",
     "accountCollections": "Cari tahsilat",
-    "signature": "İmza"
+    "signature": "İmza",
+    "courier": "Kurye hesabı"
   },
   "test": {
     "title": "Yazıcı hazır",

@@ -22,7 +22,8 @@
     "expense": "Ausgabe",
     "in": "Einlage",
     "out": "Entnahme",
-    "bank": "Bankeinzahlung"
+    "bank": "Bankeinzahlung",
+    "courier": "Fahrer-Abrechnung"
   },
   "kindHint": {
     "expense": "Aus der Kasse bezahlt",
@@ -109,5 +110,7 @@
   "voids": "Storniert",
   "billCount": "Rechnungen",
   "guestCount": "Gäste",
-  "avgBill": "Durchschnittsbon"
+  "avgBill": "Durchschnittsbon",
+  "courierCash": "Von Fahrern noch nicht abgegeben: {{amount}}",
+  "settleCouriers": "Abrechnen"
 }

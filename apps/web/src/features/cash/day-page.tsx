@@ -48,6 +48,7 @@ export default function DayPage() {
               <Step ok={!openOnes.length} title={openOnes.length ? t('openSessions', { count: openOnes.length }) : t('allCounted')}>
                 {d.sessions.length ? <ul className="space-y-1.5">{d.sessions.map((x) => <li key={x.id} className="flex min-h-11 items-center gap-3"><span className="flex-1">{x.registerName}<span className="num ml-2 text-muted">{f.time(x.openedAt)}{x.closedAt ? `–${f.time(x.closedAt)}` : ''}</span></span>{x.closedAt ? <span className={clsx('num font-semibold', (x.counted ?? 0) < (x.expected ?? 0) ? 'text-coral-text' : 'text-green-text')}>{f.money((x.counted ?? 0) - (x.expected ?? 0))}</span> : <Button tone="primary" onClick={() => setCount(x)}>{t('countNow')}</Button>}</li>)}</ul> : null}
               </Step>
+              {d.issues.courierCash ? <Step ok={false} warn title={t('courierCash', { amount: f.money(d.issues.courierCash) })}><Link to="/delivery" className="font-semibold text-primary-text underline underline-offset-2">{t('settleCouriers')}</Link></Step> : null}
               {d.issues.fiscalPending ? <Step ok={false} warn title={t('fiscalPending', { count: d.issues.fiscalPending })}><Button onClick={() => setFiscal(true)}>{t('common:alerts.look')}</Button></Step> : null}
               {d.issues.printProblems ? <Step ok={false} warn title={t('printProblems', { count: d.issues.printProblems })}><Link to={'/settings/printers' as never} className="font-semibold text-primary-text underline underline-offset-2">{t('common:alerts.look')}</Link></Step> : null}
             </ol>

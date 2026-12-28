@@ -119,7 +119,7 @@ export interface BillDoc {
   paidBefore: number;
   account: string | null;
   /** Paket siparişte teslim edilecek kişi. */
-  customer?: { name: string; phone: string; address: string; note: string } | null;
+  customer?: { name: string; phone: string; address: string; note: string; lines?: string[]; /** Kapıda alınacak tutar veya "Ödendi". */ due?: { label: string; amount: number | null } | null } | null;
   training: boolean;
   /** Mali cihazın istediği ek satırlar (yazarkasa no, TSE imzası, QR). */
   fiscal?: PrintBlock[];
@@ -130,7 +130,7 @@ export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(a
   const { t, money } = f;
   const { totals } = d;
   const { wifiName, wifiPassword } = look.receipt;
-  const title = d.kind === 'pre_bill' ? t('preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
+  const title = d.kind === 'pre_bill' ? t(d.type === 'delivery' ? 'delivery.title' : 'preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
   const b: PrintBlock[] = d.training ? [{ t: 'banner', v: t('receipt.training') }] : [];
   b.push(...compose(look.sections, {
     ...free, ...venueParts(f, look.venue),
@@ -140,7 +140,8 @@ export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(a
       { t: 'row', l: `${t('receipt.order')}: ${d.orderNo}`, r: d.billNo ? `${t('receipt.bill')}: ${d.billNo}` : '', size: s.size },
     ],
     staff: (s) => text(s, d.waiter ? `${t('receipt.waiter')}: ${d.waiter}` : d.cashier ? `${t('receipt.cashier')}: ${d.cashier}` : ''),
-    customer: (s) => (d.customer ? [...text({ ...s, bold: true }, [d.customer.name, d.customer.phone].filter(Boolean).join('  ')), ...text(s, d.customer.address), ...text(s, d.customer.note)] : []),
+    customer: (s) => (d.customer ? [...text({ ...s, bold: true }, [d.customer.name, d.customer.phone].filter(Boolean).join('  ')), ...text(s, d.customer.address), ...text(s, d.customer.note), ...(d.customer.lines ?? []).flatMap((l) => text(s, l)),
+      ...(d.customer.due ? [{ t: 'row' as const, l: d.customer.due.label, r: d.customer.due.amount === null ? '' : money(d.customer.due.amount), bold: true, size: s.size }] : [])] : []),
     items: (s) => d.lines.flatMap((l): PrintBlock[] => [
       { t: 'item', qty: f.qty(l.qty), name: l.portion ? `${l.name} (${l.portion})` : l.name, price: l.comped ? t('receipt.comp') : money(l.list), size: s.size, bold: s.bold },
       ...(l.modifiers.length ? [{ t: 'sub' as const, v: l.modifiers.join(', '), size: smaller(s) }] : []),
@@ -228,6 +229,7 @@ export function summaryDocument(app: App, f: Formatter, d: SummaryDoc): PrintDoc
   maybe(t('z.expenses'), -s.cash.expenses);
   for (const e of s.expenses) if (e.category) b.push({ t: 'sub', v: `${e.category}  ${money(e.amount)}` });
   maybe(t('z.bank'), -s.cash.bank);
+  maybe(t('z.courier'), s.cash.courier ?? 0);
   row(t('z.expected'), s.cash.expected, true);
   if (s.cash.counted || s.cash.difference) {
     row(t('z.counted'), s.cash.counted, true);

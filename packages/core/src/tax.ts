@@ -36,3 +36,13 @@ export function taxBreakdown(lines: readonly TaxableLine[]): TaxPart[] {
   }
   return [...byRate.entries()].sort((a, b) => b[0] - a[0]).map(([rate, gross]) => taxFromGross(gross, rate));
 }
+
+/** Yan edimin (teslimat ücreti) vergi payı: malların tutarı hangi oranlara düşüyorsa ücret de öyle bölünür. */
+export function blendShares(lines: readonly TaxableLine[], empty: readonly TaxShare[]): TaxShare[] {
+  const byRate = new Map<number, number>();
+  for (const l of lines) for (const s of l.shares) if (l.gross > 0) byRate.set(s.rateBp, (byRate.get(s.rateBp) ?? 0) + l.gross * s.shareBp);
+  if (!byRate.size) return [...empty];
+  const rates = [...byRate.keys()].sort((a, b) => b - a);
+  const parts = allocate(10_000, rates.map((r) => byRate.get(r) ?? 0));
+  return rates.map((rateBp, i) => ({ rateBp, shareBp: parts[i] ?? 0 })).filter((s) => s.shareBp > 0);
+}
