@@ -166,9 +166,10 @@ function ProductRow({ p, handle, pick, onOpen }: { p: ProductView; handle: React
   const { t } = useTranslation('catalog');
   const { patch, onError } = useCatalogPatch();
   const soldOut = useCommand((v: boolean) => api.post(`/products/${p.id}/sold-out`, { soldOut: v }), { onError });
+  const many = p.portions.length > 1 && !p.openPrice;
   const qr = useCommand((v: boolean) => api.post('/products/bulk', { ids: [p.id], showOnQr: v }), { onError });
   return (
-    <div className={clsx('flex min-h-[60px] items-center gap-2 rounded-[inherit] py-1.5 pr-1', handle ? 'pl-2.5' : 'pl-1.5', pick?.on && 'bg-primary-soft')}>
+    <div className={clsx('flex min-h-[60px] items-center gap-2 rounded-[inherit] py-1.5 pr-1', many && 'max-sm:flex-wrap', handle ? 'pl-2.5' : 'pl-1.5', pick?.on && 'bg-primary-soft')}>
       {pick ? <span className="w-9 shrink-0 pl-1"><Checkbox checked={pick.on} onChange={pick.set} label={<span className="sr-only">{t('pickNamed', { name: p.name })}</span>} /></span> : null}
       {handle}
       <button type="button" onClick={onOpen} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-ctl text-left">
@@ -176,7 +177,7 @@ function ProductRow({ p, handle, pick, onOpen }: { p: ProductView; handle: React
         <span className={clsx('min-w-0', p.soldOut && 'opacity-60')}><span className="line-clamp-2 leading-snug font-semibold break-words">{p.name}</span></span>
         {p.soldOut ? <Badge hue="coral">{t('pos:soldOut')}</Badge> : null}
       </button>
-      <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:flex-wrap sm:justify-end sm:gap-x-3 lg:max-w-[60%]">
+      <div className={clsx('flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:flex-wrap sm:justify-end sm:gap-x-3 lg:max-w-[60%]', many && 'max-sm:order-last max-sm:basis-full max-sm:pr-[72px]')}>
         {p.openPrice ? <span className="w-28 text-right text-[15px] text-muted">{t('pos:openPrice')}</span> : p.portions.map((x) => <PriceCell key={x.id} product={p} portion={x} />)}
       </div>
       <span className="grid w-16 shrink-0 place-items-center [&_label]:gap-0"><Switch checked={!p.soldOut} label={<span className="sr-only">{t('onSaleNamed', { name: p.name })}</span>} onChange={(on) => { patch(patchProducts([p.id], (x) => ({ ...x, soldOut: !on }))); soldOut.mutate(!on); }} /></span>
@@ -211,7 +212,7 @@ function PriceCell({ product, portion }: { product: ProductView; portion: Produc
   };
   return (
     <span className="flex items-center gap-2" data-price>
-      {many ? <span className="max-w-24 truncate text-right text-sm text-muted">{portion.name}</span> : null}
+      {many ? <span className="max-w-24 truncate text-right max-sm:max-w-36 text-sm text-muted">{portion.name}</span> : null}
       <MoneyInput nullable aria-label={t('priceOf', { name })} value={v === undefined ? portion.price : v} onChange={setV} onBlur={save} onKeyDown={onKeyDown} className="w-28 shrink-0 [&_input]:border-line" enterKeyHint="next" />
     </span>
   );
