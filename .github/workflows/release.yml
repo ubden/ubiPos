@@ -79,6 +79,7 @@ jobs:
     needs: publish
     runs-on: windows-latest
     timeout-minutes: 10
+    permissions: {}
     steps:
       - uses: actions/download-artifact@v8
         with:
