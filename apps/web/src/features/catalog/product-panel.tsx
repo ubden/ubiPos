@@ -1,4 +1,4 @@
-import { ALLERGENS, type CatalogView, type PortionView, type ProductView } from '@qr/contracts';
+import type { Allergen, CatalogView, PortionView, ProductView } from '@qr/contracts';
 import { newId, sum, type TaxClass } from '@qr/core';
 import clsx from 'clsx';
 import { Archive, Plus, Trash2, X } from 'lucide-react';
@@ -12,6 +12,9 @@ import { toast } from '../../lib/toast.ts';
 import { Button, Checkbox, Chip, ColorPicker, Field, IconButton, ImagePicker, Input, Modal, MoneyInput, NumberInput, Select, Switch, Textarea } from '../../ui/index.ts';
 import { SortableList } from '../../ui/sortable.tsx';
 import { changed, optionClass, refresh, Section, TranslationFields, translationSum, useLeave, useTaxClasses, usualTax } from './parts.tsx';
+
+/** `contracts` paketinden değer almak zod'u da sayfaya indirir; liste burada tutulur, eksik kalırsa tip denetimi uyarır. */
+const ALLERGENS = Object.keys({ gluten: 1, crustaceans: 1, eggs: 1, fish: 1, peanuts: 1, soy: 1, milk: 1, nuts: 1, celery: 1, mustard: 1, sesame: 1, sulphites: 1, lupin: 1, molluscs: 1 } satisfies Record<Allergen, 1>) as Allergen[];
 
 type Draft = Omit<ProductView, 'id' | 'soldOut'>;
 const portion = (name: string, price = 0, isDefault = false): PortionView => ({ id: newId(), name, price, takeawayPrice: null, deliveryPrice: null, factor: 1000, isDefault });
