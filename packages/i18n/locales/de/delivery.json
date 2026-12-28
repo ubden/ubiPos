@@ -1,0 +1,201 @@
+{
+  "title": "Lieferung",
+  "none": "Keine offenen Lieferungen",
+  "noneBody": "Telefonische Bestellungen, Abholungen und Plattform-Bestellungen erscheinen hier.",
+  "noItems": "Noch keine Artikel",
+  "select": "#{{n}} auswählen",
+  "picked_one": "{{count}} Bestellung ausgewählt",
+  "picked_other": "{{count}} Bestellungen ausgewählt",
+  "column": {
+    "new": "Neu",
+    "kitchen": "In Arbeit",
+    "road": "Unterwegs",
+    "done": "Geliefert"
+  },
+  "tab": {
+    "new": "Neu",
+    "kitchen": "Fertig",
+    "road": "Unterwegs",
+    "done": "Geliefert"
+  },
+  "empty": {
+    "new": "Keine neuen Bestellungen",
+    "kitchen": "Nichts in Arbeit",
+    "road": "Nichts unterwegs",
+    "done": "Heute noch nichts geliefert"
+  },
+  "status": {
+    "new": "Neu",
+    "preparing": "In Zubereitung",
+    "ready": "Fertig",
+    "on_way": "Unterwegs",
+    "delivered": "Geliefert",
+    "returned": "Nicht zugestellt"
+  },
+  "action": {
+    "finish": "Bestellung abschließen",
+    "ready": "Fertig melden",
+    "again": "Erneut senden",
+    "left": "Losschicken",
+    "handOver": "Übergeben",
+    "delivered": "Geliefert"
+  },
+  "moved": {
+    "new": "#{{n}} ist wieder neu",
+    "preparing": "#{{n}} wird zubereitet",
+    "ready": "#{{n}} ist fertig",
+    "on_way": "#{{n}} ist unterwegs",
+    "delivered": "#{{n}} geliefert",
+    "returned": "#{{n}} ist zurück"
+  },
+  "back": {
+    "preparing": "Zurück zu In Zubereitung",
+    "ready": "Zurück zu Fertig",
+    "on_way": "Zurück zu Unterwegs"
+  },
+  "promisedAt": "Bis {{at}}",
+  "returnedWhy": "Nicht zugestellt: {{reason}}",
+  "returnedAlert": "#{{n}} nicht zugestellt: {{reason}}",
+  "pay": {
+    "paid": "Bezahlt",
+    "paidWith": "Bezahlt: {{method}}",
+    "unpaid": "Nicht bezahlt",
+    "door": "{{method}} an der Tür",
+    "counter": "{{method}} bei Abholung",
+    "online": "Bezahlt über {{method}}",
+    "unknown": "Nicht festgelegt"
+  },
+  "phone": "Telefon",
+  "phoneOptional": "Telefon (optional)",
+  "customerName": "Name",
+  "address": "Adresse",
+  "district": "Stadtteil",
+  "directions": "Hinweise zur Adresse",
+  "directionsHint": "Etage, Klingel, Türfarbe",
+  "platform": "Plattform",
+  "platformRef": "Bestellnr. der Plattform",
+  "expected": "Zahlung",
+  "paidOnline": "Auf der Plattform bezahlt",
+  "fee": "Liefergebühr",
+  "promised": "Zugesagte Uhrzeit",
+  "total": "Summe",
+  "courier": "Fahrer",
+  "openedAt": "Bestellt um",
+  "leftAt": "Losgefahren um",
+  "deliveredAt": "Geliefert um",
+  "openOrder": "Bestellung öffnen",
+  "takePayment": "Zahlung annehmen",
+  "changeCourier": "Fahrer ändern",
+  "editInfo": "Angaben bearbeiten",
+  "edit": "Angaben zu #{{n}}",
+  "printSlip": "Lieferschein drucken",
+  "printed": "Lieferschein wird gedruckt",
+  "cancel": "Bestellung stornieren",
+  "cancelTitle": "#{{n}} stornieren?",
+  "cancelled": "#{{n}} storniert",
+  "new": {
+    "title": "Neue Bestellung",
+    "short": "Neu",
+    "kind": "Bestellart",
+    "open": "Artikel wählen",
+    "openRepeat": "Gleiche Bestellung öffnen",
+    "byName": "Nach Name",
+    "findCustomer": "Kunden suchen",
+    "otherCustomer": "Anderer Kunde",
+    "willSave": "Diese Nummer ist neu. Sie wird mit der Bestellung bei den Kunden gespeichert.",
+    "blocked": "Dieser Kunde ist gesperrt.",
+    "otherAddress": "Andere Adresse",
+    "lastOrders": "Letzte Bestellungen",
+    "repeat": "Wiederholen",
+    "repeating": "Wird übernommen",
+    "repeatHint": "Die Artikel werden zu heutigen Preisen übernommen und können vor dem Senden geändert werden.",
+    "skipped": "Nicht übernommen: {{list}}",
+    "why": {
+      "sold_out": "ausverkauft",
+      "gone": "nicht mehr auf der Karte",
+      "options": "Optionen geändert"
+    }
+  },
+  "deliver": {
+    "title": "#{{n}} übergeben",
+    "collect": "Zu kassieren",
+    "receipt": "Beleg drucken",
+    "unpaid": "Ohne Zahlung übergeben"
+  },
+  "return": {
+    "title": "Warum wurde #{{n}} nicht zugestellt?",
+    "yes": "Nicht zugestellt",
+    "why": {
+      "away": "Niemand da",
+      "address": "Adresse nicht gefunden",
+      "refused": "Annahme verweigert",
+      "phone": "Telefonisch nicht erreichbar",
+      "customer": "Kunde hat storniert",
+      "stock": "Artikel nicht verfügbar"
+    }
+  },
+  "assign": {
+    "title": "Fahrer zuteilen",
+    "leave": "Fährt sofort los",
+    "print": "Lieferschein drucken",
+    "noCourier": "Ohne Fahrer senden",
+    "noCourierHint": "Wenn der Fahrer der Plattform sie mitnimmt",
+    "remove": "Fahrer entfernen",
+    "left_one": "{{name}} ist mit der Bestellung unterwegs",
+    "left_other": "{{name}} ist mit {{count}} Bestellungen unterwegs",
+    "given_one": "Bestellung an {{name}} vergeben",
+    "given_other": "{{count}} Bestellungen an {{name}} vergeben",
+    "leftAlone_one": "Bestellung ist unterwegs",
+    "leftAlone_other": "{{count}} Bestellungen sind unterwegs",
+    "removed_one": "Fahrer entfernt",
+    "removed_other": "Fahrer von {{count}} Bestellungen entfernt"
+  },
+  "couriers": {
+    "title": "Fahrer",
+    "add": "Fahrer hinzufügen",
+    "edit": "{{name}} bearbeiten",
+    "none": "Keine Fahrer",
+    "noneBody": "Mit einem Fahrer können Sie Bestellungen zuteilen und das Bargeld hier abrechnen.",
+    "out_one": "{{count}} unterwegs",
+    "out_other": "{{count}} unterwegs",
+    "free": "Verfügbar",
+    "passive": "Inaktiv",
+    "active": "Aktiv",
+    "user": "Benutzer",
+    "userHint": "Damit sieht der Fahrer seine Bestellungen auf dem eigenen Telefon.",
+    "noUser": "Keiner, nutzt kein Telefon"
+  },
+  "settle": {
+    "title": "Fahrer-Abrechnung",
+    "action": "Abrechnen",
+    "expected": "Abzugebendes Bargeld",
+    "received": "Erhalten",
+    "difference": "Differenz",
+    "even": "Passt genau",
+    "take": "{{amount}} annehmen",
+    "closeEmpty": "Abrechnung abschließen",
+    "items": "Lieferungen",
+    "history": "Frühere Abrechnungen",
+    "nothing": "Nichts abzurechnen",
+    "done": "Fahrer abgerechnet",
+    "doneShort": "Abgerechnet, {{amount}} fehlen",
+    "doneOver": "Abgerechnet, {{amount}} zu viel",
+    "noSession": "Die Kasse ist geschlossen. Das Geld wird in eine offene Kasse gebucht.",
+    "openSession": "Kasse öffnen"
+  },
+  "mine": {
+    "title": "Meine Lieferungen",
+    "cash": "Bargeld bei Ihnen: {{amount}}",
+    "none": "Keine Lieferungen für Sie",
+    "noneBody": "Neue Lieferungen erscheinen hier mit einem Ton.",
+    "waiting": "Im Laden bereit",
+    "call": "Anrufen",
+    "map": "Karte",
+    "unlinked": "Kein Fahrer-Eintrag",
+    "unlinkedBody": "Bitten Sie die Kasse, Sie unter Lieferung > Fahrer zu verknüpfen."
+  },
+  "push": {
+    "title_one": "Neue Lieferung",
+    "title_other": "{{count}} neue Lieferungen"
+  }
+}

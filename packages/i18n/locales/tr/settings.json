@@ -208,7 +208,8 @@
       "z": "Gün sonu",
       "test": "Deneme",
       "drawer": "Çekmece",
-      "report": "Rapor"
+      "report": "Rapor",
+      "delivery": "Paket fişi"
     },
     "state": {
       "queued": "Bekliyor",

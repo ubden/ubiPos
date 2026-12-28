@@ -208,7 +208,8 @@
       "z": "End of day",
       "test": "Test",
       "drawer": "Drawer",
-      "report": "Report"
+      "report": "Report",
+      "delivery": "Delivery slip"
     },
     "state": {
       "queued": "Waiting",

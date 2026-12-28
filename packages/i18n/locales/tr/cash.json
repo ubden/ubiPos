@@ -22,7 +22,8 @@
     "expense": "Masraf",
     "in": "Para girişi",
     "out": "Para çıkışı",
-    "bank": "Bankaya yatan"
+    "bank": "Bankaya yatan",
+    "courier": "Kurye teslimi"
   },
   "kindHint": {
     "expense": "Kasadan ödenen gider",
@@ -109,5 +110,7 @@
   "voids": "İptal edilen",
   "billCount": "Hesap sayısı",
   "guestCount": "Kişi sayısı",
-  "avgBill": "Hesap ortalaması"
+  "avgBill": "Hesap ortalaması",
+  "courierCash": "Kuryelerin teslim etmediği nakit: {{amount}}",
+  "settleCouriers": "Hesaplaş"
 }

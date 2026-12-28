@@ -47,6 +47,7 @@ export default function CashPage() {
               <Sum label={t('cashSales')} value={f.money(c.sales)} />
               {c.tips ? <Sum label={t('cashTips')} value={f.money(c.tips)} /> : null}
               {c.accountPayments ? <Sum label={t('accountPayments')} value={f.money(c.accountPayments)} /> : null}
+              {c.courier ? <Sum label={t('kind.courier')} value={f.money(c.courier)} /> : null}
               {c.in ? <Sum label={t('kind.in')} value={f.money(c.in)} /> : null}
               {c.expenses ? <Sum label={t('kind.expense')} value={`−${f.money(c.expenses)}`} /> : null}
               {c.out ? <Sum label={t('kind.out')} value={`−${f.money(c.out)}`} /> : null}
@@ -67,7 +68,7 @@ export default function CashPage() {
             {s.movements.length ? (
               <Card className="p-5">
                 <h2 className="mb-1 font-bold">{t('movements')}</h2>
-                <ul className="divide-y divide-line">{s.movements.map((m) => <li key={m.id} className="flex items-baseline gap-3 py-2.5"><span className="num text-muted">{f.time(m.at)}</span><span className="min-w-0 flex-1"><span className="font-semibold">{m.category || t(`kind.${m.kind}`)}</span><span className="block truncate text-sm text-muted">{[m.note, m.userName].filter(Boolean).join(', ')}</span></span><span className="num text-[17px] font-semibold">{m.kind === 'in' ? '+' : '−'}{f.money(m.amount)}</span></li>)}</ul>
+                <ul className="divide-y divide-line">{s.movements.map((m) => <li key={m.id} className="flex items-baseline gap-3 py-2.5"><span className="num text-muted">{f.time(m.at)}</span><span className="min-w-0 flex-1"><span className="font-semibold">{m.category || t(`kind.${m.kind}`)}</span><span className="block truncate text-sm text-muted">{[m.note, m.userName].filter(Boolean).join(', ')}</span></span><span className="num text-[17px] font-semibold">{m.kind === 'in' || m.kind === 'courier' ? '+' : '−'}{f.money(m.amount)}</span></li>)}</ul>
               </Card>
             ) : null}
           </div>

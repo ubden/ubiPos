@@ -1,12 +1,17 @@
 import type { ServerEvent } from '@qr/contracts';
 import { useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { onEvent } from '../lib/live.ts';
+import { CallCards } from '../features/delivery/calls.tsx';
+import { useNewDelivery } from '../features/delivery/data.ts';
 import { GuestOrdersHost, openGuestOrders } from '../features/qrmenu/guest-orders.tsx';
 import { useSession } from '../lib/session.ts';
 import { buzz, play } from '../lib/sound.ts';
 import { toast } from '../lib/toast.ts';
+
+/** Yeni paket penceresi ilk açılışta yüklenir. */
+const NewDeliveryHost = lazy(() => import('../features/delivery/new-order.tsx').then((m) => ({ default: m.NewDeliveryHost })));
 
 /** Anında haber verilmesi gereken olaylar: hazır sipariş, garson çağrısı, takılan fiş. */
 export function LiveAlerts() {
@@ -27,6 +32,9 @@ export function LiveAlerts() {
     } else if (e.type === 'print_problem' && (handles || takes)) {
       play('error');
       toast(t('alerts.print', { printer: d.printer ?? '' }), { tone: 'error', ms: 9000, ...(handles ? { action: { label: t('alerts.look'), run: () => void go({ to: '/settings/printers' as never }) } } : {}) });
+    } else if (e.type === 'delivery_returned') {
+      play('error');
+      toast(t('delivery:returnedAlert', { n: d.number ?? '', reason: d.reason ?? '' }), { tone: 'warn', ms: 12_000, action: { label: t('alerts.look'), run: () => void go({ to: '/delivery' }) } });
     } else if (e.type === 'rule_alert') {
       play('ready');
       buzz([120, 80, 120]);
@@ -41,5 +49,6 @@ export function LiveAlerts() {
       toast(t('alerts.guestOrder', { table: t('floor:table', { name: d.table ?? '' }) }), { tone: 'info', ms: 12_000, ...(d.auto ? {} : { action: { label: t('alerts.look'), run: openGuestOrders } }) });
     }
   }), [t, go, uid, takes, cooks, handles, can, device.mode]);
-  return <GuestOrdersHost />;
+  const ordering = useNewDelivery((s) => !!s.seed);
+  return <><GuestOrdersHost /><CallCards />{ordering ? <Suspense fallback={null}><NewDeliveryHost /></Suspense> : null}</>;
 }

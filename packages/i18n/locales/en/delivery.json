@@ -1,0 +1,201 @@
+{
+  "title": "Delivery",
+  "none": "No open deliveries",
+  "noneBody": "Phone, takeaway and platform orders show up here.",
+  "noItems": "No items yet",
+  "select": "Select #{{n}}",
+  "picked_one": "{{count}} order selected",
+  "picked_other": "{{count}} orders selected",
+  "column": {
+    "new": "New",
+    "kitchen": "In progress",
+    "road": "On the way",
+    "done": "Delivered"
+  },
+  "tab": {
+    "new": "New",
+    "kitchen": "Ready",
+    "road": "Out",
+    "done": "Done"
+  },
+  "empty": {
+    "new": "No new orders",
+    "kitchen": "Nothing in progress",
+    "road": "Nothing on the way",
+    "done": "Nothing delivered today"
+  },
+  "status": {
+    "new": "New",
+    "preparing": "Being prepared",
+    "ready": "Ready",
+    "on_way": "On the way",
+    "delivered": "Delivered",
+    "returned": "Not delivered"
+  },
+  "action": {
+    "finish": "Finish order",
+    "ready": "Mark ready",
+    "again": "Send again",
+    "left": "Send out",
+    "handOver": "Hand over",
+    "delivered": "Delivered"
+  },
+  "moved": {
+    "new": "#{{n}} moved back to new",
+    "preparing": "#{{n}} is being prepared",
+    "ready": "#{{n}} is ready",
+    "on_way": "#{{n}} is on the way",
+    "delivered": "#{{n}} delivered",
+    "returned": "#{{n}} came back"
+  },
+  "back": {
+    "preparing": "Move back to being prepared",
+    "ready": "Move back to ready",
+    "on_way": "Move back to on the way"
+  },
+  "promisedAt": "Due {{at}}",
+  "returnedWhy": "Not delivered: {{reason}}",
+  "returnedAlert": "#{{n}} was not delivered: {{reason}}",
+  "pay": {
+    "paid": "Paid",
+    "paidWith": "Paid: {{method}}",
+    "unpaid": "Unpaid",
+    "door": "{{method}} at the door",
+    "counter": "{{method}} on pickup",
+    "online": "Paid via {{method}}",
+    "unknown": "Not set"
+  },
+  "phone": "Phone",
+  "phoneOptional": "Phone (optional)",
+  "customerName": "Name",
+  "address": "Address",
+  "district": "District",
+  "directions": "Directions",
+  "directionsHint": "Floor, bell, door colour",
+  "platform": "Platform",
+  "platformRef": "Platform order no.",
+  "expected": "Payment",
+  "paidOnline": "Paid on the platform",
+  "fee": "Delivery fee",
+  "promised": "Promised time",
+  "total": "Total",
+  "courier": "Courier",
+  "openedAt": "Ordered at",
+  "leftAt": "Left at",
+  "deliveredAt": "Delivered at",
+  "openOrder": "Open order",
+  "takePayment": "Take payment",
+  "changeCourier": "Change courier",
+  "editInfo": "Edit details",
+  "edit": "Details of #{{n}}",
+  "printSlip": "Print delivery slip",
+  "printed": "Printing delivery slip",
+  "cancel": "Cancel order",
+  "cancelTitle": "Cancel #{{n}}?",
+  "cancelled": "#{{n}} cancelled",
+  "new": {
+    "title": "New order",
+    "short": "New",
+    "kind": "Order type",
+    "open": "Choose items",
+    "openRepeat": "Prepare the same",
+    "byName": "Find by name",
+    "findCustomer": "Find customer",
+    "otherCustomer": "Other customer",
+    "willSave": "This number is new. It is added to your customers with the order.",
+    "blocked": "This customer is blocked.",
+    "otherAddress": "Another address",
+    "lastOrders": "Recent orders",
+    "repeat": "Repeat",
+    "repeating": "Will be added",
+    "repeatHint": "Items are added at today's prices. You can change them before sending.",
+    "skipped": "Items not added: {{list}}",
+    "why": {
+      "sold_out": "sold out",
+      "gone": "no longer on the menu",
+      "options": "options changed"
+    }
+  },
+  "deliver": {
+    "title": "Delivering #{{n}}",
+    "collect": "Amount to collect",
+    "receipt": "Print receipt",
+    "unpaid": "Deliver without payment"
+  },
+  "return": {
+    "title": "Why was #{{n}} not delivered?",
+    "yes": "Not delivered",
+    "why": {
+      "away": "Nobody home",
+      "address": "Address not found",
+      "refused": "Customer refused",
+      "phone": "No answer on phone",
+      "customer": "Customer changed their mind",
+      "stock": "Out of stock"
+    }
+  },
+  "assign": {
+    "title": "Give to courier",
+    "leave": "Leaves right away",
+    "print": "Print delivery slip",
+    "noCourier": "Send without courier",
+    "noCourierHint": "If the platform's rider took it",
+    "remove": "Remove courier",
+    "left_one": "{{name}} left with the order",
+    "left_other": "{{name}} left with {{count}} orders",
+    "given_one": "Order given to {{name}}",
+    "given_other": "{{count}} orders given to {{name}}",
+    "leftAlone_one": "Order is on the way",
+    "leftAlone_other": "{{count}} orders are on the way",
+    "removed_one": "Courier removed",
+    "removed_other": "Courier removed from {{count}} orders"
+  },
+  "couriers": {
+    "title": "Couriers",
+    "add": "Add courier",
+    "edit": "Edit {{name}}",
+    "none": "No couriers",
+    "noneBody": "Add a courier to hand out orders and collect the cash here at the end of the shift.",
+    "out_one": "{{count}} out",
+    "out_other": "{{count}} out",
+    "free": "Available",
+    "passive": "Inactive",
+    "active": "Active",
+    "user": "User",
+    "userHint": "Lets the courier see their orders on their own phone.",
+    "noUser": "None, does not use a phone"
+  },
+  "settle": {
+    "title": "Courier account",
+    "action": "Settle",
+    "expected": "Cash to hand over",
+    "received": "Received",
+    "difference": "Difference",
+    "even": "Exact",
+    "take": "Receive {{amount}}",
+    "closeEmpty": "Close account",
+    "items": "Deliveries",
+    "history": "Earlier settlements",
+    "nothing": "Nothing to settle",
+    "done": "Courier settled",
+    "doneShort": "Settled, {{amount}} short",
+    "doneOver": "Settled, {{amount}} over",
+    "noSession": "The till is closed. The cash goes into an open till.",
+    "openSession": "Open the till"
+  },
+  "mine": {
+    "title": "My deliveries",
+    "cash": "Cash on you: {{amount}}",
+    "none": "No deliveries for you",
+    "noneBody": "New deliveries appear here with a sound.",
+    "waiting": "Waiting at the shop",
+    "call": "Call",
+    "map": "Map",
+    "unlinked": "You are not set up as a courier",
+    "unlinkedBody": "Ask the cashier to link you under Delivery > Couriers."
+  },
+  "push": {
+    "title_one": "New delivery",
+    "title_other": "{{count}} new deliveries"
+  }
+}

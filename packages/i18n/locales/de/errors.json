@@ -132,5 +132,17 @@
   "DEFAULT_WAREHOUSE": "Verkäufe buchen von hier ab. Wählen Sie dafür zuerst einen anderen Lagerort.",
   "WAREHOUSE_CLOSED": "{{name}} ist geschlossen. Öffnen Sie den Lagerort zuerst wieder.",
   "SAME_WAREHOUSE": "Beide Lagerorte sind gleich. Ändern Sie einen.",
-  "DOCUMENT_REVERSED": "Dieser Beleg ist bereits storniert."
+  "DOCUMENT_REVERSED": "Dieser Beleg ist bereits storniert.",
+  "ADDRESS_REQUIRED": "Lieferadresse eingeben.",
+  "FEE_NOT_ALLOWED": "Für diese Bestellung ist keine Liefergebühr möglich.",
+  "NOT_YOUR_DELIVERY": "Diese Lieferung ist Ihnen nicht zugeteilt.",
+  "DELIVERY_PAID": "An der Tür wurde bezahlt. Zum Korrigieren die Rechnung unter Kasse > Rechnungen erstatten oder die Zahlungsart ändern.",
+  "COURIER_HAS_CASH": "{{name}} hat noch Bargeld. Zuerst abrechnen.",
+  "COURIER_USER_TAKEN": "Dieser Benutzer ist schon mit {{name}} verknüpft.",
+  "NOTHING_TO_SETTLE": "Für {{name}} gibt es nichts abzurechnen.",
+  "SESSION_NEEDED": "Die Kasse ist geschlossen. Zum Annehmen des Geldes zuerst öffnen.",
+  "BAD_DLL_PATH": "Den vollständigen Pfad eingeben. Die Datei muss auf diesem Computer liegen und auf .dll enden.",
+  "ADDRESS_MISSING": "Adresse des Geräts eingeben.",
+  "LOGIN_MISSING": "Benutzername und Passwort eingeben.",
+  "DELIVERY_MOVED": "Der Status der Lieferung hat sich gerade geändert. Bitte erneut prüfen."
 }

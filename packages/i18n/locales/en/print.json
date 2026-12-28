@@ -62,11 +62,14 @@
   },
   "delivery": {
     "title": "DELIVERY",
-    "address": "Address",
     "directions": "Directions",
     "courier": "Courier: {{name}}",
     "collect": "To collect",
-    "prepaid": "Paid"
+    "prepaid": "Paid",
+    "collectWith": "Pay at the door: {{method}}",
+    "promised": "Promised for {{at}}",
+    "fee": "Delivery fee",
+    "feeChanged": "Delivery fee changed"
   },
   "z": {
     "title": "END OF DAY REPORT",
@@ -101,7 +104,8 @@
     "difference": "Difference",
     "accountCharges": "Charged to accounts",
     "accountCollections": "Account payments",
-    "signature": "Signature"
+    "signature": "Signature",
+    "courier": "Courier cash"
   },
   "test": {
     "title": "Printer ready",

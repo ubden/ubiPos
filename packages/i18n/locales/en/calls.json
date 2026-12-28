@@ -1,0 +1,98 @@
+{
+  "incoming": "Incoming calls",
+  "recent": "Calls",
+  "none": "No calls",
+  "noneBody": "Once caller ID is connected, incoming and missed calls appear here.",
+  "setup": "Set up caller ID",
+  "status": {
+    "ringing": "Ringing",
+    "answered": "In call",
+    "ended": "Call ended",
+    "missed": "Missed"
+  },
+  "line": "line {{line}}",
+  "hidden": "Hidden number",
+  "hiddenBody": "The caller hides their number. Ask for it and type it into the order.",
+  "unknown": "Not in your customers",
+  "blocked": "Blocked customer",
+  "lastOrder": "Last order {{at}}: {{items}}",
+  "newOrder": "New delivery",
+  "reserve": "Reservation",
+  "seen": "Mark as seen",
+  "callBack": "Call back",
+  "openOrder": "Open order",
+  "settings": {
+    "use": "Use",
+    "last": "Last heard: {{at}}",
+    "down": "Not connected",
+    "state": {
+      "connecting": "Connecting",
+      "ready": "Connected",
+      "waiting": "Waiting for the first call"
+    },
+    "problem": {
+      "REFUSED": "The other side refused the connection. Trying again.",
+      "FRITZ_CLOSED": "The box was found but call monitoring is off. Dial #96*5* on a phone connected to it.",
+      "NOT_FOUND": "This address was not found. Check the address and your internet connection.",
+      "UNREACHABLE": "No answer. Check that the device is on and in the same network.",
+      "CLOSED": "The connection dropped and is being restored.",
+      "AUTH": "The user name or password was not accepted.",
+      "UNFILLED": "A call was reported, but with the name of the variable instead of the number. Pick the caller number variable from the list in the app.",
+      "WINDOWS_ONLY": "This box only works on a Windows computer.",
+      "DLL_UNSET": "Enter the path of the file and save.",
+      "DLL_MISSING": "The file is not at this path. Check the path.",
+      "DLL_BAD": "The file could not be opened. Ask the manufacturer for the 64-bit version.",
+      "DLL_OLD": "This is not the expected version. Ask the manufacturer for the current cid.dll.",
+      "CRASHED": "The manufacturer's file closed unexpectedly and is being restarted."
+    },
+    "test": {
+      "title": "Test call",
+      "hint": "Shows the caller card on the register. No phone rings.",
+      "number": "Number",
+      "any": "If empty, one of your customers",
+      "run": "Try",
+      "hidden": "Try a hidden number",
+      "done": "Test call sent"
+    },
+    "webhook": {
+      "title": "Mobile phone or cloud PBX",
+      "hint": "An automation app on an Android phone, or a cloud PBX such as Verimor or Bulutfon, reports callers to this address.",
+      "saveFirst": "After saving, the address and the steps appear here.",
+      "from": "Where calls come from",
+      "phone": "Mobile phone",
+      "pbx": "PBX",
+      "qr": "QR code of the address",
+      "phoneStep1": "Install an automation app such as MacroDroid on the Android phone.",
+      "phoneStep2": "Create a rule that sends an \"HTTP request\" on an \"incoming call\" and scan this code for the address.",
+      "phoneStep3": "At the end of the address, add the caller number variable from the app's list. The phone must be on the same Wi-Fi as this computer.",
+      "pbxStep1": "Open the event notification (webhook) section in your PBX panel.",
+      "pbxStep2": "Paste this address and choose incoming call events.",
+      "pbxStep3": "The PBX calls in from the internet. Whoever set up your network should open only this address to the outside and keep the rest of the program closed.",
+      "secret": "Keep this address private. Anyone who has it can make calls appear on your screen.",
+      "renew": "Renew address",
+      "renewAsk": "Renew the address?",
+      "renewBody": "The old address stops working at once. You need to enter the new one in the phone or PBX.",
+      "renewed": "Address renewed"
+    },
+    "cidshow": {
+      "title": "CIDSHOW USB box",
+      "hint": "A caller ID box plugged into the phone line.",
+      "step1": "Connect the box to the phone line and to a USB port of this computer.",
+      "step2": "Get the 64-bit cid.dll file from the manufacturer of the box and save it on this computer. It does not come with this program.",
+      "step3": "Enter the full path of the file below.",
+      "path": "Path of cid.dll"
+    },
+    "netgsm": {
+      "title": "Netgsm PBX",
+      "hint": "Connects over the internet. Use the API user from the Netgsm PBX panel.",
+      "user": "User name",
+      "password": "Password"
+    },
+    "fritzbox": {
+      "title": "FRITZ!Box",
+      "hint": "Incoming calls from a FRITZ!Box in the same network.",
+      "host": "Address of the box",
+      "code": "Before first use, dial #96*5* on a phone connected to the box."
+    }
+  }
+}

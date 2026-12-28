@@ -153,6 +153,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
         // Basılmış fişin görüntüsü bir ay sonra gereksizdir; hesap kayıtları durur.
         app.rules.cleanup(Date.now() - 60 * 86_400_000);
         app.printing.cleanup(Date.now() - 30 * 86_400_000);
+        app.callerId.cleanup();
       };
       sweep = setInterval(clean, 3_600_000);
       sweep.unref();

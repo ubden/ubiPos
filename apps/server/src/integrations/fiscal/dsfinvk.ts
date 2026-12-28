@@ -1,5 +1,5 @@
 import { allocate, mulDiv, sum, taxBreakdown, taxFromGross, type TaxPart, taxRateBp } from '@qr/core';
-import { and, asc, desc, eq, gt, gte, isNotNull, lt, lte } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, gte, isNotNull, lt, lte, ne } from 'drizzle-orm';
 import { countryOf, type Ctx } from '../../kernel/app.ts';
 import { conflict } from '../../kernel/errors.ts';
 import { zip } from '../../kernel/zip.ts';
@@ -8,6 +8,7 @@ import { billLines, bills, paymentMethods, payments } from '../../modules/billin
 import { cashMovements, cashSessions, dayClosures } from '../../modules/cash/schema.ts';
 import { categories } from '../../modules/catalog/schema.ts';
 import { customerLedger, customers } from '../../modules/customers/schema.ts';
+import { courierSettlements } from '../../modules/delivery/schema.ts';
 import { orders } from '../../modules/orders/schema.ts';
 import type { TseSignature } from './adapter.ts';
 import { fiscalConfig, posSerial, type TseModule } from './config.ts';
@@ -213,7 +214,11 @@ function bonsOf(ctx: Ctx, from: number, z: Closure): Bon[] {
     money(`opening:${s.id}`, `a-${s.id}`, 'Anfangsbestand', s.openingFloat, s.openedAt, s.openedBy);
     if (s.closedAt) money(`difference:${s.id}`, `d-${s.id}`, 'DifferenzSollIst', (s.counted ?? 0) - (s.expected ?? 0), s.closedAt, s.closedBy, { note: s.note });
   }
-  for (const m of db.select().from(cashMovements).where(and(gt(cashMovements.at, from), lte(cashMovements.at, z.toAt))).all()) {
+  // Kapıda alınan nakit satışta zaten "Bar" yazılıdır; kurye hesabında yalnız fark ayrı kayıttır.
+  for (const s of db.select().from(courierSettlements).where(and(gt(courierSettlements.at, from), lte(courierSettlements.at, z.toAt))).all()) {
+    money(`difference:${s.id}`, `d-${s.id}`, 'DifferenzSollIst', s.received - s.expected, s.at, s.userId, { note: s.note });
+  }
+  for (const m of db.select().from(cashMovements).where(and(gt(cashMovements.at, from), lte(cashMovements.at, z.toAt), ne(cashMovements.kind, 'courier'))).all()) {
     money(`movement:${m.id}`, m.id, m.kind === 'bank' ? 'Geldtransit' : m.kind === 'in' ? 'Einzahlung' : 'Auszahlung', m.amount, m.at, m.userId, { note: [m.category, m.note].filter(Boolean).join(', ') });
   }
   const collected = db.select({ l: customerLedger, method: paymentMethods }).from(customerLedger).leftJoin(paymentMethods, eq(paymentMethods.id, customerLedger.methodId)).where(and(eq(customerLedger.kind, 'payment'), gt(customerLedger.at, from), lte(customerLedger.at, z.toAt))).all();

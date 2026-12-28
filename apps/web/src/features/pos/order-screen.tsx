@@ -75,11 +75,11 @@ export function OrderScreen({ id, seed, onExit, onPaid, payNow, quick, title }: 
     return m;
   }, [order]);
 
-  // Tüm ürünleri silinen adisyon masayı dolu göstermesin.
+  // Tüm ürünleri silinen adisyon masayı dolu göstermesin; tek başına kalan teslimat ücreti de sayılmaz.
   useEffect(() => () => {
     void settled(id).then((real) => {
       const o = live.current.order;
-      if (o && o.status === 'open' && o.version > 0 && o.lines.every((l) => openQty(l) <= 0 && l.billedQty === 0) && !o.paid) void api.post(`/orders/${real}/cancel`, { reason: '-' }).catch(() => {});
+      if (o && o.status === 'open' && o.version > 0 && o.lines.every((l) => !l.productId || (openQty(l) <= 0 && l.billedQty === 0)) && !o.paid) void api.post(`/orders/${real}/cancel`, { reason: '-' }).catch(() => {});
     });
   }, [id]);
 
@@ -109,7 +109,7 @@ export function OrderScreen({ id, seed, onExit, onPaid, payNow, quick, title }: 
   if (order.status !== 'open' && !paying) return <Empty icon={ReceiptText} title={t(order.status === 'merged' ? 'merged' : 'closedOrder')} action={<Button tone="primary" onClick={onExit}>{t('common:back')}</Button>} />;
   const line: OrderLineView | undefined = order.lines.find((l) => l.id === editing);
   const lineProduct = line ? catalog.products.find((p) => p.id === line.productId) : undefined;
-  const drafts = draftsOf(order).next;
+  const drafts = draftsOf(order).goods;
   const draftQty = drafts.reduce((a, l) => a + l.qty, 0);
   const askFire = () => (order.heldCourses.length > 1 ? setDialog('fire') : fire.mutate(undefined));
   const heading = title ?? (order.tableName ? t('floor:table', { name: order.tableName }) : t(`common:type.${order.type}`));

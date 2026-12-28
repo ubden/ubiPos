@@ -1,6 +1,6 @@
 {
-  "id": "2a58c28c-9180-47bb-b279-02d60e7e5bdf",
-  "prevId": "19849076-50ff-41ce-b68b-984772a69b56",
+  "id": "e117c800-5f36-41b4-a523-e73269322b4e",
+  "prevId": "0beb50ac-2b5f-4fee-87ad-50ae4151720c",
   "version": "6",
   "dialect": "sqlite",
   "tables": {
@@ -1778,6 +1778,13 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "courier_id": {
+          "name": "courier_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         }
       },
       "indexes": {
@@ -1800,6 +1807,13 @@
           "name": "payments_session",
           "columns": [
             "session_id"
+          ],
+          "isUnique": false
+        },
+        "payments_courier": {
+          "name": "payments_courier",
+          "columns": [
+            "courier_id"
           ],
           "isUnique": false
         }
@@ -3041,6 +3055,14 @@
           "notNull": false,
           "autoincrement": false
         },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'ringing'"
+        },
         "at": {
           "name": "at",
           "type": "integer",
@@ -3083,6 +3105,14 @@
           "columns": [
             "source",
             "external_id"
+          ],
+          "isUnique": false
+        },
+        "calls_number": {
+          "name": "calls_number",
+          "columns": [
+            "normalized",
+            "at"
           ],
           "isUnique": false
         }
@@ -3728,6 +3758,13 @@
           "notNull": true,
           "autoincrement": false,
           "default": 0
+        },
+        "fee_line_id": {
+          "name": "fee_line_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         },
         "promised_at": {
           "name": "promised_at",

@@ -1,0 +1,98 @@
+{
+  "incoming": "Gelen aramalar",
+  "recent": "Aramalar",
+  "none": "Arama yok",
+  "noneBody": "Arayan numara bağlanınca gelen ve cevapsız aramalar burada görünür.",
+  "setup": "Arayan numarayı kur",
+  "status": {
+    "ringing": "Arıyor",
+    "answered": "Konuşuluyor",
+    "ended": "Görüşme bitti",
+    "missed": "Cevapsız"
+  },
+  "line": "hat {{line}}",
+  "hidden": "Gizli numara",
+  "hiddenBody": "Arayan numarasını gizlemiş. Telefonunu sorup siparişe yazın.",
+  "unknown": "Kayıtlı değil",
+  "blocked": "Engellenmiş müşteri",
+  "lastOrder": "Son sipariş {{at}}: {{items}}",
+  "newOrder": "Paket siparişi aç",
+  "reserve": "Rezervasyon",
+  "seen": "Bakıldı olarak işaretle",
+  "callBack": "Geri ara",
+  "openOrder": "Siparişe git",
+  "settings": {
+    "use": "Kullan",
+    "last": "Son haber: {{at}}",
+    "down": "Bağlı değil",
+    "state": {
+      "connecting": "Bağlanıyor",
+      "ready": "Bağlı",
+      "waiting": "İlk arama bekleniyor"
+    },
+    "problem": {
+      "REFUSED": "Karşı taraf bağlantıyı kabul etmedi. Yeniden deneniyor.",
+      "FRITZ_CLOSED": "Kutu bulundu ama arama bildirimi kapalı. Kutuya bağlı telefondan #96*5* tuşlayın.",
+      "NOT_FOUND": "Bu adres bulunamadı. Adresi ve internet bağlantısını kontrol edin.",
+      "UNREACHABLE": "Yanıt gelmiyor. Cihazın açık ve aynı ağda olduğuna bakın.",
+      "CLOSED": "Bağlantı koptu, yeniden kuruluyor.",
+      "AUTH": "Kullanıcı adı veya parola kabul edilmedi.",
+      "UNFILLED": "Bildirim geldi ama içinde numara yerine değişkenin adı var. Uygulamada arayan numara değişkenini listeden seçin.",
+      "WINDOWS_ONLY": "Bu kutu yalnız Windows bilgisayarda çalışır.",
+      "DLL_UNSET": "Dosyanın yolunu yazıp kaydedin.",
+      "DLL_MISSING": "Dosya bu yolda yok. Yolu kontrol edin.",
+      "DLL_BAD": "Dosya açılamadı. Üreticiden 64 bit sürümünü isteyin.",
+      "DLL_OLD": "Bu dosya beklenen sürüm değil. Üreticiden güncel cid.dll dosyasını isteyin.",
+      "CRASHED": "Üreticinin dosyası beklenmedik biçimde kapandı, yeniden başlatılıyor."
+    },
+    "test": {
+      "title": "Deneme araması",
+      "hint": "Kasa ekranında arayan kartını gösterir; telefon çalmaz.",
+      "number": "Numara",
+      "any": "Boşsa kayıtlı bir müşteri",
+      "run": "Dene",
+      "hidden": "Gizli numarayla dene",
+      "done": "Deneme araması gönderildi"
+    },
+    "webhook": {
+      "title": "Cep telefonu veya bulut santral",
+      "hint": "Android telefondaki otomasyon uygulaması veya Verimor, Bulutfon gibi santraller arayanı bu adrese bildirir.",
+      "saveFirst": "Kaydedince adres ve kurulum adımları burada görünür.",
+      "from": "Arama nereden geliyor",
+      "phone": "Cep telefonu",
+      "pbx": "Santral",
+      "qr": "Bildirim adresinin QR kodu",
+      "phoneStep1": "Android telefona MacroDroid gibi bir otomasyon uygulaması kurun.",
+      "phoneStep2": "\"Gelen arama\" olunca \"HTTP isteği\" gönderen bir kural açın ve adres olarak bu kodu okutun.",
+      "phoneStep3": "Adresin sonuna, uygulamanın listesinden arayan numara değişkenini ekleyin. Telefon bu bilgisayarla aynı Wi-Fi'da olmalı.",
+      "pbxStep1": "Santralinizin panelinde olay bildirimi (webhook) bölümünü açın.",
+      "pbxStep2": "Bu adresi yapıştırın ve gelen arama olaylarını seçin.",
+      "pbxStep3": "Santral internetten arar. Ağınızı kuran kişi yalnız bu adresi dışarı açsın, programın geri kalanı dışarıya kapalı kalsın.",
+      "secret": "Bu adres gizlidir. Bilen herkes ekranınıza arama düşürebilir.",
+      "renew": "Adresi yenile",
+      "renewAsk": "Adres yenilensin mi?",
+      "renewBody": "Eski adres hemen çalışmaz olur. Yeni adresi telefona veya santrale yeniden yazmanız gerekir.",
+      "renewed": "Adres yenilendi"
+    },
+    "cidshow": {
+      "title": "CIDSHOW USB kutusu",
+      "hint": "Telefon hattına takılan arayan numara kutusu.",
+      "step1": "Kutuyu telefon hattına ve bu bilgisayarın USB girişine takın.",
+      "step2": "Kutunun üreticisinden 64 bit cid.dll dosyasını alıp bu bilgisayara kaydedin. Dosya bu programla gelmez.",
+      "step3": "Dosyanın tam yolunu aşağıya yazın.",
+      "path": "cid.dll dosyasının yolu"
+    },
+    "netgsm": {
+      "title": "Netgsm santral",
+      "hint": "İnternet üzerinden bağlanır. Bilgiler Netgsm santral panelindeki API kullanıcısına aittir.",
+      "user": "Kullanıcı adı",
+      "password": "Parola"
+    },
+    "fritzbox": {
+      "title": "FRITZ!Box",
+      "hint": "Aynı ağdaki FRITZ!Box modeminden gelen aramalar.",
+      "host": "Kutunun adresi",
+      "code": "İlk kullanımda kutuya bağlı bir telefondan #96*5* tuşlayın."
+    }
+  }
+}

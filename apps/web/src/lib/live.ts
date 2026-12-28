@@ -12,7 +12,7 @@ export const onEvent = (fn: (e: ServerEvent) => void): (() => void) => {
 };
 
 /** Bir konu değişince tazelenecek sorgular. Sorgu anahtarının ilk parçası konu adıdır. */
-const ALSO: Partial<Record<Topic, string[]>> = { settings: ['bootstrap', 'payment-methods', 'registers'], users: ['bootstrap', 'roles'], devices: ['bootstrap'], cash: ['registers'], fiscal: ['bootstrap'], catalog: ['stations'] };
+const ALSO: Partial<Record<Topic, string[]>> = { orders: ['delivery'], settings: ['bootstrap', 'payment-methods', 'registers'], users: ['bootstrap', 'roles'], devices: ['bootstrap'], cash: ['registers'], fiscal: ['bootstrap'], catalog: ['stations'] };
 let pending = new Set<string>();
 function refresh(key: string): void {
   pending.add(key);
