@@ -110,5 +110,6 @@
   "continueBill": "Hesaba dön",
   "chooseAccount": "Hangi cari hesaba yazılsın?",
   "noSession": "Kasa açılmadı. Alınan nakit kasa sayımında görünmez.",
-  "happyHour": "İndirimli, liste {{price}}"
+  "happyHour": "İndirimli, liste {{price}}",
+  "addingBy": "{{name}} ekliyor"
 }

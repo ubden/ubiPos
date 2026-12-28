@@ -8,7 +8,7 @@ import { api } from '../../lib/api.ts';
 import { defaultModifiers, defaultPortion, groupsOf, needsChoice, useCatalog } from '../../lib/catalog.ts';
 import { useFormat } from '../../lib/format.ts';
 import { useCommand, useNow, useWide } from '../../lib/hooks.ts';
-import { addLine, enqueue, type NewLine, openOp, type OrderSeed, putOrder, removeDraft, sendDrafts, setLine, settled, useAlias, useOrder } from '../../lib/order-queue.ts';
+import { addLine, draftsOf, enqueue, type NewLine, openOp, type OrderSeed, putOrder, removeDraft, sendDrafts, setLine, settled, useAlias, useOrder } from '../../lib/order-queue.ts';
 import { useSession, useSettings } from '../../lib/session.ts';
 import { toast } from '../../lib/toast.ts';
 import { Badge, Button, Empty, IconButton, Input, Loading, Modal, ReasonModal, Spinner } from '../../ui/index.ts';
@@ -71,9 +71,9 @@ export function OrderScreen({ id, seed, onExit, onPaid, payNow, quick, title }: 
   const long = useCallback((p: ProductView) => setAdding(p), []);
   const counts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const l of order?.lines ?? []) if (l.status === 'draft' && l.productId) m.set(l.productId, (m.get(l.productId) ?? 0) + l.qty);
+    for (const l of order ? draftsOf(order).own : []) if (l.productId) m.set(l.productId, (m.get(l.productId) ?? 0) + l.qty);
     return m;
-  }, [order?.lines]);
+  }, [order]);
 
   // Tüm ürünleri silinen adisyon masayı dolu göstermesin.
   useEffect(() => () => {
@@ -109,7 +109,7 @@ export function OrderScreen({ id, seed, onExit, onPaid, payNow, quick, title }: 
   if (order.status !== 'open' && !paying) return <Empty icon={ReceiptText} title={t(order.status === 'merged' ? 'merged' : 'closedOrder')} action={<Button tone="primary" onClick={onExit}>{t('common:back')}</Button>} />;
   const line: OrderLineView | undefined = order.lines.find((l) => l.id === editing);
   const lineProduct = line ? catalog.products.find((p) => p.id === line.productId) : undefined;
-  const drafts = order.lines.filter((l) => l.status === 'draft');
+  const drafts = draftsOf(order).next;
   const draftQty = drafts.reduce((a, l) => a + l.qty, 0);
   const askFire = () => (order.heldCourses.length > 1 ? setDialog('fire') : fire.mutate(undefined));
   const heading = title ?? (order.tableName ? t('floor:table', { name: order.tableName }) : t(`common:type.${order.type}`));

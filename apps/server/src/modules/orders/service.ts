@@ -144,8 +144,11 @@ export function addLines(ctx: Ctx, o: OrderRow, inputs: ParsedLine[], opts: { me
   touch(ctx, o, o.billRequestedAt ? { billRequestedAt: null } : {});
 }
 
-export function sendLines(ctx: Ctx, o: OrderRow, opts: { lineIds?: string[] | undefined; hold: boolean }): number {
-  const drafts = linesOf(ctx, o.id).filter((l) => l.status === 'draft' && (!opts.lineIds || opts.lineIds.includes(l.id)));
+export function sendLines(ctx: Ctx, o: OrderRow, opts: { lineIds?: string[] | undefined; hold: boolean; ownFirst?: boolean }): number {
+  const all = linesOf(ctx, o.id).filter((l) => l.status === 'draft' && (!opts.lineIds || opts.lineIds.includes(l.id)));
+  // Aynı masaya yazan başka garsonun bitmemiş satırları birlikte gitmez; kendi satırı olmayan kişi bekleyenlerin hepsini gönderebilir.
+  const own = opts.ownFirst ? all.filter((l) => !l.createdBy || l.createdBy === ctx.user?.id) : [];
+  const drafts = own.length ? own : all;
   if (!drafts.length) return 0;
   const byTicket = Map.groupBy(drafts.filter((l) => l.stationId), (l) => `${l.stationId}|${l.course}`);
   for (const [key, ls] of [...byTicket].sort(([a], [b]) => (a.split('|')[1] ?? '').localeCompare(b.split('|')[1] ?? ''))) {

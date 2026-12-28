@@ -110,5 +110,6 @@
   "continueBill": "Zur Rechnung",
   "chooseAccount": "Auf welches Kundenkonto?",
   "noSession": "Die Kasse ist nicht geöffnet. Das Bargeld fehlt später in der Zählung.",
-  "happyHour": "Reduziert, regulär {{price}}"
+  "happyHour": "Reduziert, regulär {{price}}",
+  "addingBy": "{{name}} fügt hinzu"
 }

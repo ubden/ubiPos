@@ -60,6 +60,16 @@ describe('sipariş', () => {
     expect(slip.document).toContain('MALİ DEĞERİ YOKTUR');
     expect(slip.document).not.toMatch(/\d+,\d{2}/);
   });
+  it('bir garsonun gönderimi, aynı masada başkasının bitmemiş satırını götürmez', async () => {
+    const w = await h.staff('waiter', 'Selma', '4477');
+    const x = await open();
+    await add(x.id, line('Künefe'));
+    await w.post(`/orders/${x.id}/lines`, { lines: [line('Ayran')] });
+    const state = (v: OrderView) => Object.fromEntries(v.lines.map((l) => [l.name, l.status]));
+    expect(state(await w.post<OrderView>(`/orders/${x.id}/send`))).toEqual({ Künefe: 'draft', Ayran: 'sent' });
+    // Kendi satırı olmayan kişi, bekleyenleri gönderebilir: garson masayı yarım bırakıp gitmiş olabilir.
+    expect(state(await w.post<OrderView>(`/orders/${x.id}/send`))).toEqual({ Künefe: 'sent', Ayran: 'sent' });
+  });
   it('gönderilmiş satır değişmez, silinmez; iptal neden ister ve mutfağa düşer', async () => {
     const x = await open();
     const v = await add(x.id, line('Künefe', 3000));

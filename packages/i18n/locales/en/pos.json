@@ -110,5 +110,6 @@
   "continueBill": "Back to bill",
   "chooseAccount": "Which account?",
   "noSession": "The cash desk is not open. This cash will not appear in the count.",
-  "happyHour": "Reduced, list {{price}}"
+  "happyHour": "Reduced, list {{price}}",
+  "addingBy": "{{name}} is adding"
 }
