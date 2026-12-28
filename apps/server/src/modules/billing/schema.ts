@@ -77,4 +77,6 @@ export const payments = sqliteTable('payments', {
   businessDate: text().notNull(),
   at: time().notNull(),
   reference: text(),
-}, (t) => [index('payments_bill').on(t.billId), index('payments_date').on(t.businessDate, t.kind), index('payments_session').on(t.sessionId)]);
+  /** Parayı kapıda alan kurye; nakit, kurye hesabı kapanınca kasaya girer. */
+  courierId: ref(),
+}, (t) => [index('payments_bill').on(t.billId), index('payments_date').on(t.businessDate, t.kind), index('payments_session').on(t.sessionId), index('payments_courier').on(t.courierId)]);

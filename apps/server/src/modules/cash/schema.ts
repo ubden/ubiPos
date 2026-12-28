@@ -29,7 +29,7 @@ export const cashSessions = sqliteTable('cash_sessions', {
 export const cashMovements = sqliteTable('cash_movements', {
   id: id(),
   sessionId: ref().notNull().references(() => cashSessions.id),
-  kind: text({ enum: ['expense', 'in', 'out', 'bank'] }).notNull(),
+  kind: text({ enum: ['expense', 'in', 'out', 'bank', 'courier'] }).notNull(),
   /** Kasaya giren artı, çıkan eksidir. */
   amount: money().notNull(),
   category: text().notNull().default(''),

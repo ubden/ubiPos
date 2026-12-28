@@ -23,6 +23,8 @@ export const deliveries = sqliteTable('deliveries', {
   platformRef: text().notNull().default(''),
   expectedMethodId: ref(),
   fee: money().notNull().default(0),
+  /** Ücretin adisyondaki satırı. */
+  feeLineId: ref(),
   promisedAt: time(),
   assignedAt: time(),
   leftAt: time(),

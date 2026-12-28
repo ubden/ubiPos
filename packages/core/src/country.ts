@@ -23,6 +23,8 @@ export interface CountryProfile {
   rates: readonly RateRow[];
   /** Yönetmelik gereği servis, kuver ve masa ücreti alınamaz. */
   serviceChargeAllowed: boolean;
+  /** Teslimat ücreti alınabilir mi. Yemeğin yan edimi sayılır: vergisi siparişteki malların oranlarına paylaştırılır. */
+  deliveryFeeAllowed: boolean;
   /** Mutfak fişine fiyat yazılamaz. */
   kitchenSlipPrices: boolean;
   /** Hesap kapanmadan parça parça tahsilat yapılabilir. */
@@ -54,6 +56,7 @@ export const COUNTRIES: Record<CountryCode, CountryProfile> = {
       { taxClass: 'exempt', rateBp: 0, from: '2000-01-01' },
     ],
     serviceChargeAllowed: false,
+    deliveryFeeAllowed: true,
     kitchenSlipPrices: false,
     partialPayments: true,
     trainingWithoutFiscal: false,
@@ -75,6 +78,7 @@ export const COUNTRIES: Record<CountryCode, CountryProfile> = {
       { taxClass: 'exempt', rateBp: 0, from: '2000-01-01' },
     ],
     serviceChargeAllowed: false,
+    deliveryFeeAllowed: true,
     kitchenSlipPrices: false,
     partialPayments: false,
     trainingWithoutFiscal: true,

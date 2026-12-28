@@ -8,7 +8,9 @@ export interface DaySummary {
   payments: { methodId: string; name: string; kind: string; count: number; amount: number; tips: number }[];
   types: { type: string; count: number; amount: number }[];
   staff: { userId: string | null; name: string; count: number; amount: number }[];
-  cash: { opening: number; sales: number; tips: number; accountPayments: number; in: number; out: number; expenses: number; bank: number; expected: number; counted: number; difference: number };
+  cash: { opening: number; sales: number; tips: number; accountPayments: number; in: number; out: number; expenses: number; bank: number;
+    /** Kuryelerin getirdiği eksi yanlarında kalan nakit. Eski gün sonlarında yoktur. */
+    courier?: number; expected: number; counted: number; difference: number };
   expenses: { category: string; amount: number }[];
   accountCharges: number; accountCollections: number; firstBill: number | null; lastBill: number | null;
 }
@@ -22,14 +24,14 @@ export const zDayClose = z.object({
 });
 export interface SessionView {
   id: string; registerId: string; registerName: string; openedAt: number; openedBy: string | null; openingFloat: number; closedAt: number | null; closedBy: string | null; counted: number | null; expected: number;
-  movements: { id: string; kind: 'expense' | 'in' | 'out' | 'bank'; amount: number; category: string; note: string; at: number; userName: string | null }[];
+  movements: { id: string; kind: 'expense' | 'in' | 'out' | 'bank' | 'courier'; amount: number; category: string; note: string; at: number; userName: string | null }[];
   summary: DaySummary;
 }
 export interface DayView {
   businessDate: string; fromAt: number; training: boolean; summary: DaySummary;
   sessions: { id: string; registerName: string; openedAt: number; closedAt: number | null; expected: number | null; counted: number | null }[];
   /** Kapanışı durduran veya uyaran konular. */
-  issues: { openSessions: number; openOrders: { id: string; title: string; total: number }[]; fiscalPending: number; printProblems: number };
+  issues: { openSessions: number; openOrders: { id: string; title: string; total: number }[]; fiscalPending: number; printProblems: number; /** Kuryelerin henüz teslim etmediği nakit. */ courierCash: number };
   last: { zNumber: number; businessDate: string; toAt: number } | null;
 }
 export interface ClosureView { id: string; zNumber: number; businessDate: string; fromAt: number; toAt: number; summary: DaySummary; closedBy: string | null; training: boolean }

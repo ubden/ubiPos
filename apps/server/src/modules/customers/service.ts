@@ -105,9 +105,10 @@ export function eraseCustomer(ctx: Ctx, id: string): void {
   if (balanceOf(ctx, id) !== 0) throw conflict('CUSTOMER_HAS_BALANCE');
   if (db.select({ id: orders.id }).from(orders).where(and(eq(orders.customerId, id), eq(orders.status, 'open'))).get()) throw conflict('CUSTOMER_HAS_ORDER');
   db.update(customers).set({ name: '—', company: '', taxNumber: '', taxOffice: '', email: '', note: '', marketingConsentAt: null, creditLimit: null, erasedAt: ctx.now }).where(eq(customers.id, id)).run();
+  // Kişi kaydedilmeden önceki aramaları da aynı numaradan bulunur.
+  db.update(calls).set({ number: null, normalized: null, name: null }).where(or(eq(calls.customerId, id), inArray(calls.normalized, db.select({ n: customerPhones.normalized }).from(customerPhones).where(eq(customerPhones.customerId, id))))).run();
   db.delete(customerPhones).where(eq(customerPhones.customerId, id)).run();
   db.delete(customerAddresses).where(eq(customerAddresses.customerId, id)).run();
-  db.update(calls).set({ number: null, normalized: null, name: null }).where(eq(calls.customerId, id)).run();
   db.update(deliveries).set({ customerName: '—', phone: '', address: '', directions: '' }).where(inArray(deliveries.orderId, db.select({ id: orders.id }).from(orders).where(eq(orders.customerId, id)))).run();
   db.update(reservations).set({ name: '—', phone: '', note: '' }).where(eq(reservations.customerId, id)).run();
   ctx.audit('customer.erase', 'customer', id);

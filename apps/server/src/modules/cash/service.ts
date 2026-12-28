@@ -11,6 +11,8 @@ import { users } from '../auth/schema.ts';
 import { receiptPrinter } from '../billing/print.ts';
 import { bills, paymentMethods, payments } from '../billing/schema.ts';
 import { customerLedger } from '../customers/schema.ts';
+import { cashWith, unsettled } from '../delivery/account.ts';
+import { couriers } from '../delivery/schema.ts';
 import { lineEvents, orders } from '../orders/schema.ts';
 import { openOrders } from '../orders/service.ts';
 import { cashMovements, cashSessions, dayClosures, registers } from './schema.ts';
@@ -42,13 +44,16 @@ export function summarize(ctx: Ctx, scope: Scope): DaySummary {
   const voids = 'sessionId' in scope ? 0 : (db.select({ v: sql<number>`coalesce(sum(${lineEvents.amount}), 0)` }).from(lineEvents).where(and(eq(lineEvents.kind, 'void'), within(lineEvents.at))).get()?.v ?? 0);
   const group = <K>(rows: typeof list, key: (x: (typeof list)[number]) => K) => [...Map.groupBy(rows, key)];
   const cash = pays.filter((p) => p.kind === 'cash');
+  // Kuryelerin aldığı nakit hiçbir oturumda yoktur; dönem özetinde, getirilene kadar kasadan eksik görünür.
+  const withCouriers = 'sessionId' in scope ? 0 : sum(cash.filter((p) => p.courierId).map((p) => p.amount + p.tip));
   const move = (k: string) => sum(moves.filter((m) => m.kind === k).map((m) => Math.abs(m.amount)));
   const c = {
     opening: sum(sessions.map((s) => s.openingFloat)), sales: sum(cash.map((p) => p.amount)), tips: sum(cash.map((p) => p.tip)),
     accountPayments: -sum(ledger.filter((x) => x.l.kind === 'payment' && x.kind === 'cash').map((x) => x.l.amount)), in: move('in'), out: move('out'), expenses: move('expense'), bank: move('bank'),
+    courier: move('courier') - withCouriers,
   };
   const closed = sessions.filter((s) => s.closedAt);
-  const expected = c.opening + c.sales + c.tips + c.accountPayments + c.in - c.out - c.expenses - c.bank;
+  const expected = c.opening + c.sales + c.tips + c.accountPayments + c.in - c.out - c.expenses - c.bank + c.courier;
   return {
     orders: new Set(sales.map((x) => x.b.orderId)).size, bills: sales.length, guests: sum(sales.map((x) => x.b.guestCount)), gross: sum(sales.map((x) => x.b.subtotal)), discounts: sum(sales.map((x) => x.b.discount)), comps: sum(sales.map((x) => x.b.comps)),
     voids, refunds: -sum(refunds.map((x) => x.b.total)) || 0, net: sum(list.map((x) => x.b.total)), tips: sum(pays.map((p) => p.tip)), taxes: mergeTaxes(list.map((x) => x.b.taxes)),
@@ -117,6 +122,7 @@ export function dayView(ctx: Ctx): DayView {
     issues: {
       openSessions: sessions.filter((x) => !x.s.closedAt).length, openOrders: openOrders(ctx.app).map((o) => ({ id: o.id, title: o.title, total: o.total })), fiscalPending: ctx.app.fiscal.pendingCount(),
       printProblems: db.select({ n: sql<number>`count(*)` }).from(printJobs).where(and(inArray(printJobs.state, ['queued', 'failed']), gt(printJobs.createdAt, from), ne(printJobs.kind, 'test'))).get()?.n ?? 0,
+      courierCash: sum(db.select({ id: couriers.id }).from(couriers).all().map((c) => cashWith(unsettled(ctx, c.id)))),
     },
     last: last ? { zNumber: last.zNumber, businessDate: last.businessDate, toAt: last.toAt } : null,
   };

@@ -1,5 +1,5 @@
 import {
-  type MailSettings, type OrderSettings, type PrivacySettings, presetTemplate, type QrMenuSettings, type ReceiptSettings, type Section, type TemplateKind, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings,
+  CALLER_ID_DEFAULTS, type CallerIdSettings, type MailSettings, type OrderSettings, type PrivacySettings, presetTemplate, type QrMenuSettings, type ReceiptSettings, type Section, type TemplateKind, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings,
   zQrMenu, zReceiptSettings,
 } from '@qr/contracts';
 import type { CountryCode } from '@qr/core';
@@ -17,7 +17,8 @@ export interface SettingsMap {
   privacy: PrivacySettings;
   fiscal: { adapter: string; config: Record<string, unknown> };
   qrMenu: QrMenuSettings;
-  callerId: Record<string, unknown>;
+  /** `key` ve `secret` şifrelidir; yanıtlarda dönmez. */
+  callerId: CallerIdSettings;
   network: Record<string, unknown>;
   push: { publicKey: string; privateKey: string } | null;
   backup: { hour: number; keep: number };
@@ -33,7 +34,7 @@ const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
   privacy: () => zPrivacySettings.parse({}),
   fiscal: () => ({ adapter: 'none', config: {} }),
   qrMenu: () => zQrMenu.parse({}),
-  callerId: () => ({}),
+  callerId: () => CALLER_ID_DEFAULTS,
   network: () => ({}),
   push: () => null,
   backup: () => ({ hour: 4, keep: 14 }),

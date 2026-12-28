@@ -25,11 +25,12 @@ export const DELIVERY_STATUSES = ['new', 'preparing', 'ready', 'on_way', 'delive
 export type DeliveryStatus = (typeof DELIVERY_STATUSES)[number];
 const DELIVERY_NEXT: Record<DeliveryStatus, readonly DeliveryStatus[]> = {
   new: ['preparing', 'ready', 'on_way', 'returned'],
-  preparing: ['ready', 'on_way', 'returned'],
-  ready: ['preparing', 'on_way', 'delivered', 'returned'],
-  on_way: ['ready', 'delivered', 'returned'],
-  delivered: ['on_way'],
-  returned: [],
+  preparing: ['new', 'ready', 'on_way', 'returned'],
+  ready: ['new', 'preparing', 'on_way', 'delivered', 'returned'],
+  // Geri alınan sipariş yola çıkmadan önceki hâline döner.
+  on_way: ['new', 'preparing', 'ready', 'delivered', 'returned'],
+  delivered: ['ready', 'on_way'],
+  returned: ['ready', 'on_way'],
 };
 export const canMoveDelivery = (from: DeliveryStatus, to: DeliveryStatus): boolean => DELIVERY_NEXT[from].includes(to);
 
