@@ -46,6 +46,9 @@ try {
   const backups: any = await call('GET', '/backups');
   ok('yedek alındı (ayrı süreç)', JSON.stringify(backups).includes('.db'));
 
+  // Raporlar ayrı iş parçacığında hesaplanır; Excel ve PDF imzası dosyanın gerçekten üretildiğini gösterir.
+  for (const [format, sign] of [['xlsx', 'PK'], ['pdf', '%PDF']] as const) ok(`stok raporu ${format} (ayrı iş parçacığı)`, Buffer.from((await call('GET', `/reports/stock/file?period=today&format=${format}`)) as ArrayBuffer).subarray(0, sign.length).toString('latin1') === sign);
+
   const page = await fetch(`${base}/`);
   const html = await page.text();
   const script = html.match(/src="(\/assets\/[^"]+\.js)"/)?.[1];
