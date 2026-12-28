@@ -61,7 +61,9 @@
     "voidReasons": "İptal nedenleri",
     "compReasons": "İkram nedenleri",
     "newReason": "Yeni neden",
-    "removeReason": "\"{{reason}}\" nedenini kaldır"
+    "removeReason": "\"{{reason}}\" nedenini kaldır",
+    "tilePhotos": "Ürün görsellerini göster",
+    "tilePhotosHint": "Sipariş ekranındaki düğmelerde. Kapalıyken ekrana daha çok ürün sığar."
   },
   "payments": {
     "new": "Yeni ödeme türü",

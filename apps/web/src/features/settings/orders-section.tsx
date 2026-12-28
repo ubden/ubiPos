@@ -34,6 +34,7 @@ export default function OrdersSection() {
     <>
       <Group title={t('orders.taking')}>
         <div>
+          <Switch label={t('orders.tilePhotos')} hint={t('orders.tilePhotosHint')} checked={v.tilePhotos} onChange={(tilePhotos) => d.patch({ tilePhotos })} />
           <Switch label={t('orders.askGuests')} hint={t('orders.askGuestsHint')} checked={v.askGuests} onChange={(askGuests) => d.patch({ askGuests })} />
           <Switch label={t('orders.courses')} hint={t('orders.coursesHint')} checked={v.courses} onChange={(courses) => d.patch({ courses })} />
           <Switch label={t('orders.lockTable')} hint={t('orders.lockTableHint')} checked={v.lockTableToWaiter} onChange={(lockTableToWaiter) => d.patch({ lockTableToWaiter })} />

@@ -16,7 +16,7 @@ import { showError, toast } from '../../lib/toast.ts';
 import { UnsavedGuard } from '../../lib/unsaved.tsx';
 import { Button, ColorPicker, Empty, Failed, Field, IconButton, Input, Loading, Modal, PALETTE, SearchInput, Segmented, Select, Switch } from '../../ui/index.ts';
 import { SortableList, useSortSpeech } from '../../ui/sortable.tsx';
-import { GRID, pageClass, pageColor, TileFace, tileClass } from '../pos/product-grid.tsx';
+import { GRID, pageClass, pageColor, TileFace, tileClass, usePhotos } from '../pos/product-grid.tsx';
 import { copyPages, pagesFromCategories, placeTile, removeTile, setTile, shownTiles } from './layout-model.ts';
 import { changed } from './parts.tsx';
 import { CatalogHeader } from './tabs.tsx';
@@ -80,6 +80,7 @@ function Designer({ c }: { c: CatalogView }) {
   const colorOf = (p: ProductView, own?: string) => own ?? p.color ?? colors.get(p.categoryId) ?? '#566876';
   const live = usePages(c, surface, t('pos:top'));
   const tiles = page ? shownTiles(page, c).map((x) => ({ ...x, product: products.get(x.productId) as ProductView })) : [];
+  const photos = usePhotos((page ? tiles : (live[0]?.tiles ?? [])).map((x) => x.product));
   const selected = tiles.find((x) => x.productId === tileId);
   const at = selected ? tiles.indexOf(selected) : -1;
   const type = surface === 'pos' ? 'quick' : 'dine_in';
@@ -201,7 +202,7 @@ function Designer({ c }: { c: CatalogView }) {
           <h3 className="mt-7 mb-2 text-sm font-semibold text-muted">{t('layout.now')}</h3>
           <div inert className="rounded-card border border-line bg-bg p-3">
             <div className="flex flex-wrap gap-1.5">{live.map((p, i) => <span key={p.id} className={clsx(pageClass(i === 0), 'lg:!min-h-11 lg:!whitespace-nowrap')} style={i ? undefined : { background: pageColor(p.color) }}><span className="size-3 rounded-[4px]" style={{ background: i ? p.color : '#fff' }} />{p.name}</span>)}</div>
-            <div className={clsx(GRID, 'mt-3')}>{live[0]?.tiles.slice(0, 18).map((x) => <div key={x.product.id} className={tileClass(x.wide, x.product.soldOut)} style={{ '--tint': x.color } as CSSProperties}><TileFace p={x.product} type={type} f={f} /></div>)}</div>
+            <div className={clsx(GRID, 'mt-3')}>{live[0]?.tiles.slice(0, 18).map((x) => <div key={x.product.id} className={tileClass(x.wide, x.product.soldOut, photos)} style={{ '--tint': x.color } as CSSProperties}><TileFace p={x.product} type={type} f={f} photos={photos} /></div>)}</div>
           </div>
         </div>
         {guard}
@@ -247,7 +248,7 @@ function Designer({ c }: { c: CatalogView }) {
   const grid = (
     <Grid phone={surface === 'waiter'} empty={!tiles.length}>
       <SortableContext items={tiles.map((x) => TILE + x.productId)} strategy={() => null}>
-        {tiles.map((x) => <DragTile key={x.productId} id={TILE + x.productId} wide={!!x.wide} soldOut={x.product.soldOut} color={colorOf(x.product, x.color)} on={x.productId === tileId} phone={surface === 'waiter'} label={x.product.name} fresh={!!drag?.startsWith(SOURCE)} onClick={() => setTileId(x.productId === tileId ? null : x.productId)}><TileFace p={x.product} type={type} f={f} /></DragTile>)}
+        {tiles.map((x) => <DragTile key={x.productId} id={TILE + x.productId} wide={!!x.wide} soldOut={x.product.soldOut} color={colorOf(x.product, x.color)} on={x.productId === tileId} phone={surface === 'waiter'} photos={photos} label={x.product.name} fresh={!!drag?.startsWith(SOURCE)} onClick={() => setTileId(x.productId === tileId ? null : x.productId)}><TileFace p={x.product} type={type} f={f} photos={photos} /></DragTile>)}
       </SortableContext>
     </Grid>
   );
@@ -291,7 +292,7 @@ function Designer({ c }: { c: CatalogView }) {
             ) : <Button block icon={Plus} onClick={() => setDialog('products')}>{t('layout.addProducts')}</Button>}
           </div>
         )}
-        <DragOverlay dropAnimation={null}>{dragged ? <div className={clsx(tileClass(false, false), drag?.startsWith(TILE) ? 'w-full' : 'w-[134px]', 'opacity-80 shadow-pop', surface === 'waiter' && '!h-[84px]')} style={{ '--tint': colorOf(dragged, draggedTile?.color) } as CSSProperties}><TileFace p={dragged} type={type} f={f} /></div> : null}</DragOverlay>
+        <DragOverlay dropAnimation={null}>{dragged ? <div className={clsx(tileClass(false, false, photos), drag?.startsWith(TILE) ? 'w-full' : 'w-[134px]', 'opacity-80 shadow-pop', surface === 'waiter' && !photos && '!h-[84px]')} style={{ '--tint': colorOf(dragged, draggedTile?.color) } as CSSProperties}><TileFace p={dragged} type={type} f={f} photos={photos} /></div> : null}</DragOverlay>
       </DndContext>
       {dialog === 'page' ? <PageDialog c={c} page={page} onChange={(part, key) => editPage((p) => { const { categoryId, ...rest } = { ...p, ...part }; return categoryId ? { ...rest, categoryId } : rest; }, key)} onDelete={removePage} onClose={() => setDialog(null)} /> : null}
       {dialog === 'pages' ? <Modal open size="sm" title={t('layout.pages')} onClose={() => setDialog(null)} footer={<div className="w-full">{pageTools}</div>}>{pageList}</Modal> : null}
@@ -313,7 +314,7 @@ function Grid({ phone, empty, children }: { phone: boolean; empty: boolean; chil
   // Garson telefonunda bir sıraya kaç düğme sığdığı burada görünür.
   return phone ? <div className="mx-auto max-w-[375px] rounded-[22px] border-2 border-line-strong bg-bg p-3"><Smartphone aria-label={t('layout.waiter')} className="mx-auto mb-2 size-5 text-muted" />{body}</div> : body;
 }
-function DragTile({ id, wide, soldOut, color, on, phone, label, fresh, onClick, children }: { id: string; wide: boolean; soldOut: boolean; color: string; on: boolean; phone: boolean; label: string; fresh: boolean; onClick: () => void; children: ReactNode }) {
+function DragTile({ id, wide, soldOut, color, on, phone, photos, label, fresh, onClick, children }: { id: string; wide: boolean; soldOut: boolean; color: string; on: boolean; phone: boolean; photos: boolean; label: string; fresh: boolean; onClick: () => void; children: ReactNode }) {
   const s = useSortable({ id });
   const over = s.isOver && !s.isDragging;
   const after = over && !fresh && s.activeIndex < s.overIndex;
@@ -321,7 +322,7 @@ function DragTile({ id, wide, soldOut, color, on, phone, label, fresh, onClick, 
     <div ref={s.setNodeRef} className={clsx('relative', wide && 'col-span-2')}>
       {over ? <span aria-hidden className={clsx('absolute -inset-y-1 z-10 w-1.5 rounded-full bg-primary', after ? '-right-[7px]' : '-left-[7px]')} /> : null}
       <button type="button" {...s.attributes} {...s.listeners} aria-pressed={on} aria-label={label} onClick={onClick} style={{ '--tint': color } as CSSProperties}
-        className={clsx(tileClass(false, soldOut), 'w-full cursor-grab', phone && '!h-[84px]', s.isDragging && 'opacity-30', on && 'ring-3 ring-primary')}>{children}</button>
+        className={clsx(tileClass(false, soldOut, photos), 'w-full cursor-grab', phone && !photos && '!h-[84px]', s.isDragging && 'opacity-30', on && 'ring-3 ring-primary')}>{children}</button>
     </div>
   );
 }

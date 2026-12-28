@@ -75,4 +75,5 @@ export const api = {
     return (await request<{ id: string }>('POST', '/files', form)).id;
   },
 };
-export const fileUrl = (id: string) => `/api/files/${id}`;
+/** Küçük gösterilen görselde `width` verilir; yoğun ekranda bir üst boy iner. */
+export const fileUrl = (id: string, width?: number) => `/api/files/${id}${width ? `?w=${Math.round(width * Math.min(2, window.devicePixelRatio || 1))}` : ''}`;

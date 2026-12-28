@@ -16,6 +16,7 @@ Kısa bir tur. Kurulum için [Kurulum ve bakım](kurulum.md) sayfasına bakın.
 - Gönderilen satır silinmez, iptal edilir. Program nedenini sorar; yetkiniz yoksa yöneticinin PIN'ini ister.
 - Aynı masaya iki garson yazabilir. Herkes kendi eklediğini gönderir.
 - Bağlantı koparsa sipariş telefonda bekler ve bağlantı gelince bir kez gider.
+- Ürüne görsel eklerseniz düğmesinde görünür. Ekrana daha çok ürün sığsın isterseniz **Ayarlar › Sipariş alma** bölümünden kapatın.
 
 Masaya **basılı tutunca** işlemler açılır: hesap dökümü, taşıma, birleştirme, ayırma, rezervasyon.
 

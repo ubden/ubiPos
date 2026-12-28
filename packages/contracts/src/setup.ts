@@ -33,6 +33,8 @@ export const zReceiptSettings = z.object({
 export const zOrderSettings = z.object({
   askGuests: z.boolean().default(false), courses: z.boolean().default(true), lockTableToWaiter: z.boolean().default(false),
   voidReasons: z.array(zText.min(1).max(80)).max(20), compReasons: z.array(zText.min(1).max(80)).max(20), autoLockMinutes: z.number().int().min(0).max(240).default(0),
+  /** Sipariş düğmelerinde ürün görseli. */
+  tilePhotos: z.boolean().default(true),
   /** Rezervasyonda masanın ne kadar tutulacağı. */
   stay: zStaySettings.default(DEFAULT_STAY),
 });

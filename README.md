@@ -47,7 +47,7 @@ The demo data brings a menu with pictures, tables, staff, stock and 45 days of s
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/en/order.webp" alt="Order screen with coloured product buttons and the open bill"><br><b>Orders</b><br>Drag-and-drop floor plan, portions, extras, notes and courses. Move, merge and split tables. Quick sale for the counter.</td>
+<td width="50%"><img src="docs/images/en/order.webp" alt="Order screen with pictures on the product buttons and the open bill"><br><b>Orders</b><br>Drag-and-drop floor plan, product buttons with pictures, portions, extras, notes and courses. Move, merge and split tables. Quick sale for the counter.</td>
 <td width="50%"><img src="docs/images/en/kitchen.webp" alt="Kitchen screen with waiting orders by age"><br><b>Kitchen</b><br>Orders are routed to stations, on screen or as tickets. Colours show the waiting time, and "ready" reaches the waiter's phone.</td>
 </tr>
 <tr>

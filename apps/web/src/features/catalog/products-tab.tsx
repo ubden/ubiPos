@@ -173,7 +173,7 @@ function ProductRow({ p, handle, pick, onOpen }: { p: ProductView; handle: React
       {pick ? <span className="w-9 shrink-0 pl-1"><Checkbox checked={pick.on} onChange={pick.set} label={<span className="sr-only">{t('pickNamed', { name: p.name })}</span>} /></span> : null}
       {handle}
       <button type="button" onClick={onOpen} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-ctl text-left">
-        {p.imageId ? <img src={fileUrl(p.imageId)} alt="" loading="lazy" className="size-10 shrink-0 rounded-[8px] object-cover max-sm:hidden" /> : null}
+        {p.imageId ? <img src={fileUrl(p.imageId, 40)} alt="" loading="lazy" className="size-10 shrink-0 rounded-[8px] object-cover max-sm:hidden" /> : null}
         <span className={clsx('min-w-0', p.soldOut && 'opacity-60')}><span className="line-clamp-2 leading-snug font-semibold break-words">{p.name}</span></span>
         {p.soldOut ? <Badge hue="coral">{t('pos:soldOut')}</Badge> : null}
       </button>
