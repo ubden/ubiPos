@@ -1,0 +1,46 @@
+# QrAdisyon geliştirme kuralları
+
+Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu, mutfak ekranı tarayıcıyla bağlanır. İnternet gerekmez. Lisans AGPL-3.0. Kod adları İngilizce, yorumlar ve commit mesajları Türkçe.
+
+## Klasörler
+- `packages/core` saf hesap (para, vergi, hesap bölme, iş günü, durum geçişleri). Yan etkisiz, testli.
+- `packages/contracts` zod şemaları ve ekran görünüm tipleri (`zXxx`, `XxxView`), yetkiler, olaylar.
+- `packages/i18n/locales/{tr,en,de}/<ns>.json` çeviriler.
+- `apps/server/src/modules/<alan>/{schema,service,routes}.ts`, `integrations/{printing,fiscal,callerid,push}`, `kernel` çekirdek, `guest-server.ts` misafir kapısı.
+- `apps/web/src/features/<alan>/` personel ekranları, `ui/` bileşenler, `lib/` ortak işler, `shell/` kabuk. `apps/menu` misafir menüsü.
+
+## Bozulmaz kurallar
+1. Para tam sayıdır (kuruş/cent). Miktar binde bir (1 adet = 1000). Oran on binde bir (%10 = 1000). Ondalık sayı ile para hesabı yapılmaz.
+2. Bir komut = bir veritabanı işlemi: kayıt, `ctx.audit(...)`, stok, yazdırma işi ve `ctx.emit(...)` birlikte.
+3. Mutfağa giden satır, kapanan hesap ve gün sonu değişmez; düzeltme ayrı kayıttır.
+4. Ülke kuralı yalnız `packages/core/src/country.ts` profilindedir (`COUNTRIES[...]`), koda `if (country === 'TR')` yazılmaz.
+5. Ekranda görünen her metin üç dilde çeviridir. Sunucu hatası `AppError('KOD')` ve `errors.json` karşılığıdır.
+6. GPL/AGPL projelerden kod kopyalanmaz. Yeni bağımlılık eklemeden önce var olanla yapılabiliyor mu bak; eklenenin lisansı AGPL ile uyumlu olmalı.
+
+## Sunucu
+- Uçlar `Router` ile yazılır: `r.get(url, guard, handler)`, `r.post|put|patch|delete(url, guard, zod, handler)`. Komutlar **eşzamanlıdır** ve kendiliğinden tek işlemde çalışır; `x-command-id` ile iki kez işlenmez. Dış cihaz bekleyen iş için `r.action('POST'|'PUT', …)`; işlemi `ctx.tx(() => …)` ile kendin açarsın.
+- Guard: `{ perm: 'stock.manage' }`, `{ anyPerm: [...] }`, `{ auth: 'user'|'device'|'none' }`. İşlem içinde `ctx.require('…')`; yetki yoksa ekran yönetici PIN'i sorar (`APPROVABLE`).
+- Yeni kayıtların kimliğini istemci üretir (`newId()`), sunucu `PUT /x/:id` ile ekler/günceller. Silme yerine `archivedAt`.
+- `ctx.emit('konu', id?)` ekranları tazeler; anlık veri gerekiyorsa `{ type, data }` eklenir. İşlem sonrası iş: `ctx.after(fn)`. İstek dışı işler: `new Ctx(app).run(() => …)`.
+- Ayarlar: `app.settings.get/set`, tipler `kernel/settings.ts`. İş günü: `ctx.businessDate`. Boşluksuz sayaç: `ctx.next('anahtar')`.
+- Drizzle, `sql` içindeki alt sorguda tablo adını düşürür: `customers.id` gibi elle yaz.
+- Şema değişirse `bash scripts/reset-migrations.sh` (ilk sürüme kadar tek göç). `0001_guards.sql` elle yazılmıştır.
+- TypeScript dosyaları doğrudan Node ile çalışır: `enum`, parametre özelliği, `namespace` yok; import yolları `.ts` uzantılı.
+
+## Arayüz
+- Bileşenler `ui/index.ts`'ten: Button, IconButton, Segmented, Chip, Modal (`side`, `bare`, `size`, `footer`), confirm, ReasonModal, Field, Input, Textarea, Select, MoneyInput, NumberInput, Switch, Checkbox, ColorPicker, SearchInput, ImagePicker, Badge, Card, Empty, Notice, PageHeader, Page, DataTable, Avatar, MoneyPad, PinPad. Yeni genel bileşen gerekiyorsa buraya eklenir.
+- Veri: `useQuery({ queryKey: ['konu', …], queryFn: () => api.get(…) })`; anahtarın ilk parçası olay konusudur, böylece kendiliğinden tazelenir. Yazma: `useCommand(fn, { onDone, refresh })`; hata mesajını kendisi gösterir.
+- Biçim: `useFormat()` (`money, plain, short, qty, percent, time, date, dateTime, day, elapsed`). Yetki: `useCan('…')`. Çeviri: `useTranslation('ns')`, başka alan `t('common:save')`.
+- Yerel ağda sayfa `http://` ile açılır: `crypto.randomUUID`, pano, bildirim **yoktur**; kimlik için `newId()`.
+- Renkler yalnız değişkenlerden (`bg-card, bg-sunk, text-muted, border-line, primary, teal, amber, coral, green` ve `-soft/-text`); koyu tema kendiliğinden çalışır. Sayılar `num` sınıfıyla. Yarıçap `rounded-ctl`, `rounded-card`.
+- Dokunma alanı en az 44 px. Riskli olmayan işte onay sorma, "Geri al" sun. Her ekranın boş, yükleniyor ve hata hâli vardır. 375 px genişlikte de tam çalışır.
+- Tek seferde tek ana düğme (`tone="primary"`). Süs yok: geçiş rengi, parıltı, kenar şeridi, ortalanmış tanıtım bloğu, gereksiz simge ve açıklama eklenmez. Kısa, günlük dil; "Lütfen", ünlem ve teknik terim yok; hata metni ne yapılacağını söyler.
+
+## Çeviri ekleme
+`node scripts/i18n-add.ts` standart girdiden `{ ns: { anahtar: ['tr', 'en', 'de'] } }` okur. Çoğul: `x_one`, `x_other` ve `{{count}}`. Yeni `ns` dosyası eklenince web sunucusunu yeniden başlat. Denetim: `pnpm i18n:check`.
+
+## Çalıştırma ve denetim
+- `pnpm dev`; ayrı kopya için `QR_PORT`, `QR_GUEST_PORT`, `QR_HTTPS_PORT`, `QR_WEB_PORT` ver (veri `data/` klasöründedir, her çalışma kopyasının kendi verisi olur). `node scripts/demo.ts [TR|DE] http://localhost:<QR_PORT>` deneme verisi kurar.
+- `node e2e/shot.ts <yol> <çıktı.png> --size 375x812 --dark --lang de --do "click:…; fill:…=…"` ekran görüntüsü alır (yolu baştaki `/` olmadan yaz).
+- Bitmeden önce: `pnpm --filter <paket> exec tsc -p tsconfig.json`, `pnpm exec biome check .`, `pnpm exec vitest run`, `pnpm i18n:check`.
+- Git yalnız yereldir; hiçbir yere gönderilmez.

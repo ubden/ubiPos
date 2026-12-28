@@ -138,7 +138,11 @@ export class PrintService {
 
   #set(job: PrintJob, set: Partial<PrintJob>): void {
     this.app.db.update(printJobs).set(set).where(eq(printJobs.id, job.id)).run();
-    this.app.bus.publish([{ topic: 'printing', ...(set.error ? { type: 'print_problem', data: { printerId: job.printerId, error: set.error } } : {}) }]);
+    this.app.bus.publish([{ topic: 'printing', ...(set.error && !job.error ? { type: 'print_problem', data: this.#problem(job, set.error) } : {}) }]);
+  }
+  /** Ekranda bir kez uyarılır; her yeniden denemede tekrar edilmez. */
+  #problem(job: PrintJob, error: string) {
+    return { printerId: job.printerId, printer: this.printer(job.printerId)?.name ?? '', error };
   }
 
   /** Yarıda kalan iş: asla sessizce yeniden basılmaz, kopya olduğu fişte yazar. */
@@ -153,7 +157,7 @@ export class PrintService {
         }).onConflictDoNothing().run();
       }
     })();
-    this.app.bus.publish([{ topic: 'printing', type: 'print_problem', data: { printerId: job.printerId, error } }]);
+    this.app.bus.publish([{ topic: 'printing', type: 'print_problem', data: this.#problem(job, error) }]);
   }
 
   /** Kopya ve yönlendirme bilgisi belgenin başına eklenir. */

@@ -2,13 +2,14 @@ import { zId, zName } from '@qr/contracts';
 import { asc, desc, eq, inArray, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import { translator } from '../../kernel/i18n.ts';
-import { must } from '../../kernel/errors.ts';
+import { AppError, must } from '../../kernel/errors.ts';
 import { type Router, zEmpty } from '../../kernel/http.ts';
+import { isLocalConsole } from '../../modules/auth/service.ts';
 import { stations } from '../../modules/catalog/schema.ts';
 import { testDocument } from './documents.ts';
 import { CUT, INIT, textMode } from './escpos.ts';
 import { printers, printJobs } from './schema.ts';
-import { spooler } from './transport.ts';
+import { discoverPrinters, spooler } from './transport.ts';
 
 const zPrinter = z.object({
   name: zName, kind: z.enum(['network', 'windows', 'virtual']), address: z.string().trim().max(200).default(''), widthDots: z.union([z.literal(384), z.literal(576)]),
@@ -47,7 +48,13 @@ export function printingRoutes(r: Router): void {
     await app.printing.send(p, Buffer.concat([INIT, ...body, CUT]));
     return { options: tries.map(([codePage, codePageId]) => ({ codePage, codePageId })) };
   });
-  r.get('/printers/system', { perm: 'settings.manage' }, async () => ({ names: await spooler.call<string[]>('list').catch(() => []) }));
+  /** Windows'ta kurulu yazıcılar ve ağda 9100 kapısı açık cihazlar. */
+  const find = async (lan: boolean) => ({ names: await spooler.call<string[]>('list').catch(() => []), hosts: lan ? await discoverPrinters() : [] });
+  r.get('/printers/system', { perm: 'settings.manage' }, (_ctx, { query }) => find(query.lan === '1'));
+  r.get('/setup/printers', { auth: 'none' }, (_ctx, { req, query }) => {
+    if (app.settings.get('setupDone') || (!isLocalConsole(req) && !app.config.allowLanSetup)) throw new AppError('SETUP_DONE', 409);
+    return find(query.lan === '1');
+  });
   r.post('/drawer', { perm: 'cash.drawer' }, z.object({ printerId: zId.optional() }), (ctx, { body }) => {
     const p = body.printerId ? app.printing.printer(body.printerId) : ctx.db.select().from(printers).where(eq(printers.drawer, true)).get();
     if (p) app.printing.enqueue(ctx, { printerId: p.id, kind: 'drawer', dedupeKey: `drawer:${ctx.now}`, document: { title: 'drawer', lang: ctx.lang, blocks: [], openDrawer: true } });

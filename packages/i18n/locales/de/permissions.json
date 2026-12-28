@@ -1,0 +1,79 @@
+{
+  "groups": {
+    "orders": "Bestellungen",
+    "billing": "Bezahlung",
+    "cash": "Kasse",
+    "kitchen": "Küche",
+    "service": "Service",
+    "customers": "Kunden",
+    "stock": "Lager",
+    "reports": "Berichte",
+    "admin": "Verwaltung"
+  },
+  "orders": {
+    "take": "Bestellungen aufnehmen",
+    "all_tables": "Tische anderer Kellner öffnen",
+    "move": "Tische umziehen und verbinden",
+    "void": "Gesendete Artikel stornieren",
+    "comp": "Artikel spendieren",
+    "discount": "Rabatt geben",
+    "price": "Preise ändern"
+  },
+  "billing": {
+    "pay": "Zahlungen annehmen",
+    "refund": "Erstatten und Zahlungen korrigieren"
+  },
+  "cash": {
+    "session": "Kasse öffnen und zählen",
+    "movement": "Ausgaben und Bargeldbewegungen",
+    "drawer": "Schublade ohne Verkauf öffnen",
+    "day_close": "Tagesabschluss machen"
+  },
+  "kitchen": {
+    "view": "Küchenbildschirm",
+    "sold_out": "Artikel als ausverkauft markieren"
+  },
+  "guest": {
+    "manage": "QR-Bestellungen freigeben"
+  },
+  "delivery": {
+    "manage": "Lieferung"
+  },
+  "reservations": {
+    "manage": "Reservierungen"
+  },
+  "customers": {
+    "view": "Kunden ansehen",
+    "manage": "Kunden bearbeiten",
+    "account": "Kreditlimits und Kundenrabatte"
+  },
+  "stock": {
+    "view": "Lager ansehen",
+    "manage": "Lager verwalten"
+  },
+  "reports": {
+    "sales": "Verkaufsberichte",
+    "financial": "Finanz- und Gewinnberichte"
+  },
+  "audit": {
+    "view": "Protokoll ansehen"
+  },
+  "catalog": {
+    "manage": "Speisekarte bearbeiten"
+  },
+  "floor": {
+    "manage": "Raumplan bearbeiten"
+  },
+  "users": {
+    "manage": "Personen und Rechte verwalten"
+  },
+  "devices": {
+    "manage": "Geräte verwalten"
+  },
+  "settings": {
+    "manage": "Einstellungen ändern"
+  },
+  "system": {
+    "backup": "Sichern und wiederherstellen"
+  }
+}

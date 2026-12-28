@@ -1,0 +1,8 @@
+{
+  "new": "New customer",
+  "phone": "Phone",
+  "search": "Search name or phone",
+  "noneFound": "No customer found",
+  "noAccounts": "No customer has an account",
+  "noAccountsBody": "Set a credit limit on the customer card."
+}

@@ -53,7 +53,7 @@ export function openDatabase(file: string, migrationsDir: string): { sqlite: Sql
   }
   if (state.pending > 0) {
     if (!state.fresh && file !== ':memory:') {
-      const copy = file.replace(/\.db$/, '') + `.guncelleme-oncesi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
+      const copy = `${file.replace(/\.db$/, '')}.guncelleme-oncesi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
       sqlite.prepare('VACUUM INTO ?').run(copy);
     }
     migrate(db, { migrationsFolder: migrationsDir });

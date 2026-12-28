@@ -21,7 +21,7 @@ export const fileInfo = (app: App, id: string) => app.db.select().from(files).wh
 /** Yüklenen görsel yeniden çizilir: boyut küçülür, içine gömülü veri (konum, betik) temizlenir. */
 export async function storeImage(ctx: Ctx, name: string, data: Buffer, maxSide = 1200): Promise<string> {
   const img = await loadImage(data).catch(() => null);
-  if (!img || !img.width || !img.height) throw new AppError('BAD_IMAGE', 400);
+  if (!img?.width || !img.height) throw new AppError('BAD_IMAGE', 400);
   if (img.width * img.height > 60_000_000) throw new AppError('IMAGE_TOO_LARGE', 400);
   const k = Math.min(1, maxSide / Math.max(img.width, img.height));
   const c = createCanvas(Math.max(1, Math.round(img.width * k)), Math.max(1, Math.round(img.height * k)));

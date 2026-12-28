@@ -59,8 +59,8 @@ export function floorView(app: App, now = Date.now()): FloorView {
 
 /** Kurulum sihirbazının otomatik yerleşimi: masaları bölgeye düzgün sıralar. */
 export function gridLayout(count: number, width = 1200): { height: number; at: (i: number) => { x: number; y: number; w: number; h: number } } {
-  const w = 128;
-  const gap = 40;
+  const w = 120;
+  const gap = 64;
   const cols = Math.max(1, Math.floor((width - gap) / (w + gap)));
   const rows = Math.max(1, Math.ceil(count / cols));
   return { height: Math.max(720, rows * (w + gap) + gap), at: (i) => ({ x: gap + (i % cols) * (w + gap), y: gap + Math.floor(i / cols) * (w + gap), w, h: w }) };

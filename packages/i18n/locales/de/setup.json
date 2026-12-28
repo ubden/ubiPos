@@ -1,0 +1,86 @@
+{
+  "steps": {
+    "language": "Sprache und Land",
+    "venue": "Ihr Betrieb",
+    "tables": "Tische",
+    "menu": "Speisekarte",
+    "printer": "Drucker"
+  },
+  "stepOf": "Schritt {{n}} von {{total}}",
+  "language": {
+    "title": "Willkommen",
+    "body": "Die Einrichtung dauert wenige Minuten. Alles außer dem Land lässt sich später ändern.",
+    "choose": "Programmsprache",
+    "country": "Land des Betriebs",
+    "TR": "Türkei",
+    "DE": "Deutschland",
+    "countryHint": "Bestimmt Steuersätze, Währung und Belegregeln. Nach der Einrichtung nicht mehr änderbar."
+  },
+  "venue": {
+    "title": "Ihr Betrieb",
+    "name": "Name des Betriebs",
+    "type": "Art des Betriebs",
+    "types": {
+      "restaurant": "Restaurant",
+      "cafe": "Café",
+      "bar": "Bar",
+      "fast_food": "Imbiss",
+      "bakery": "Bäckerei"
+    },
+    "owner": "Ihr Name",
+    "pin": "Ihre Anmelde-PIN",
+    "pinHint": "4 bis 8 Ziffern. Damit melden Sie sich an.",
+    "pinShow": "PIN anzeigen"
+  },
+  "tables": {
+    "title": "Wie viele Tische haben Sie?",
+    "body": "Geben Sie Bereiche und Tischzahlen ein; wir bereiten einen Plan vor. Später ziehen Sie die Tische an ihren Platz.",
+    "area": "Name des Bereichs",
+    "count": "Tische",
+    "add": "Bereich hinzufügen",
+    "none": "Keine Tische, nur Thekenverkauf",
+    "defaults": {
+      "hall": "Gastraum",
+      "garden": "Garten"
+    },
+    "fewer": "Weniger",
+    "extra": "Mehr"
+  },
+  "menu": {
+    "title": "Mit welcher Karte starten?",
+    "body": "Beispielartikel sind dreisprachig. Eigene Artikel lassen sich aus Excel importieren.",
+    "none": {
+      "title": "Leere Karte",
+      "body": "Ich lege eigene Artikel an"
+    },
+    "cafe": {
+      "title": "Café",
+      "body": "Kaffee, Kaltgetränke, Desserts, Frühstück"
+    },
+    "restaurant": {
+      "title": "Restaurant",
+      "body": "Suppen, Vorspeisen, Grill, Getränke und Desserts"
+    },
+    "fast_food": {
+      "title": "Imbiss",
+      "body": "Burger, Döner, Menüs und Beilagen"
+    }
+  },
+  "printer": {
+    "title": "Belegdrucker verbinden",
+    "body": "Überspringen Sie das, wenn der Drucker noch fehlt; später in den Einstellungen hinzufügen.",
+    "scan": "Drucker suchen",
+    "scanning": "Suche läuft",
+    "found": "Gefundene Drucker",
+    "nothing": "Keine Drucker gefunden. Prüfen Sie, ob er an und im selben Netz ist, oder geben Sie die IP-Adresse ein.",
+    "network": "Netzwerkdrucker",
+    "windows": "Drucker an diesem Computer",
+    "address": "IP-Adresse",
+    "paper": "Papierbreite",
+    "skip": "Vorerst kein Drucker",
+    "virtual": "Virtueller Drucker",
+    "virtualBody": "Zeigt Bons am Bildschirm statt auf Papier; gut zum Ausprobieren.",
+    "main": "Belegdrucker"
+  },
+  "finish": "Einrichtung abschließen"
+}

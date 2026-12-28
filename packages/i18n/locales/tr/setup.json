@@ -1,0 +1,86 @@
+{
+  "steps": {
+    "language": "Dil ve ülke",
+    "venue": "İşletme",
+    "tables": "Masalar",
+    "menu": "Menü",
+    "printer": "Yazıcı"
+  },
+  "stepOf": "Adım {{n}} / {{total}}",
+  "language": {
+    "title": "Hoş geldiniz",
+    "body": "Birkaç dakikada kurulum biter. Ülke dışındaki her şeyi sonradan değiştirebilirsiniz.",
+    "choose": "Program dili",
+    "country": "İşletmenin ülkesi",
+    "TR": "Türkiye",
+    "DE": "Almanya",
+    "countryHint": "Vergi oranları, para birimi ve fiş kuralları buna göre gelir. Kurulumdan sonra değişmez."
+  },
+  "venue": {
+    "title": "İşletmenizi tanıyalım",
+    "name": "İşletme adı",
+    "type": "İşletme türü",
+    "types": {
+      "restaurant": "Restoran",
+      "cafe": "Kafe",
+      "bar": "Bar",
+      "fast_food": "Hızlı servis",
+      "bakery": "Fırın / pastane"
+    },
+    "owner": "Sizin adınız",
+    "pin": "Giriş PIN'iniz",
+    "pinHint": "4 ile 8 rakam. Programa bununla girersiniz.",
+    "pinShow": "PIN'i göster"
+  },
+  "tables": {
+    "title": "Kaç masanız var?",
+    "body": "Bölümleri ve masa sayılarını girin; düzgün sıralanmış bir plan hazırlarız. Yerlerini sonra sürükleyerek değiştirirsiniz.",
+    "area": "Bölüm adı",
+    "count": "Masa",
+    "add": "Bölüm ekle",
+    "none": "Masa yok, yalnız tezgâhtan satış",
+    "defaults": {
+      "hall": "Salon",
+      "garden": "Bahçe"
+    },
+    "fewer": "Azalt",
+    "extra": "Artır"
+  },
+  "menu": {
+    "title": "Hangi menüyle başlayalım?",
+    "body": "Örnek ürünler üç dilde hazır gelir. Kendi ürünlerinizi Excel'den de aktarabilirsiniz.",
+    "none": {
+      "title": "Boş menü",
+      "body": "Kendi ürünlerimi gireceğim"
+    },
+    "cafe": {
+      "title": "Kafe",
+      "body": "Kahveler, soğuk içecekler, tatlılar, kahvaltı"
+    },
+    "restaurant": {
+      "title": "Restoran",
+      "body": "Çorba, meze, ızgara, içecek ve tatlı"
+    },
+    "fast_food": {
+      "title": "Hızlı servis",
+      "body": "Burger, döner, menüler ve yan ürünler"
+    }
+  },
+  "printer": {
+    "title": "Fiş yazıcınızı bağlayalım",
+    "body": "Yazıcınız hazır değilse bu adımı geçin; sonra Ayarlar'dan ekleyebilirsiniz.",
+    "scan": "Yazıcıları ara",
+    "scanning": "Aranıyor",
+    "found": "Bulunan yazıcılar",
+    "nothing": "Yazıcı bulunamadı. Açık ve aynı ağda olduğundan emin olun veya IP adresini yazın.",
+    "network": "Ağ yazıcısı",
+    "windows": "Bu bilgisayardaki yazıcı",
+    "address": "IP adresi",
+    "paper": "Kâğıt genişliği",
+    "skip": "Şimdilik yazıcı yok",
+    "virtual": "Sanal yazıcı",
+    "virtualBody": "Fişleri kâğıda basmadan ekranda gösterir; denemek için uygundur.",
+    "main": "Fiş yazıcısı"
+  },
+  "finish": "Kurulumu bitir"
+}

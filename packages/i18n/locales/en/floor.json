@@ -1,0 +1,57 @@
+{
+  "busy": "{{n}} / {{total}} occupied",
+  "view": "View",
+  "plan": "Plan",
+  "list": "List",
+  "editPlan": "Edit floor plan",
+  "noMatch": "No tables match this filter",
+  "filter": {
+    "label": "Filter",
+    "all": "All",
+    "free": "Free",
+    "busy": "Occupied",
+    "mine": "Mine"
+  },
+  "state": {
+    "free": "Free",
+    "occupied": "Occupied",
+    "ready": "Order ready",
+    "bill": "Bill requested",
+    "reserved": "Reserved",
+    "attention": "Needs attention"
+  },
+  "seats_one": "{{count}} seat",
+  "seats_other": "{{count}} seats",
+  "people_one": "{{count}} guest",
+  "people_other": "{{count}} guests",
+  "empty": {
+    "title": "No tables yet",
+    "body": "Draw your plan or start with counter sales.",
+    "draw": "Draw floor plan"
+  },
+  "table": "Table {{name}}",
+  "guests": "Number of guests",
+  "skipGuests": "Skip for now",
+  "openOrder": "Open order",
+  "startOrder": "Take order",
+  "pay": "Take payment",
+  "preBill": "Print bill summary",
+  "preBillPrinted": "Bill summary is printing",
+  "noPrinter": "No receipt printer is set up",
+  "move": "Move table",
+  "moveTo": "Move {{table}} to which table?",
+  "moved": "Moved to {{table}}",
+  "join": "Join tables",
+  "joinTo": "Which tables join {{table}}?",
+  "unjoin": "Separate table {{table}}",
+  "mergeTitle": "{{table}} is occupied",
+  "mergeBody": "Merge both orders into one?",
+  "merge": "Merge",
+  "calls": {
+    "waiter": "Calling a waiter",
+    "bill": "Wants the bill",
+    "order_one": "{{count}} QR order awaits approval",
+    "order_other": "{{count}} QR orders await approval",
+    "done": "Done"
+  }
+}

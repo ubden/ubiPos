@@ -1,0 +1,79 @@
+{
+  "groups": {
+    "orders": "Orders",
+    "billing": "Payments",
+    "cash": "Cash desk",
+    "kitchen": "Kitchen",
+    "service": "Service",
+    "customers": "Customers",
+    "stock": "Stock",
+    "reports": "Reports",
+    "admin": "Administration"
+  },
+  "orders": {
+    "take": "Take orders",
+    "all_tables": "Open other waiters' tables",
+    "move": "Move and join tables",
+    "void": "Void sent items",
+    "comp": "Give items for free",
+    "discount": "Give discounts",
+    "price": "Change prices"
+  },
+  "billing": {
+    "pay": "Take payments",
+    "refund": "Refund and correct payments"
+  },
+  "cash": {
+    "session": "Open and count the drawer",
+    "movement": "Expenses and cash movements",
+    "drawer": "Open drawer without a sale",
+    "day_close": "Close the day"
+  },
+  "kitchen": {
+    "view": "Kitchen screen",
+    "sold_out": "Mark items sold out"
+  },
+  "guest": {
+    "manage": "Approve QR orders"
+  },
+  "delivery": {
+    "manage": "Delivery"
+  },
+  "reservations": {
+    "manage": "Reservations"
+  },
+  "customers": {
+    "view": "View customers",
+    "manage": "Edit customers",
+    "account": "Credit limits and customer discounts"
+  },
+  "stock": {
+    "view": "View stock",
+    "manage": "Manage stock"
+  },
+  "reports": {
+    "sales": "Sales reports",
+    "financial": "Financial and profit reports"
+  },
+  "audit": {
+    "view": "View the audit log"
+  },
+  "catalog": {
+    "manage": "Edit the menu"
+  },
+  "floor": {
+    "manage": "Edit the floor plan"
+  },
+  "users": {
+    "manage": "Manage people and permissions"
+  },
+  "devices": {
+    "manage": "Add and remove devices"
+  },
+  "settings": {
+    "manage": "Change settings"
+  },
+  "system": {
+    "backup": "Back up and restore"
+  }
+}

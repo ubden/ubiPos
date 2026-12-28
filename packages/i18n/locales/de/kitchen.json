@@ -1,0 +1,24 @@
+{
+  "stations": "Stationen",
+  "totals": "Gesamtmengen",
+  "soldOut": "Ausverkaufte Artikel",
+  "soldOutHint": "Ausgeschaltete Artikel gelten überall als ausverkauft",
+  "recent": "Serviert",
+  "noRecent": "Heute noch nichts serviert",
+  "empty": "Keine offenen Bestellungen",
+  "emptyBody": "Neue Bestellungen erscheinen hier mit Signalton.",
+  "held": "Wartend",
+  "ready": "Servierbereit",
+  "serve": "Serviert",
+  "start": "Zubereitung beginnen",
+  "done": "Fertig",
+  "seen": "Gesehen",
+  "doneToast": "{{title}} ist fertig",
+  "reprint": "Bon erneut drucken",
+  "reprinted": "Bon an Drucker gesendet",
+  "recall": "Zurückholen",
+  "kind": {
+    "void": "Aus Bestellung storniert",
+    "move": "Tisch gewechselt"
+  }
+}

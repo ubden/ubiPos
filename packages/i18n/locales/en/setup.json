@@ -1,0 +1,86 @@
+{
+  "steps": {
+    "language": "Language and country",
+    "venue": "Your venue",
+    "tables": "Tables",
+    "menu": "Menu",
+    "printer": "Printer"
+  },
+  "stepOf": "Step {{n}} of {{total}}",
+  "language": {
+    "title": "Welcome",
+    "body": "Setup takes a few minutes. Everything except the country can be changed later.",
+    "choose": "Program language",
+    "country": "Country of your venue",
+    "TR": "Türkiye",
+    "DE": "Germany",
+    "countryHint": "Sets tax rates, currency and receipt rules. This cannot be changed after setup."
+  },
+  "venue": {
+    "title": "Tell us about your venue",
+    "name": "Venue name",
+    "type": "Kind of venue",
+    "types": {
+      "restaurant": "Restaurant",
+      "cafe": "Café",
+      "bar": "Bar",
+      "fast_food": "Fast food",
+      "bakery": "Bakery"
+    },
+    "owner": "Your name",
+    "pin": "Your sign-in PIN",
+    "pinHint": "4 to 8 digits. You sign in with it.",
+    "pinShow": "Show PIN"
+  },
+  "tables": {
+    "title": "How many tables do you have?",
+    "body": "Enter areas and table counts; we prepare a tidy plan. Drag tables into place later.",
+    "area": "Area name",
+    "count": "Tables",
+    "add": "Add area",
+    "none": "No tables, counter sales only",
+    "defaults": {
+      "hall": "Dining room",
+      "garden": "Garden"
+    },
+    "fewer": "Fewer",
+    "extra": "More"
+  },
+  "menu": {
+    "title": "Which menu should we start with?",
+    "body": "Sample items come in three languages. You can also import your own from Excel.",
+    "none": {
+      "title": "Empty menu",
+      "body": "I will add my own items"
+    },
+    "cafe": {
+      "title": "Café",
+      "body": "Coffee, cold drinks, desserts, breakfast"
+    },
+    "restaurant": {
+      "title": "Restaurant",
+      "body": "Soups, starters, grill, drinks and desserts"
+    },
+    "fast_food": {
+      "title": "Fast food",
+      "body": "Burgers, kebab, combos and sides"
+    }
+  },
+  "printer": {
+    "title": "Connect your receipt printer",
+    "body": "Skip this if your printer is not ready; add it later in Settings.",
+    "scan": "Search for printers",
+    "scanning": "Searching",
+    "found": "Printers found",
+    "nothing": "No printers found. Make sure it is on and on the same network, or type its IP address.",
+    "network": "Network printer",
+    "windows": "Printer on this computer",
+    "address": "IP address",
+    "paper": "Paper width",
+    "skip": "No printer for now",
+    "virtual": "Virtual printer",
+    "virtualBody": "Shows slips on screen instead of paper; good for trying things out.",
+    "main": "Receipt printer"
+  },
+  "finish": "Finish setup"
+}

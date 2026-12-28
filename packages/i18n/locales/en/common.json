@@ -1,0 +1,93 @@
+{
+  "ok": "OK",
+  "cancel": "Cancel",
+  "close": "Close",
+  "save": "Save",
+  "saved": "Saved",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "back": "Back",
+  "next": "Continue",
+  "undo": "Undo",
+  "clear": "Clear",
+  "retry": "Try again",
+  "search": "Search",
+  "all": "All",
+  "none": "None",
+  "yes": "Yes",
+  "no": "No",
+  "more": "More",
+  "name": "Name",
+  "color": "Colour",
+  "note": "Note",
+  "print": "Print",
+  "optional": "optional",
+  "reason": "Reason",
+  "otherReason": "Type another reason",
+  "addImage": "Add image",
+  "removeImage": "Remove image",
+  "unit": {
+    "min": "{{n}} min",
+    "hourMin": "{{h}} h {{m}} min"
+  },
+  "type": {
+    "dine_in": "Table",
+    "takeaway": "Takeaway",
+    "delivery": "Delivery",
+    "quick": "Quick sale"
+  },
+  "nav": {
+    "floor": "Tables",
+    "quick": "Quick sale",
+    "kitchen": "Kitchen",
+    "delivery": "Delivery",
+    "reservations": "Bookings",
+    "cash": "Cash desk",
+    "customers": "Customers",
+    "reports": "Reports",
+    "catalog": "Menu",
+    "stock": "Stock",
+    "settings": "Settings",
+    "main": "Main menu"
+  },
+  "status": {
+    "online": "Connected",
+    "offline": "Server unreachable",
+    "offlineBody": "Reconnecting. Recent actions complete once the server is back.",
+    "connecting": "Connecting",
+    "printers": "Printers",
+    "printersOk": "Printers are working",
+    "printersWaiting_one": "{{count}} slip waiting",
+    "printersWaiting_other": "{{count}} slips waiting",
+    "fiscal": "Fiscal device",
+    "fiscalNone": "Not connected",
+    "fiscalOk": "Working",
+    "fiscalDown": "Unreachable",
+    "training": "Training mode",
+    "trainingBody": "Until a fiscal device is set up, sales are not real and receipts are marked \"TRAINING\"."
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Automatic"
+  },
+  "language": "Language",
+  "sound": "Sound",
+  "crash": {
+    "title": "This screen could not open",
+    "body": "Your data is safe. Reload the screen and carry on.",
+    "reload": "Reload screen"
+  },
+  "notFound": "This page does not exist",
+  "alerts": {
+    "ready": "{{what}} is ready",
+    "open": "Open",
+    "look": "View",
+    "print": "{{printer}} cannot print",
+    "guestCall": "{{table}} is calling a waiter",
+    "guestBill": "{{table}} wants the bill",
+    "guestOrder": "{{table}} ordered from the QR menu"
+  }
+}

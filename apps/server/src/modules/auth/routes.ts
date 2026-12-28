@@ -41,7 +41,7 @@ export function authRoutes(r: Router, auth: Auth): void {
       canSelfPair: isLocalConsole(req) || (!setupDone && app.config.allowLanSetup),
       user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, color: ctx.db.select({ c: users.color }).from(users).where(eq(users.id, ctx.user.id)).get()?.c ?? '#1746a2', language: ctx.user.language, permissions: [...ctx.user.permissions], isOwner: ctx.user.isOwner, areaIds: ctx.user.areaIds } : null,
       // Kişi listesi yalnızca eşlenmiş cihaza görünür.
-      users: ctx.device ? ctx.db.select({ id: users.id, name: users.name, color: users.color, roleName: roles.name, roleKey: roles.key }).from(users).innerJoin(roles, eq(roles.id, users.roleId)).where(eq(users.active, true)).orderBy(asc(roles.sort), asc(users.name)).all() : [],
+      users: ctx.device ? ctx.db.select({ id: users.id, name: users.name, color: users.color, roleName: roles.name, roleKey: roles.key, pinLength: users.pinLength }).from(users).innerJoin(roles, eq(roles.id, users.roleId)).where(eq(users.active, true)).orderBy(asc(roles.sort), asc(users.name)).all() : [],
     };
   });
 
@@ -115,8 +115,8 @@ export function authRoutes(r: Router, auth: Auth): void {
       if (old?.isOwner && !body.active) throw new AppError('OWNER_LOCKED', 400);
       const denies = old?.isOwner ? body.denies.filter((p) => !OWNER_LOCKED.includes(p)) : body.denies;
       const row = { name: body.name, color: body.color, roleId: old?.isOwner ? old.roleId : body.roleId, language: body.language, active: body.active, grants: body.grants, denies };
-      if (old) ctx.db.update(users).set({ ...row, ...(pinHash ? { pinHash } : {}) }).where(eq(users.id, id)).run();
-      else ctx.db.insert(users).values({ id, ...row, pinHash: pinHash as string, createdAt: ctx.now }).run();
+      if (old) ctx.db.update(users).set({ ...row, ...(pinHash ? { pinHash, pinLength: body.pin?.length ?? 4 } : {}) }).where(eq(users.id, id)).run();
+      else ctx.db.insert(users).values({ id, ...row, pinHash: pinHash as string, pinLength: body.pin?.length ?? 4, createdAt: ctx.now }).run();
       ctx.db.delete(userAreas).where(eq(userAreas.userId, id)).run();
       if (body.areaIds.length) ctx.db.insert(userAreas).values(body.areaIds.map((areaId) => ({ userId: id, areaId }))).run();
       // PIN değişince veya kişi kapatılınca açık oturumları düşür.
