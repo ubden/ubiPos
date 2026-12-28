@@ -1,0 +1,226 @@
+{
+  "loadError": "Could not load the fiscal device",
+  "state": {
+    "noRegister": "No cash register connected",
+    "noRegisterBody": "The receipt from this program is not a fiscal document. Ring up every sale on your cash register as well.",
+    "noTse": "No TSE connected",
+    "testTse": "The connected TSE is not certified",
+    "trainingBody": "Training mode is on. Sales do not count until a certified TSE is connected.",
+    "simulator": "Test connection is on",
+    "simulatorBody": {
+      "register": "Sales do not reach a real device and no fiscal receipt is printed.",
+      "tse": "Signatures are not valid and training mode stays on."
+    }
+  },
+  "connection": {
+    "register": "Cash register connection",
+    "tse": "TSE connection"
+  },
+  "adapter": {
+    "none": {
+      "name": "No connection",
+      "body": "Only an information receipt is printed."
+    },
+    "simulator": {
+      "name": "Test",
+      "body": "To try things out without a device."
+    },
+    "tr-hugin": {
+      "name": "Hugin cash register",
+      "body": "Devices with PC Link, over the local network."
+    },
+    "de-fiskaly": {
+      "name": "fiskaly SIGN DE",
+      "body": "TSE in the cloud. Needs internet and a fiskaly account."
+    },
+    "de-epson": {
+      "name": "Epson TSE",
+      "body": "TSE inside the printer. No internet needed."
+    }
+  },
+  "inUse": "In use",
+  "needsSetup": "Setup not finished",
+  "needsContract": "Needs a contract with the manufacturer",
+  "use": "Use this connection",
+  "turnOff": "Turn off the connection",
+  "switchAsk": "Stop using {{name}}?",
+  "switchBody": {
+    "register": "Sales from now on are not sent to this device. Existing records stay.",
+    "tse": "Sales from now on are not signed with this TSE. Existing records stay; report the change to the tax office."
+  },
+  "switchYes": "Switch",
+  "address": "Address",
+  "port": "Port",
+  "startSetup": "Start setup",
+  "setupDone": "Setup finished",
+  "setupWait": "Setup can take a few minutes. Keep this screen open.",
+  "simulator": {
+    "offline": "Act as if the device is off",
+    "offlineHint": {
+      "register": "Sales are stopped with an error.",
+      "tse": "Sales continue and the receipt says \"TSE ausgefallen\"."
+    },
+    "fail": "How many of 100 operations should fail?"
+  },
+  "hugin": {
+    "help": "Turn on PC Link in the device menu. The device and this computer must be on the same network.",
+    "address": "Network address of the device",
+    "addressHint": "Shown in the network settings of the device.",
+    "softwareId": "Tax number of the business",
+    "hardwareId": "MAC address of this computer",
+    "hardwareIdHint": "Shown as \"Physical address\" in the Windows network settings.",
+    "serial": "Serial number of the device",
+    "serialHint": "Read from the device if left empty.",
+    "merchant": "Business name on the device",
+    "fingerprint": "Certificate fingerprint",
+    "pair": "Pair",
+    "again": "Change connection details",
+    "paired": "Device paired: {{serial}}",
+    "replaceAsk": "Did you replace the device?",
+    "replaceBody": "A different device answers at this address. If you did not replace it, cancel and have your network checked.",
+    "replaceYes": "Pair the new device"
+  },
+  "register": {
+    "printCopy": "Also print an information receipt",
+    "printCopyHint": "Comes out of the receipt printer in addition to the cash register receipt.",
+    "codes": "Device codes for other payment methods",
+    "codesHint": "Ask Hugin service for the codes. A method without a code cannot be used with the register.",
+    "code": {
+      "transfer": "Bank transfer",
+      "account": "Customer account",
+      "platform": "Delivery platform"
+    }
+  },
+  "fiskaly": {
+    "help": "Create an API key in the fiskaly dashboard and enter it here. The key is stored only on this computer.",
+    "saveKeys": "Save key",
+    "changeKeys": "Change key",
+    "test": "This key belongs to the fiskaly test environment. Sales count as training.",
+    "step": {
+      "keys": "Verify the key",
+      "tss": "Create the TSE",
+      "personalized": "Prepare the TSE",
+      "pin": "Set the admin PIN",
+      "initialized": "Activate the TSE",
+      "client": "Register this till"
+    }
+  },
+  "epson": {
+    "help": "Enter the network address of the Epson printer with the TSE.",
+    "address": "Network address of the printer",
+    "connect": "Connect",
+    "change": "Change connection details",
+    "development": "Development module",
+    "developmentHint": "Turn on for a test module without a certificate. Sales count as training.",
+    "developmentOn": "A development module is connected. Sales count as training.",
+    "used": "This TSE was used before",
+    "usedHint": "You need the PINs from the previous program.",
+    "puk": "PUK (6 characters)",
+    "adminPin": "Admin PIN (5 characters)",
+    "timeAdminPin": "Time admin PIN (5 characters)",
+    "step": {
+      "connected": "Find the TSE",
+      "setup": "Prepare the TSE",
+      "client": "Register this till"
+    }
+  },
+  "tse": {
+    "serial": "TSE serial number",
+    "posSerial": "Till serial number"
+  },
+  "kind": {
+    "sale": "Sale",
+    "refund": "Refund",
+    "day_close": "Day end",
+    "order_lines": "Order",
+    "order_open": "Order",
+    "transfer": "Transfer",
+    "cash": "Cash movement"
+  },
+  "pending": {
+    "title": "Unsettled operations",
+    "body": "The device gave no clear answer. Ask the device first; if that does not help, check its paper receipt and choose.",
+    "check": "Ask the device",
+    "sold": "Sale was made",
+    "notSold": "Sale was not made",
+    "soldHelp": "Choose this if the device printed a receipt. The bill will be closed.",
+    "notSoldHelp": "Choose this if no receipt was printed and no card was charged. The order opens again.",
+    "documentNo": "Receipt number on the device",
+    "reasonHint": "e.g. I have the receipt",
+    "dayDone": "I printed the report on the device",
+    "dayHelp": "Save this if you printed the Z report from the device menu.",
+    "unknown": "The device does not know this sale. Check the receipt and choose the result yourself.",
+    "done": {
+      "ok": "Completed",
+      "failed": "Recorded as not sold"
+    }
+  },
+  "health": {
+    "title": "Status",
+    "lastOk": "Last successful operation",
+    "never": "None yet",
+    "unsigned": "Unsigned records in 30 days",
+    "down": "The TSE has been down since {{at}}",
+    "downBody": "Keep selling; receipts say \"TSE ausgefallen\". The connection is retried automatically.",
+    "outages": "Outages",
+    "goingOn": "ongoing",
+    "refused": "Refused by the device"
+  },
+  "reason": {
+    "TIMEOUT": "No answer in time",
+    "RESTART": "The program was restarted",
+    "EXPORT": "An export was running",
+    "SELF_TEST": "The TSE was testing itself",
+    "SIMULATOR": "Test failure",
+    "OTHER_TSE": "A different TSE is inserted",
+    "OUTAGE": "Outage was ongoing",
+    "NOT_SOLD": "Not sold",
+    "FISCAL_OFFLINE": "Device not reachable",
+    "FISCAL_BUSY": "Device was busy",
+    "FISCAL_CARD_TIP": "Card tip not possible",
+    "FISCAL_KEYS": "Key not accepted",
+    "OTHER": "Reason unknown"
+  },
+  "test": {
+    "button": "Test connection",
+    "ok": "The device answered",
+    "serial": "Serial number",
+    "detail": {
+      "certificateUntil": "Certificate valid until",
+      "departments": "VAT rates on the device",
+      "environment": "Environment",
+      "merchant": "Business",
+      "selfTestHours": "Hours until self-test",
+      "signatures": "Signatures",
+      "state": "State"
+    }
+  },
+  "business": {
+    "title": "Business details for the tax office",
+    "body": "Used in the audit file and the till documentation.",
+    "street": "Street and number",
+    "zip": "Postcode",
+    "city": "City",
+    "taxNumber": "Tax number (Steuernummer)",
+    "vatId": "VAT ID (USt-IdNr.)"
+  },
+  "audit": {
+    "title": "Tax audit",
+    "body": "Only closed days are included.",
+    "from": "First day",
+    "to": "Last day",
+    "dsfinvk": "Download DSFinV-K",
+    "training": "Download training days",
+    "trainingHint": "For trying out only; not for an audit.",
+    "tar": "TSE records (TAR)",
+    "tarHint": "Preparing can take a few minutes. Sales continue.",
+    "tarHintEpson": "Sales cannot be signed while it is prepared. Do this when you are closed.",
+    "tarReady": "Prepared {{at}}, {{size}} KB",
+    "tarFailed": "Could not be prepared. Test the connection and try again.",
+    "tarMake": "Prepare",
+    "download": "Download",
+    "documentation": "Open till documentation",
+    "documentationHint": "Details for the ELSTER notification and a draft of the procedure documentation. In German; needs approval by a tax adviser."
+  },
+  "continueSetup": "Continue setup"
+}

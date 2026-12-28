@@ -11,6 +11,7 @@ import { useFormat } from '../../lib/format.ts';
 import { useCommand } from '../../lib/hooks.ts';
 import { toast } from '../../lib/toast.ts';
 import { Button, Card, Checkbox, confirm, IconButton, Loading, Modal, Page } from '../../ui/index.ts';
+import { FiscalRecords, useFiscal } from '../settings/fiscal-section.tsx';
 import { Close } from './cash-page.tsx';
 import { CashHeader, Sum } from './tabs.tsx';
 
@@ -22,6 +23,7 @@ export default function DayPage() {
   const { data: cur } = useQuery({ queryKey: ['cash', 'current'], queryFn: () => api.get<{ denominations: number[] }>('/cash/current') });
   const { data: closures } = useQuery({ queryKey: ['cash', 'closures'], queryFn: () => api.get<ClosureView[]>('/cash/closures') });
   const [carry, setCarry] = useState(false);
+  const [fiscal, setFiscal] = useState(false);
   const [count, setCount] = useState<DayView['sessions'][number] | null>(null);
   const [view, setView] = useState<ClosureView | null>(null);
   const [id, setId] = useState(newId);
@@ -46,7 +48,7 @@ export default function DayPage() {
               <Step ok={!openOnes.length} title={openOnes.length ? t('openSessions', { count: openOnes.length }) : t('allCounted')}>
                 {d.sessions.length ? <ul className="space-y-1.5">{d.sessions.map((x) => <li key={x.id} className="flex min-h-11 items-center gap-3"><span className="flex-1">{x.registerName}<span className="num ml-2 text-muted">{f.time(x.openedAt)}{x.closedAt ? `–${f.time(x.closedAt)}` : ''}</span></span>{x.closedAt ? <span className={clsx('num font-semibold', (x.counted ?? 0) < (x.expected ?? 0) ? 'text-coral-text' : 'text-green-text')}>{f.money((x.counted ?? 0) - (x.expected ?? 0))}</span> : <Button tone="primary" onClick={() => setCount(x)}>{t('countNow')}</Button>}</li>)}</ul> : null}
               </Step>
-              {d.issues.fiscalPending ? <Step ok={false} warn title={t('fiscalPending', { count: d.issues.fiscalPending })} /> : null}
+              {d.issues.fiscalPending ? <Step ok={false} warn title={t('fiscalPending', { count: d.issues.fiscalPending })}><Button onClick={() => setFiscal(true)}>{t('common:alerts.look')}</Button></Step> : null}
               {d.issues.printProblems ? <Step ok={false} warn title={t('printProblems', { count: d.issues.printProblems })}><Link to={'/settings/printers' as never} className="font-semibold text-primary-text underline underline-offset-2">{t('common:alerts.look')}</Link></Step> : null}
             </ol>
             <div className="p-5"><Button tone="primary" size="lg" block icon={MoonStar} disabled={!ready} busy={close.isPending} onClick={async () => { if (await confirm(t('closeDayAsk'), { body: t('closeDayBody'), yes: t('closeDay'), tone: 'primary' })) close.mutate(); }}>{t('closeDay')}</Button>{ready ? null : <p className="mt-2 text-center text-sm text-muted">{t('notReady')}</p>}</div>
@@ -60,10 +62,16 @@ export default function DayPage() {
           </section>
         ) : null}
       </Page>
+      {fiscal && d.issues.fiscalPending ? <FiscalModal onClose={() => setFiscal(false)} /> : null}
       {count ? <CountModal id={count.id} name={count.registerName} denominations={cur?.denominations ?? []} onClose={() => setCount(null)} /> : null}
       {view ? <Modal open size="md" title={`Z ${view.zNumber}`} subtitle={`${f.dateTime(view.fromAt)} – ${f.dateTime(view.toAt)}`} onClose={() => setView(null)} footer={<Button icon={Printer} onClick={() => print.mutate(`/cash/closures/${view.id}/print`)}>{t('common:print')}</Button>}><SummaryView s={view.summary} /></Modal> : null}
     </>
   );
+}
+function FiscalModal({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation('fiscal');
+  const { data } = useFiscal();
+  return <Modal open size="md" title={t('pending.title')} onClose={onClose}>{data ? <FiscalRecords v={data} bare /> : <Loading />}</Modal>;
 }
 function CountModal({ id, name, denominations, onClose }: { id: string; name: string; denominations: number[]; onClose: () => void }) {
   const { data } = useQuery({ queryKey: ['cash', 'session', id], queryFn: () => api.get<{ expected: number }>(`/cash/sessions/${id}`) });

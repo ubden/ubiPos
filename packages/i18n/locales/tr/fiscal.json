@@ -1,0 +1,226 @@
+{
+  "loadError": "Mali cihaz bilgisi alınamadı",
+  "state": {
+    "noRegister": "Yazarkasa bağlı değil",
+    "noRegisterBody": "Programın verdiği fiş mali belge değildir. Her satışı yazarkasadan ayrıca geçirin.",
+    "noTse": "TSE bağlı değil",
+    "testTse": "Bağlı TSE sertifikalı değil",
+    "trainingBody": "Eğitim modu açık. Sertifikalı bir TSE bağlanana kadar satışlar gerçek sayılmaz.",
+    "simulator": "Sınama bağlantısı açık",
+    "simulatorBody": {
+      "register": "Satışlar gerçek cihaza gitmez ve mali fiş çıkmaz.",
+      "tse": "İmzalar geçersizdir ve eğitim modu açık kalır."
+    }
+  },
+  "connection": {
+    "register": "Yazarkasa bağlantısı",
+    "tse": "TSE bağlantısı"
+  },
+  "adapter": {
+    "none": {
+      "name": "Bağlantı yok",
+      "body": "Yalnız bilgi fişi basılır."
+    },
+    "simulator": {
+      "name": "Sınama",
+      "body": "Cihaz olmadan denemek için."
+    },
+    "tr-hugin": {
+      "name": "Hugin yazarkasa",
+      "body": "PC Link özelliği olan cihazlar, yerel ağdan."
+    },
+    "de-fiskaly": {
+      "name": "fiskaly SIGN DE",
+      "body": "Bulutta TSE. İnternet ve fiskaly hesabı gerekir."
+    },
+    "de-epson": {
+      "name": "Epson TSE",
+      "body": "Yazıcının içindeki TSE. İnternet gerekmez."
+    }
+  },
+  "inUse": "Kullanılıyor",
+  "needsSetup": "Kurulum bitmedi",
+  "needsContract": "Üretici sözleşmesi gerekiyor",
+  "use": "Bu bağlantıyı kullan",
+  "turnOff": "Bağlantıyı kapat",
+  "switchAsk": "{{name}} artık kullanılmasın mı?",
+  "switchBody": {
+    "register": "Bundan sonraki satışlar bu cihaza gönderilmez. Eski kayıtlar durur.",
+    "tse": "Bundan sonraki satışlar bu TSE ile imzalanmaz. Eski kayıtlar durur; TSE değişikliğini vergi dairesine bildirin."
+  },
+  "switchYes": "Değiştir",
+  "address": "Adres",
+  "port": "Bağlantı noktası",
+  "startSetup": "Kurulumu başlat",
+  "setupDone": "Kurulum bitti",
+  "setupWait": "Kurulum birkaç dakika sürebilir. Bu ekranı kapatmayın.",
+  "simulator": {
+    "offline": "Cihaz kapalı gibi davran",
+    "offlineHint": {
+      "register": "Satışlar yapılmaz ve hata gösterilir.",
+      "tse": "Satışlar sürer, fişe \"TSE ausgefallen\" yazılır."
+    },
+    "fail": "Yüz işlemden kaçı hata versin?"
+  },
+  "hugin": {
+    "help": "Cihazın menüsünden PC Link özelliğini açın. Cihaz ve bu bilgisayar aynı ağda olmalı.",
+    "address": "Cihazın ağ adresi",
+    "addressHint": "Cihazın ağ ayarlarında yazar.",
+    "softwareId": "İşletmenin vergi numarası",
+    "hardwareId": "Bu bilgisayarın MAC adresi",
+    "hardwareIdHint": "Windows ağ ayarlarında \"Fiziksel adres\" olarak yazar.",
+    "serial": "Cihazın seri numarası",
+    "serialHint": "Boş bırakırsanız cihazdan okunur.",
+    "merchant": "Cihazdaki işletme adı",
+    "fingerprint": "Sertifika parmak izi",
+    "pair": "Eşle",
+    "again": "Bağlantı bilgisini değiştir",
+    "paired": "Cihaz eşlendi: {{serial}}",
+    "replaceAsk": "Cihaz değişti mi?",
+    "replaceBody": "Bu adreste öncekinden farklı bir cihaz yanıt veriyor. Cihazı siz değiştirmediyseniz vazgeçin ve ağınızı denetletin.",
+    "replaceYes": "Yeni cihazı eşle"
+  },
+  "register": {
+    "printCopy": "Bilgi fişi de basılsın",
+    "printCopyHint": "Yazarkasa fişinden ayrı olarak fiş yazıcısından çıkar.",
+    "codes": "Diğer ödeme türlerinin cihaz kodu",
+    "codesHint": "Kodları Hugin servisinden alın. Boş bırakılan tür yazarkasayla kullanılamaz.",
+    "code": {
+      "transfer": "Havale",
+      "account": "Cari hesap",
+      "platform": "Sipariş platformu"
+    }
+  },
+  "fiskaly": {
+    "help": "fiskaly panelinde bir API anahtarı oluşturup buraya yazın. Anahtar yalnız bu bilgisayarda saklanır.",
+    "saveKeys": "Anahtarı kaydet",
+    "changeKeys": "Anahtarı değiştir",
+    "test": "Bu anahtar fiskaly deneme ortamına ait. Satışlar eğitim sayılır.",
+    "step": {
+      "keys": "Anahtarı doğrula",
+      "tss": "TSE oluştur",
+      "personalized": "TSE'yi hazırla",
+      "pin": "Yönetici PIN'ini belirle",
+      "initialized": "TSE'yi aç",
+      "client": "Bu kasayı kaydet"
+    }
+  },
+  "epson": {
+    "help": "TSE takılı Epson yazıcının ağ adresini yazın.",
+    "address": "Yazıcının ağ adresi",
+    "connect": "Bağlan",
+    "change": "Bağlantı bilgisini değiştir",
+    "development": "Geliştirici modülü",
+    "developmentHint": "Sertifikasız deneme modülüyse açın. Satışlar eğitim sayılır.",
+    "developmentOn": "Geliştirici modülü bağlı. Satışlar eğitim sayılır.",
+    "used": "Bu TSE daha önce kullanıldı",
+    "usedHint": "Eski programdaki PIN'ler gerekir.",
+    "puk": "PUK (6 karakter)",
+    "adminPin": "Yönetici PIN'i (5 karakter)",
+    "timeAdminPin": "Saat PIN'i (5 karakter)",
+    "step": {
+      "connected": "TSE'yi bul",
+      "setup": "TSE'yi hazırla",
+      "client": "Bu kasayı kaydet"
+    }
+  },
+  "tse": {
+    "serial": "TSE seri numarası",
+    "posSerial": "Kasa seri numarası"
+  },
+  "kind": {
+    "sale": "Satış",
+    "refund": "İade",
+    "day_close": "Gün sonu",
+    "order_lines": "Sipariş",
+    "order_open": "Sipariş",
+    "transfer": "Aktarma",
+    "cash": "Kasa hareketi"
+  },
+  "pending": {
+    "title": "Sonuçlanmamış işlemler",
+    "body": "Cihazdan kesin yanıt gelmedi. Önce cihaza sorun; yanıt çıkmazsa cihazın fişine bakıp seçin.",
+    "check": "Cihaza sor",
+    "sold": "Satış yapıldı",
+    "notSold": "Satış yapılmadı",
+    "soldHelp": "Cihazdan fiş çıktıysa seçin. Hesap kapanır.",
+    "notSoldHelp": "Cihazdan fiş çıkmadıysa ve karttan para çekilmediyse seçin. Adisyon yeniden açılır.",
+    "documentNo": "Cihazın fiş numarası",
+    "reasonHint": "Ör. fiş elimde",
+    "dayDone": "Raporu cihazdan aldım",
+    "dayHelp": "Z raporunu cihazın menüsünden aldıysanız kaydedin.",
+    "unknown": "Cihaz bu satışı bilmiyor. Fişe bakıp sonucu siz seçin.",
+    "done": {
+      "ok": "İşlem tamamlandı",
+      "failed": "Satış yapılmadı olarak kaydedildi"
+    }
+  },
+  "health": {
+    "title": "Durum",
+    "lastOk": "Son başarılı işlem",
+    "never": "Henüz yok",
+    "unsigned": "Son 30 günde imzasız kayıt",
+    "down": "TSE çalışmıyor ({{at}} tarihinden beri)",
+    "downBody": "Satışa devam edin; fişlere \"TSE ausgefallen\" yazılıyor. Bağlantı kendiliğinden yeniden denenir.",
+    "outages": "Kesintiler",
+    "goingOn": "sürüyor",
+    "refused": "Cihazın kabul etmedikleri"
+  },
+  "reason": {
+    "TIMEOUT": "Süresinde yanıt gelmedi",
+    "RESTART": "Program yeniden başladı",
+    "EXPORT": "Dışa aktarma sürüyordu",
+    "SELF_TEST": "TSE kendini sınıyordu",
+    "SIMULATOR": "Sınama hatası",
+    "OTHER_TSE": "Başka bir TSE takılı",
+    "OUTAGE": "Kesinti sürüyordu",
+    "NOT_SOLD": "Satış yapılmadı",
+    "FISCAL_OFFLINE": "Cihaza ulaşılamadı",
+    "FISCAL_BUSY": "Cihaz meşguldü",
+    "FISCAL_CARD_TIP": "Kart bahşişi çekilemez",
+    "FISCAL_KEYS": "Anahtar kabul edilmedi",
+    "OTHER": "Neden bilinmiyor"
+  },
+  "test": {
+    "button": "Bağlantıyı sına",
+    "ok": "Cihaz yanıt verdi",
+    "serial": "Seri numarası",
+    "detail": {
+      "certificateUntil": "Sertifika bitişi",
+      "departments": "Cihazdaki KDV oranları",
+      "environment": "Ortam",
+      "merchant": "İşletme",
+      "selfTestHours": "Öz sınamaya kalan saat",
+      "signatures": "İmza sayısı",
+      "state": "Durum"
+    }
+  },
+  "business": {
+    "title": "Vergi dairesi için işletme bilgileri",
+    "body": "Denetim dosyasında ve kasa belgesinde kullanılır.",
+    "street": "Cadde ve numara",
+    "zip": "Posta kodu",
+    "city": "Şehir",
+    "taxNumber": "Vergi numarası (Steuernummer)",
+    "vatId": "KDV numarası (USt-IdNr.)"
+  },
+  "audit": {
+    "title": "Vergi denetimi",
+    "body": "Yalnız gün sonu alınmış günler dosyaya girer.",
+    "from": "İlk gün",
+    "to": "Son gün",
+    "dsfinvk": "DSFinV-K indir",
+    "training": "Eğitim günlerini indir",
+    "trainingHint": "Yalnız denemek içindir; denetimde verilmez.",
+    "tar": "TSE kayıtları (TAR)",
+    "tarHint": "Hazırlanması birkaç dakika sürebilir. Satış sürer.",
+    "tarHintEpson": "Hazırlanırken satışlar imzalanamaz. İşletme kapalıyken yapın.",
+    "tarReady": "{{at}} hazırlandı, {{size}} KB",
+    "tarFailed": "Hazırlanamadı. Bağlantıyı sınayıp yeniden deneyin.",
+    "tarMake": "Hazırla",
+    "download": "İndir",
+    "documentation": "Kasa belgesini aç",
+    "documentationHint": "ELSTER bildirimi için bilgiler ve usul belgesi taslağı. Almancadır, mali müşavir onayı gerekir."
+  },
+  "continueSetup": "Kuruluma devam et"
+}

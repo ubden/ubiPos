@@ -25,6 +25,7 @@ export const getOrder = (ctx: Pick<Ctx, 'db'>, id: string): OrderRow => must(ctx
 export function openForEdit(ctx: Ctx, id: string): OrderRow {
   const o = getOrder(ctx, id);
   if (o.status !== 'open') throw conflict('ORDER_CLOSED');
+  ctx.app.fiscal.assertFree(o.id);
   if (ctx.user && ctx.app.settings.get('orders').lockTableToWaiter && o.waiterId && o.waiterId !== ctx.user.id) ctx.require('orders.all_tables');
   return o;
 }
@@ -255,6 +256,7 @@ function announceMove(ctx: Ctx, o: OrderRow, from: string, to: string): void {
 }
 
 export function mergeInto(ctx: Ctx, from: OrderRow, to: OrderRow): void {
+  for (const o of [from, to]) ctx.app.fiscal.assertFree(o.id);
   if (ctx.db.select().from(bills).where(and(eq(bills.orderId, from.id), eq(bills.status, 'open'))).get()?.paid) throw conflict('ORDER_HAS_PAYMENT');
   moveLines(ctx, from, to, linesOf(ctx, from.id).filter((l) => l.billedQty === 0), from.id);
   ctx.db.update(kitchenTickets).set({ title: to.tableName ?? `#${to.number}` }).where(and(eq(kitchenTickets.orderId, from.id), inArray(kitchenTickets.status, ['held', 'new', 'preparing', 'ready']))).run();
@@ -291,6 +293,7 @@ export function moveOrder(ctx: Ctx, o: OrderRow, input: z.output<typeof zMove>):
     return next;
   }
   const to = other ?? openOrder(ctx, { id: newId(), type: 'dine_in', tableId: target.id, guests: 0, note: '' });
+  ctx.app.fiscal.assertFree(to.id);
   const picked = (input.lines ?? []).map((x) => {
     const l = must(all.find((y) => y.id === x.id), 'line');
     if (openQty(l) <= 0) throw conflict('LINE_CLOSED');
@@ -328,6 +331,7 @@ export function unjoinTable(ctx: Ctx, tableId: string): void {
   const main = openOrderAt(ctx, t.joinedToId);
   ctx.db.update(tables).set({ joinedToId: null }).where(eq(tables.id, tableId)).run();
   if (main) {
+    ctx.app.fiscal.assertFree(main.id);
     // Birleşmeden önceki adisyon varsa kendi satırlarıyla geri açılır.
     const old = ctx.db.select().from(orders).where(and(eq(orders.tableId, tableId), eq(orders.status, 'merged'), eq(orders.mergedIntoId, main.id))).orderBy(desc(orders.closedAt)).get();
     const back = old ? linesOf(ctx, main.id).filter((l) => l.originOrderId === old.id && l.billedQty === 0) : [];

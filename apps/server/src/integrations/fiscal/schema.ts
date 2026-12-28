@@ -1,11 +1,11 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { id, json, ref, time } from '../../db/columns.ts';
 
-/** Yazarkasa veya TSE'den dönen her kayıt; değişmez. */
+/** Yazarkasaya veya TSE'ye giden her kayıt; silinmez, yalnız sonucu işlenir. */
 export const fiscalRecords = sqliteTable('fiscal_records', {
   id: id(),
   adapter: text().notNull(),
-  kind: text({ enum: ['order_open', 'order_lines', 'sale', 'refund', 'day_close', 'transfer'] }).notNull(),
+  kind: text({ enum: ['order_open', 'order_lines', 'sale', 'refund', 'day_close', 'transfer', 'cash'] }).notNull(),
   status: text({ enum: ['pending', 'ok', 'failed', 'offline'] }).notNull(),
   orderId: ref(),
   billId: ref(),

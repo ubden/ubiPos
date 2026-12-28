@@ -32,6 +32,12 @@ export interface CountryProfile {
   /** Her satışta fiş verilmesi zorunludur. */
   receiptMandatory: boolean;
   fiscalAdapters: readonly string[];
+  /** Yazarkasa satışı kendisi yapar (önce cihaz); TSE yapılmış satışı imzalar. */
+  fiscalKind: 'register' | 'tse';
+  /** Üreticisiyle sözleşme gerektiren, henüz desteklenmeyen cihazlar; ayarda seçilemez görünür. */
+  fiscalVendors: readonly string[];
+  /** Vergi denetimi için zorunlu kasa verisi biçimi. */
+  auditExport: 'dsfinvk' | null;
   cashDenominations: readonly number[];
 }
 
@@ -53,6 +59,9 @@ export const COUNTRIES: Record<CountryCode, CountryProfile> = {
     trainingWithoutFiscal: false,
     receiptMandatory: true,
     fiscalAdapters: ['none', 'simulator', 'tr-hugin'],
+    fiscalKind: 'register',
+    fiscalVendors: ['Pavo', 'Token (Beko)', 'Ingenico'],
+    auditExport: null,
     cashDenominations: [20000, 10000, 5000, 2000, 1000, 500, 100, 50, 25, 10, 5],
   },
   DE: {
@@ -71,6 +80,9 @@ export const COUNTRIES: Record<CountryCode, CountryProfile> = {
     trainingWithoutFiscal: true,
     receiptMandatory: true,
     fiscalAdapters: ['none', 'simulator', 'de-fiskaly', 'de-epson'],
+    fiscalKind: 'tse',
+    fiscalVendors: [],
+    auditExport: 'dsfinvk',
     cashDenominations: [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1],
   },
 };

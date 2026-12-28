@@ -1,0 +1,226 @@
+{
+  "loadError": "Steuergerät konnte nicht geladen werden",
+  "state": {
+    "noRegister": "Keine Registrierkasse verbunden",
+    "noRegisterBody": "Der Beleg aus diesem Programm ist kein Steuerbeleg. Buchen Sie jeden Verkauf zusätzlich an der Registrierkasse.",
+    "noTse": "Keine TSE verbunden",
+    "testTse": "Die verbundene TSE ist nicht zertifiziert",
+    "trainingBody": "Der Schulungsmodus ist an. Verkäufe zählen erst, wenn eine zertifizierte TSE verbunden ist.",
+    "simulator": "Testverbindung ist an",
+    "simulatorBody": {
+      "register": "Verkäufe gehen an kein echtes Gerät, es entsteht kein Steuerbeleg.",
+      "tse": "Die Signaturen sind ungültig, der Schulungsmodus bleibt an."
+    }
+  },
+  "connection": {
+    "register": "Verbindung zur Registrierkasse",
+    "tse": "TSE-Verbindung"
+  },
+  "adapter": {
+    "none": {
+      "name": "Keine Verbindung",
+      "body": "Es wird nur ein Informationsbeleg gedruckt."
+    },
+    "simulator": {
+      "name": "Test",
+      "body": "Zum Ausprobieren ohne Gerät."
+    },
+    "tr-hugin": {
+      "name": "Hugin-Registrierkasse",
+      "body": "Geräte mit PC Link, über das lokale Netz."
+    },
+    "de-fiskaly": {
+      "name": "fiskaly SIGN DE",
+      "body": "Cloud-TSE. Benötigt Internet und ein fiskaly-Konto."
+    },
+    "de-epson": {
+      "name": "Epson TSE",
+      "body": "TSE im Drucker. Kein Internet nötig."
+    }
+  },
+  "inUse": "Aktiv",
+  "needsSetup": "Einrichtung offen",
+  "needsContract": "Vertrag mit dem Hersteller erforderlich",
+  "use": "Diese Verbindung verwenden",
+  "turnOff": "Verbindung ausschalten",
+  "switchAsk": "{{name}} nicht mehr verwenden?",
+  "switchBody": {
+    "register": "Neue Verkäufe gehen nicht mehr an dieses Gerät. Vorhandene Einträge bleiben.",
+    "tse": "Neue Verkäufe werden nicht mehr mit dieser TSE signiert. Vorhandene Einträge bleiben; melden Sie den Wechsel dem Finanzamt."
+  },
+  "switchYes": "Wechseln",
+  "address": "Adresse",
+  "port": "Port",
+  "startSetup": "Einrichtung starten",
+  "setupDone": "Einrichtung abgeschlossen",
+  "setupWait": "Die Einrichtung kann einige Minuten dauern. Lassen Sie diese Ansicht offen.",
+  "simulator": {
+    "offline": "Gerät als ausgeschaltet behandeln",
+    "offlineHint": {
+      "register": "Verkäufe werden mit Fehler abgebrochen.",
+      "tse": "Verkäufe laufen weiter, auf dem Beleg steht „TSE ausgefallen“."
+    },
+    "fail": "Wie viele von 100 Vorgängen sollen scheitern?"
+  },
+  "hugin": {
+    "help": "Schalten Sie PC Link im Gerätemenü ein. Gerät und Computer müssen im selben Netz sein.",
+    "address": "Netzwerkadresse des Geräts",
+    "addressHint": "Steht in den Netzwerkeinstellungen des Geräts.",
+    "softwareId": "Steuernummer des Betriebs",
+    "hardwareId": "MAC-Adresse dieses Computers",
+    "hardwareIdHint": "Steht in den Windows-Netzwerkeinstellungen als „Physische Adresse“.",
+    "serial": "Seriennummer des Geräts",
+    "serialHint": "Wird vom Gerät gelesen, wenn leer.",
+    "merchant": "Betriebsname im Gerät",
+    "fingerprint": "Zertifikat-Fingerabdruck",
+    "pair": "Koppeln",
+    "again": "Verbindungsdaten ändern",
+    "paired": "Gerät gekoppelt: {{serial}}",
+    "replaceAsk": "Wurde das Gerät ausgetauscht?",
+    "replaceBody": "Unter dieser Adresse antwortet ein anderes Gerät. Haben Sie es nicht ausgetauscht, brechen Sie ab und lassen Sie Ihr Netzwerk prüfen.",
+    "replaceYes": "Neues Gerät koppeln"
+  },
+  "register": {
+    "printCopy": "Zusätzlich Informationsbeleg drucken",
+    "printCopyHint": "Kommt zusätzlich zum Kassenbeleg aus dem Belegdrucker.",
+    "codes": "Gerätecodes für andere Zahlarten",
+    "codesHint": "Die Codes erhalten Sie vom Hugin-Service. Zahlarten ohne Code sind mit der Kasse nicht nutzbar.",
+    "code": {
+      "transfer": "Überweisung",
+      "account": "Kundenkonto",
+      "platform": "Lieferplattform"
+    }
+  },
+  "fiskaly": {
+    "help": "Erstellen Sie im fiskaly-Dashboard einen API-Schlüssel und tragen Sie ihn hier ein. Er wird nur auf diesem Computer gespeichert.",
+    "saveKeys": "Schlüssel speichern",
+    "changeKeys": "Schlüssel ändern",
+    "test": "Dieser Schlüssel gehört zur fiskaly-Testumgebung. Verkäufe gelten als Schulung.",
+    "step": {
+      "keys": "Schlüssel prüfen",
+      "tss": "TSE anlegen",
+      "personalized": "TSE vorbereiten",
+      "pin": "Admin-PIN setzen",
+      "initialized": "TSE aktivieren",
+      "client": "Diese Kasse registrieren"
+    }
+  },
+  "epson": {
+    "help": "Geben Sie die Netzwerkadresse des Epson-Druckers mit TSE ein.",
+    "address": "Netzwerkadresse des Druckers",
+    "connect": "Verbinden",
+    "change": "Verbindungsdaten ändern",
+    "development": "Entwicklermodul",
+    "developmentHint": "Einschalten bei einem Testmodul ohne Zertifikat. Verkäufe gelten als Schulung.",
+    "developmentOn": "Ein Entwicklermodul ist verbunden. Verkäufe gelten als Schulung.",
+    "used": "Diese TSE wurde schon benutzt",
+    "usedHint": "Sie benötigen die PINs aus dem vorherigen Programm.",
+    "puk": "PUK (6 Zeichen)",
+    "adminPin": "Admin-PIN (5 Zeichen)",
+    "timeAdminPin": "TimeAdmin-PIN (5 Zeichen)",
+    "step": {
+      "connected": "TSE finden",
+      "setup": "TSE vorbereiten",
+      "client": "Diese Kasse registrieren"
+    }
+  },
+  "tse": {
+    "serial": "Seriennummer der TSE",
+    "posSerial": "Seriennummer der Kasse"
+  },
+  "kind": {
+    "sale": "Verkauf",
+    "refund": "Rückzahlung",
+    "day_close": "Tagesabschluss",
+    "order_lines": "Bestellung",
+    "order_open": "Bestellung",
+    "transfer": "Umbuchung",
+    "cash": "Kassenbewegung"
+  },
+  "pending": {
+    "title": "Ungeklärte Vorgänge",
+    "body": "Das Gerät hat nicht eindeutig geantwortet. Fragen Sie zuerst das Gerät ab; hilft das nicht, prüfen Sie den Papierbeleg und wählen Sie.",
+    "check": "Gerät abfragen",
+    "sold": "Verkauf erfolgt",
+    "notSold": "Kein Verkauf",
+    "soldHelp": "Wählen Sie dies, wenn das Gerät einen Beleg gedruckt hat. Die Rechnung wird geschlossen.",
+    "notSoldHelp": "Wählen Sie dies, wenn kein Beleg gedruckt und keine Karte belastet wurde. Die Bestellung wird wieder geöffnet.",
+    "documentNo": "Belegnummer des Geräts",
+    "reasonHint": "z. B. Beleg liegt vor",
+    "dayDone": "Bericht am Gerät gedruckt",
+    "dayHelp": "Speichern Sie dies, wenn Sie den Z-Bericht über das Gerätemenü gedruckt haben.",
+    "unknown": "Das Gerät kennt diesen Verkauf nicht. Prüfen Sie den Beleg und wählen Sie das Ergebnis selbst.",
+    "done": {
+      "ok": "Abgeschlossen",
+      "failed": "Als nicht verkauft gespeichert"
+    }
+  },
+  "health": {
+    "title": "Status",
+    "lastOk": "Letzter erfolgreicher Vorgang",
+    "never": "Noch keiner",
+    "unsigned": "Unsignierte Vorgänge in 30 Tagen",
+    "down": "Die TSE ist seit {{at}} ausgefallen",
+    "downBody": "Verkaufen Sie weiter; auf den Belegen steht „TSE ausgefallen“. Die Verbindung wird automatisch erneut versucht.",
+    "outages": "Ausfälle",
+    "goingOn": "dauert an",
+    "refused": "Vom Gerät abgelehnt"
+  },
+  "reason": {
+    "TIMEOUT": "Keine rechtzeitige Antwort",
+    "RESTART": "Programm wurde neu gestartet",
+    "EXPORT": "Export lief gerade",
+    "SELF_TEST": "Selbsttest der TSE",
+    "SIMULATOR": "Testfehler",
+    "OTHER_TSE": "Eine andere TSE ist eingesetzt",
+    "OUTAGE": "Ausfall dauerte an",
+    "NOT_SOLD": "Kein Verkauf",
+    "FISCAL_OFFLINE": "Gerät nicht erreichbar",
+    "FISCAL_BUSY": "Gerät war beschäftigt",
+    "FISCAL_CARD_TIP": "Karten-Trinkgeld nicht möglich",
+    "FISCAL_KEYS": "Schlüssel nicht akzeptiert",
+    "OTHER": "Grund unbekannt"
+  },
+  "test": {
+    "button": "Verbindung testen",
+    "ok": "Das Gerät hat geantwortet",
+    "serial": "Seriennummer",
+    "detail": {
+      "certificateUntil": "Zertifikat gültig bis",
+      "departments": "Steuersätze im Gerät",
+      "environment": "Umgebung",
+      "merchant": "Betrieb",
+      "selfTestHours": "Stunden bis zum Selbsttest",
+      "signatures": "Signaturen",
+      "state": "Zustand"
+    }
+  },
+  "business": {
+    "title": "Betriebsdaten für das Finanzamt",
+    "body": "Wird in der Prüfdatei und der Kassendokumentation verwendet.",
+    "street": "Straße und Hausnummer",
+    "zip": "Postleitzahl",
+    "city": "Ort",
+    "taxNumber": "Steuernummer",
+    "vatId": "USt-IdNr."
+  },
+  "audit": {
+    "title": "Steuerprüfung",
+    "body": "Nur abgeschlossene Tage sind enthalten.",
+    "from": "Erster Tag",
+    "to": "Letzter Tag",
+    "dsfinvk": "DSFinV-K herunterladen",
+    "training": "Schulungstage herunterladen",
+    "trainingHint": "Nur zum Ausprobieren, nicht für eine Prüfung.",
+    "tar": "TSE-Aufzeichnungen (TAR)",
+    "tarHint": "Die Vorbereitung kann einige Minuten dauern. Der Verkauf läuft weiter.",
+    "tarHintEpson": "Währenddessen können Verkäufe nicht signiert werden. Am besten nach Ladenschluss.",
+    "tarReady": "Erstellt {{at}}, {{size}} KB",
+    "tarFailed": "Konnte nicht erstellt werden. Testen Sie die Verbindung und versuchen Sie es erneut.",
+    "tarMake": "Erstellen",
+    "download": "Herunterladen",
+    "documentation": "Kassendokumentation öffnen",
+    "documentationHint": "Angaben für die ELSTER-Mitteilung und Entwurf der Verfahrensdokumentation. Muss vom Steuerberater geprüft werden."
+  },
+  "continueSetup": "Einrichtung fortsetzen"
+}
