@@ -10,5 +10,5 @@
   "delivery": { "title": "DELIVERY", "address": "Address", "directions": "Directions", "courier": "Courier: {{name}}", "collect": "To collect", "prepaid": "Paid" },
   "z": { "title": "END OF DAY REPORT", "interim": "INTERIM REPORT", "number": "Z no", "period": "Period", "sales": "SALES", "orders": "Orders", "bills": "Bills", "guests": "Guests", "gross": "Gross sales", "discounts": "Discounts", "comps": "Complimentary", "voids": "Voids", "refunds": "Refunds", "net": "NET SALES", "tips": "Tips", "taxes": "VAT", "taxBase": "Net {{rate}}%", "payments": "PAYMENTS", "types": "SERVICE TYPE", "staff": "STAFF", "cash": "CASH DRAWER", "opening": "Opening float", "cashSales": "Cash sales", "in": "Cash in", "out": "Cash out", "expenses": "Expenses", "bank": "To bank", "expected": "Expected", "counted": "Counted", "difference": "Difference", "accountCharges": "Charged to accounts", "accountCollections": "Account payments", "signature": "Signature" },
   "test": { "title": "Printer ready", "body": "If you can read these lines clearly, setup is complete.", "chars": "ğ ü ş ı ö ç  Ğ Ü Ş İ Ö Ç  ä ß €  ₺1.234,50", "width": "Paper width" },
-  "priceList": { "title": "PRICE LIST", "updated": "Updated: {{date}}" }
+  "priceList": { "valid": "Valid from: {{date}}", "title": "PRICE LIST", "updated": "Updated: {{date}}" }
 }

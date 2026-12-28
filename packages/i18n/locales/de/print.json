@@ -10,5 +10,5 @@
   "delivery": { "title": "LIEFERUNG", "address": "Adresse", "directions": "Wegbeschreibung", "courier": "Fahrer: {{name}}", "collect": "Zu kassieren", "prepaid": "Bezahlt" },
   "z": { "title": "TAGESABSCHLUSS", "interim": "ZWISCHENBERICHT", "number": "Z-Nr.", "period": "Zeitraum", "sales": "UMSATZ", "orders": "Bestellungen", "bills": "Rechnungen", "guests": "Gäste", "gross": "Bruttoumsatz", "discounts": "Rabatte", "comps": "Auf Haus", "voids": "Stornos", "refunds": "Rückzahlungen", "net": "TAGESUMSATZ", "tips": "Trinkgeld", "taxes": "MEHRWERTSTEUER", "taxBase": "Netto {{rate}} %", "payments": "ZAHLUNGEN", "types": "SERVICEART", "staff": "PERSONAL", "cash": "KASSE", "opening": "Anfangsbestand", "cashSales": "Barverkauf", "in": "Einlage", "out": "Entnahme", "expenses": "Ausgaben", "bank": "Zur Bank", "expected": "Soll", "counted": "Ist", "difference": "Differenz", "accountCharges": "Auf Rechnung", "accountCollections": "Zahlungen auf Rechnung", "signature": "Unterschrift" },
   "test": { "title": "Drucker bereit", "body": "Wenn diese Zeilen gut lesbar sind, ist die Einrichtung fertig.", "chars": "ğ ü ş ı ö ç  Ğ Ü Ş İ Ö Ç  ä ß €  ₺1.234,50", "width": "Papierbreite" },
-  "priceList": { "title": "PREISLISTE", "updated": "Stand: {{date}}" }
+  "priceList": { "valid": "Gültig ab: {{date}}", "title": "PREISLISTE", "updated": "Stand: {{date}}" }
 }

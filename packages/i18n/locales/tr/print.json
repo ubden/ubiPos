@@ -10,5 +10,5 @@
   "delivery": { "title": "PAKET SERVİS", "address": "Adres", "directions": "Tarif", "courier": "Kurye: {{name}}", "collect": "Tahsil edilecek", "prepaid": "Ödendi" },
   "z": { "title": "GÜN SONU RAPORU", "interim": "ARA RAPOR", "number": "Z no", "period": "Dönem", "sales": "SATIŞLAR", "orders": "Sipariş", "bills": "Hesap", "guests": "Kişi", "gross": "Brüt satış", "discounts": "İndirimler", "comps": "İkramlar", "voids": "İptaller", "refunds": "İadeler", "net": "NET CİRO", "tips": "Bahşişler", "taxes": "KDV DÖKÜMÜ", "taxBase": "Matrah %{{rate}}", "payments": "ÖDEMELER", "types": "SERVİS TÜRÜ", "staff": "PERSONEL", "cash": "KASA", "opening": "Açılış", "cashSales": "Nakit satış", "in": "Para girişi", "out": "Para çıkışı", "expenses": "Masraflar", "bank": "Bankaya", "expected": "Olması gereken", "counted": "Sayılan", "difference": "Fark", "accountCharges": "Cariye yazılan", "accountCollections": "Cari tahsilat", "signature": "İmza" },
   "test": { "title": "Yazıcı hazır", "body": "Bu satırlar düzgün okunuyorsa kurulum tamamdır.", "chars": "ğ ü ş ı ö ç  Ğ Ü Ş İ Ö Ç  ä ß €  ₺1.234,50", "width": "Kâğıt genişliği" },
-  "priceList": { "title": "FİYAT LİSTESİ", "updated": "Güncelleme: {{date}}" }
+  "priceList": { "valid": "Geçerlilik tarihi: {{date}}", "title": "FİYAT LİSTESİ", "updated": "Güncelleme: {{date}}" }
 }
