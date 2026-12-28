@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/commissioner/index.css';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant hot (@media (hover: hover) and (pointer: fine));
+
+@theme inline {
+  --font-sans: 'Commissioner Variable', 'Segoe UI', sans-serif;
+  --font-num: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-text: var(--teal-text);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-text: var(--amber-text);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-text: var(--coral-text);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-green-text: var(--green-text);
+  --color-rail: var(--rail);
+  --color-rail-text: var(--rail-text);
+  --radius-ctl: 10px;
+  --radius-card: 14px;
+  --shadow-pop: 0 18px 48px -12px rgb(12 24 36 / 0.32), 0 2px 8px rgb(12 24 36 / 0.1);
+  --shadow-tile: 0 1px 2px rgb(20 32 43 / 0.08);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f1f4f6;
+  --card: #ffffff;
+  --sunk: #e8edf0;
+  --line: #dae2e7;
+  --line-strong: #b9c6cf;
+  --ink: #14202b;
+  --muted: #566876;
+  --primary: #1746a2;
+  --primary-hover: #123a88;
+  --primary-soft: #e4ecfb;
+  --primary-text: #1746a2;
+  --teal: #0b7f80;
+  --teal-soft: #daf1f0;
+  --teal-text: #0a6768;
+  --amber: #f2a30f;
+  --amber-soft: #fdf0d3;
+  --amber-text: #855200;
+  --coral: #d13c25;
+  --coral-soft: #fbe5e0;
+  --coral-text: #b0301c;
+  --green: #17824f;
+  --green-soft: #dcf3e6;
+  --green-text: #126a40;
+  --rail: #14202b;
+  --rail-text: #a9bac7;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d151c;
+  --card: #17222c;
+  --sunk: #1f2c38;
+  --line: #2a3946;
+  --line-strong: #435666;
+  --ink: #e9eff3;
+  --muted: #9db0be;
+  --primary: #3a6fdb;
+  --primary-hover: #4a7ee8;
+  --primary-soft: #1b2f55;
+  --primary-text: #9dbdff;
+  --teal: #16898a;
+  --teal-soft: #12383a;
+  --teal-text: #6cd6d3;
+  --amber: #f2a30f;
+  --amber-soft: #3d2f10;
+  --amber-text: #ffcb66;
+  --coral: #d9472f;
+  --coral-soft: #452019;
+  --coral-text: #ff9d8a;
+  --green: #1f8f59;
+  --green-soft: #143a28;
+  --green-text: #74dba6;
+  --rail: #091016;
+  --rail-text: #93a6b4;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; font-size: 16px; }
+  body { background: var(--bg); color: var(--ink); overscroll-behavior: none; }
+  button, [role='button'], label { touch-action: manipulation; }
+  button:not(:disabled), [role='button'], label:has(input) { cursor: pointer; }
+  button { user-select: none; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--primary-text) 65%, transparent); outline-offset: 2px; }
+  input, textarea, select { font: inherit; color: inherit; }
+  ::selection { background: var(--primary-soft); color: var(--primary-text); }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
+
+@utility num {
+  font-family: var(--font-num);
+  font-stretch: 82%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+@utility safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+@utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility tint {
+  /* Kategori rengi: açık temada açık, koyu temada koyu zemine karışır. */
+  background-color: color-mix(in oklab, var(--tint, var(--primary)) 14%, var(--card));
+}
+@utility held-lines {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, var(--ink) 7%, transparent) 7px 9px);
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
+@keyframes sheet { from { transform: translateX(24px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(32px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes attention { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--coral) 28%, transparent); } }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-pop { animation: pop 0.16s ease-out; }
+.animate-sheet { animation: sheet 0.18s ease-out; }
+.animate-rise { animation: rise 0.2s ease-out; }
+.animate-fade { animation: fade 0.14s ease-out; }
+.animate-attention { animation: attention 1.5s ease-in-out infinite; }
+.animate-shake { animation: shake 0.35s; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  @page { margin: 10mm; }
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+}

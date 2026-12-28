@@ -32,5 +32,5 @@ export interface Bootstrap {
   /** Yeni cihaz ancak sunucunun kendisinden veya eşleme koduyla açılır. */
   canSelfPair: boolean;
   user: { id: string; name: string; color: string; language: string | null; permissions: Permission[]; isOwner: boolean; areaIds: string[] } | null;
-  users: { id: string; name: string; color: string; roleName: string; roleKey: string | null }[];
+  users: { id: string; name: string; color: string; roleName: string; roleKey: string | null; pinLength: number }[];
 }

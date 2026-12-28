@@ -1,0 +1,79 @@
+{
+  "groups": {
+    "orders": "Sipariş",
+    "billing": "Ödeme",
+    "cash": "Kasa",
+    "kitchen": "Mutfak",
+    "service": "Servis",
+    "customers": "Müşteriler",
+    "stock": "Stok",
+    "reports": "Raporlar",
+    "admin": "Yönetim"
+  },
+  "orders": {
+    "take": "Sipariş alma",
+    "all_tables": "Başka garsonun masasına girme",
+    "move": "Masa taşıma ve birleştirme",
+    "void": "Gönderilmiş ürünü iptal etme",
+    "comp": "İkram yapma",
+    "discount": "İndirim yapma",
+    "price": "Fiyat değiştirme"
+  },
+  "billing": {
+    "pay": "Ödeme alma",
+    "refund": "İade ve ödeme düzeltme"
+  },
+  "cash": {
+    "session": "Kasa açma ve sayma",
+    "movement": "Masraf ve para giriş çıkışı",
+    "drawer": "Çekmeceyi satışsız açma",
+    "day_close": "Gün sonu yapma"
+  },
+  "kitchen": {
+    "view": "Mutfak ekranı",
+    "sold_out": "Ürünü tükendi işaretleme"
+  },
+  "guest": {
+    "manage": "QR siparişlerini onaylama"
+  },
+  "delivery": {
+    "manage": "Paket servis"
+  },
+  "reservations": {
+    "manage": "Rezervasyon"
+  },
+  "customers": {
+    "view": "Müşterileri görme",
+    "manage": "Müşteri düzenleme",
+    "account": "Cari limit ve müşteri indirimi"
+  },
+  "stock": {
+    "view": "Stoku görme",
+    "manage": "Stok yönetimi"
+  },
+  "reports": {
+    "sales": "Satış raporları",
+    "financial": "Mali raporlar ve kârlılık"
+  },
+  "audit": {
+    "view": "Denetim kaydını görme"
+  },
+  "catalog": {
+    "manage": "Menü düzenleme"
+  },
+  "floor": {
+    "manage": "Masa planı düzenleme"
+  },
+  "users": {
+    "manage": "Kişi ve yetki yönetimi"
+  },
+  "devices": {
+    "manage": "Cihaz ekleme ve çıkarma"
+  },
+  "settings": {
+    "manage": "Ayarları değiştirme"
+  },
+  "system": {
+    "backup": "Yedek alma ve geri yükleme"
+  }
+}

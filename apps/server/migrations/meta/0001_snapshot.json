@@ -1,6 +1,6 @@
 {
-  "id": "5ac893b6-5954-499e-9f96-195cdea745c4",
-  "prevId": "6ca82e4b-1b17-494b-884a-d566d6398724",
+  "id": "bc854b2d-fb0b-491f-af7e-c9daa65a67e0",
+  "prevId": "4f45dacb-d536-4275-a51d-8487e3af928d",
   "version": "6",
   "dialect": "sqlite",
   "tables": {
@@ -954,6 +954,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "pin_length": {
+          "name": "pin_length",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 4
         },
         "language": {
           "name": "language",

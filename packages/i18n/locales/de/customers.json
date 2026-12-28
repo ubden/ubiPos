@@ -1,0 +1,8 @@
+{
+  "new": "Neuer Kunde",
+  "phone": "Telefon",
+  "search": "Name oder Telefon suchen",
+  "noneFound": "Kein Kunde gefunden",
+  "noAccounts": "Kein Kunde hat ein Konto",
+  "noAccountsBody": "Legen Sie beim Kunden ein Kreditlimit fest."
+}

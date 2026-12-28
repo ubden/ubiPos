@@ -1,0 +1,93 @@
+{
+  "ok": "OK",
+  "cancel": "Abbrechen",
+  "close": "Schließen",
+  "save": "Speichern",
+  "saved": "Gespeichert",
+  "delete": "Löschen",
+  "edit": "Bearbeiten",
+  "add": "Hinzufügen",
+  "back": "Zurück",
+  "next": "Weiter",
+  "undo": "Rückgängig",
+  "clear": "Leeren",
+  "retry": "Erneut versuchen",
+  "search": "Suchen",
+  "all": "Alle",
+  "none": "Keine",
+  "yes": "Ja",
+  "no": "Nein",
+  "more": "Mehr",
+  "name": "Name",
+  "color": "Farbe",
+  "note": "Notiz",
+  "print": "Drucken",
+  "optional": "optional",
+  "reason": "Grund",
+  "otherReason": "Anderen Grund eingeben",
+  "addImage": "Bild hinzufügen",
+  "removeImage": "Bild entfernen",
+  "unit": {
+    "min": "{{n}} Min.",
+    "hourMin": "{{h}} Std. {{m}} Min."
+  },
+  "type": {
+    "dine_in": "Tisch",
+    "takeaway": "Mitnahme",
+    "delivery": "Lieferung",
+    "quick": "Schnellverkauf"
+  },
+  "nav": {
+    "floor": "Tische",
+    "quick": "Theke",
+    "kitchen": "Küche",
+    "delivery": "Lieferung",
+    "reservations": "Reservierung",
+    "cash": "Kasse",
+    "customers": "Kunden",
+    "reports": "Berichte",
+    "catalog": "Speisekarte",
+    "stock": "Lager",
+    "settings": "Einstellungen",
+    "main": "Hauptmenü"
+  },
+  "status": {
+    "online": "Verbunden",
+    "offline": "Server nicht erreichbar",
+    "offlineBody": "Verbindung wird wiederhergestellt. Letzte Aktionen werden danach abgeschlossen.",
+    "connecting": "Verbinden",
+    "printers": "Drucker",
+    "printersOk": "Drucker sind bereit",
+    "printersWaiting_one": "{{count}} Bon wartet",
+    "printersWaiting_other": "{{count}} Bons warten",
+    "fiscal": "TSE / Fiskalgerät",
+    "fiscalNone": "Nicht verbunden",
+    "fiscalOk": "Bereit",
+    "fiscalDown": "Nicht erreichbar",
+    "training": "Schulungsmodus",
+    "trainingBody": "Bis eine TSE eingerichtet ist, sind Verkäufe nicht echt und Belege tragen den Vermerk „TRAINING“."
+  },
+  "theme": {
+    "label": "Darstellung",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "auto": "Automatisch"
+  },
+  "language": "Sprache",
+  "sound": "Ton",
+  "crash": {
+    "title": "Dieser Bildschirm konnte nicht geöffnet werden",
+    "body": "Ihre Daten sind sicher. Laden Sie den Bildschirm neu und arbeiten Sie weiter.",
+    "reload": "Neu laden"
+  },
+  "notFound": "Diese Seite gibt es nicht",
+  "alerts": {
+    "ready": "{{what}} ist fertig",
+    "open": "Öffnen",
+    "look": "Ansehen",
+    "print": "{{printer}} druckt nicht",
+    "guestCall": "{{table}} ruft die Bedienung",
+    "guestBill": "{{table}} möchte zahlen",
+    "guestOrder": "{{table}} hat über die QR-Karte bestellt"
+  }
+}

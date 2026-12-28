@@ -16,7 +16,7 @@ import { createTicket, fireHeld, orderTitle, ticketItem, voidOnTicket } from '..
 import { completeReservation, releaseReservation } from '../reservations/hooks.ts';
 import { stockHooks } from '../stock/hooks.ts';
 import { lineEvents, orderLines, orders } from './schema.ts';
-import { billInput, dueTotals, type LineRow, openQty, type OrderRow, unitWithModifiers } from './totals.ts';
+import { billInput, dueTotals, type LineRow, openQty, type OrderRow, priceFor, unitWithModifiers } from './totals.ts';
 
 export const linesOf = (ctx: Pick<Ctx, 'db'>, orderId: string): LineRow[] => ctx.db.select().from(orderLines).where(eq(orderLines.orderId, orderId)).orderBy(asc(orderLines.createdAt), asc(orderLines.id)).all();
 export const getOrder = (ctx: Pick<Ctx, 'db'>, id: string): OrderRow => must(ctx.db.select().from(orders).where(eq(orders.id, id)).get(), 'order');
@@ -66,9 +66,6 @@ export function openOrder(ctx: Ctx, input: z.output<typeof zOpenOrder>, source: 
   ctx.emit('floor');
   return o;
 }
-
-const priceFor = (p: typeof portions.$inferSelect, type: OrderType): number =>
-  (type === 'delivery' ? p.deliveryPrice : type === 'takeaway' ? p.takeawayPrice : null) ?? p.price;
 
 type ParsedLine = z.output<typeof zLineInput>;
 export interface ResolvedLine {

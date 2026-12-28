@@ -1,0 +1,24 @@
+{
+  "stations": "İstasyonlar",
+  "totals": "Toplam adetler",
+  "soldOut": "Tükenen ürünler",
+  "soldOutHint": "Kapattığınız ürün satış ekranlarında \"Tükendi\" görünür",
+  "recent": "Teslim edilenler",
+  "noRecent": "Bugün teslim edilen fiş yok",
+  "empty": "Bekleyen sipariş yok",
+  "emptyBody": "Yeni sipariş gelince burada görünür ve ses çalar.",
+  "held": "Bekletilenler",
+  "ready": "Servise hazır",
+  "serve": "Teslim edildi",
+  "start": "Hazırlamaya başla",
+  "done": "Hazır",
+  "seen": "Gördüm",
+  "doneToast": "{{title}} hazır",
+  "reprint": "Fişi yeniden yazdır",
+  "reprinted": "Fiş yazıcıya gönderildi",
+  "recall": "Geri çağır",
+  "kind": {
+    "void": "Siparişten iptal edildi",
+    "move": "Masa değişti"
+  }
+}

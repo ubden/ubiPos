@@ -13,3 +13,6 @@ playwright-report/
 installer/build/
 installer/output/
 .claude/settings.local.json
+e2e/.state/
+.claude/worktrees/
+*.png.tmp

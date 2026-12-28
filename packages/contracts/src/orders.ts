@@ -213,3 +213,9 @@ export type BillSummary = Pick<BillView, 'id' | 'number' | 'status' | 'kind' | '
 /** Ödeme ekranının gördüğü tutar; seçim yoksa kalanın tamamı. */
 export interface Quote { totals: BillTotals; paid: number; remaining: number }
 
+export interface KitchenTicketView {
+  id: string; number: number; orderId: string; stationId: string; kind: 'order' | 'void' | 'move'; course: number; status: TicketStatus; title: string; subtitle: string; items: TicketItem[];
+  createdAt: number; firedAt: number | null; readyAt: number | null; servedAt: number | null;
+  order: { number: number; type: OrderType; guests: number; note: string; waiter: string | null };
+}
+export interface KitchenView { now: number; stations: { id: string; name: string; color: string; warnAfterMin: number; lateAfterMin: number }[]; tickets: KitchenTicketView[]; recent: KitchenTicketView[] }

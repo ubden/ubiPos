@@ -69,7 +69,7 @@ export function runSetup(ctx: Ctx, input: z.output<typeof zSetup>, pinHash: stri
 
   Object.entries(DEFAULT_ROLES).forEach(([key, permissions], sort) => db.insert(roles).values({ id: `role-${key}`, key, name: s.t(`roles.${key}`), permissions: [...permissions], sort }).run());
   const ownerId = newId();
-  db.insert(users).values({ id: ownerId, name: input.ownerName, color: '#1746a2', roleId: 'role-owner', pinHash, language: null, isOwner: true, grants: [], denies: [], createdAt: ctx.now }).run();
+  db.insert(users).values({ id: ownerId, name: input.ownerName, color: '#1746a2', roleId: 'role-owner', pinHash, pinLength: input.ownerPin.length, language: null, isOwner: true, grants: [], denies: [], createdAt: ctx.now }).run();
 
   let printerId: string | null = null;
   if (input.printer) {

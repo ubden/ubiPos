@@ -1,0 +1,31 @@
+import { FALLBACK, LANGUAGES, languageOf } from '@qr/i18n';
+import i18next from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+/** Her dil ayrı parça olarak ve yalnız gerektiğinde yüklenir. */
+const files = import.meta.glob<Record<string, unknown>>(['../../../../packages/i18n/locales/*/*.json', '!**/print.json', '!**/seed.json'], { import: 'default' });
+const loaded = new Set<string>();
+
+async function load(code: string): Promise<void> {
+  if (loaded.has(code)) return;
+  await Promise.all(Object.entries(files).filter(([p]) => p.includes(`/locales/${code}/`)).map(async ([p, get]) => {
+    i18next.addResourceBundle(code, p.split('/').at(-1)?.replace('.json', '') ?? 'common', await get(), true, true);
+  }));
+  loaded.add(code);
+}
+const KEY = 'qa-lang';
+export const storedLanguage = (): string | null => localStorage.getItem(KEY);
+
+export async function setLanguage(code: string, remember = false): Promise<void> {
+  const l = languageOf(code);
+  await load(l.code);
+  if (remember) localStorage.setItem(KEY, l.code);
+  await i18next.changeLanguage(l.code);
+  document.documentElement.lang = l.code;
+  document.documentElement.dir = l.dir;
+}
+export async function initI18n(): Promise<void> {
+  await i18next.use(initReactI18next).init({ fallbackLng: FALLBACK, defaultNS: 'common', ns: ['common'], resources: {}, interpolation: { escapeValue: false }, returnNull: false });
+  const wanted = storedLanguage() ?? navigator.languages.map((x) => x.split('-')[0]).find((x) => LANGUAGES.some((l) => l.code === x)) ?? FALLBACK;
+  await Promise.all([load(FALLBACK), setLanguage(wanted)]);
+}

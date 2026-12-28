@@ -1,0 +1,57 @@
+{
+  "busy": "{{n}} / {{total}} dolu",
+  "view": "Görünüm",
+  "plan": "Plan",
+  "list": "Liste",
+  "editPlan": "Masa planını düzenle",
+  "noMatch": "Bu süzgeçte masa yok",
+  "filter": {
+    "label": "Süzgeç",
+    "all": "Tümü",
+    "free": "Boş",
+    "busy": "Dolu",
+    "mine": "Benim"
+  },
+  "state": {
+    "free": "Boş",
+    "occupied": "Dolu",
+    "ready": "Sipariş hazır",
+    "bill": "Hesap istendi",
+    "reserved": "Rezerve",
+    "attention": "İlgi bekliyor"
+  },
+  "seats_one": "{{count}} kişilik",
+  "seats_other": "{{count}} kişilik",
+  "people_one": "{{count}} kişi",
+  "people_other": "{{count}} kişi",
+  "empty": {
+    "title": "Henüz masa yok",
+    "body": "Planı çizin veya tezgâhtan hızlı satışla başlayın.",
+    "draw": "Masa planı çiz"
+  },
+  "table": "Masa {{name}}",
+  "guests": "Kişi sayısı",
+  "skipGuests": "Şimdi girme",
+  "openOrder": "Adisyonu aç",
+  "startOrder": "Sipariş al",
+  "pay": "Ödeme al",
+  "preBill": "Hesap dökümü yazdır",
+  "preBillPrinted": "Hesap dökümü yazdırılıyor",
+  "noPrinter": "Fiş yazıcısı tanımlı değil",
+  "move": "Masayı taşı",
+  "moveTo": "{{table}} hangi masaya taşınsın?",
+  "moved": "{{table}} masasına taşındı",
+  "join": "Masa birleştir",
+  "joinTo": "{{table}} ile hangi masalar birleşsin?",
+  "unjoin": "{{table}} masasını ayır",
+  "mergeTitle": "{{table}} dolu",
+  "mergeBody": "İki adisyon tek adisyonda birleşsin mi?",
+  "merge": "Birleştir",
+  "calls": {
+    "waiter": "Garson çağırıyor",
+    "bill": "Hesap istiyor",
+    "order_one": "{{count}} QR siparişi onay bekliyor",
+    "order_other": "{{count}} QR siparişi onay bekliyor",
+    "done": "İlgilenildi"
+  }
+}

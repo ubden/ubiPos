@@ -1,0 +1,24 @@
+{
+  "stations": "Stations",
+  "totals": "Item totals",
+  "soldOut": "Sold-out items",
+  "soldOutHint": "Switched-off items show as sold out everywhere",
+  "recent": "Served",
+  "noRecent": "Nothing served today",
+  "empty": "No orders waiting",
+  "emptyBody": "New orders appear here with a sound.",
+  "held": "On hold",
+  "ready": "Ready to serve",
+  "serve": "Served",
+  "start": "Start preparing",
+  "done": "Ready",
+  "seen": "Got it",
+  "doneToast": "{{title}} is ready",
+  "reprint": "Reprint ticket",
+  "reprinted": "Ticket sent to the printer",
+  "recall": "Recall",
+  "kind": {
+    "void": "Cancelled from the order",
+    "move": "Table changed"
+  }
+}

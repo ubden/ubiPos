@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "6ca82e4b-1b17-494b-884a-d566d6398724",
+  "id": "4f45dacb-d536-4275-a51d-8487e3af928d",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "fiscal_outages": {
@@ -954,6 +954,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "pin_length": {
+          "name": "pin_length",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 4
         },
         "language": {
           "name": "language",

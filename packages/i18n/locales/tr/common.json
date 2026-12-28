@@ -1,0 +1,93 @@
+{
+  "ok": "Tamam",
+  "cancel": "Vazgeç",
+  "close": "Kapat",
+  "save": "Kaydet",
+  "saved": "Kaydedildi",
+  "delete": "Sil",
+  "edit": "Düzenle",
+  "add": "Ekle",
+  "back": "Geri",
+  "next": "Devam",
+  "undo": "Geri al",
+  "clear": "Temizle",
+  "retry": "Yeniden dene",
+  "search": "Ara",
+  "all": "Tümü",
+  "none": "Yok",
+  "yes": "Evet",
+  "no": "Hayır",
+  "more": "Daha fazla",
+  "name": "Ad",
+  "color": "Renk",
+  "note": "Not",
+  "print": "Yazdır",
+  "optional": "isteğe bağlı",
+  "reason": "Neden",
+  "otherReason": "Başka bir neden yaz",
+  "addImage": "Görsel ekle",
+  "removeImage": "Görseli kaldır",
+  "unit": {
+    "min": "{{n}} dk",
+    "hourMin": "{{h}} sa {{m}} dk"
+  },
+  "type": {
+    "dine_in": "Masa",
+    "takeaway": "Gel-al",
+    "delivery": "Paket servis",
+    "quick": "Hızlı satış"
+  },
+  "nav": {
+    "floor": "Masalar",
+    "quick": "Hızlı satış",
+    "kitchen": "Mutfak",
+    "delivery": "Paket",
+    "reservations": "Rezervasyon",
+    "cash": "Kasa",
+    "customers": "Müşteriler",
+    "reports": "Raporlar",
+    "catalog": "Menü",
+    "stock": "Stok",
+    "settings": "Ayarlar",
+    "main": "Ana menü"
+  },
+  "status": {
+    "online": "Bağlı",
+    "offline": "Sunucuya ulaşılamıyor",
+    "offlineBody": "Yeniden bağlanılıyor. Son işlemler sunucuya ulaşınca tamamlanır.",
+    "connecting": "Bağlanıyor",
+    "printers": "Yazıcılar",
+    "printersOk": "Yazıcılar çalışıyor",
+    "printersWaiting_one": "{{count}} fiş bekliyor",
+    "printersWaiting_other": "{{count}} fiş bekliyor",
+    "fiscal": "Mali cihaz",
+    "fiscalNone": "Bağlı değil",
+    "fiscalOk": "Çalışıyor",
+    "fiscalDown": "Ulaşılamıyor",
+    "training": "Eğitim modu",
+    "trainingBody": "Mali cihaz tanımlanana kadar satışlar gerçek sayılmaz ve fişlerde \"EĞİTİM\" yazar."
+  },
+  "theme": {
+    "label": "Görünüm",
+    "light": "Açık",
+    "dark": "Koyu",
+    "auto": "Otomatik"
+  },
+  "language": "Dil",
+  "sound": "Ses",
+  "crash": {
+    "title": "Bu ekran açılamadı",
+    "body": "Kayıtlarınız güvende. Ekranı yenileyip kaldığınız yerden devam edin.",
+    "reload": "Ekranı yenile"
+  },
+  "notFound": "Aradığınız sayfa yok",
+  "alerts": {
+    "ready": "{{what}} hazır",
+    "open": "Aç",
+    "look": "Bak",
+    "print": "{{printer}} yazdıramıyor",
+    "guestCall": "{{table}} garson çağırıyor",
+    "guestBill": "{{table}} hesap istiyor",
+    "guestOrder": "{{table}} QR menüden sipariş verdi"
+  }
+}

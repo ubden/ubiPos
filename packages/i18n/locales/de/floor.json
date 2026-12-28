@@ -1,0 +1,57 @@
+{
+  "busy": "{{n}} / {{total}} besetzt",
+  "view": "Ansicht",
+  "plan": "Plan",
+  "list": "Liste",
+  "editPlan": "Raumplan bearbeiten",
+  "noMatch": "Keine Tische für diesen Filter",
+  "filter": {
+    "label": "Filter",
+    "all": "Alle",
+    "free": "Frei",
+    "busy": "Besetzt",
+    "mine": "Meine"
+  },
+  "state": {
+    "free": "Frei",
+    "occupied": "Besetzt",
+    "ready": "Bestellung fertig",
+    "bill": "Rechnung gewünscht",
+    "reserved": "Reserviert",
+    "attention": "Braucht Hilfe"
+  },
+  "seats_one": "{{count}} Platz",
+  "seats_other": "{{count}} Plätze",
+  "people_one": "{{count}} Person",
+  "people_other": "{{count}} Personen",
+  "empty": {
+    "title": "Noch keine Tische",
+    "body": "Zeichnen Sie den Plan oder starten Sie mit Thekenverkauf.",
+    "draw": "Raumplan zeichnen"
+  },
+  "table": "Tisch {{name}}",
+  "guests": "Anzahl der Gäste",
+  "skipGuests": "Jetzt überspringen",
+  "openOrder": "Bestellung öffnen",
+  "startOrder": "Bestellung aufnehmen",
+  "pay": "Bezahlen",
+  "preBill": "Zwischenrechnung drucken",
+  "preBillPrinted": "Zwischenrechnung wird gedruckt",
+  "noPrinter": "Kein Belegdrucker eingerichtet",
+  "move": "Tisch umziehen",
+  "moveTo": "{{table}} an welchen Tisch umziehen?",
+  "moved": "Nach {{table}} umgezogen",
+  "join": "Tische verbinden",
+  "joinTo": "Welche Tische mit {{table}} verbinden?",
+  "unjoin": "Tisch {{table}} trennen",
+  "mergeTitle": "{{table}} ist besetzt",
+  "mergeBody": "Beide Bestellungen zusammenlegen?",
+  "merge": "Zusammenlegen",
+  "calls": {
+    "waiter": "Ruft die Bedienung",
+    "bill": "Möchte zahlen",
+    "order_one": "{{count}} QR-Bestellung wartet auf Freigabe",
+    "order_other": "{{count}} QR-Bestellungen warten auf Freigabe",
+    "done": "Erledigt"
+  }
+}

@@ -11,10 +11,14 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
 import type { Config } from './config.ts';
 import { openDatabase } from './db/client.ts';
+import { createGuestServer } from './guest-server.ts';
+import { callerIdRoutes } from './integrations/callerid/routes.ts';
 import { CallerIdService } from './integrations/callerid/service.ts';
+import { fiscalRoutes } from './integrations/fiscal/routes.ts';
 import { FiscalService } from './integrations/fiscal/service.ts';
 import { printingRoutes } from './integrations/printing/routes.ts';
 import { PrintService } from './integrations/printing/service.ts';
+import { pushRoutes } from './integrations/push/routes.ts';
 import { PushService } from './integrations/push/service.ts';
 import type { App } from './kernel/app.ts';
 import { Bus } from './kernel/bus.ts';
@@ -28,8 +32,13 @@ import { BackupService } from './modules/backup/service.ts';
 import { billingRoutes } from './modules/billing/routes.ts';
 import { cashRoutes } from './modules/cash/routes.ts';
 import { customerRoutes } from './modules/customers/routes.ts';
+import { deliveryRoutes } from './modules/delivery/routes.ts';
+import { guestAdminRoutes } from './modules/guest/routes.ts';
 import { kitchenRoutes } from './modules/kitchen/routes.ts';
 import { orderRoutes } from './modules/orders/routes.ts';
+import { reportRoutes } from './modules/reports/routes.ts';
+import { reservationRoutes } from './modules/reservations/routes.ts';
+import { stockRoutes } from './modules/stock/routes.ts';
 import { authRoutes } from './modules/auth/routes.ts';
 import { Auth } from './modules/auth/service.ts';
 import { catalogRoutes } from './modules/catalog/routes.ts';
@@ -41,6 +50,7 @@ export interface Server {
   app: App;
   auth: Auth;
   staff: FastifyInstance;
+  guest: FastifyInstance | null;
   start: () => Promise<void>;
   stop: () => Promise<void>;
 }
@@ -108,13 +118,14 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
     live = realtime(scope, app, auth);
   });
   const r = new Router(staff, app, auth.context);
-  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes]) add(r);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes]) add(r);
   authRoutes(r, auth);
   await serveSpa(staff, config.webDir);
+  const guest = await createGuestServer(app);
 
   let sweep: NodeJS.Timeout | undefined;
   return {
-    app, auth, staff,
+    app, auth, staff, guest,
     start: async () => {
       app.printing.start();
       app.fiscal.start();
@@ -124,11 +135,13 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       sweep = setInterval(() => db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run(), 3_600_000);
       sweep.unref();
       await staff.listen({ host: config.host, port: config.port });
+      if (guest && config.guestPort) await guest.listen({ host: config.host, port: config.guestPort });
     },
     stop: async () => {
       clearInterval(sweep);
       live?.close();
       await staff.close();
+      await guest?.close();
       await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop()]);
       app.push.stop();
       if (sqlite.open) {

@@ -144,6 +144,7 @@ CREATE TABLE `users` (
 	`color` text NOT NULL,
 	`role_id` text NOT NULL,
 	`pin_hash` text NOT NULL,
+	`pin_length` integer DEFAULT 4 NOT NULL,
 	`language` text,
 	`active` integer DEFAULT true NOT NULL,
 	`is_owner` integer DEFAULT false NOT NULL,

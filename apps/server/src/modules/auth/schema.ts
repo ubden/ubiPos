@@ -17,6 +17,8 @@ export const users = sqliteTable('users', {
   color: text().notNull(),
   roleId: ref().notNull().references(() => roles.id),
   pinHash: text().notNull(),
+  /** Giriş ekranı son hanede kendiliğinden dener. */
+  pinLength: integer().notNull().default(4),
   language: text(),
   active: bool().notNull().default(true),
   isOwner: bool().notNull().default(false),

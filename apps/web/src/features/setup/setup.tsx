@@ -1,0 +1,152 @@
+import type { SetupInput } from '@qr/contracts';
+import { type VenueType, VENUE_TYPES } from '@qr/core';
+import { LANGUAGES } from '@qr/i18n';
+import { useQueryClient } from '@tanstack/react-query';
+import clsx from 'clsx';
+import { Check, Coffee, Eye, EyeOff, Hamburger, Minus, NotebookPen, Plus, Printer, Search, Trash2, Utensils } from 'lucide-react';
+import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { api } from '../../lib/api.ts';
+import { useCommand } from '../../lib/hooks.ts';
+import { setLanguage } from '../../lib/i18n.ts';
+import { Button, Field, IconButton, Input, Notice, Segmented } from '../../ui/index.ts';
+
+const STEPS = ['language', 'venue', 'tables', 'menu', 'printer'] as const;
+type Draft = Omit<SetupInput, 'language'> & { counterOnly: boolean };
+interface Found { names: string[]; hosts: string[] }
+
+const Choice = ({ on, onClick, title, body, icon, className }: { on: boolean; onClick: () => void; title: ReactNode; body?: ReactNode; icon?: ReactNode; className?: string }) => (
+  <button type="button" role="radio" aria-checked={on} onClick={onClick} className={clsx('flex min-h-16 w-full items-center gap-4 rounded-card border-2 p-4 text-left transition-colors', on ? 'border-primary bg-primary-soft' : 'border-line hover:border-line-strong', className)}>
+    {icon}<span className="min-w-0 flex-1"><span className="block text-[17px] font-bold">{title}</span>{body ? <span className="block text-sm text-pretty text-muted">{body}</span> : null}</span>
+    <span aria-hidden className={clsx('grid size-6 shrink-0 place-items-center rounded-full border-2', on ? 'border-primary bg-primary text-white' : 'border-line-strong')}>{on ? <Check className="size-4" strokeWidth={3.5} /> : null}</span>
+  </button>
+);
+
+export function Setup() {
+  const { t, i18n } = useTranslation('setup');
+  const qc = useQueryClient();
+  const [step, setStep] = useState(0);
+  const [showPin, setShowPin] = useState(false);
+  const [found, setFound] = useState<Found | null>(null);
+  const [d, set] = useState<Draft>(() => ({
+    country: i18n.language === 'de' ? 'DE' : 'TR', venueName: '', venueType: 'restaurant', ownerName: '', ownerPin: '', counterOnly: false,
+    areas: [{ name: t('tables.defaults.hall'), tables: 12 }, { name: t('tables.defaults.garden'), tables: 8 }], sampleMenu: 'restaurant', printer: null,
+  }));
+  const patch = (p: Partial<Draft>) => set((x) => ({ ...x, ...p }));
+  const key = STEPS[step] as (typeof STEPS)[number];
+  const valid = { language: true, venue: !!d.venueName.trim() && !!d.ownerName.trim() && /^\d{4,8}$/.test(d.ownerPin), tables: d.counterOnly || d.areas.every((a) => a.name.trim()), menu: true, printer: !d.printer || d.printer.kind === 'virtual' || !!d.printer.address }[key];
+
+  const finish = useCommand(async () => {
+    const { counterOnly, ...rest } = d;
+    await api.post('/auth/self-pair', { name: t('common:nav.cash') });
+    const { ownerId } = await api.post<{ ownerId: string }>('/setup', { ...rest, language: i18n.language, areas: counterOnly ? [] : d.areas });
+    await api.post('/auth/login', { userId: ownerId, pin: d.ownerPin });
+    localStorage.setItem('qa-user', ownerId);
+    localStorage.setItem('qa-welcome', 'true');
+    await qc.invalidateQueries({ queryKey: ['bootstrap'] });
+  });
+  const scan = useCommand(() => api.get<Found>('/setup/printers?lan=1'), { onDone: setFound });
+  const next = () => {
+    if (!valid || finish.isPending) return;
+    if (step === STEPS.length - 1) finish.mutate();
+    else setStep(step + 1);
+  };
+  const setArea = (i: number, a: Partial<Draft['areas'][number]>) => patch({ areas: d.areas.map((x, k) => (k === i ? { ...x, ...a } : x)) });
+  const setVenueType = (venueType: VenueType) => patch({ venueType, sampleMenu: ({ cafe: 'cafe', bakery: 'cafe', fast_food: 'fast_food', restaurant: 'restaurant', bar: 'restaurant' } as const)[venueType] });
+  const printer = (p: Partial<NonNullable<Draft['printer']>>) => patch({ printer: { name: t('printer.main'), kind: 'network', address: '', widthDots: 576, ...d.printer, ...p } });
+
+  return (
+    <div className="grid min-h-full lg:grid-cols-[300px_1fr]">
+      <aside className="flex flex-col gap-8 bg-rail p-6 text-white lg:p-9">
+        <div className="flex items-center gap-3 text-xl font-extrabold"><img src="/icon.svg" alt="" className="size-10" />QrAdisyon</div>
+        <ol className="flex gap-2 lg:flex-col lg:gap-1">
+          {STEPS.map((s, i) => (
+            <li key={s} aria-current={i === step ? 'step' : undefined} className={clsx('flex flex-1 items-center gap-3 rounded-ctl lg:flex-none lg:px-3 lg:py-2.5', i === step ? 'lg:bg-white/12' : 'text-rail-text')}>
+              <span className={clsx('num grid size-8 shrink-0 place-items-center rounded-full text-[17px] font-bold', i < step ? 'bg-green text-white' : i === step ? 'bg-white text-[#14202b]' : 'bg-white/10')}>{i < step ? <Check aria-hidden className="size-5" strokeWidth={3} /> : i + 1}</span>
+              <span className="font-semibold max-lg:sr-only">{t(`steps.${s}`)}</span>
+            </li>
+          ))}
+        </ol>
+      </aside>
+      <form className="flex min-h-0 flex-col bg-card" onSubmit={(e) => { e.preventDefault(); next(); }}>
+        <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-12 lg:py-14">
+          <div key={step} className="animate-pop mx-auto max-w-2xl">
+            <p className="mb-1 text-sm font-semibold text-muted">{t('stepOf', { n: step + 1, total: STEPS.length })}</p>
+            <h1 className="text-3xl font-extrabold tracking-[-0.015em] text-balance">{t(`${key}.title`)}</h1>
+            {key !== 'venue' ? <p className="mt-2 mb-7 max-w-xl text-[17px] leading-relaxed text-pretty text-muted">{t(`${key}.body`)}</p> : <div className="mb-7" />}
+
+            {key === 'language' ? (
+              <div className="space-y-7">
+                <div role="radiogroup" aria-label={t('language.choose')}><p className="mb-2 font-semibold">{t('language.choose')}</p>
+                  <div className="grid gap-3 sm:grid-cols-3">{LANGUAGES.map((l) => <Choice key={l.code} on={l.code === i18n.language} title={l.name} onClick={() => void setLanguage(l.code, true).then(() => step === 0 && patch({ areas: [{ name: i18n.t('setup:tables.defaults.hall'), tables: d.areas[0]?.tables ?? 12 }, { name: i18n.t('setup:tables.defaults.garden'), tables: d.areas[1]?.tables ?? 8 }] }))} />)}</div></div>
+                <div role="radiogroup" aria-label={t('language.country')}><p className="mb-2 font-semibold">{t('language.country')}</p>
+                  <div className="grid gap-3 sm:grid-cols-2">{(['TR', 'DE'] as const).map((c) => <Choice key={c} on={d.country === c} title={t(`language.${c}`)} body={c === 'TR' ? '₺' : '€'} onClick={() => patch({ country: c })} />)}</div>
+                  <p className="mt-2 text-sm text-muted">{t('language.countryHint')}</p></div>
+              </div>
+            ) : null}
+
+            {key === 'venue' ? (
+              <div className="space-y-5">
+                <Field label={t('venue.name')}><Input autoFocus value={d.venueName} maxLength={80} onChange={(e) => patch({ venueName: e.target.value })} /></Field>
+                <div role="radiogroup" aria-label={t('venue.type')}><p className="mb-1.5 text-sm font-semibold">{t('venue.type')}</p>
+                  <div className="flex flex-wrap gap-2">{VENUE_TYPES.map((v) => <button key={v} type="button" role="radio" aria-checked={d.venueType === v} onClick={() => setVenueType(v)} className={clsx('h-11 rounded-ctl border-2 px-4 font-semibold', d.venueType === v ? 'border-primary bg-primary-soft text-primary-text' : 'border-line hover:border-line-strong')}>{t(`venue.types.${v}`)}</button>)}</div></div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label={t('venue.owner')}><Input value={d.ownerName} maxLength={60} autoComplete="given-name" onChange={(e) => patch({ ownerName: e.target.value })} /></Field>
+                  <Field label={t('venue.pin')} hint={t('venue.pinHint')}>
+                    <span className="flex gap-1"><Input type={showPin ? 'text' : 'password'} inputMode="numeric" autoComplete="new-password" value={d.ownerPin} maxLength={8} className="num text-xl tracking-[0.2em]" onChange={(e) => patch({ ownerPin: e.target.value.replace(/\D/g, '') })} />
+                      <IconButton icon={showPin ? EyeOff : Eye} label={t('venue.pinShow')} onClick={() => setShowPin(!showPin)} /></span>
+                  </Field>
+                </div>
+              </div>
+            ) : null}
+
+            {key === 'tables' ? (
+              <div className="space-y-3">
+                {d.areas.map((a, i) => (
+                  <div key={i} className={clsx('rounded-card border border-line p-4', d.counterOnly && 'opacity-40')}>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Input aria-label={t('tables.area')} value={a.name} disabled={d.counterOnly} className="min-w-40 flex-1" onChange={(e) => setArea(i, { name: e.target.value })} />
+                      <div className="flex items-center gap-1"><IconButton tone="soft" icon={Minus} label={t('tables.fewer')} onClick={() => setArea(i, { tables: Math.max(1, a.tables - 1) })} /><output className="num w-14 text-center text-2xl font-bold">{a.tables}</output><IconButton tone="soft" icon={Plus} label={t('tables.extra')} onClick={() => setArea(i, { tables: Math.min(120, a.tables + 1) })} /></div>
+                      <IconButton icon={Trash2} label={t('common:delete')} disabled={d.areas.length === 1} onClick={() => patch({ areas: d.areas.filter((_, k) => k !== i) })} />
+                    </div>
+                    <div aria-hidden className="mt-3 flex flex-wrap gap-1.5">{Array.from({ length: a.tables }, (_, k) => <span key={k} className="num grid size-8 place-items-center rounded-md border border-line-strong text-[13px] font-semibold text-muted">{d.areas.slice(0, i).reduce((s, x) => s + x.tables, 0) + k + 1}</span>)}</div>
+                  </div>
+                ))}
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button icon={Plus} disabled={d.counterOnly || d.areas.length >= 12} onClick={() => patch({ areas: [...d.areas, { name: '', tables: 6 }] })}>{t('tables.add')}</Button>
+                  <Button tone={d.counterOnly ? 'primary' : 'ghost'} aria-pressed={d.counterOnly} onClick={() => patch({ counterOnly: !d.counterOnly })}>{t('tables.none')}</Button>
+                </div>
+              </div>
+            ) : null}
+
+            {key === 'menu' ? (
+              <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
+                {([['restaurant', Utensils], ['cafe', Coffee], ['fast_food', Hamburger], ['none', NotebookPen]] as const).map(([k, Icon]) => <Choice key={k} on={d.sampleMenu === k} title={t(`menu.${k}.title`)} body={t(`menu.${k}.body`)} icon={<Icon aria-hidden className="size-8 shrink-0 text-primary-text" strokeWidth={1.7} />} onClick={() => patch({ sampleMenu: k })} />)}
+              </div>
+            ) : null}
+
+            {key === 'printer' ? (
+              <div className="space-y-4">
+                <Button icon={Search} busy={scan.isPending} onClick={() => scan.mutate()}>{scan.isPending ? t('printer.scanning') : t('printer.scan')}</Button>
+                {found && !found.names.length && !found.hosts.length ? <Notice hue="amber">{t('printer.nothing')}</Notice> : null}
+                <div role="radiogroup" className="grid gap-3">
+                  {found?.hosts.map((h) => <Choice key={h} on={d.printer?.address === h} title={h} body={t('printer.network')} icon={<Printer aria-hidden className="size-7" />} onClick={() => printer({ kind: 'network', address: h })} />)}
+                  {found?.names.map((n) => <Choice key={n} on={d.printer?.address === n} title={n} body={t('printer.windows')} icon={<Printer aria-hidden className="size-7" />} onClick={() => printer({ kind: 'windows', address: n, name: n.slice(0, 60) })} />)}
+                  <Choice on={d.printer?.kind === 'network' && !found?.hosts.includes(d.printer.address)} title={t('printer.address')} body="192.168.1.50" onClick={() => printer({ kind: 'network', address: '' })} />
+                  {d.printer?.kind === 'network' && !found?.hosts.includes(d.printer.address) ? <Input autoFocus aria-label={t('printer.address')} placeholder="192.168.1.50" value={d.printer.address} onChange={(e) => printer({ address: e.target.value.trim() })} /> : null}
+                  <Choice on={d.printer?.kind === 'virtual'} title={t('printer.virtual')} body={t('printer.virtualBody')} onClick={() => printer({ kind: 'virtual', address: '' })} />
+                  <Choice on={!d.printer} title={t('printer.skip')} onClick={() => patch({ printer: null })} />
+                </div>
+                {d.printer ? <div><p className="mb-1.5 text-sm font-semibold">{t('printer.paper')}</p><Segmented label={t('printer.paper')} value={d.printer.widthDots} onChange={(widthDots) => printer({ widthDots })} options={[{ value: 576, label: '80 mm' }, { value: 384, label: '58 mm' }]} className="max-w-60" /></div> : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <footer className="safe-bottom border-t border-line px-5 sm:px-12"><div className="mx-auto flex max-w-2xl items-center justify-between gap-3 py-4">
+          {step ? <Button size="lg" onClick={() => setStep(step - 1)}>{t('common:back')}</Button> : <span />}
+          <Button type="submit" tone={step === STEPS.length - 1 ? 'green' : 'primary'} size="lg" className="min-w-40" disabled={!valid} busy={finish.isPending}>{step === STEPS.length - 1 ? t('finish') : t('common:next')}</Button>
+        </div></footer>
+      </form>
+    </div>
+  );
+}

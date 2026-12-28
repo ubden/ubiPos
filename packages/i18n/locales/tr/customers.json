@@ -1,0 +1,8 @@
+{
+  "new": "Yeni müşteri",
+  "phone": "Telefon",
+  "search": "Ad veya telefon ara",
+  "noneFound": "Müşteri bulunamadı",
+  "noAccounts": "Cari hesabı açık müşteri yok",
+  "noAccountsBody": "Müşteri kartında cari limit tanımlayın."
+}

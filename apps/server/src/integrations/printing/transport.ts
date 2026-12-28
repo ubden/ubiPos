@@ -1,6 +1,7 @@
 import { type ChildProcess, fork } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { Socket } from 'node:net';
+import { connect, Socket } from 'node:net';
+import { networkInterfaces } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STATUS } from './escpos.ts';
@@ -124,3 +125,24 @@ class Spooler {
   }
 }
 export const spooler = new Spooler();
+
+/** İşletmenin kendi ağında (her /24 için 254 adres) fiş yazıcısı kapısını yoklar; veri göndermez. */
+export async function discoverPrinters(timeoutMs = 350): Promise<string[]> {
+  const nets = Object.values(networkInterfaces()).flatMap((l) => l ?? []).filter((n) => n.family === 'IPv4' && !n.internal && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(n.address));
+  const own = new Set(nets.map((n) => n.address));
+  const hosts = [...new Set(nets.map((n) => n.address.split('.').slice(0, 3).join('.')))].slice(0, 3).flatMap((p) => Array.from({ length: 254 }, (_, i) => `${p}.${i + 1}`)).filter((h) => !own.has(h));
+  const found: string[] = [];
+  const probe = (host: string) => new Promise<void>((resolve) => {
+    const s = connect({ host, port: 9100, timeout: timeoutMs });
+    const end = () => {
+      s.destroy();
+      resolve();
+    };
+    s.once('connect', () => {
+      found.push(`${host}:9100`);
+      end();
+    }).once('timeout', end).once('error', end);
+  });
+  for (let i = 0; i < hosts.length; i += 64) await Promise.all(hosts.slice(i, i + 64).map(probe));
+  return found;
+}
