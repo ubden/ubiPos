@@ -15,7 +15,7 @@ Das Programm läuft als Windows-Dienst. Die Daten liegen in `C:\ProgramData\QrAd
 ## Vor dem ersten Verkauf
 
 - Ohne zertifizierte TSE bleibt das Programm im Trainingsmodus und druckt keine echten Belege. Unterstützt werden fiskaly SIGN DE v2 und Epson TSE.
-- DSFinV-K 2.4, TSE-Export und die Angaben für ELSTER finden Sie unter **Einstellungen › Steuergerät**.
+- DSFinV-K 2.4, TSE-Export und die Angaben für ELSTER finden Sie unter **Einstellungen › Fiskalgerät**.
 - Der Entwurf der Verfahrensdokumentation muss mit Ihrer Steuerberatung vervollständigt werden.
 - Die Angaben zu Steuern und Belegen sind eine Recherche und keine Rechtsberatung.
 
