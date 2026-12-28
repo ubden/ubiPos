@@ -1,7 +1,13 @@
 import { loadConfig } from './config.ts';
+import { resetOwnerPin } from './modules/auth/reset.ts';
 import { createServer, type Server } from './server.ts';
 
 const config = loadConfig();
+if (process.argv[2] === 'yeni-pin') {
+  const { name, pin } = await resetOwnerPin(config.dataDir);
+  console.log(`${name} için yeni PIN: ${pin}\nGiriş yapınca Ayarlar > Personel bölümünden değiştirin.`);
+  process.exit(0);
+}
 let server: Server;
 let stopping = false;
 
@@ -25,3 +31,5 @@ const stop = async () => {
 };
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
+// Windows hizmeti sinyal gönderemez; giriş akışını kapatarak durdurur. Hizmet çökerse de sunucu geride kalmaz.
+if (process.env.QR_STDIN_STOP) process.stdin.on('end', stop).on('error', stop).resume();

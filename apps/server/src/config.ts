@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +35,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
   const resourceDir = bundled ? here : resolve(here, '..');
   const env = process.env;
   return {
-    version: '0.1.0',
+    version: (JSON.parse(readFileSync(bundled ? join(here, 'package.json') : resolve(here, '../../../package.json'), 'utf8')) as { version: string }).version,
     dataDir: env.QR_DATA_DIR ? resolve(env.QR_DATA_DIR) : defaultDataDir(),
     resourceDir,
     webDir: bundled ? join(here, 'web') : resolve(here, '../../web/dist'),
