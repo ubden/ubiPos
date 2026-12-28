@@ -111,7 +111,6 @@
   "billCount": "Hesap sayısı",
   "guestCount": "Kişi sayısı",
   "avgBill": "Hesap ortalaması",
-  "courier": "Kuryelerde",
   "courierCash": "Kuryelerin teslim etmediği nakit: {{amount}}",
   "settleCouriers": "Hesaplaş"
 }

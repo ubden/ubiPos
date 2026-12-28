@@ -15,6 +15,8 @@ const KITCHEN = { held: Pause, new: Hourglass, preparing: Flame, ready: BellRing
 function Line({ l, f, oid, onOpen, showCourse }: { l: OrderLineView; f: Format; oid: string; onOpen: (l: OrderLineView) => void; showCourse: boolean }) {
   const { t } = useTranslation('pos');
   const draft = l.status === 'draft';
+  // Teslimat ücreti paket bilgisinden değişir.
+  const fee = draft && !l.productId;
   const left = openQty(l);
   const paid = l.billedQty > 0 && left <= 0;
   const gone = left <= 0 && !paid;
@@ -24,8 +26,8 @@ function Line({ l, f, oid, onOpen, showCourse }: { l: OrderLineView; f: Format; 
   const total = Math.round((unitWithModifiers(l) * qty) / 1000) - (left > 0 ? l.discount : 0);
   return (
     <li className={clsx('flex items-stretch gap-1', draft && 'bg-amber-soft/60', l.status === 'held' && 'held-lines')}>
-      <button type="button" disabled={gone || paid} onClick={() => onOpen(l)} className="flex min-w-0 flex-1 items-start gap-2.5 py-2.5 pr-1 pl-4 text-left hover:bg-ink/4 disabled:pointer-events-none">
-        {draft ? null : <span className={clsx('num w-8 shrink-0 text-lg leading-snug font-bold', (gone || paid) && 'text-muted')}>{f.qty(qty)}</span>}
+      <button type="button" disabled={gone || paid || fee} onClick={() => onOpen(l)} className="flex min-w-0 flex-1 items-start gap-2.5 py-2.5 pr-1 pl-4 text-left hover:bg-ink/4 disabled:pointer-events-none">
+        {draft && !fee ? null : <span className={clsx('num w-8 shrink-0 text-lg leading-snug font-bold', (gone || paid) && 'text-muted')}>{f.qty(qty)}</span>}
         <span className="min-w-0 flex-1">
           <span className={clsx('block text-[15.5px] leading-snug font-semibold break-words', gone && 'text-muted line-through', paid && 'text-muted')}>{l.name}</span>
           {sub ? <span className="block text-sm leading-snug text-muted">{sub}</span> : null}
@@ -33,7 +35,7 @@ function Line({ l, f, oid, onOpen, showCourse }: { l: OrderLineView; f: Format; 
           {l.comped || l.voidedQty > 0 || paid || l.discount || l.listPrice || (showCourse && l.course > 1 && l.status !== 'sent') ? <span className="mt-1 flex flex-wrap gap-1">{l.comped ? <Badge hue="teal" icon={Gift}>{t('comp.badge')}</Badge> : null}{l.voidedQty > 0 ? <Badge hue="coral">{t('voided', { n: f.qty(l.voidedQty) })}</Badge> : null}{paid ? <Badge hue="green">{t('paid')}</Badge> : null}{l.listPrice && !l.comped ? <Badge hue="amber">{t('happyHour', { price: f.money(l.listPrice) })}</Badge> : null}{l.discount && !l.comped ? <Badge hue="amber">−{f.money(l.discount)}</Badge> : null}{showCourse && l.course > 1 && l.status !== 'sent' ? <Badge>{t('courseN', { n: l.course })}</Badge> : null}</span> : null}
         </span>
       </button>
-      {draft ? (
+      {draft && !fee ? (
         <span className="flex items-center gap-0.5 self-center">
           <button type="button" aria-label={l.qty <= 1000 ? t('common:delete') : t('less')} onClick={() => (l.qty <= 1000 ? removeDraft(oid, l) : setLine(oid, l, { qty: l.qty - 1000 }))} className="grid size-10 place-items-center rounded-ctl hover:bg-ink/8">{l.qty <= 1000 ? <Trash2 aria-hidden className="size-[18px] text-muted" /> : <Minus aria-hidden className="size-5" />}</button>
           <span className="num min-w-6 text-center text-lg font-bold">{f.qty(l.qty)}</span>
@@ -52,7 +54,8 @@ export function Ticket({ order, oid, pending, onOpenLine, onPay, onFire, onSent,
   const { can } = useSession();
   const { courses } = useSettings().orders;
   const list = useRef<HTMLDivElement>(null);
-  const drafts = order.lines.filter((l) => l.status === 'draft');
+  const added = order.lines.filter((l) => l.status === 'draft');
+  const drafts = added.filter((l) => l.productId);
   const sent = order.lines.filter((l) => l.status === 'sent');
   const held = order.lines.filter((l) => l.status === 'held');
   const count = drafts.length;
@@ -76,7 +79,7 @@ export function Ticket({ order, oid, pending, onOpenLine, onPay, onFire, onSent,
           <>
             {group(t('sentLines'), 'bg-sunk text-muted', sent)}
             {group(t('heldLines'), 'bg-sunk text-ink', held, <button type="button" onClick={onFire} className="flex h-9 items-center gap-1.5 text-primary-text"><Flame aria-hidden className="size-4" />{t('fire')}</button>)}
-            {group(t('newLines'), 'bg-amber-soft text-amber-text', drafts)}
+            {group(t('newLines'), 'bg-amber-soft text-amber-text', added)}
           </>
         ) : <Empty icon={ShoppingBasket} title={t('emptyOrder')} body={t('emptyOrderBody')} />}
       </div>

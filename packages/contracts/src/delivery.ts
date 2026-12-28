@@ -21,6 +21,7 @@ export const zNewDelivery = zTarget.extend({
 });
 export type NewDelivery = z.input<typeof zNewDelivery>;
 export const zEditDelivery = zTarget;
+export type DeliveryTarget = z.output<typeof zEditDelivery>;
 export const zAssign = z.object({
   orderIds: z.array(zId).min(1).max(40), courierId: zId.nullable(),
   /** Aynı anda yola çıkar. */
@@ -48,7 +49,7 @@ export interface DeliveryCard {
 }
 export interface DeliveryBoard {
   /** Yalnız kendi teslimatlarını gören kurye ekranı mı. */
-  mode: 'dispatch' | 'courier'; me: { id: string; name: string } | null; cards: DeliveryCard[]; couriers: CourierView[]; feeAllowed: boolean;
+  mode: 'dispatch' | 'courier'; me: { id: string; name: string; /** Yanındaki nakit. */ cash: number } | null; cards: DeliveryCard[]; couriers: CourierView[]; feeAllowed: boolean;
 }
 export interface DeliveryLookup {
   /** Numaranın ekranda gösterilecek biçimi. */

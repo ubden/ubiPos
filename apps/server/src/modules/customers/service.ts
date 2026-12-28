@@ -9,6 +9,7 @@ import { bills, paymentMethods } from '../billing/schema.ts';
 import { currentSession } from '../cash/session.ts';
 import { deliveries } from '../delivery/schema.ts';
 import { orderLines, orders } from '../orders/schema.ts';
+import { dueTotals, type LineRow } from '../orders/totals.ts';
 import { reservations } from '../reservations/schema.ts';
 import { calls, customerAddresses, customerLedger, customerPhones, customers } from './schema.ts';
 
@@ -54,13 +55,15 @@ export function customerView(ctx: Ctx, id: string): CustomerView {
   const { db } = ctx;
   const c = must(db.select().from(customers).where(eq(customers.id, id)).get(), 'customer');
   const recent = db.select({ o: orders, total: sql<number>`coalesce((select sum(b.total) from bills b where b.order_id = orders.id and b.status in ('paid','refunded')), 0)` }).from(orders).where(and(eq(orders.customerId, id), inArray(orders.status, ['open', 'closed']))).orderBy(desc(orders.openedAt)).limit(15).all();
-  const items = recent.length ? Map.groupBy(db.select({ orderId: orderLines.orderId, name: orderLines.name, qty: orderLines.qty }).from(orderLines).where(inArray(orderLines.orderId, recent.map((r) => r.o.id))).all(), (l) => l.orderId) : new Map<string, { name: string; qty: number }[]>();
+  const lines = recent.length ? Map.groupBy(db.select().from(orderLines).where(inArray(orderLines.orderId, recent.map((r) => r.o.id))).all(), (l) => l.orderId) : new Map<string, LineRow[]>();
+  // İptal edilen ürün ve teslimat ücreti ürün sayılmaz.
+  const items = (id: string) => (lines.get(id) ?? []).filter((l) => l.productId && l.qty > l.voidedQty).map((l) => (l.qty - l.voidedQty === 1000 ? l.name : `${(l.qty - l.voidedQty) / 1000}× ${l.name}`)).join(', ');
   const stats = db.select({ orders: sql<number>`count(distinct ${bills.orderId})`, total: sql<number>`coalesce(sum(${bills.total}), 0)` }).from(bills).where(and(eq(bills.customerId, id), eq(bills.training, false))).get();
   return {
     id: c.id, name: c.name, company: c.company, taxNumber: c.taxNumber, taxOffice: c.taxOffice, email: c.email, note: c.note, creditLimit: c.creditLimit, discountBp: c.discountBp, blocked: c.blocked, lastOrderAt: c.lastOrderAt, marketingConsentAt: c.marketingConsentAt, createdAt: c.createdAt,
     balance: balanceOf(ctx, id), phones: db.select().from(customerPhones).where(eq(customerPhones.customerId, id)).all().map((p) => p.raw), addresses: db.select().from(customerAddresses).where(eq(customerAddresses.customerId, id)).all().map(({ customerId: _, ...a }) => a),
     ledger: db.select().from(customerLedger).where(eq(customerLedger.customerId, id)).orderBy(desc(customerLedger.at)).limit(200).all().map((l) => ({ id: l.id, kind: l.kind, amount: l.amount, note: l.note, at: l.at, billId: l.billId })),
-    orders: recent.map(({ o, total }) => ({ id: o.id, number: o.number, type: o.type, openedAt: o.openedAt, total, items: (items.get(o.id) ?? []).map((l) => (l.qty === 1000 ? l.name : `${l.qty / 1000}× ${l.name}`)).join(', ') })),
+    orders: recent.map(({ o, total }) => ({ id: o.id, number: o.number, type: o.type, openedAt: o.openedAt, total: total + (o.status === 'open' ? dueTotals(o, lines.get(o.id) ?? []).total : 0), items: items(o.id) })),
     stats: { orders: stats?.orders ?? 0, total: stats?.total ?? 0 },
   };
 }

@@ -1,4 +1,4 @@
-import type { CallSourceId, CallView } from '@qr/contracts';
+import { CARD_MS, type CallSourceId, type CallView } from '@qr/contracts';
 import { and, desc, eq, gt, isNull, lt } from 'drizzle-orm';
 import type { App, Ctx } from '../../kernel/app.ts';
 import { must } from '../../kernel/errors.ts';
@@ -24,8 +24,8 @@ export function callView(ctx: Ctx, c: CallRow, brief = false): CallView {
 export const announce = (ctx: Ctx, c: CallRow): void => ctx.emit('calls', c.id, { type: 'call', data: callView(ctx, c), to: dispatchRoles(ctx) });
 
 export function recentCalls(ctx: Ctx, opts: { live?: boolean } = {}): CallView[] {
-  // Ekran arama sırasında açıldıysa kart yine görünsün.
-  if (opts.live) return ctx.db.select().from(calls).where(and(isNull(calls.handledAt), gt(calls.at, ctx.now - 90_000))).orderBy(desc(calls.at)).limit(5).all().filter((c) => c.status === 'ringing' || c.status === 'answered').map((c) => callView(ctx, c));
+  // Kartı duran aramalar: ilgilenilmemiş ve yeni. Kapanan arama da bir süre durur, sipariş konuşma bitince yazılabilir.
+  if (opts.live) return ctx.db.select().from(calls).where(and(isNull(calls.handledAt), gt(calls.at, ctx.now - CARD_MS))).orderBy(desc(calls.at)).limit(4).all().map((c) => callView(ctx, c));
   return ctx.db.select().from(calls).orderBy(desc(calls.at)).limit(100).all().map((c) => callView(ctx, c, true));
 }
 

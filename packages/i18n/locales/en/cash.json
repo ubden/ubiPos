@@ -111,7 +111,6 @@
   "billCount": "Bills",
   "guestCount": "Guests",
   "avgBill": "Average bill",
-  "courier": "With couriers",
   "courierCash": "Cash not yet handed over by couriers: {{amount}}",
   "settleCouriers": "Settle"
 }

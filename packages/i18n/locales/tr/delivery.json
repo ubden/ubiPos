@@ -1,0 +1,201 @@
+{
+  "title": "Paket servis",
+  "none": "Açık paket yok",
+  "noneBody": "Telefonla, gel-al veya platformdan gelen siparişler burada görünür.",
+  "noItems": "Ürün girilmedi",
+  "select": "#{{n}} seç",
+  "picked_one": "{{count}} paket seçildi",
+  "picked_other": "{{count}} paket seçildi",
+  "column": {
+    "new": "Yeni",
+    "kitchen": "Hazırlanıyor",
+    "road": "Yolda",
+    "done": "Teslim edildi"
+  },
+  "tab": {
+    "new": "Yeni",
+    "kitchen": "Hazır",
+    "road": "Yolda",
+    "done": "Teslim"
+  },
+  "empty": {
+    "new": "Yeni sipariş yok",
+    "kitchen": "Hazırlanan sipariş yok",
+    "road": "Yolda paket yok",
+    "done": "Bugün teslim edilen yok"
+  },
+  "status": {
+    "new": "Yeni",
+    "preparing": "Hazırlanıyor",
+    "ready": "Hazır",
+    "on_way": "Yolda",
+    "delivered": "Teslim edildi",
+    "returned": "Teslim edilemedi"
+  },
+  "action": {
+    "finish": "Siparişi tamamla",
+    "ready": "Hazır oldu",
+    "again": "Yeniden gönder",
+    "left": "Yola çıkar",
+    "handOver": "Teslim et",
+    "delivered": "Teslim edildi"
+  },
+  "moved": {
+    "new": "#{{n}} yeni siparişlere alındı",
+    "preparing": "#{{n}} hazırlanıyor",
+    "ready": "#{{n}} hazır",
+    "on_way": "#{{n}} yola çıktı",
+    "delivered": "#{{n}} teslim edildi",
+    "returned": "#{{n}} geri döndü"
+  },
+  "back": {
+    "preparing": "Hazırlanıyora geri al",
+    "ready": "Hazıra geri al",
+    "on_way": "Yolda olarak geri al"
+  },
+  "promisedAt": "Söz {{at}}",
+  "returnedWhy": "Teslim edilemedi: {{reason}}",
+  "returnedAlert": "#{{n}} teslim edilemedi: {{reason}}",
+  "pay": {
+    "paid": "Ödendi",
+    "paidWith": "Ödendi: {{method}}",
+    "unpaid": "Ödenmedi",
+    "door": "Kapıda {{method}}",
+    "counter": "Gelince {{method}}",
+    "online": "{{method}} ile ödendi",
+    "unknown": "Belli değil"
+  },
+  "phone": "Telefon",
+  "phoneOptional": "Telefon (isteğe bağlı)",
+  "customerName": "Ad",
+  "address": "Adres",
+  "district": "Mahalle",
+  "directions": "Adres tarifi",
+  "directionsHint": "Kat, zil, kapı rengi",
+  "platform": "Platform",
+  "platformRef": "Platform sipariş no",
+  "expected": "Ödeme",
+  "paidOnline": "Platformda ödendi",
+  "fee": "Teslimat ücreti",
+  "promised": "Söz verilen saat",
+  "total": "Toplam",
+  "courier": "Kurye",
+  "openedAt": "Sipariş saati",
+  "leftAt": "Yola çıkış",
+  "deliveredAt": "Teslim saati",
+  "openOrder": "Siparişi aç",
+  "takePayment": "Ödeme al",
+  "changeCourier": "Kuryeyi değiştir",
+  "editInfo": "Bilgileri düzenle",
+  "edit": "#{{n}} bilgileri",
+  "printSlip": "Paket fişi yazdır",
+  "printed": "Paket fişi yazdırılıyor",
+  "cancel": "Siparişi iptal et",
+  "cancelTitle": "#{{n}} iptal edilsin mi?",
+  "cancelled": "#{{n}} iptal edildi",
+  "new": {
+    "title": "Yeni sipariş",
+    "short": "Yeni",
+    "kind": "Sipariş türü",
+    "open": "Ürünleri seç",
+    "openRepeat": "Aynısını hazırla",
+    "byName": "Adla ara",
+    "findCustomer": "Müşteri ara",
+    "otherCustomer": "Başka müşteri",
+    "willSave": "Bu numara kayıtlı değil. Siparişle birlikte müşterilere eklenir.",
+    "blocked": "Bu müşteri engellenmiş.",
+    "otherAddress": "Başka adres",
+    "lastOrders": "Son siparişleri",
+    "repeat": "Yinele",
+    "repeating": "Eklenecek",
+    "repeatHint": "Ürünler bugünkü fiyatlarla eklenir; göndermeden önce değiştirebilirsiniz.",
+    "skipped": "Eklenemeyen ürünler: {{list}}",
+    "why": {
+      "sold_out": "tükendi",
+      "gone": "menüde yok",
+      "options": "seçenekleri değişti"
+    }
+  },
+  "deliver": {
+    "title": "#{{n}} teslim ediliyor",
+    "collect": "Alınacak tutar",
+    "receipt": "Fiş yazdır",
+    "unpaid": "Ödeme almadan teslim et"
+  },
+  "return": {
+    "title": "#{{n}} neden teslim edilemedi?",
+    "yes": "Teslim edilemedi",
+    "why": {
+      "away": "Adreste kimse yok",
+      "address": "Adres bulunamadı",
+      "refused": "Müşteri almadı",
+      "phone": "Telefona yanıt yok",
+      "customer": "Müşteri vazgeçti",
+      "stock": "Ürün kalmadı"
+    }
+  },
+  "assign": {
+    "title": "Kuryeye ver",
+    "leave": "Hemen yola çıksın",
+    "print": "Paket fişi yazdır",
+    "noCourier": "Kuryesiz gönder",
+    "noCourierHint": "Platformun kuryesi aldıysa",
+    "remove": "Kuryeyi kaldır",
+    "left_one": "Paket {{name}} ile yola çıktı",
+    "left_other": "{{count}} paket {{name}} ile yola çıktı",
+    "given_one": "Paket verildi: {{name}}",
+    "given_other": "{{count}} paket verildi: {{name}}",
+    "leftAlone_one": "Paket yola çıktı",
+    "leftAlone_other": "{{count}} paket yola çıktı",
+    "removed_one": "Kurye kaldırıldı",
+    "removed_other": "{{count}} paketin kuryesi kaldırıldı"
+  },
+  "couriers": {
+    "title": "Kuryeler",
+    "add": "Kurye ekle",
+    "edit": "Düzenle: {{name}}",
+    "none": "Kurye yok",
+    "noneBody": "Kurye eklerseniz paketleri ona verir, akşam parasını buradan teslim alırsınız.",
+    "out_one": "{{count}} yolda",
+    "out_other": "{{count}} yolda",
+    "free": "Dükkânda",
+    "passive": "Çalışmıyor",
+    "active": "Çalışıyor",
+    "user": "Kullanıcı",
+    "userHint": "Seçerseniz kurye kendi telefonundan paketlerini görür.",
+    "noUser": "Yok, telefon kullanmıyor"
+  },
+  "settle": {
+    "title": "Kurye hesabı",
+    "action": "Hesaplaş",
+    "expected": "Getirmesi gereken nakit",
+    "received": "Teslim alınan",
+    "difference": "Fark",
+    "even": "Tam",
+    "take": "{{amount}} teslim al",
+    "closeEmpty": "Hesabı kapat",
+    "items": "Teslimatlar",
+    "history": "Önceki hesaplar",
+    "nothing": "Kapatılacak teslimat yok",
+    "done": "Kurye hesabı kapandı",
+    "doneShort": "Hesap kapandı, {{amount}} eksik",
+    "doneOver": "Hesap kapandı, {{amount}} fazla",
+    "noSession": "Kasa kapalı. Para açık kasaya girer.",
+    "openSession": "Kasayı aç"
+  },
+  "mine": {
+    "title": "Paketlerim",
+    "cash": "Üstünüzdeki nakit: {{amount}}",
+    "none": "Size verilmiş paket yok",
+    "noneBody": "Yeni paket verilince burada görünür ve ses çalar.",
+    "waiting": "Dükkânda bekleyen",
+    "call": "Ara",
+    "map": "Harita",
+    "unlinked": "Kurye kaydınız yok",
+    "unlinkedBody": "Kasadaki kişi Paket > Kuryeler bölümünde sizi seçsin."
+  },
+  "push": {
+    "title_one": "Yeni paket",
+    "title_other": "{{count}} yeni paket"
+  }
+}

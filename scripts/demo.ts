@@ -1,6 +1,6 @@
 /**
  * Geliştirme verisi: boş sunucuyu kurar, personel ekler ve birkaç masa açar.
- * Yalnızca yerel deneme içindir. Deneme PIN'leri: sahip 1234, garson 1111, kasiyer 2222, mutfak 3333.
+ * Yalnızca yerel deneme içindir. Deneme PIN'leri: sahip 1234, garson 1111, kasiyer 2222, mutfak 3333, kurye 4444.
  * Kullanım: node scripts/demo.ts [TR|DE] [sunucu adresi]
  */
 import { randomUUID } from 'node:crypto';
@@ -29,7 +29,7 @@ const { ownerId } = await call('POST', '/setup', {
 });
 await call('POST', '/auth/login', { userId: ownerId, pin: '1234' });
 const roles = await call('GET', '/roles');
-const people = [['Elif', 'waiter', '1111', '#0f8b8d'], ['Kerem', 'cashier', '2222', '#a23b72'], ['Mutfak', 'kitchen', '3333', '#b23a2e']] as const;
+const people = [['Elif', 'waiter', '1111', '#0f8b8d'], ['Kerem', 'cashier', '2222', '#a23b72'], ['Mutfak', 'kitchen', '3333', '#b23a2e'], ['Ali', 'courier', '4444', '#6b5bd2']] as const;
 for (const [name, key, pin, color] of people) await call('PUT', `/users/${randomUUID()}`, { name, color, roleId: roles.find((r: any) => r.key === key).id, pin });
 const cat = await call('GET', '/catalog');
 const floor = await call('GET', '/floor');
@@ -41,5 +41,19 @@ for (const [i, n] of [[0, 3], [2, 5], [5, 2], [7, 4], [13, 3]] as const) {
   await call('POST', `/orders/${id}/lines`, { lines: pick(n).map((p: any) => ({ id: randomUUID(), productId: p.id, qty: 1000 * (1 + Math.floor(Math.random() * 2)) })) });
   if (i !== 7) await call('POST', `/orders/${id}/send`, { hold: false });
   if (i === 5) await call('POST', `/orders/${id}/pre-bill`, {});
+}
+// Paket servis: bir kurye ve her durumdan bir sipariş.
+const courier = randomUUID();
+await call('PUT', `/couriers/${courier}`, { name: 'Ali', phone: country === 'DE' ? '0151 2345678' : '0532 000 11 22', userId: (await call('GET', '/users')).find((u: any) => u.name === 'Ali').id });
+const homes = country === 'DE'
+  ? [['Lena Vogt', '030 1234567', 'Ahornweg 12', 'Pankow'], ['Jonas Beck', '0171 5556677', 'Seestr. 4', 'Wedding'], ['Mira Kaya', '0160 9988776', 'Gartenstr. 31', 'Mitte'], ['', '', '', '']]
+  : [['Zeynep Arslan', '0532 111 22 33', 'Gül Sokak 5, Daire 8', 'Moda'], ['Mert Demir', '0533 444 55 66', 'Çam Caddesi 19/3', 'Fenerbahçe'], ['Ece Yıldız', '0544 777 88 99', 'Lale Sokak 2', 'Göztepe'], ['', '', '', '']];
+for (const [i, [customerName, phone, address, district]] of homes.entries()) {
+  const id = randomUUID();
+  await call('PUT', `/deliveries/${id}`, { type: address ? 'delivery' : 'takeaway', customerName, phone, address, district, newCustomerId: randomUUID(), newAddressId: randomUUID(), expectedMethodId: 'pay-cash' });
+  await call('POST', `/orders/${id}/lines`, { lines: pick(2).map((p: any) => ({ id: randomUUID(), productId: p.id })) });
+  await call('POST', `/orders/${id}/send`, { hold: false });
+  if (i === 1) await call('POST', `/deliveries/${id}/move`, { status: 'ready' });
+  if (i === 2) await call('POST', '/deliveries/assign', { orderIds: [id], courierId: courier, leave: true });
 }
 console.log('Demo hazır.');

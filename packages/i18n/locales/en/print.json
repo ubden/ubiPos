@@ -63,7 +63,6 @@
   },
   "delivery": {
     "title": "DELIVERY",
-    "address": "Address",
     "directions": "Directions",
     "courier": "Courier: {{name}}",
     "collect": "To collect",
@@ -107,7 +106,7 @@
     "accountCharges": "Charged to accounts",
     "accountCollections": "Account payments",
     "signature": "Signature",
-    "courier": "With couriers"
+    "courier": "Courier cash"
   },
   "test": {
     "title": "Printer ready",

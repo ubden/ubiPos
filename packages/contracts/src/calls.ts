@@ -30,6 +30,8 @@ export interface CallerIdView {
 }
 export const zTestCall = z.object({ number: z.string().trim().max(30).default(''), hidden: z.boolean().default(false) });
 
+/** İlgilenilmeyen arama kartı ekranda bu kadar durur. */
+export const CARD_MS = 180_000;
 export interface CallView {
   id: string; source: CallSourceId; line: string; /** Gizli numarada boştur. */ number: string | null; name: string | null; status: CallStatus; at: number; handledAt: number | null; orderId: string | null;
   customer: { id: string; name: string; blocked: boolean; note: string; address: string; lastOrder: { id: string; at: number; total: number; items: string } | null } | null;
