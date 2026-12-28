@@ -1,0 +1,103 @@
+{
+  "title": "Masa planı",
+  "back": "Masalara dön",
+  "redo": "Yinele",
+  "unsaved": "kaydedilmedi",
+  "add": "Plana ekle",
+  "panel": "Seçilenin ayarları",
+  "shapeLabel": "Şekil",
+  "shape": {
+    "square": "Kare",
+    "round": "Yuvarlak",
+    "rect": "Uzun",
+    "booth": "Loca",
+    "bar": "Bar"
+  },
+  "decor": {
+    "wall": "Duvar",
+    "door": "Kapı",
+    "counter": "Tezgâh",
+    "plant": "Bitki",
+    "text": "Yazı"
+  },
+  "tableLabel_one": "Masa {{name}}, {{count}} kişilik",
+  "tableLabel_other": "Masa {{name}}, {{count}} kişilik",
+  "tableCount_one": "{{count}} masa",
+  "tableCount_other": "{{count}} masa",
+  "selected_one": "{{count}} öğe seçili",
+  "selected_other": "{{count}} öğe seçili",
+  "deleted_one": "{{count}} öğe silindi",
+  "deleted_other": "{{count}} öğe silindi",
+  "name": "Masa adı veya numarası",
+  "nameNeeded": "Masaya ad veya numara verin.",
+  "label": "Yazı",
+  "seats": "Kişi sayısı",
+  "seatsN_one": "{{count}} kişilik",
+  "seatsN_other": "{{count}} kişilik",
+  "less": "{{what}}: azalt",
+  "more": "{{what}}: artır",
+  "turn": "Döndür",
+  "size": "Boyut",
+  "width": "En",
+  "depth": "Boy",
+  "duplicate": "Çoğalt",
+  "deselect": "Seçimi kaldır",
+  "multi": "Çoklu seç",
+  "align": {
+    "title": "Hizala",
+    "left": "Sola hizala",
+    "center": "Dikey ortaya hizala",
+    "right": "Sağa hizala",
+    "top": "Üste hizala",
+    "middle": "Yatay ortaya hizala",
+    "bottom": "Alta hizala",
+    "x": "Yatay dağıt",
+    "y": "Dikey dağıt"
+  },
+  "nudge": {
+    "left": "Sola kaydır",
+    "up": "Yukarı kaydır",
+    "down": "Aşağı kaydır",
+    "right": "Sağa kaydır"
+  },
+  "zoomIn": "Yakınlaştır",
+  "zoomOut": "Uzaklaştır",
+  "zoomFit": "Ekrana sığdır",
+  "tables": "Masa",
+  "chairs": "Kişi",
+  "tip": "Masaları sürükleyip yerine bırakın. Boş yerden başlayan sürükleme birden çok masa seçer.",
+  "keys": {
+    "moveKey": "Seçileni kaydır",
+    "multiKey": "Seçime ekle",
+    "copyKey": "Kopyala, yapıştır",
+    "duplicateKey": "Çoğalt",
+    "undoKey": "Geri al"
+  },
+  "bulk": {
+    "short": "Toplu ekle",
+    "title": "Toplu masa ekle",
+    "count": "Masa sayısı",
+    "columns": "Bir sırada",
+    "first": "İlk masanın adı",
+    "yes_one": "{{count}} masa ekle",
+    "yes_other": "{{count}} masa ekle"
+  },
+  "start": {
+    "title": "Bu bölgede kaç masa var?",
+    "body": "Masalar sıralı eklenir; sonra gerçek yerlerine sürükleyin."
+  },
+  "area": {
+    "title": "Bölgeler",
+    "add": "Bölge ekle",
+    "first": "Salon",
+    "nth": "Bölge {{n}}",
+    "name": "Bölge adı",
+    "delete": "{{name}} bölgesini sil",
+    "deleted": "{{name}} silindi",
+    "ask": "{{name}} silinsin mi?",
+    "askBody_one": "İçindeki {{count}} masa da silinir. Geçmiş satışlar kalır.",
+    "askBody_other": "İçindeki {{count}} masa da silinir. Geçmiş satışlar kalır.",
+    "none": "Henüz bölge yok",
+    "noneBody": "Salon, bahçe veya teras gibi bir bölge ekleyin, sonra masaları çizin."
+  }
+}

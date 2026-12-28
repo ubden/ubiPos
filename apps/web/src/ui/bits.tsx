@@ -1,9 +1,9 @@
 import clsx from 'clsx';
-import { ArrowLeft, CircleAlert, CircleCheck, Info, type LucideIcon, TriangleAlert, X } from 'lucide-react';
+import { ArrowLeft, CircleAlert, CircleCheck, CloudOff, Info, type LucideIcon, TriangleAlert, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { closeToast, useToasts } from '../lib/toast.ts';
-import { IconButton } from './button.tsx';
+import { closeToast, errorText, useToasts } from '../lib/toast.ts';
+import { Button, IconButton } from './button.tsx';
 
 export type Hue = 'gray' | 'primary' | 'green' | 'amber' | 'coral' | 'teal';
 const HUES: Record<Hue, string> = {
@@ -22,6 +22,11 @@ export function Empty({ icon: Icon, title, body, action }: { icon: LucideIcon; t
       {action}
     </div>
   );
+}
+/** Veri alınamadığında: neden ve yeniden deneme. */
+export function Failed({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+  const { t } = useTranslation();
+  return <Empty icon={CloudOff} title={errorText(error)} action={<Button onClick={onRetry}>{t('common:retry')}</Button>} />;
 }
 export function Notice({ hue = 'primary', title, children, action }: { hue?: 'primary' | 'amber' | 'coral' | 'green'; title?: ReactNode; children?: ReactNode; action?: ReactNode }) {
   const Icon = { primary: Info, amber: TriangleAlert, coral: CircleAlert, green: CircleCheck }[hue];

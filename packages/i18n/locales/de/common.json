@@ -89,5 +89,19 @@
     "guestCall": "{{table}} ruft die Bedienung",
     "guestBill": "{{table}} möchte zahlen",
     "guestOrder": "{{table}} hat über die QR-Karte bestellt"
+  },
+  "unsaved": {
+    "title": "Änderungen nicht gespeichert",
+    "body": "Wenn Sie diese Ansicht verlassen, gehen die letzten Änderungen verloren.",
+    "leave": "Ohne Speichern verlassen",
+    "save": "Speichern und verlassen"
+  },
+  "sort": {
+    "handle": "{{name}} verschieben",
+    "hint": "Leertaste nimmt auf, Pfeiltasten wählen den Platz, Leertaste legt ab. Esc bricht ab.",
+    "picked": "{{name}} aufgenommen",
+    "over": "{{name}}, Position {{n}}",
+    "dropped": "{{name}} an Position {{n}} abgelegt",
+    "cancelled": "{{name}} bleibt an seinem Platz"
   }
 }
