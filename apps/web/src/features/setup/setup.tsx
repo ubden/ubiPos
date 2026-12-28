@@ -9,7 +9,36 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
 import { useCommand } from '../../lib/hooks.ts';
 import { setLanguage } from '../../lib/i18n.ts';
+import { showError } from '../../lib/toast.ts';
 import { Button, Field, IconButton, Input, Notice, Segmented } from '../../ui/index.ts';
+
+/** Yeni bilgisayara geçişte kurulum yerine eski yedek yüklenir. */
+function RestoreFromFile() {
+  const { t } = useTranslation('setup');
+  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    setState('busy');
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      await api.post('/setup/restore', form);
+      setState('done');
+      setTimeout(() => location.reload(), 6000);
+    } catch (e) {
+      setState('idle');
+      showError(e);
+    }
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5">
+      <p className="min-w-60 flex-1 text-[15px] text-muted">{state === 'done' ? t('restore.done') : t('restore.body')}</p>
+      <label className={clsx('inline-flex h-11 items-center gap-2 rounded-ctl border border-line-strong px-4 font-semibold hover:bg-sunk focus-within:outline-3 focus-within:outline-primary-text', state !== 'idle' && 'pointer-events-none opacity-50')}>
+        <input type="file" accept=".db,.gz" className="sr-only" disabled={state !== 'idle'} onChange={(e) => void pick(e.target.files?.[0])} />{state === 'busy' ? t('restore.busy') : t('restore.pick')}
+      </label>
+    </div>
+  );
+}
 
 const STEPS = ['language', 'venue', 'tables', 'menu', 'printer'] as const;
 type Draft = Omit<SetupInput, 'language'> & { counterOnly: boolean };
@@ -82,6 +111,7 @@ export function Setup() {
                 <div role="radiogroup" aria-label={t('language.country')}><p className="mb-2 font-semibold">{t('language.country')}</p>
                   <div className="grid gap-3 sm:grid-cols-2">{(['TR', 'DE'] as const).map((c) => <Choice key={c} on={d.country === c} title={t(`language.${c}`)} body={c === 'TR' ? '₺' : '€'} onClick={() => patch({ country: c })} />)}</div>
                   <p className="mt-2 text-sm text-muted">{t('language.countryHint')}</p></div>
+                <RestoreFromFile />
               </div>
             ) : null}
 

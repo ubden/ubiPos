@@ -1,16 +1,19 @@
-import type { DeviceMode, Permission, ServerEvent, Topic } from '@qr/contracts';
+import type { DeviceMode, FloorView, Permission, ServerEvent, Topic } from '@qr/contracts';
 import { businessDate, COUNTRIES, type CountryProfile } from '@qr/core';
 import { sql } from 'drizzle-orm';
 import type { Config } from '../config.ts';
 import type { Db, Sqlite } from '../db/client.ts';
 import type { CallerIdService } from '../integrations/callerid/service.ts';
 import type { FiscalService } from '../integrations/fiscal/service.ts';
+import type { MailService } from '../integrations/mail/service.ts';
 import type { PrintService } from '../integrations/printing/service.ts';
 import type { PushService } from '../integrations/push/service.ts';
 import { auditLog, counters } from '../modules/system/schema.ts';
 import type { BackupService } from '../modules/backup/service.ts';
 import type { Bus } from './bus.ts';
 import { AppError } from './errors.ts';
+import type { LiveView } from './live-view.ts';
+import type { Secrets } from './secrets.ts';
 import type { Settings } from './settings.ts';
 
 export interface Logger {
@@ -25,12 +28,15 @@ export interface App {
   db: Db;
   bus: Bus;
   settings: Settings;
+  secrets: Secrets;
   log: Logger;
   printing: PrintService;
   fiscal: FiscalService;
   callerId: CallerIdService;
   push: PushService;
+  mail: MailService;
   backup: BackupService;
+  floor: LiveView<FloorView>;
   /** Sunucuyu aynı süreçte yeniden başlatır; geri yükleme ve ağ ayarı için. */
   restart?: () => void;
 }

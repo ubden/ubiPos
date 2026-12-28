@@ -1,6 +1,9 @@
+import { existsSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { PrintDocument } from '@qr/contracts';
 import { newId } from '@qr/core';
 import { and, asc, eq, inArray, isNull, lt, lte, sql } from 'drizzle-orm';
+import { relaxed } from '../../db/client.ts';
 import { type App, Ctx } from '../../kernel/app.ts';
 import { translator } from '../../kernel/i18n.ts';
 import { stations } from '../../modules/catalog/schema.ts';
@@ -37,9 +40,12 @@ export class PrintService {
   #running = new Map<string, Promise<void>>();
   #timer: NodeJS.Timeout | null = null;
   #stopped = true;
+  /** Yalnız çalışırken duran dosya: açılışta hâlâ varsa program düzgün kapanmamıştır. */
+  readonly #marker: string;
 
   constructor(app: App) {
     this.app = app;
+    this.#marker = join(app.config.dataDir, 'running');
     this.send = async (p, data) => {
       if (p.kind === 'network') await sendNetwork(p.address, data, { status: p.reportsStatus });
       else if (p.kind === 'windows') await spooler.call('print', { name: p.address, data });
@@ -49,6 +55,9 @@ export class PrintService {
   start(): void {
     registerFonts(this.app.config.resourceDir);
     this.#stopped = false;
+    // Elektrik kesildiyse son basılan fişin "basıldı" kaydı diske inmemiş olabilir; kuyrukta kalanlar "TEKRAR" başlığıyla çıkar.
+    if (existsSync(this.#marker)) this.app.db.update(printJobs).set({ isCopy: true }).where(eq(printJobs.state, 'queued')).run();
+    else writeFileSync(this.#marker, '');
     // Basım sırasında kapanan sunucu: fişin çıkıp çıkmadığı bilinmez, "TEKRAR" başlığıyla yeniden basılır.
     for (const job of this.app.db.select().from(printJobs).where(eq(printJobs.state, 'sending')).all()) this.#reprintUnknown(job, 'RESTARTED');
     this.#timer = setInterval(() => this.wake(), 1000);
@@ -60,6 +69,7 @@ export class PrintService {
     if (this.#timer) clearInterval(this.#timer);
     await Promise.allSettled(this.#running.values());
     spooler.stop();
+    rmSync(this.#marker, { force: true });
   }
 
   printer(id: string | null | undefined): Printer | null {
@@ -113,7 +123,7 @@ export class PrintService {
     const now = Date.now();
     if (!p) return this.#set(job, { state: 'failed', error: 'PRINTER_REMOVED' });
     if (job.kind === 'kitchen' && now - job.createdAt > EXPIRES_MS) return this.#set(job, { state: 'failed', error: 'EXPIRED' });
-    this.app.db.update(printJobs).set({ state: 'sending', attempts: job.attempts + 1 }).where(eq(printJobs.id, job.id)).run();
+    relaxed(this.app.sqlite, () => this.app.db.update(printJobs).set({ state: 'sending', attempts: job.attempts + 1 }).where(eq(printJobs.id, job.id)).run());
     let data: Buffer;
     try {
       data = await this.build(p, job);
@@ -137,7 +147,7 @@ export class PrintService {
   }
 
   #set(job: PrintJob, set: Partial<PrintJob>): void {
-    this.app.db.update(printJobs).set(set).where(eq(printJobs.id, job.id)).run();
+    relaxed(this.app.sqlite, () => this.app.db.update(printJobs).set(set).where(eq(printJobs.id, job.id)).run());
     this.app.bus.publish([{ topic: 'printing', ...(set.error && !job.error ? { type: 'print_problem', data: this.#problem(job, set.error) } : {}) }]);
   }
   /** Ekranda bir kez uyarılır; her yeniden denemede tekrar edilmez. */

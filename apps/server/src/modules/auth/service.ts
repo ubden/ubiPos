@@ -1,6 +1,7 @@
 import { type Permission, PERMISSIONS } from '@qr/contracts';
-import { and, eq, gt, isNull, lt } from 'drizzle-orm';
+import { and, eq, gt, isNull, lt, sql } from 'drizzle-orm';
 import type { FastifyReply, FastifyRequest } from 'fastify';
+import { relaxed } from '../../db/client.ts';
 import { type Actor, type App, Ctx, type DeviceInfo } from '../../kernel/app.ts';
 import { sha256, token, verifyPin } from '../../kernel/crypto.ts';
 import { AppError } from '../../kernel/errors.ts';
@@ -37,9 +38,12 @@ export class Auth {
   #seen = new Map<string, number>();
   /** Cihaz başına hatalı PIN denemeleri. */
   #tries = new Map<string, { count: number; until: number }>();
+  /** Her istekte çalıştığı için hazır sorgudur. */
+  readonly #findSession;
 
   constructor(app: App) {
     this.#app = app;
+    this.#findSession = app.db.select().from(sessions).where(and(eq(sessions.tokenHash, sql.placeholder('hash')), eq(sessions.deviceId, sql.placeholder('device')), gt(sessions.expiresAt, sql.placeholder('now')))).prepare();
     app.bus.on((events) => {
       if (events.some((e) => e.topic === 'users' || e.topic === 'devices')) this.reset();
     });
@@ -62,7 +66,8 @@ export class Auth {
       const now = Date.now();
       if (now - (this.#seen.get(info.id) ?? 0) > 60_000) {
         this.#seen.set(info.id, now);
-        this.#app.db.update(devices).set({ lastSeenAt: now }).where(eq(devices.id, info.id)).run();
+        const { id } = info;
+        relaxed(this.#app.sqlite, () => this.#app.db.update(devices).set({ lastSeenAt: now }).where(eq(devices.id, id)).run());
       }
     }
     return info;
@@ -89,9 +94,9 @@ export class Auth {
     if (!tokenValue) return null;
     const hash = sha256(tokenValue);
     const now = Date.now();
-    const s = this.#app.db.select().from(sessions).where(and(eq(sessions.tokenHash, hash), eq(sessions.deviceId, deviceId), gt(sessions.expiresAt, now))).get();
+    const s = this.#findSession.get({ hash, device: deviceId, now });
     if (!s) return null;
-    if (now - s.lastSeenAt > 60_000) this.#app.db.update(sessions).set({ lastSeenAt: now, expiresAt: now + SESSION_MS }).where(eq(sessions.tokenHash, hash)).run();
+    if (now - s.lastSeenAt > 60_000) relaxed(this.#app.sqlite, () => this.#app.db.update(sessions).set({ lastSeenAt: now, expiresAt: now + SESSION_MS }).where(eq(sessions.tokenHash, hash)).run());
     return this.actor(s.userId);
   }
 

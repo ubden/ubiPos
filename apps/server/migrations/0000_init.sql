@@ -1,3 +1,19 @@
+CREATE TABLE `mails` (
+	`id` text PRIMARY KEY NOT NULL,
+	`to` text NOT NULL,
+	`subject` text NOT NULL,
+	`text` text NOT NULL,
+	`html` text DEFAULT '' NOT NULL,
+	`attachments` text DEFAULT '[]' NOT NULL,
+	`state` text DEFAULT 'queued' NOT NULL,
+	`attempts` integer DEFAULT 0 NOT NULL,
+	`next_try_at` integer NOT NULL,
+	`error` text,
+	`created_at` integer NOT NULL,
+	`sent_at` integer
+);
+--> statement-breakpoint
+CREATE INDEX `mails_state` ON `mails` (`state`,`next_try_at`);--> statement-breakpoint
 CREATE TABLE `fiscal_outages` (
 	`id` text PRIMARY KEY NOT NULL,
 	`adapter` text NOT NULL,
@@ -154,6 +170,21 @@ CREATE TABLE `users` (
 	`locked_until` integer,
 	`created_at` integer NOT NULL,
 	FOREIGN KEY (`role_id`) REFERENCES `roles`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+CREATE TABLE `backup_targets` (
+	`id` text PRIMARY KEY NOT NULL,
+	`name` text NOT NULL,
+	`kind` text NOT NULL,
+	`active` integer DEFAULT true NOT NULL,
+	`keep` integer DEFAULT 30 NOT NULL,
+	`config` text NOT NULL,
+	`secret` text DEFAULT '' NOT NULL,
+	`last_ok_at` integer,
+	`last_file` text,
+	`error` text,
+	`error_at` integer,
+	`created_at` integer NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `bill_lines` (

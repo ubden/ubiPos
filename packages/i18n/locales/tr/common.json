@@ -89,5 +89,11 @@
     "guestCall": "{{table}} garson çağırıyor",
     "guestBill": "{{table}} hesap istiyor",
     "guestOrder": "{{table}} QR menüden sipariş verdi"
+  },
+  "unsaved": {
+    "title": "Değişiklikler kaydedilmedi",
+    "body": "Bu sayfadan çıkarsanız yaptığınız değişiklikler kaybolur.",
+    "leave": "Kaydetmeden çık",
+    "short": "Kaydedilmemiş değişiklik var"
   }
 }

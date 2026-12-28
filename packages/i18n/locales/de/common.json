@@ -89,5 +89,11 @@
     "guestCall": "{{table}} ruft die Bedienung",
     "guestBill": "{{table}} möchte zahlen",
     "guestOrder": "{{table}} hat über die QR-Karte bestellt"
+  },
+  "unsaved": {
+    "title": "Änderungen sind nicht gespeichert",
+    "body": "Wenn Sie die Seite verlassen, gehen die Änderungen verloren.",
+    "leave": "Ohne Speichern verlassen",
+    "short": "Nicht gespeicherte Änderungen"
   }
 }

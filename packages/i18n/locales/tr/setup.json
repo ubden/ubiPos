@@ -82,5 +82,11 @@
     "virtualBody": "Fişleri kâğıda basmadan ekranda gösterir; denemek için uygundur.",
     "main": "Fiş yazıcısı"
   },
-  "finish": "Kurulumu bitir"
+  "finish": "Kurulumu bitir",
+  "restore": {
+    "body": "Başka bilgisayardan mı geçiyorsunuz? Eski yedeğinizi yükleyin, kurulum gerekmez.",
+    "pick": "Yedek dosyası seç",
+    "busy": "Yükleniyor",
+    "done": "Yedek yüklendi, program yeniden başlıyor."
+  }
 }

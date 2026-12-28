@@ -89,5 +89,11 @@
     "guestCall": "{{table}} is calling a waiter",
     "guestBill": "{{table}} wants the bill",
     "guestOrder": "{{table}} ordered from the QR menu"
+  },
+  "unsaved": {
+    "title": "Changes are not saved",
+    "body": "If you leave this page your changes will be lost.",
+    "leave": "Leave without saving",
+    "short": "You have unsaved changes"
   }
 }

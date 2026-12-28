@@ -1,0 +1,571 @@
+{
+  "title": "Ayarlar",
+  "group": {
+    "business": "İşletme",
+    "people": "Personel ve cihazlar",
+    "hardware": "Bağlantılar",
+    "data": "Veri"
+  },
+  "section": {
+    "venue": "İşletme bilgileri",
+    "receipt": "Fiş",
+    "orders": "Sipariş alma",
+    "payments": "Ödeme ve kasalar",
+    "users": "Personel",
+    "roles": "Yetkiler",
+    "devices": "Cihazlar",
+    "printers": "Yazıcılar",
+    "fiscal": "Mali cihaz",
+    "callerid": "Arayan numara",
+    "network": "Ağ ve bildirimler",
+    "mail": "E-posta",
+    "backup": "Yedekleme",
+    "audit": "İşlem kayıtları",
+    "privacy": "Kişisel veriler",
+    "about": "Program hakkında"
+  },
+  "venue": {
+    "identity": "Tanıtım",
+    "name": "İşletme adı",
+    "typeHint": "Vergi oranlarını etkileyebilir.",
+    "phone": "Telefon",
+    "website": "Web sitesi",
+    "logo": "Logo",
+    "legal": "Fişte yazacak bilgiler",
+    "legalHint": "Vergi levhanızdaki gibi yazın.",
+    "legalName": "Ticari unvan",
+    "address": "Adres",
+    "taxOffice": "Vergi dairesi",
+    "taxNumber": "Vergi numarası",
+    "running": "Çalışma düzeni",
+    "language": "İşletme dili",
+    "languageHint": "Fişler ve mutfak ekranı bu dilde olur.",
+    "dayStart": "Gün başlangıcı",
+    "dayStartHint": "Bu saatten önceki satışlar önceki güne yazılır.",
+    "country": "Ülke: {{country}}. Kurulumdan sonra değişmez."
+  },
+  "receipt": {
+    "texts": "Metinler",
+    "header": "Üst yazı",
+    "headerHint": "Adresin altına yazılır.",
+    "footer": "Alt yazı",
+    "footerHint": "Örneğin: Yine bekleriz",
+    "content": "İçerik",
+    "logo": "Logoyu bas",
+    "logoMissing": "Önce İşletme bilgileri bölümünden logo ekleyin.",
+    "waiter": "Garsonun adını yaz",
+    "preBill": "Hesap istenince adisyon bas",
+    "preBillHint": "Kapalıysa hesap yalnız ekranda görünür.",
+    "wifi": "Misafir Wi-Fi",
+    "wifiHint": "Fişin altında bağlantı karekodu çıkar.",
+    "wifiName": "Ağ adı",
+    "wifiPassword": "Parola",
+    "preview": "Önizleme"
+  },
+  "orders": {
+    "taking": "Sipariş",
+    "askGuests": "Masa açılırken kişi sayısını sor",
+    "askGuestsHint": "Kişi başı ciro raporu için gerekir.",
+    "courses": "Servis sırası kullan",
+    "coursesHint": "Ana yemek, \"Marşla\" denene kadar mutfakta bekler.",
+    "lockTable": "Masaya yalnız kendi garsonu baksın",
+    "lockTableHint": "Diğerleri yönetici onayıyla girebilir.",
+    "autoLock": "Ekranı kilitle",
+    "autoLockHint": "Dokunulmayan ekran PIN sorar.",
+    "never": "Kilitleme",
+    "reasons": "Hazır nedenler",
+    "reasonsHint": "İptal ve ikramda tek dokunuşla seçilir.",
+    "voidReasons": "İptal nedenleri",
+    "compReasons": "İkram nedenleri",
+    "newReason": "Yeni neden",
+    "removeReason": "\"{{reason}}\" nedenini kaldır"
+  },
+  "payments": {
+    "new": "Yeni ödeme türü",
+    "kind": "Tür",
+    "kindFixed": "Kayıtlı ödeme türünün cinsi değişmez.",
+    "kinds": {
+      "cash": "Nakit",
+      "card": "Kart",
+      "meal_card": "Yemek kartı",
+      "transfer": "Havale",
+      "account": "Cari hesap",
+      "platform": "Sipariş platformu"
+    },
+    "kindHint": {
+      "cash": "Kasadaki paraya eklenir, para üstü hesaplanır.",
+      "card": "POS cihazından çekilen ödemeler.",
+      "meal_card": "Multinet, Sodexo gibi kartlar; raporda ayrı görünür.",
+      "transfer": "Hesaba gelen ödemeler.",
+      "account": "Müşterinin borcuna yazılır.",
+      "platform": "Yemek platformunun tahsil ettiği tutar."
+    },
+    "drawer": "Para çekmecesini aç",
+    "drawerShort": "çekmeceyi açar",
+    "active": "Ödeme ekranında göster",
+    "off": "Kapalı",
+    "methods": "Ödeme türleri",
+    "registers": "Kasalar",
+    "newRegister": "Yeni kasa",
+    "receiptPrinter": "Fiş yazıcısı",
+    "anyPrinter": "İlk uygun yazıcı"
+  },
+  "users": {
+    "new": "Personel ekle",
+    "pin": "PIN",
+    "pinHint": "4 ile 8 rakam. Programa bununla girer.",
+    "newPin": "Yeni PIN",
+    "newPinHint": "Değiştirmek istemiyorsanız boş bırakın.",
+    "role": "Görevi",
+    "language": "Ekran dili",
+    "venueLanguage": "İşletme dili",
+    "areas": "Baktığı bölümler",
+    "areasHint": "Seçerseniz masa planı bu bölümlerle açılır.",
+    "exceptions": "Bu kişiye özel yetkiler",
+    "exceptionsHint": "Görevindeki yetkiye ek verin veya kaldırın.",
+    "roleYes": "Görevinde var",
+    "roleNo": "Görevinde yok",
+    "allow": "İzin ver",
+    "deny": "Kaldır",
+    "active": "Programa girebilir",
+    "activeHint": "İşten ayrılanı silmek yerine kapatın; eski kayıtlarda adı kalır.",
+    "owner": "İşletme sahibi",
+    "passive": "Giremez"
+  },
+  "roles": {
+    "all": "Bütün yetkiler",
+    "approvable": "Yetkisi olmayan kişi bu işlemde yönetici PIN'i ile devam edebilir.",
+    "count_one": "{{count}} yetki",
+    "count_other": "{{count}} yetki",
+    "new": "Yeni görev",
+    "none": "Yetkisi yok",
+    "ownerAll": "İşletme sahibinin bütün yetkileri vardır ve kaldırılamaz.",
+    "people_one": "{{count}} kişi",
+    "people_other": "{{count}} kişi",
+    "reset": "İlk hâline döndür",
+    "withPin": "PIN ile"
+  },
+  "devices": {
+    "add": "Cihaz ekle",
+    "allStations": "Bütün istasyonlar",
+    "expired": "Kodun süresi doldu.",
+    "getCode": "Kodu göster",
+    "joined": "{{name}} bağlandı",
+    "live": "Bağlı",
+    "name": "Cihazın adı",
+    "nameHint": "Örneğin: Garson telefonu 1",
+    "newCode": "Yeni kod al",
+    "noNetwork": "Bu bilgisayar bir ağa bağlı değil. Wi-Fi veya kabloyu kontrol edin.",
+    "qr": "Bağlantı karekodu",
+    "register": "Kasa",
+    "registerHint": "Nakit ödemeler bu kasaya yazılır.",
+    "remove": "Bağlantıyı kaldır",
+    "removeAsk": "{{name}} kaldırılsın mı?",
+    "removeBody": "Cihaz hemen çıkar; yeniden kullanmak için tekrar eşlemek gerekir.",
+    "scan": "Kamerayla okutun",
+    "scanBody": "Telefon bu bilgisayarla aynı Wi-Fi ağında olmalı. Okutamıyorsanız adresi tarayıcıya yazıp kodu girin.",
+    "station": "İstasyon",
+    "this": "Bu cihaz",
+    "validUntil": "Kod {{at}} saatine kadar geçerli",
+    "which": "Bu cihaz ne için kullanılacak?",
+    "mode": {
+      "kitchen": "Mutfak ekranı",
+      "register": "Kasa / yönetim",
+      "terminal": "Ortak garson ekranı",
+      "waiter": "Garson"
+    },
+    "modeHint": {
+      "kitchen": "PIN sormaz, yalnız siparişleri gösterir",
+      "register": "Yetkiye göre bütün ekranlar",
+      "terminal": "Her işlemden sonra PIN ekranına döner",
+      "waiter": "Masalar ve sipariş; telefona uygun"
+    }
+  },
+  "printers": {
+    "new": "Yeni yazıcı",
+    "add": "Yazıcı ekle",
+    "none": "Yazıcı yok",
+    "noneBody": "Ağdaki veya bu bilgisayara bağlı fiş yazıcısını ekleyin.",
+    "deleted": "Silinmiş yazıcı",
+    "ready": "Hazır",
+    "test": "Deneme bas",
+    "testSent": "Deneme fişi gönderildi",
+    "deleteAsk": "{{name}} silinsin mi?",
+    "deleteBody": "Bu yazıcıya bağlı istasyonların fişleri basılmaz.",
+    "connection": "Bağlantı",
+    "kind": {
+      "network": "Ağ",
+      "windows": "USB / Windows",
+      "virtual": "Sanal"
+    },
+    "windowsName": "Windows'taki yazıcı adı",
+    "addressHint": "Yazıcının ağ adresi. Kapı farklıysa sonuna :9100 gibi ekleyin.",
+    "cutter": "Fişten sonra kâğıdı kes",
+    "drawer": "Para çekmecesi bu yazıcıya bağlı",
+    "drawerHint": "Nakit ödemede çekmece açılır.",
+    "buzzer": "Fiş çıkınca ses ver",
+    "buzzerHint": "Mutfak yazıcıları için; her model desteklemez.",
+    "fallback": "Yedek yazıcı",
+    "fallbackHint": "Bu yazıcı çalışmazsa fişler buradan çıkar.",
+    "copies": "Kopya sayısı",
+    "advanced": "Gelişmiş",
+    "status": "Kâğıt ve kapak durumunu sor",
+    "statusHint": "Bazı ucuz modeller yanıt vermez; fiş çıkmıyorsa kapatın.",
+    "textMode": "Yazıcının kendi yazısıyla bas",
+    "textModeHint": "Daha hızlıdır ama bazı harfler bozuk çıkabilir.",
+    "codePages": "Harf denemesi bas",
+    "codePagesHint": "Türkçe harflerin doğru çıktığı satırın kodunu seçin.",
+    "jobs": "Son fişler",
+    "show": "Fişi göster",
+    "again": "Yeniden bas",
+    "job": {
+      "kitchen": "Mutfak fişi",
+      "pre_bill": "Adisyon",
+      "receipt": "Fiş",
+      "z": "Gün sonu",
+      "test": "Deneme",
+      "drawer": "Çekmece",
+      "report": "Rapor"
+    },
+    "state": {
+      "queued": "Bekliyor",
+      "sending": "Gidiyor",
+      "sent": "Basıldı",
+      "unknown": "Kontrol edin",
+      "failed": "Basılamadı",
+      "cancelled": "Vazgeçildi"
+    },
+    "error": {
+      "BAD_ADDRESS": "Adres hatalı",
+      "CONNECTION_LOST": "Bağlantı koptu",
+      "COVER_OPEN": "Kapağı açık",
+      "PAPER_OUT": "Kâğıt bitti",
+      "PRINTER_ERROR": "Yazıcı hatası",
+      "SPOOLER_CRASHED": "Windows yazdırma hatası",
+      "TIMEOUT_SENDING": "Yanıt vermiyor",
+      "UNREACHABLE": "Ulaşılamıyor",
+      "WINDOWS_ONLY": "Yalnız Windows'ta",
+      "PRINTER_NOT_FOUND": "Windows'ta bulunamadı",
+      "QUEUE_REFUSED": "Windows kabul etmedi",
+      "WRITE_FAILED": "Gönderilemedi",
+      "other": "Sorun var"
+    }
+  },
+  "backup": {
+    "here": "Bu bilgisayardaki yedek",
+    "last": "Son yedek: {{at}}",
+    "never": "Henüz yedek yok",
+    "now": "Şimdi yedekle",
+    "made": "Yedek alındı",
+    "failed": "Son yedek alınamadı",
+    "hour": "Her gün saat",
+    "hourHint": "O saatte kapalıysa bilgisayar açılınca alınır.",
+    "keep": "Saklanacak yedek sayısı",
+    "keepHint": "Ayrıca her aydan bir yedek saklanır.",
+    "onlyHere": "Yedekler yalnız bu bilgisayarda",
+    "onlyHereBody": "Bilgisayar bozulursa kayıtlar da gider. Aşağıdan USB bellek, NAS veya bulut ekleyin.",
+    "targets": "Diğer yedek yerleri",
+    "targetsHint": "Her yedek buralara da kopyalanır. İnternet veya ağ yoksa sonra kendiliğinden gönderilir.",
+    "where": "Yedek nereye gitsin?",
+    "kind": {
+      "folder": "Klasör veya USB bellek",
+      "smb": "NAS / ağ klasörü",
+      "s3": "Bulut (S3)"
+    },
+    "kindHint": {
+      "folder": "Takılı bellek veya eşitlenen bir klasör",
+      "smb": "Synology, QNAP veya başka bir bilgisayardaki paylaşım",
+      "s3": "Amazon S3, Cloudflare R2, Backblaze, MinIO ve benzerleri"
+    },
+    "folderPath": "Klasör",
+    "folderPathHint": "Bu bilgisayardaki tam yol",
+    "smbPath": "Ağ yolu",
+    "smbPathHint": "Sunucu adı veya adresi ve paylaşım adı",
+    "user": "Kullanıcı adı",
+    "userHint": "Paylaşım herkese açıksa boş bırakın.",
+    "password": "Parola",
+    "secretKept": "Kayıtlı. Değiştirmek için yenisini yazın.",
+    "endpoint": "Sunucu adresi",
+    "endpointHint": "Amazon S3 için boş bırakabilirsiniz.",
+    "bucket": "Bucket adı",
+    "region": "Bölge",
+    "prefix": "Klasör adı",
+    "prefixHint": "İsteğe bağlı; birden çok işletme aynı yeri kullanacaksa yazın.",
+    "accessKey": "Erişim anahtarı",
+    "secretKey": "Gizli anahtar",
+    "pathStyle": "Bucket adını yola yaz",
+    "pathStyleHint": "Çoğu sağlayıcıda açık kalmalı. Bağlanmazsa kapatıp deneyin.",
+    "keepRemote": "Burada saklanacak yedek",
+    "active": "Buraya yedekle",
+    "test": "Bağlantıyı dene",
+    "testOk": "Bağlantı çalışıyor, yazma ve silme denendi.",
+    "remove": "Kaldır",
+    "removeAsk": "{{name}} kaldırılsın mı?",
+    "removeBody": "Oradaki eski yedekler silinmez, yalnız yenileri gönderilmez.",
+    "sentAt": "Son gönderim {{at}}",
+    "notYet": "Henüz gönderilmedi",
+    "good": "Çalışıyor",
+    "bad": "Gönderilemedi",
+    "waiting": "Bekliyor",
+    "syncNow": "{{name}}: şimdi gönder",
+    "browse": "{{name}}: yedekleri gör",
+    "remoteTitle": "{{name}} yedekleri",
+    "remoteEmpty": "Burada yedek yok",
+    "files": "Alınan yedekler",
+    "upload": "Dosyadan yükle",
+    "uploaded": "Yedek listeye eklendi",
+    "download": "İndir",
+    "restore": "Geri yükle",
+    "restoreAsk": "Bu yedeğe dönülsün mü?",
+    "restoreBody": "Program {{at}} hâline döner. O zamandan sonraki siparişler ve ödemeler görünmez olur. Şimdiki kayıtlar ayrı dosyada saklanır. Bütün cihazlar kısa süre bekler.",
+    "restarting": "Program yeniden başlıyor",
+    "restartingBody": "Yarım dakika içinde açılır.",
+    "why": {
+      "daily": "Günlük",
+      "manual": "Elle alındı",
+      "day_close": "Gün sonu",
+      "imported": "Dosyadan yüklendi",
+      "before_restore": "Geri yüklemeden önce"
+    },
+    "reason": {
+      "TIMEOUT": "Yanıt gelmedi. Cihazın açık olduğunu kontrol edin.",
+      "UNREACHABLE": "Ulaşılamadı. Adresi ve interneti kontrol edin.",
+      "DENIED": "Buraya yazma izni yok.",
+      "DISK_FULL": "Yer kalmamış.",
+      "CERTIFICATE": "Sunucunun güvenlik sertifikası geçersiz.",
+      "FOLDER_MISSING": "Klasör bulunamadı. USB belleğin takılı olduğunu kontrol edin.",
+      "COPY_INCOMPLETE": "Kopya yarım kaldı, yeniden denenecek.",
+      "SECRET_LOST": "Kayıtlı parola okunamadı. Parolayı yeniden yazın.",
+      "WINDOWS_ONLY": "Kullanıcı adıyla bağlanma yalnız Windows'ta çalışır.",
+      "SMB_PATH": "Ağ yolu \\\\sunucu\\klasör biçiminde olmalı.",
+      "SMB_DENIED": "Bu kullanıcının klasöre yazma izni yok.",
+      "SMB_UNREACHABLE": "NAS bulunamadı. Adresi ve cihazın açık olduğunu kontrol edin.",
+      "SMB_NO_SHARE": "Paylaşım adı bulunamadı.",
+      "SMB_LOGIN": "Kullanıcı adı veya parola yanlış.",
+      "S3_InvalidAccessKeyId": "Erişim anahtarı tanınmadı.",
+      "S3_SignatureDoesNotMatch": "Gizli anahtar yanlış.",
+      "S3_NoSuchBucket": "Bucket bulunamadı.",
+      "S3_AccessDenied": "Bu anahtarın yazma izni yok.",
+      "S3_RequestTimeTooSkewed": "Bilgisayarın saati yanlış.",
+      "S3_PermanentRedirect": "Bölge yanlış.",
+      "S3_AuthorizationHeaderMalformed": "Bölge yanlış.",
+      "other": "Olmadı ({{code}})."
+    }
+  },
+  "mail": {
+    "server": "Gönderen hesap",
+    "serverHint": "Raporlar ve uyarılar bu hesaptan gönderilir. Bilgileri e-posta sağlayıcınız verir.",
+    "host": "SMTP sunucusu",
+    "port": "Kapı",
+    "security": "Güvenlik",
+    "none": "Yok",
+    "noneHint": "Parola ve içerik ağda açık gider. Yalnız kendi ağınızdaki sunucu için kullanın.",
+    "user": "Kullanıcı adı",
+    "password": "Parola",
+    "passwordHint": "Gmail ve Outlook uygulama parolası ister.",
+    "addresses": "Adresler",
+    "fromAddress": "Gönderen adresi",
+    "fromName": "Gönderen adı",
+    "fromNameHint": "Boşsa işletme adı yazılır.",
+    "to": "Kime gitsin?",
+    "toHint": "Birden çok adresi virgülle ayırın.",
+    "test": "Deneme gönder",
+    "testOk": "Gönderildi: {{to}}",
+    "waiting_one": "{{count}} e-posta bekliyor",
+    "waiting_other": "{{count}} e-posta bekliyor"
+  },
+  "audit": {
+    "hint": "Kim, ne zaman, ne yaptı. Bu kayıtlar değiştirilemez ve silinemez.",
+    "group": {
+      "all": "Tümü",
+      "money": "Para",
+      "cancels": "İptal ve indirim",
+      "orders": "Sipariş",
+      "menu": "Menü ve stok",
+      "system": "Ayarlar"
+    },
+    "who": "Kişi",
+    "everyone": "Herkes",
+    "from": "Başlangıç günü",
+    "to": "Bitiş günü",
+    "empty": "Kayıt yok",
+    "program": "Program",
+    "approved": "Onay: {{name}}",
+    "field": {
+      "number": "No",
+      "table": "Masa",
+      "name": "Ad",
+      "line": "Ürün",
+      "title": "Fiş",
+      "qty": "Adet",
+      "from": "Nereden",
+      "to": "Nereye",
+      "count": "Sayı",
+      "tables": "Masa sayısı",
+      "amount": "Tutar",
+      "total": "Toplam",
+      "expected": "Beklenen",
+      "counted": "Sayılan",
+      "difference": "Fark",
+      "net": "Net ciro",
+      "z": "Gün sonu no",
+      "method": "Ödeme",
+      "category": "Tür",
+      "changed": "Değişen",
+      "created": "Eklenen",
+      "updated": "Güncellenen",
+      "role": "Görev",
+      "host": "Sunucu",
+      "reason": "Neden",
+      "note": "Not"
+    },
+    "action": {
+      "area": {
+        "save": "Bölüm kaydedildi",
+        "delete": "Bölüm silindi"
+      },
+      "backup": {
+        "create": "Yedek alındı",
+        "restore": "Yedek geri yüklendi",
+        "settings": "Yedekleme ayarı değişti",
+        "target": "Yedek yeri kaydedildi",
+        "target_delete": "Yedek yeri kaldırıldı",
+        "upload": "Dosyadan yedek yüklendi"
+      },
+      "bill": {
+        "paid": "Hesap kapandı",
+        "partial": "Hesabın bir kısmı ödendi",
+        "refund": "İade yapıldı",
+        "reprint": "Fiş yeniden basıldı"
+      },
+      "cash": {
+        "open": "Kasa açıldı",
+        "close": "Kasa kapandı",
+        "in": "Kasaya para girdi",
+        "out": "Kasadan para çıktı",
+        "expense": "Masraf yazıldı",
+        "bank": "Bankaya yatırıldı"
+      },
+      "catalog": {
+        "import": "Menü dosyadan aktarıldı"
+      },
+      "category": {
+        "save": "Kategori kaydedildi",
+        "delete": "Kategori silindi"
+      },
+      "customer": {
+        "account": "Müşterinin cari koşulu değişti",
+        "collect": "Müşteriden tahsilat alındı",
+        "erase": "Müşterinin kişisel bilgileri silindi"
+      },
+      "day": {
+        "close": "Gün sonu alındı"
+      },
+      "device": {
+        "pair": "Cihaz bağlandı",
+        "revoke": "Cihaz kaldırıldı"
+      },
+      "drawer": {
+        "open": "Çekmece açıldı"
+      },
+      "floor": {
+        "save": "Masa planı değişti"
+      },
+      "layout": {
+        "save": "Menü yerleşimi değişti"
+      },
+      "line": {
+        "discount": "Ürüne indirim yapıldı",
+        "move": "Ürün başka masaya taşındı",
+        "void": "Ürün iptal edildi",
+        "comp": "İkram edildi",
+        "uncomp": "İkram geri alındı"
+      },
+      "modifier_group": {
+        "save": "Seçenek grubu kaydedildi",
+        "delete": "Seçenek grubu silindi"
+      },
+      "order": {
+        "open": "Sipariş açıldı",
+        "cancel": "Sipariş iptal edildi",
+        "discount": "Hesaba indirim yapıldı",
+        "fire": "Servis sırası başlatıldı",
+        "merge": "Masalar birleştirildi",
+        "move": "Masa taşındı",
+        "pre_bill": "Adisyon istendi"
+      },
+      "payment": {
+        "change": "Ödeme türü düzeltildi",
+        "reverse": "Ödeme geri alındı"
+      },
+      "payment_method": {
+        "save": "Ödeme türü kaydedildi"
+      },
+      "print": {
+        "cancel": "Bekleyen fiş silindi"
+      },
+      "printer": {
+        "save": "Yazıcı kaydedildi",
+        "delete": "Yazıcı silindi"
+      },
+      "product": {
+        "create": "Ürün eklendi",
+        "update": "Ürün değişti",
+        "delete": "Ürün silindi",
+        "bulk_price": "Toplu fiyat değişikliği",
+        "sold_out": "Tükendi olarak işaretlendi",
+        "available": "Yeniden satışa açıldı"
+      },
+      "role": {
+        "create": "Görev eklendi",
+        "update": "Görev yetkileri değişti",
+        "delete": "Görev silindi",
+        "reset": "Görev ilk hâline döndü"
+      },
+      "settings": {
+        "update": "Ayar değişti",
+        "mail": "E-posta ayarı değişti"
+      },
+      "station": {
+        "save": "İstasyon kaydedildi",
+        "delete": "İstasyon silindi"
+      },
+      "system": {
+        "setup": "Program kuruldu"
+      },
+      "table": {
+        "join": "Masalar yan yana bağlandı",
+        "unjoin": "Masa ayrıldı",
+        "qr_renew": "Masa karekodları yenilendi"
+      },
+      "ticket": {
+        "reprint": "Mutfak fişi yeniden basıldı"
+      },
+      "user": {
+        "create": "Personel eklendi",
+        "update": "Personel bilgisi değişti"
+      }
+    }
+  },
+  "privacy": {
+    "calls": "Arama kayıtları",
+    "callsHint": "Arayan numaralar bu süre dolunca silinir.",
+    "days": "Saklama süresi (gün)",
+    "notice": "Müşteri bilgilendirme metni",
+    "noticeHint": "QR menüde ve isteyen müşteriye gösterilir.",
+    "sample": "Örnek metni koy",
+    "text": "Metin",
+    "check": "Örnek metindir; kullanmadan önce hukuk danışmanınıza gösterin.",
+    "requests": "Silme veya bilgi isteyen müşteri",
+    "requestsHint": "Müşteriler ekranında kişiyi açın; bilgilerini indirebilir veya kişisel bilgilerini silebilirsiniz."
+  },
+  "about": {
+    "version": "Sürüm",
+    "address": "Ağ adresi",
+    "data": "Veri klasörü",
+    "size": "Veri boyutu",
+    "started": "Çalışmaya başladı",
+    "license": "Lisans",
+    "licenseBody": "QrAdisyon özgür yazılımdır; AGPL-3.0 lisansıyla kullanabilir, inceleyebilir, değiştirebilir ve dağıtabilirsiniz. Garanti verilmez."
+  }
+}

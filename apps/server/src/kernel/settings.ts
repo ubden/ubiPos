@@ -1,5 +1,5 @@
 import {
-  type OrderSettings, type PrivacySettings, type ReceiptSettings, type VenueSettings, zOrderSettings, zPrivacySettings, zReceiptSettings,
+  type MailSettings, type OrderSettings, type PrivacySettings, type ReceiptSettings, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings, zReceiptSettings,
 } from '@qr/contracts';
 import type { CountryCode } from '@qr/core';
 import { settings } from '../modules/system/schema.ts';
@@ -18,7 +18,9 @@ export interface SettingsMap {
   callerId: Record<string, unknown>;
   network: Record<string, unknown>;
   push: { publicKey: string; privateKey: string } | null;
-  backup: { hour: number; keep: number; copyTo: string };
+  backup: { hour: number; keep: number };
+  /** `secret` şifrelidir; yanıtlarda dönmez. */
+  mail: MailSettings & { secret: string };
 }
 
 const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
@@ -31,7 +33,8 @@ const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
   callerId: () => ({}),
   network: () => ({}),
   push: () => null,
-  backup: () => ({ hour: 4, keep: 14, copyTo: '' }),
+  backup: () => ({ hour: 4, keep: 14 }),
+  mail: () => ({ ...zMailSettings.parse({}), secret: '' }),
 };
 
 export class Settings {

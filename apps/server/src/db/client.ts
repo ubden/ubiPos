@@ -34,6 +34,20 @@ function applyRestore(file: string): void {
   rmSync(note);
 }
 
+/**
+ * Kaybı zararsız kayıtlar (fişin basılma durumu, son görülme saati) diske zorlanmadan yazılır; ilk satışla birlikte kalıcı olur.
+ * Yavaş diskte her sipariş için birkaç ayrı bekleme yerine bir bekleme kalır.
+ */
+export function relaxed<T>(sqlite: Sqlite, fn: () => T): T {
+  if (sqlite.inTransaction) return fn();
+  sqlite.pragma('synchronous = NORMAL');
+  try {
+    return fn();
+  } finally {
+    sqlite.pragma('synchronous = FULL');
+  }
+}
+
 export function openDatabase(file: string, migrationsDir: string): { sqlite: Sqlite; db: Db } {
   if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
   applyRestore(file);

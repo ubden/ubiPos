@@ -201,7 +201,7 @@ describe('kasa ve gün sonu', () => {
     const f = await c.post('/backups');
     await c.put(`/customers/${newId()}`, { name: 'Sonradan' });
     const { createServer } = await import('../src/server.ts');
-    x.server.app.backup.stage(x.server.app.backup.path(f.name)!);
+    await x.server.app.backup.stage(x.server.app.backup.path(f.name)!);
     await x.server.stop();
     const again = await createServer(x.server.app.config);
     expect(again.app.sqlite.prepare('select (select count(*) from products) p, (select count(*) from audit_log) a').get()).toEqual(before);

@@ -16,6 +16,8 @@ import { callerIdRoutes } from './integrations/callerid/routes.ts';
 import { CallerIdService } from './integrations/callerid/service.ts';
 import { fiscalRoutes } from './integrations/fiscal/routes.ts';
 import { FiscalService } from './integrations/fiscal/service.ts';
+import { mailRoutes } from './integrations/mail/routes.ts';
+import { MailService } from './integrations/mail/service.ts';
 import { printingRoutes } from './integrations/printing/routes.ts';
 import { PrintService } from './integrations/printing/service.ts';
 import { pushRoutes } from './integrations/push/routes.ts';
@@ -26,6 +28,7 @@ import { AppError } from './kernel/errors.ts';
 import { Router } from './kernel/http.ts';
 import { setLocaleRoot } from './kernel/i18n.ts';
 import { realtime } from './kernel/realtime.ts';
+import { Secrets } from './kernel/secrets.ts';
 import { Settings } from './kernel/settings.ts';
 import { backupRoutes } from './modules/backup/routes.ts';
 import { BackupService } from './modules/backup/service.ts';
@@ -43,6 +46,7 @@ import { authRoutes } from './modules/auth/routes.ts';
 import { Auth } from './modules/auth/service.ts';
 import { catalogRoutes } from './modules/catalog/routes.ts';
 import { floorRoutes } from './modules/floor/routes.ts';
+import { floorLive } from './modules/floor/service.ts';
 import { systemRoutes } from './modules/system/routes.ts';
 import { idempotency } from './modules/system/schema.ts';
 
@@ -102,12 +106,14 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   if (!settings.has('serverId')) settings.set('serverId', newId());
 
   const staff = baseServer(config);
-  const app = { config, sqlite, db, bus: new Bus(), settings, log: staff.log } as unknown as App;
+  const app = { config, sqlite, db, bus: new Bus(), settings, secrets: new Secrets(config.dataDir), log: staff.log } as unknown as App;
   app.printing = new PrintService(app);
   app.fiscal = new FiscalService(app);
   app.callerId = new CallerIdService(app);
   app.push = new PushService(app);
+  app.mail = new MailService(app);
   app.backup = new BackupService(app);
+  app.floor = floorLive(app);
   const auth = new Auth(app);
 
   await staff.register(cookie);
@@ -118,7 +124,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
     live = realtime(scope, app, auth);
   });
   const r = new Router(staff, app, auth.context);
-  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes]) add(r);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, mailRoutes]) add(r);
   authRoutes(r, auth);
   await serveSpa(staff, config.webDir);
   const guest = await createGuestServer(app);
@@ -132,7 +138,13 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       app.callerId.start();
       app.push.start();
       app.backup.start();
-      sweep = setInterval(() => db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run(), 3_600_000);
+      app.mail.start();
+      const clean = () => {
+        db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run();
+        // Basılmış fişin görüntüsü bir ay sonra gereksizdir; hesap kayıtları durur.
+        app.printing.cleanup(Date.now() - 30 * 86_400_000);
+      };
+      sweep = setInterval(clean, 3_600_000);
       sweep.unref();
       await staff.listen({ host: config.host, port: config.port });
       if (guest && config.guestPort) await guest.listen({ host: config.host, port: config.guestPort });
@@ -142,7 +154,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       live?.close();
       await staff.close();
       await guest?.close();
-      await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop()]);
+      await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop(), app.mail.stop()]);
       app.push.stop();
       if (sqlite.open) {
         sqlite.pragma('wal_checkpoint(TRUNCATE)');

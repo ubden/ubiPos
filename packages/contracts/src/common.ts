@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { TableView } from './orders.ts';
 
 export const zId = z.string().min(1).max(64);
 export const zName = z.string().trim().min(1).max(120);
@@ -47,4 +48,6 @@ export interface ServerEvent {
 export type ServerMessage =
   | { type: 'hello'; seq: number; serverId: string }
   | { type: 'events'; seq: number; events: ServerEvent[] }
+  /** Değişen masalar; null ise plan baştan istenir. */
+  | { type: 'floor'; tables: TableView[] | null }
   | { type: 'pong' };

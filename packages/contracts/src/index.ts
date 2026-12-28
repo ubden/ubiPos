@@ -1,3 +1,4 @@
+export * from './backup.ts';
 export * from './auth.ts';
 export * from './cash.ts';
 export * from './catalog.ts';
@@ -15,3 +16,4 @@ export * from './push.ts';
 export * from './reports.ts';
 export * from './reservations.ts';
 export * from './stock.ts';
+export * from './mail.ts';

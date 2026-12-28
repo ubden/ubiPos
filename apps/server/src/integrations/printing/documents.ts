@@ -1,4 +1,4 @@
-import type { DaySummary, PrintBlock, PrintDocument, TicketItem } from '@qr/contracts';
+import type { DaySummary, PrintBlock, PrintDocument, ReceiptSettings, TicketItem, VenueSettings } from '@qr/contracts';
 import { type BillTotals, formatMoney, formatQty, type OrderType, splitEven } from '@qr/core';
 import { languageOf } from '@qr/i18n';
 import type { App } from '../../kernel/app.ts';
@@ -73,9 +73,11 @@ export function kitchenDocument(f: Formatter, d: KitchenDoc): PrintDocument {
   return { title: `${t(`kitchen.${d.kind}`)} ${d.title}`, lang: f.lang, blocks, buzz: true };
 }
 
-function venueHeader(app: App, f: Formatter): PrintBlock[] {
-  const v = app.settings.get('venue');
-  const r = app.settings.get('receipt');
+/** Ayar ekranında henüz kaydedilmemiş değerlerle önizleme için. */
+export interface ReceiptLook { venue: VenueSettings; receipt: ReceiptSettings }
+const lookOf = (app: App): ReceiptLook => ({ venue: app.settings.get('venue'), receipt: app.settings.get('receipt') });
+
+function venueHeader(f: Formatter, { venue: v, receipt: r }: ReceiptLook): PrintBlock[] {
   const out: PrintBlock[] = [];
   if (r.showLogo && v.logoId) out.push({ t: 'image', fileId: v.logoId });
   out.push({ t: 'text', v: v.name, size: 'lg', bold: true, align: 'center' });
@@ -108,13 +110,13 @@ export interface BillDoc {
   isFiscal?: boolean;
   openDrawer?: boolean;
 }
-export function billDocument(app: App, f: Formatter, d: BillDoc): PrintDocument {
+export function billDocument(app: App, f: Formatter, d: BillDoc, look = lookOf(app)): PrintDocument {
   const { t, money } = f;
-  const set = app.settings.get('receipt');
+  const set = look.receipt;
   const title = d.kind === 'pre_bill' ? t('preBill.title') : d.kind === 'refund' ? t('receipt.refund') : t('receipt.title');
   const b: PrintBlock[] = [];
   if (d.training) b.push({ t: 'banner', v: t('receipt.training') });
-  b.push(...venueHeader(app, f), { t: 'gap' }, { t: 'text', v: title, bold: true, align: 'center' }, { t: 'rule' });
+  b.push(...venueHeader(f, look), { t: 'gap' }, { t: 'text', v: title, bold: true, align: 'center' }, { t: 'rule' });
   b.push({ t: 'row', l: d.table ? `${t('receipt.table')}: ${d.table}` : t(`type.${d.type}`), r: f.dateTime(d.at), bold: true });
   b.push({ t: 'row', l: `${t('receipt.order')}: ${d.orderNo}`, r: d.billNo ? `${t('receipt.bill')}: ${d.billNo}` : '' });
   if (set.showWaiter && (d.waiter ?? d.cashier)) b.push({ t: 'text', v: d.waiter ? `${t('receipt.waiter')}: ${d.waiter}` : `${t('receipt.cashier')}: ${d.cashier}` });
@@ -169,7 +171,7 @@ export function summaryDocument(app: App, f: Formatter, d: SummaryDoc): PrintDoc
   const row = (l: string, v: number, bold = false) => b.push({ t: 'row', l, r: money(v), ...(bold ? { bold } : {}) });
   const maybe = (l: string, v: number) => v && row(l, v);
   if (d.training) b.push({ t: 'banner', v: t('receipt.training') });
-  b.push(...venueHeader(app, f), { t: 'gap' }, { t: 'text', v: t(d.title === 'z' ? 'z.title' : 'z.interim'), size: 'lg', bold: true, align: 'center' });
+  b.push(...venueHeader(f, lookOf(app)), { t: 'gap' }, { t: 'text', v: t(d.title === 'z' ? 'z.title' : 'z.interim'), size: 'lg', bold: true, align: 'center' });
   if (d.zNumber) b.push({ t: 'row', l: t('z.number'), r: String(d.zNumber), bold: true });
   b.push({ t: 'row', l: t('z.period'), r: f.dateTime(d.from) }, { t: 'row', l: '', r: f.dateTime(d.to) });
   head(t('z.sales'));

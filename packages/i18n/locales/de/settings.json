@@ -1,0 +1,571 @@
+{
+  "title": "Einstellungen",
+  "group": {
+    "business": "Betrieb",
+    "people": "Personal und Geräte",
+    "hardware": "Verbindungen",
+    "data": "Daten"
+  },
+  "section": {
+    "venue": "Betriebsdaten",
+    "receipt": "Beleg",
+    "orders": "Bestellungen",
+    "payments": "Zahlung und Kassen",
+    "users": "Personal",
+    "roles": "Rechte",
+    "devices": "Geräte",
+    "printers": "Drucker",
+    "fiscal": "Fiskalgerät",
+    "callerid": "Anruferkennung",
+    "network": "Netzwerk und Hinweise",
+    "mail": "E-Mail",
+    "backup": "Sicherung",
+    "audit": "Protokoll",
+    "privacy": "Datenschutz",
+    "about": "Über das Programm"
+  },
+  "venue": {
+    "identity": "Angaben",
+    "name": "Name des Betriebs",
+    "typeHint": "Kann die Steuersätze beeinflussen.",
+    "phone": "Telefon",
+    "website": "Website",
+    "logo": "Logo",
+    "legal": "Angaben auf dem Beleg",
+    "legalHint": "So eintragen, wie sie gemeldet sind.",
+    "legalName": "Firmenname",
+    "address": "Adresse",
+    "taxOffice": "Finanzamt",
+    "taxNumber": "Steuernummer",
+    "running": "Betriebsablauf",
+    "language": "Betriebssprache",
+    "languageHint": "Belege und Küchenanzeige nutzen diese Sprache.",
+    "dayStart": "Tagesbeginn",
+    "dayStartHint": "Verkäufe vor dieser Uhrzeit zählen zum Vortag.",
+    "country": "Land: {{country}}. Nach der Einrichtung nicht änderbar."
+  },
+  "receipt": {
+    "texts": "Texte",
+    "header": "Kopftext",
+    "headerHint": "Steht unter der Adresse.",
+    "footer": "Fußtext",
+    "footerHint": "Zum Beispiel: Bis bald",
+    "content": "Inhalt",
+    "logo": "Logo drucken",
+    "logoMissing": "Zuerst unter Betriebsdaten ein Logo hinzufügen.",
+    "waiter": "Name der Bedienung drucken",
+    "preBill": "Zwischenrechnung drucken, wenn gewünscht",
+    "preBillHint": "Wenn aus, erscheint die Rechnung nur auf dem Bildschirm.",
+    "wifi": "Gäste-WLAN",
+    "wifiHint": "Unten auf dem Beleg steht ein QR-Code zum Verbinden.",
+    "wifiName": "Netzwerkname",
+    "wifiPassword": "Passwort",
+    "preview": "Vorschau"
+  },
+  "orders": {
+    "taking": "Bestellung",
+    "askGuests": "Beim Öffnen nach der Gästezahl fragen",
+    "askGuestsHint": "Nötig für den Umsatz pro Gast.",
+    "courses": "Gänge verwenden",
+    "coursesHint": "Der Hauptgang wartet, bis er abgerufen wird.",
+    "lockTable": "Nur die zuständige Bedienung bearbeitet den Tisch",
+    "lockTableHint": "Andere brauchen eine Freigabe.",
+    "autoLock": "Bildschirm sperren",
+    "autoLockHint": "Nach Ruhezeit wird die PIN verlangt.",
+    "never": "Nie",
+    "reasons": "Vorgegebene Gründe",
+    "reasonsHint": "Bei Storno und Einladung mit einem Tipp wählbar.",
+    "voidReasons": "Stornogründe",
+    "compReasons": "Gründe für Einladungen",
+    "newReason": "Neuer Grund",
+    "removeReason": "„{{reason}}“ entfernen"
+  },
+  "payments": {
+    "new": "Neue Zahlungsart",
+    "kind": "Art",
+    "kindFixed": "Die Art lässt sich nachträglich nicht ändern.",
+    "kinds": {
+      "cash": "Bar",
+      "card": "Karte",
+      "meal_card": "Essenskarte",
+      "transfer": "Überweisung",
+      "account": "Kundenkonto",
+      "platform": "Lieferplattform"
+    },
+    "kindHint": {
+      "cash": "Kommt in die Kasse, Rückgeld wird berechnet.",
+      "card": "Zahlungen am Kartenterminal.",
+      "meal_card": "Essenskarten; im Bericht getrennt.",
+      "transfer": "Zahlungen auf das Bankkonto.",
+      "account": "Wird dem Kundenkonto belastet.",
+      "platform": "Vom Lieferdienst kassiert."
+    },
+    "drawer": "Kassenschublade öffnen",
+    "drawerShort": "öffnet die Schublade",
+    "active": "Beim Bezahlen anzeigen",
+    "off": "Aus",
+    "methods": "Zahlungsarten",
+    "registers": "Kassen",
+    "newRegister": "Neue Kasse",
+    "receiptPrinter": "Belegdrucker",
+    "anyPrinter": "Erster verfügbarer Drucker"
+  },
+  "users": {
+    "new": "Person hinzufügen",
+    "pin": "PIN",
+    "pinHint": "4 bis 8 Ziffern zum Anmelden.",
+    "newPin": "Neue PIN",
+    "newPinHint": "Leer lassen, um die alte zu behalten.",
+    "role": "Aufgabe",
+    "language": "Anzeigesprache",
+    "venueLanguage": "Betriebssprache",
+    "areas": "Bereiche",
+    "areasHint": "Bei Auswahl öffnet der Tischplan mit diesen Bereichen.",
+    "exceptions": "Rechte nur für diese Person",
+    "exceptionsHint": "Rechte zur Aufgabe ergänzen oder entziehen.",
+    "roleYes": "In der Aufgabe",
+    "roleNo": "Nicht enthalten",
+    "allow": "Erlauben",
+    "deny": "Entziehen",
+    "active": "Darf sich anmelden",
+    "activeHint": "Statt löschen ausschalten; alte Einträge behalten den Namen.",
+    "owner": "Inhaber",
+    "passive": "Aus"
+  },
+  "roles": {
+    "all": "Alle Rechte",
+    "approvable": "Ohne dieses Recht geht es mit einer Freigabe-PIN weiter.",
+    "count_one": "{{count}} Recht",
+    "count_other": "{{count}} Rechte",
+    "new": "Neue Aufgabe",
+    "none": "Keine Rechte",
+    "ownerAll": "Der Inhaber hat immer alle Rechte.",
+    "people_one": "{{count}} Person",
+    "people_other": "{{count}} Personen",
+    "reset": "Zurücksetzen",
+    "withPin": "Mit PIN"
+  },
+  "devices": {
+    "add": "Gerät hinzufügen",
+    "allStations": "Alle Stationen",
+    "expired": "Der Code ist abgelaufen.",
+    "getCode": "Code anzeigen",
+    "joined": "{{name}} ist verbunden",
+    "live": "Verbunden",
+    "name": "Gerätename",
+    "nameHint": "Zum Beispiel: Handy Bedienung 1",
+    "newCode": "Neuen Code holen",
+    "noNetwork": "Dieser Computer ist in keinem Netzwerk. WLAN oder Kabel prüfen.",
+    "qr": "QR-Code zum Verbinden",
+    "register": "Kasse",
+    "registerHint": "Barzahlungen gehen in diese Kasse.",
+    "remove": "Verbindung trennen",
+    "removeAsk": "{{name}} trennen?",
+    "removeBody": "Das Gerät wird sofort abgemeldet und muss neu gekoppelt werden.",
+    "scan": "Mit der Kamera scannen",
+    "scanBody": "Das Handy muss im selben WLAN sein wie dieser Computer. Falls das Scannen nicht klappt, die Adresse im Browser öffnen und den Code eingeben.",
+    "station": "Station",
+    "this": "Dieses Gerät",
+    "validUntil": "Code gültig bis {{at}}",
+    "which": "Wofür ist das Gerät?",
+    "mode": {
+      "kitchen": "Küchenanzeige",
+      "register": "Kasse / Büro",
+      "terminal": "Gemeinsames Terminal",
+      "waiter": "Bedienung"
+    },
+    "modeHint": {
+      "kitchen": "Ohne PIN, zeigt nur Bestellungen",
+      "register": "Alle erlaubten Ansichten",
+      "terminal": "Kehrt nach jeder Aktion zur PIN zurück",
+      "waiter": "Tische und Bestellungen, fürs Handy"
+    }
+  },
+  "printers": {
+    "new": "Neuer Drucker",
+    "add": "Drucker hinzufügen",
+    "none": "Keine Drucker",
+    "noneBody": "Einen Bondrucker im Netzwerk oder an diesem Computer hinzufügen.",
+    "deleted": "Gelöschter Drucker",
+    "ready": "Bereit",
+    "test": "Testdruck",
+    "testSent": "Testbon gesendet",
+    "deleteAsk": "{{name}} löschen?",
+    "deleteBody": "Stationen mit diesem Drucker drucken dann nicht mehr.",
+    "connection": "Verbindung",
+    "kind": {
+      "network": "Netzwerk",
+      "windows": "USB / Windows",
+      "virtual": "Virtuell"
+    },
+    "windowsName": "Druckername in Windows",
+    "addressHint": "Netzwerkadresse des Druckers. Abweichenden Port wie :9100 anhängen.",
+    "cutter": "Papier nach jedem Bon schneiden",
+    "drawer": "Kassenschublade ist hier angeschlossen",
+    "drawerHint": "Die Schublade öffnet bei Barzahlung.",
+    "buzzer": "Beim Drucken piepen",
+    "buzzerHint": "Für Küchendrucker; nicht jedes Modell kann das.",
+    "fallback": "Ersatzdrucker",
+    "fallbackHint": "Hier wird gedruckt, wenn dieser Drucker ausfällt.",
+    "copies": "Kopien",
+    "advanced": "Erweitert",
+    "status": "Papier und Deckel abfragen",
+    "statusHint": "Manche günstigen Modelle antworten nicht; bei Problemen ausschalten.",
+    "textMode": "Schrift des Druckers verwenden",
+    "textModeHint": "Schneller, aber manche Zeichen können falsch sein.",
+    "codePages": "Zeichentest drucken",
+    "codePagesHint": "Den Code der Zeile wählen, in der alle Zeichen stimmen.",
+    "jobs": "Letzte Bons",
+    "show": "Bon anzeigen",
+    "again": "Erneut drucken",
+    "job": {
+      "kitchen": "Küchenbon",
+      "pre_bill": "Zwischenrechnung",
+      "receipt": "Beleg",
+      "z": "Tagesabschluss",
+      "test": "Test",
+      "drawer": "Schublade",
+      "report": "Bericht"
+    },
+    "state": {
+      "queued": "Wartet",
+      "sending": "Wird gesendet",
+      "sent": "Gedruckt",
+      "unknown": "Prüfen",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Abgebrochen"
+    },
+    "error": {
+      "BAD_ADDRESS": "Falsche Adresse",
+      "CONNECTION_LOST": "Verbindung verloren",
+      "COVER_OPEN": "Deckel offen",
+      "PAPER_OUT": "Papier leer",
+      "PRINTER_ERROR": "Druckerfehler",
+      "SPOOLER_CRASHED": "Windows-Druckfehler",
+      "TIMEOUT_SENDING": "Antwortet nicht",
+      "UNREACHABLE": "Nicht erreichbar",
+      "WINDOWS_ONLY": "Nur unter Windows",
+      "PRINTER_NOT_FOUND": "In Windows nicht gefunden",
+      "QUEUE_REFUSED": "Von Windows abgelehnt",
+      "WRITE_FAILED": "Senden fehlgeschlagen",
+      "other": "Problem"
+    }
+  },
+  "backup": {
+    "here": "Sicherung auf diesem Computer",
+    "last": "Letzte Sicherung: {{at}}",
+    "never": "Noch keine Sicherung",
+    "now": "Jetzt sichern",
+    "made": "Sicherung erstellt",
+    "failed": "Letzte Sicherung fehlgeschlagen",
+    "hour": "Täglich um",
+    "hourHint": "Ist der Computer aus, läuft sie beim Start.",
+    "keep": "Aufzubewahrende Sicherungen",
+    "keepHint": "Zusätzlich bleibt eine pro Monat erhalten.",
+    "onlyHere": "Sicherungen liegen nur auf diesem Computer",
+    "onlyHereBody": "Fällt der Computer aus, sind die Daten weg. Unten USB-Stick, NAS oder Cloud hinzufügen.",
+    "targets": "Weitere Sicherungsorte",
+    "targetsHint": "Jede Sicherung wird auch hierhin kopiert, bei Netzausfall automatisch später.",
+    "where": "Wohin sichern?",
+    "kind": {
+      "folder": "Ordner oder USB-Stick",
+      "smb": "NAS / Netzwerkordner",
+      "s3": "Cloud (S3)"
+    },
+    "kindHint": {
+      "folder": "Angeschlossenes Laufwerk oder synchronisierter Ordner",
+      "smb": "Freigabe auf Synology, QNAP oder einem anderen Computer",
+      "s3": "Amazon S3, Cloudflare R2, Backblaze, MinIO und ähnliche"
+    },
+    "folderPath": "Ordner",
+    "folderPathHint": "Vollständiger Pfad auf diesem Computer",
+    "smbPath": "Netzwerkpfad",
+    "smbPathHint": "Servername oder Adresse und Freigabe",
+    "user": "Benutzername",
+    "userHint": "Leer lassen, wenn die Freigabe offen ist.",
+    "password": "Passwort",
+    "secretKept": "Gespeichert. Zum Ändern neu eingeben.",
+    "endpoint": "Serveradresse",
+    "endpointHint": "Für Amazon S3 leer lassen.",
+    "bucket": "Bucket-Name",
+    "region": "Region",
+    "prefix": "Ordnername",
+    "prefixHint": "Optional; nötig, wenn mehrere Betriebe denselben Ort nutzen.",
+    "accessKey": "Zugriffsschlüssel",
+    "secretKey": "Geheimer Schlüssel",
+    "pathStyle": "Bucket im Pfad angeben",
+    "pathStyleHint": "Bei den meisten Anbietern an lassen. Falls keine Verbindung, ausschalten.",
+    "keepRemote": "Hier aufbewahren",
+    "active": "Hierhin sichern",
+    "test": "Verbindung testen",
+    "testOk": "Verbindung steht; Schreiben und Löschen getestet.",
+    "remove": "Entfernen",
+    "removeAsk": "{{name}} entfernen?",
+    "removeBody": "Vorhandene Sicherungen dort bleiben; neue werden nicht mehr gesendet.",
+    "sentAt": "Zuletzt gesendet {{at}}",
+    "notYet": "Noch nicht gesendet",
+    "good": "Läuft",
+    "bad": "Fehler",
+    "waiting": "Wartet",
+    "syncNow": "{{name}}: jetzt senden",
+    "browse": "{{name}}: Sicherungen ansehen",
+    "remoteTitle": "Sicherungen auf {{name}}",
+    "remoteEmpty": "Hier sind keine Sicherungen",
+    "files": "Vorhandene Sicherungen",
+    "upload": "Aus Datei laden",
+    "uploaded": "Sicherung zur Liste hinzugefügt",
+    "download": "Herunterladen",
+    "restore": "Wiederherstellen",
+    "restoreAsk": "Zu dieser Sicherung zurückkehren?",
+    "restoreBody": "Das Programm kehrt zum Stand {{at}} zurück. Spätere Bestellungen und Zahlungen sind dann nicht mehr sichtbar. Der jetzige Stand bleibt in einer eigenen Datei. Alle Geräte pausieren kurz.",
+    "restarting": "Das Programm startet neu",
+    "restartingBody": "Es ist in einer halben Minute wieder da.",
+    "why": {
+      "daily": "Täglich",
+      "manual": "Manuell",
+      "day_close": "Tagesabschluss",
+      "imported": "Aus Datei geladen",
+      "before_restore": "Vor Wiederherstellung"
+    },
+    "reason": {
+      "TIMEOUT": "Keine Antwort. Prüfen, ob das Gerät an ist.",
+      "UNREACHABLE": "Nicht erreichbar. Adresse und Internet prüfen.",
+      "DENIED": "Keine Schreibrechte.",
+      "DISK_FULL": "Kein Speicherplatz mehr.",
+      "CERTIFICATE": "Das Serverzertifikat ist ungültig.",
+      "FOLDER_MISSING": "Ordner nicht gefunden. Ist der USB-Stick angeschlossen?",
+      "COPY_INCOMPLETE": "Die Kopie brach ab und wird wiederholt.",
+      "SECRET_LOST": "Das gespeicherte Passwort ist nicht lesbar. Bitte neu eingeben.",
+      "WINDOWS_ONLY": "Anmeldung mit Benutzername geht nur unter Windows.",
+      "SMB_PATH": "Der Pfad muss wie \\\\Server\\Ordner aussehen.",
+      "SMB_DENIED": "Dieser Benutzer darf nicht in den Ordner schreiben.",
+      "SMB_UNREACHABLE": "NAS nicht gefunden. Adresse prüfen und ob es an ist.",
+      "SMB_NO_SHARE": "Freigabe nicht gefunden.",
+      "SMB_LOGIN": "Benutzername oder Passwort falsch.",
+      "S3_InvalidAccessKeyId": "Zugriffsschlüssel unbekannt.",
+      "S3_SignatureDoesNotMatch": "Der geheime Schlüssel ist falsch.",
+      "S3_NoSuchBucket": "Bucket nicht gefunden.",
+      "S3_AccessDenied": "Dieser Schlüssel hat keine Schreibrechte.",
+      "S3_RequestTimeTooSkewed": "Die Uhr des Computers geht falsch.",
+      "S3_PermanentRedirect": "Falsche Region.",
+      "S3_AuthorizationHeaderMalformed": "Falsche Region.",
+      "other": "Hat nicht geklappt ({{code}})."
+    }
+  },
+  "mail": {
+    "server": "Absenderkonto",
+    "serverHint": "Berichte und Hinweise werden von diesem Konto gesendet. Die Daten hat Ihr E-Mail-Anbieter.",
+    "host": "SMTP-Server",
+    "port": "Port",
+    "security": "Sicherheit",
+    "none": "Keine",
+    "noneHint": "Passwort und Inhalt sind ungeschützt. Nur für Server im eigenen Netz.",
+    "user": "Benutzername",
+    "password": "Passwort",
+    "passwordHint": "Gmail und Outlook verlangen ein App-Passwort.",
+    "addresses": "Adressen",
+    "fromAddress": "Absenderadresse",
+    "fromName": "Absendername",
+    "fromNameHint": "Leer: Name des Betriebs.",
+    "to": "Empfänger",
+    "toHint": "Mehrere Adressen mit Komma trennen.",
+    "test": "Test senden",
+    "testOk": "Gesendet an {{to}}",
+    "waiting_one": "{{count}} E-Mail wartet",
+    "waiting_other": "{{count}} E-Mails warten"
+  },
+  "audit": {
+    "hint": "Wer hat wann was getan. Diese Einträge lassen sich nicht ändern oder löschen.",
+    "group": {
+      "all": "Alle",
+      "money": "Geld",
+      "cancels": "Storno und Rabatt",
+      "orders": "Bestellungen",
+      "menu": "Karte und Lager",
+      "system": "Einstellungen"
+    },
+    "who": "Person",
+    "everyone": "Alle",
+    "from": "Von",
+    "to": "Bis",
+    "empty": "Keine Einträge",
+    "program": "Programm",
+    "approved": "Freigabe: {{name}}",
+    "field": {
+      "number": "Nr.",
+      "table": "Tisch",
+      "name": "Name",
+      "line": "Artikel",
+      "title": "Bon",
+      "qty": "Menge",
+      "from": "Von",
+      "to": "Nach",
+      "count": "Anzahl",
+      "tables": "Tische",
+      "amount": "Betrag",
+      "total": "Summe",
+      "expected": "Soll",
+      "counted": "Gezählt",
+      "difference": "Differenz",
+      "net": "Netto",
+      "z": "Abschluss-Nr.",
+      "method": "Zahlung",
+      "category": "Art",
+      "changed": "Geändert",
+      "created": "Neu",
+      "updated": "Aktualisiert",
+      "role": "Aufgabe",
+      "host": "Server",
+      "reason": "Grund",
+      "note": "Notiz"
+    },
+    "action": {
+      "area": {
+        "save": "Bereich gespeichert",
+        "delete": "Bereich gelöscht"
+      },
+      "backup": {
+        "create": "Sicherung erstellt",
+        "restore": "Sicherung wiederhergestellt",
+        "settings": "Sicherungseinstellung geändert",
+        "target": "Sicherungsort gespeichert",
+        "target_delete": "Sicherungsort entfernt",
+        "upload": "Sicherung aus Datei geladen"
+      },
+      "bill": {
+        "paid": "Rechnung bezahlt",
+        "partial": "Teilzahlung",
+        "refund": "Erstattung",
+        "reprint": "Beleg erneut gedruckt"
+      },
+      "cash": {
+        "open": "Kasse geöffnet",
+        "close": "Kasse geschlossen",
+        "in": "Einlage",
+        "out": "Entnahme",
+        "expense": "Ausgabe",
+        "bank": "Bankeinzahlung"
+      },
+      "catalog": {
+        "import": "Karte importiert"
+      },
+      "category": {
+        "save": "Kategorie gespeichert",
+        "delete": "Kategorie gelöscht"
+      },
+      "customer": {
+        "account": "Kundenkonditionen geändert",
+        "collect": "Kundenzahlung",
+        "erase": "Kundendaten gelöscht"
+      },
+      "day": {
+        "close": "Tagesabschluss"
+      },
+      "device": {
+        "pair": "Gerät verbunden",
+        "revoke": "Gerät entfernt"
+      },
+      "drawer": {
+        "open": "Schublade geöffnet"
+      },
+      "floor": {
+        "save": "Tischplan geändert"
+      },
+      "layout": {
+        "save": "Kartenlayout geändert"
+      },
+      "line": {
+        "discount": "Artikelrabatt",
+        "move": "Artikel verschoben",
+        "void": "Artikel storniert",
+        "comp": "Auf Haus",
+        "uncomp": "Einladung zurückgenommen"
+      },
+      "modifier_group": {
+        "save": "Optionsgruppe gespeichert",
+        "delete": "Optionsgruppe gelöscht"
+      },
+      "order": {
+        "open": "Bestellung geöffnet",
+        "cancel": "Bestellung storniert",
+        "discount": "Rechnungsrabatt",
+        "fire": "Gang abgerufen",
+        "merge": "Tische zusammengelegt",
+        "move": "Tisch gewechselt",
+        "pre_bill": "Rechnung angefordert"
+      },
+      "payment": {
+        "change": "Zahlungsart korrigiert",
+        "reverse": "Zahlung storniert"
+      },
+      "payment_method": {
+        "save": "Zahlungsart gespeichert"
+      },
+      "print": {
+        "cancel": "Wartender Bon abgebrochen"
+      },
+      "printer": {
+        "save": "Drucker gespeichert",
+        "delete": "Drucker gelöscht"
+      },
+      "product": {
+        "create": "Artikel angelegt",
+        "update": "Artikel geändert",
+        "delete": "Artikel gelöscht",
+        "bulk_price": "Preise gesammelt geändert",
+        "sold_out": "Als ausverkauft markiert",
+        "available": "Wieder verfügbar"
+      },
+      "role": {
+        "create": "Aufgabe angelegt",
+        "update": "Aufgabe geändert",
+        "delete": "Aufgabe gelöscht",
+        "reset": "Aufgabe zurückgesetzt"
+      },
+      "settings": {
+        "update": "Einstellung geändert",
+        "mail": "E-Mail-Einstellung geändert"
+      },
+      "station": {
+        "save": "Station gespeichert",
+        "delete": "Station gelöscht"
+      },
+      "system": {
+        "setup": "Programm eingerichtet"
+      },
+      "table": {
+        "join": "Tische verbunden",
+        "unjoin": "Tisch getrennt",
+        "qr_renew": "Tisch-QR-Codes erneuert"
+      },
+      "ticket": {
+        "reprint": "Küchenbon erneut gedruckt"
+      },
+      "user": {
+        "create": "Person angelegt",
+        "update": "Person geändert"
+      }
+    }
+  },
+  "privacy": {
+    "calls": "Anrufdaten",
+    "callsHint": "Rufnummern werden nach dieser Zeit gelöscht.",
+    "days": "Aufbewahren (Tage)",
+    "notice": "Datenschutzhinweise",
+    "noticeHint": "Erscheint in der QR-Karte und auf Anfrage.",
+    "sample": "Beispieltext einfügen",
+    "text": "Text",
+    "check": "Nur ein Muster; vor Gebrauch rechtlich prüfen lassen.",
+    "requests": "Auskunft und Löschung",
+    "requestsHint": "Unter Kunden die Person öffnen und Daten herunterladen oder löschen."
+  },
+  "about": {
+    "version": "Version",
+    "address": "Netzwerkadresse",
+    "data": "Datenordner",
+    "size": "Datengröße",
+    "started": "Läuft seit",
+    "license": "Lizenz",
+    "licenseBody": "QrAdisyon ist freie Software. Sie dürfen sie unter der Lizenz AGPL-3.0 nutzen, prüfen, ändern und weitergeben. Ohne Gewährleistung."
+  }
+}

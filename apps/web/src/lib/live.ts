@@ -1,4 +1,4 @@
-import type { ServerEvent, ServerMessage, Topic } from '@qr/contracts';
+import type { FloorView, ServerEvent, ServerMessage, TableView, Topic } from '@qr/contracts';
 import { create } from 'zustand';
 import { queryClient } from './query.ts';
 
@@ -23,9 +23,20 @@ function refresh(key: string): void {
     for (const k of keys) void queryClient.invalidateQueries({ queryKey: k.split('/') });
   }, 30);
 }
+/** Başka cihazda değişen masa, plan yeniden istenmeden yerine konur. */
+function applyFloor(changed: TableView[] | null): void {
+  const queryKey = ['floor'];
+  const old = queryClient.getQueryData<FloorView>(queryKey);
+  // Yanıtı yoldaki istek daha eski olabilir; o zaman plan baştan istenir.
+  if (!changed || !old || queryClient.isFetching({ queryKey })) return void queryClient.invalidateQueries({ queryKey });
+  const byId = new Map(changed.map((t) => [t.id, t]));
+  queryClient.setQueryData<FloorView>(queryKey, { ...old, tables: old.tables.map((t) => byId.get(t.id) ?? t) });
+}
 function apply(events: ServerEvent[]): void {
   for (const e of events) {
-    if (e.topic === 'orders' && e.id) {
+    if (e.topic === 'floor') {
+      // Değişen masalar ayrı mesajla gelir.
+    } else if (e.topic === 'orders' && e.id) {
       refresh(`orders/${e.id}`);
       refresh('orders/open');
     } else refresh(e.topic);
@@ -60,7 +71,7 @@ function open(): void {
     } else if (msg.type === 'events') {
       seq = msg.seq;
       apply(msg.events);
-    }
+    } else if (msg.type === 'floor') applyFloor(msg.tables);
   };
   ws.onclose = (e) => {
     if (socket !== ws) return;

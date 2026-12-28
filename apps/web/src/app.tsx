@@ -31,7 +31,9 @@ function Gate() {
   const { data } = useBootstrap();
   const deviceId = data?.device?.id;
   const language = data?.user?.language ?? storedLanguage() ?? data?.venue?.language;
-  useEffect(() => (deviceId ? connect() : undefined), [deviceId]);
+  const userId = data?.user?.id;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: kişi değişince bağlantı yeni oturumla kurulur
+  useEffect(() => (deviceId ? connect() : undefined), [deviceId, userId]);
   useEffect(() => {
     if (language) void setLanguage(language);
   }, [language]);

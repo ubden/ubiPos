@@ -82,5 +82,11 @@
     "virtualBody": "Shows slips on screen instead of paper; good for trying things out.",
     "main": "Receipt printer"
   },
-  "finish": "Finish setup"
+  "finish": "Finish setup",
+  "restore": {
+    "body": "Moving from another computer? Load your old backup and skip setup.",
+    "pick": "Choose backup file",
+    "busy": "Loading",
+    "done": "Backup loaded, the program is restarting."
+  }
 }
