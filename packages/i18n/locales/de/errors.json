@@ -107,5 +107,14 @@
   "FISCAL_NOT_SAVED": "Das Gerät hat verkauft, die Rechnung wurde aber nicht gespeichert. Versuchen Sie dieselbe Zahlung erneut; das Gerät verkauft nicht doppelt.",
   "FISCAL_KEYS": "Der Schlüssel wurde nicht akzeptiert. Geben Sie beide Felder neu ein.",
   "FISCAL_SETUP_RETRY": "Das unfertige Modul war nicht nutzbar, ein neues wurde vorbereitet. Starten Sie die Einrichtung erneut.",
-  "FISCAL_NO_CLOSURE": "In diesem Zeitraum gibt es keinen Tagesabschluss."
+  "FISCAL_NO_CLOSURE": "In diesem Zeitraum gibt es keinen Tagesabschluss.",
+  "TABLE_CODE_INVALID": "Dieser QR-Code gilt nicht mehr. Fragen Sie das Personal nach einem neuen.",
+  "GUEST_ORDERING_OFF": "Bestellen per Handy ist gerade ausgeschaltet.",
+  "GUEST_TOO_MANY_ORDERS": "An diesem Tisch warten schon Bestellungen auf das Personal.",
+  "GUEST_PRODUCT_GONE": "Dieser Artikel steht nicht mehr auf der Karte.",
+  "GUEST_PRICE_CHANGED": "Ein Preis hat sich gerade geändert. Prüfen Sie die neue Summe.",
+  "GUEST_ORDER_DECIDED": "Diese Bestellung wurde schon bearbeitet.",
+  "GUEST_ORDER_EMPTY": "Es ist nichts mehr zum Annehmen übrig. Lehnen Sie die Bestellung ab.",
+  "GUEST_CALLS_OFF": "Rufen per Handy ist gerade ausgeschaltet.",
+  "GUEST_CALL_WAIT": "Ihr Ruf ist angekommen. In {{seconds}} Sekunden können Sie erneut rufen."
 }

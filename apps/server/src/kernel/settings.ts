@@ -1,5 +1,6 @@
 import {
-  type MailSettings, type OrderSettings, type PrivacySettings, presetTemplate, type ReceiptSettings, type Section, type TemplateKind, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings, zReceiptSettings,
+  type MailSettings, type OrderSettings, type PrivacySettings, presetTemplate, type QrMenuSettings, type ReceiptSettings, type Section, type TemplateKind, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings,
+  zQrMenu, zReceiptSettings,
 } from '@qr/contracts';
 import type { CountryCode } from '@qr/core';
 import { settings } from '../modules/system/schema.ts';
@@ -15,7 +16,7 @@ export interface SettingsMap {
   orders: OrderSettings;
   privacy: PrivacySettings;
   fiscal: { adapter: string; config: Record<string, unknown> };
-  qrMenu: Record<string, unknown>;
+  qrMenu: QrMenuSettings;
   callerId: Record<string, unknown>;
   network: Record<string, unknown>;
   push: { publicKey: string; privateKey: string } | null;
@@ -31,7 +32,7 @@ const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
   orders: () => zOrderSettings.parse({ voidReasons: [], compReasons: [] }),
   privacy: () => zPrivacySettings.parse({}),
   fiscal: () => ({ adapter: 'none', config: {} }),
-  qrMenu: () => ({}),
+  qrMenu: () => zQrMenu.parse({}),
   callerId: () => ({}),
   network: () => ({}),
   push: () => null,

@@ -1,6 +1,6 @@
 import type { TableView } from '@qr/contracts';
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowRightLeft, CalendarClock, Combine, Hand, type LucideIcon, ReceiptText, Unlink, Users, Wallet } from 'lucide-react';
+import { ArrowRightLeft, CalendarClock, Combine, Hand, type LucideIcon, ReceiptText, Smartphone, Unlink, Users, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
@@ -9,6 +9,7 @@ import { useCommand, useNow } from '../../lib/hooks.ts';
 import { useSession } from '../../lib/session.ts';
 import { toast } from '../../lib/toast.ts';
 import { Button, Modal, Notice } from '../../ui/index.ts';
+import { openGuestOrders } from '../qrmenu/guest-orders.tsx';
 import { useMoveTable } from './move.tsx';
 import { GuestsModal, TablePicker } from './pickers.tsx';
 import { orderLink } from './use-floor.ts';
@@ -40,7 +41,8 @@ export function TableSheet({ table, all, onClose }: { table: TableView; all: Tab
     <Modal open onClose={onClose} size="sm" title={t('table', { name: root.name })} subtitle={o ? [f.money(o.total), f.elapsed(now - o.openedAt), o.waiterName].filter(Boolean).join(', ') : t(`state.${root.state}`)}
       footer={<Button tone="primary" size="lg" block onClick={() => void go(orderLink(table, all))}>{o ? t('openOrder') : t('startOrder')}</Button>}>
       <div className="-mx-2">
-        {table.calls.length || table.pendingGuestOrders ? <div className="mx-2 mb-3"><Notice hue="coral" title={table.calls.includes('bill') ? t('calls.bill') : table.calls.length ? t('calls.waiter') : t('calls.order', { count: table.pendingGuestOrders })} action={table.calls.length ? <Button size="sm" tone="coral" icon={Hand} busy={answer.isPending} onClick={() => answer.mutate()}>{t('calls.done')}</Button> : undefined} /></div> : null}
+        {table.calls.length ? <div className="mx-2 mb-3"><Notice hue="coral" title={t(table.calls.includes('bill') ? 'calls.bill' : 'calls.waiter')} action={<Button size="sm" tone="coral" icon={Hand} busy={answer.isPending} onClick={() => answer.mutate()}>{t('calls.done')}</Button>} /></div> : null}
+        {table.pendingGuestOrders ? <div className="mx-2 mb-3"><Notice hue="coral" title={t('calls.order', { count: table.pendingGuestOrders })} action={can('guest.manage') ? <Button size="sm" tone="coral" icon={Smartphone} onClick={() => { onClose(); openGuestOrders(); }}>{t('common:alerts.look')}</Button> : undefined} /></div> : null}
         {root.reservation ? <div className="mx-2 mb-3 flex items-center gap-3 rounded-card bg-teal-soft px-4 py-3 text-teal-text"><CalendarClock aria-hidden className="size-5" /><span><b className="num">{f.time(root.reservation.startAt)}</b> {root.reservation.name}, {t('people', { count: root.reservation.guests })}</span></div> : null}
         {o ? (
           <>

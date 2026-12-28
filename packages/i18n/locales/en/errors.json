@@ -107,5 +107,14 @@
   "FISCAL_NOT_SAVED": "The device completed the sale but the bill was not saved. Try the same payment again; the device will not sell twice.",
   "FISCAL_KEYS": "The key was not accepted. Enter both fields again.",
   "FISCAL_SETUP_RETRY": "The unfinished module could not be used and a new one was prepared. Start the setup again.",
-  "FISCAL_NO_CLOSURE": "No day was closed in this period."
+  "FISCAL_NO_CLOSURE": "No day was closed in this period.",
+  "TABLE_CODE_INVALID": "This QR code is no longer valid. Ask staff for a new one.",
+  "GUEST_ORDERING_OFF": "Ordering by phone is off right now.",
+  "GUEST_TOO_MANY_ORDERS": "This table already has orders waiting for staff.",
+  "GUEST_PRODUCT_GONE": "This item is no longer on the menu.",
+  "GUEST_PRICE_CHANGED": "A price has just changed. Check the new total.",
+  "GUEST_ORDER_DECIDED": "Someone else has already handled this order.",
+  "GUEST_ORDER_EMPTY": "No items left to accept. Decline the order instead.",
+  "GUEST_CALLS_OFF": "Calling by phone is off right now.",
+  "GUEST_CALL_WAIT": "Your request was sent. You can ask again in {{seconds}} seconds."
 }

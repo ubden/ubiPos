@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { type Format, useFormat } from '../../lib/format.ts';
 import { useLongPress, useNow, useStored, useWide } from '../../lib/hooks.ts';
 import { useSession, useSettings } from '../../lib/session.ts';
+import { GuestOrdersButton } from '../qrmenu/guest-orders.tsx';
 import { Badge, Button, Chip, Empty, IconButton, Loading, PageHeader, Segmented } from '../../ui/index.ts';
 import { GuestsModal } from './pickers.tsx';
 import { TableSheet } from './table-sheet.tsx';
@@ -59,6 +60,7 @@ export default function FloorPage() {
   return (
     <>
       <PageHeader title={<span className="flex items-center gap-3">{t('common:nav.floor')}<Badge hue={busy ? 'primary' : 'gray'}>{t('busy', { n: busy, total: data.tables.length })}</Badge></span>}>
+        <GuestOrdersButton count={data.tables.reduce((a, x) => a + x.pendingGuestOrders, 0)} />
         <Segmented size="sm" label={t('filter.label')} value={filter} onChange={setFilter} className="max-sm:order-last max-sm:w-full" options={(['all', 'free', 'busy', 'mine'] as const).map((k) => ({ value: k, label: t(`filter.${k}`) }))} />
         <Segmented size="sm" label={t('view')} value={view} onChange={setView} options={[{ value: 'plan', label: <span className="max-sm:sr-only">{t('plan')}</span>, icon: LayoutGrid }, { value: 'list', label: <span className="max-sm:sr-only">{t('list')}</span>, icon: List }]} />
         {can('floor.manage') && wide ? <IconButton icon={PencilRuler} label={t('editPlan')} onClick={() => void go({ to: '/floor/edit' })} /> : null}

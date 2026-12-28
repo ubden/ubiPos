@@ -119,7 +119,8 @@ export function resolveLine(ctx: Ctx, input: Pick<ParsedLine, 'productId' | 'por
 
 const sameMods = (a: LineModifier[], b: LineModifier[]) => a.length === b.length && a.every((x) => b.some((y) => y.id === x.id && y.qty === x.qty));
 
-export function addLines(ctx: Ctx, o: OrderRow, inputs: ParsedLine[]): void {
+/** `merge: false`: satırlar kendi kimliğiyle eklenir, bekleyen aynı ürüne eklenmez (misafir siparişi). */
+export function addLines(ctx: Ctx, o: OrderRow, inputs: ParsedLine[], opts: { merge?: boolean } = {}): void {
   const existing = linesOf(ctx, o.id);
   inputs.forEach((input, i) => {
     if (existing.some((l) => l.id === input.id)) return;
@@ -127,7 +128,7 @@ export function addLines(ctx: Ctx, o: OrderRow, inputs: ParsedLine[]): void {
     const multiPortion = ctx.db.select({ n: sql<number>`count(*)` }).from(portions).where(and(eq(portions.productId, r.product.id), isNull(portions.archivedAt))).get()?.n ?? 1;
     const course = input.course ?? r.product.defaultCourse ?? 1;
     // Aynı ürüne arka arkaya basmak yeni satır değil, adet artırır.
-    const twin = existing.find((l) => l.status === 'draft' && l.productId === r.product.id && l.portionId === r.portion.id && l.note === input.note && l.unitPrice === r.unitPrice && l.course === course && l.discount === 0 && !l.comped && l.createdBy === (ctx.user?.id ?? null) && sameMods(l.modifiers, r.modifiers));
+    const twin = opts.merge === false ? undefined : existing.find((l) => l.status === 'draft' && l.productId === r.product.id && l.portionId === r.portion.id && l.note === input.note && l.unitPrice === r.unitPrice && l.course === course && l.discount === 0 && !l.comped && l.createdBy === (ctx.user?.id ?? null) && sameMods(l.modifiers, r.modifiers));
     if (twin) {
       twin.qty += input.qty;
       ctx.db.update(orderLines).set({ qty: twin.qty }).where(eq(orderLines.id, twin.id)).run();

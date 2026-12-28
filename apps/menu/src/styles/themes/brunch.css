@@ -1,0 +1,32 @@
+/* Kahvaltıcı: yumurta sarısı başlık, masadaki yuvarlak tabaklar, görselli kategori düğmeleri */
+[data-theme="brunch"] {
+  --r: 28px; --rs: 24px; --top: 116px;
+  .head { background: var(--band); color: var(--on-band); padding-bottom: 34px; border-radius: 0 0 50% 50% / 0 0 34px 34px; text-align: center; overflow: hidden; }
+  .welcome { color: inherit; margin: 4px auto 0; }
+  .logo { margin: 0 auto 8px; border-radius: 50%; }
+  .venue { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+  .cover { aspect-ratio: 2; }
+  .nav { align-items: flex-start; padding: 4px 0; }
+  .nav-row { padding: 4px 0 0 8px; }
+  .nav-row button { width: 78px; padding: 0 2px; display: grid; justify-items: center; gap: 4px; font-size: .82rem; font-weight: 600; white-space: normal; text-align: center; line-height: 1.15; align-content: start; }
+  .bubble { width: 58px; height: 58px; background: var(--surface); font: 800 1.5rem/1 var(--display); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--line); }
+  .nav-row [aria-current] .bubble { box-shadow: 0 0 0 3px var(--accent); }
+  .nav-tools { flex-direction: column; margin-right: 2px; }
+  .cat-name { font-size: 1.8rem; font-weight: 800; padding: 26px 0 6px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 20px 14px; padding-top: 6px; }
+  .item { grid-template: "pic" auto "txt" 1fr "price" auto / minmax(0, 1fr); padding: 0; text-align: center; }
+  .pic { width: 88%; margin: 0 auto 10px; aspect-ratio: 1; border-radius: 50%; border: 6px solid var(--surface); }
+  .name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.12; }
+  .desc { font-size: .86rem; -webkit-line-clamp: 2; }
+  .meta { justify-content: center; }
+  .prices { font-weight: 700; font-size: 1.1rem; margin-top: 4px; }
+  .prices.many li { justify-content: center; }
+  .item[data-pic] > .add { bottom: auto; top: calc((50vw - 23px) * .88 - 42px); right: 2%; box-shadow: 0 0 0 4px var(--bg); }
+  .item:not([data-pic]) { grid-column: 1 / -1; grid-template: "txt price" auto / minmax(0, 1fr) auto; column-gap: 14px; text-align: left; background: var(--surface); border-radius: 22px; padding: 13px 18px; align-items: center; }
+  .items:has(.item:not([data-pic])) { row-gap: 10px; }
+  .item:not([data-pic]) .meta { justify-content: flex-start; }
+  .item:not([data-pic]) .prices { margin: 0; }
+  .item:not([data-pic]):has(> .add) { padding-right: 68px; }
+  .item:not([data-pic]) > .add { right: 12px; bottom: calc(50% - 22px); }
+}
+@media (min-width: 720px) { [data-theme="brunch"] .item[data-pic] > .add { top: 250px; } }
