@@ -18,7 +18,7 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 6. GPL/AGPL projelerden kod kopyalanmaz. Yeni bağımlılık eklemeden önce var olanla yapılabiliyor mu bak; eklenenin lisansı AGPL ile uyumlu olmalı.
 
 ## Sunucu
-- Uçlar `Router` ile yazılır: `r.get(url, guard, handler)`, `r.post|put|patch|delete(url, guard, zod, handler)`. Komutlar **eşzamanlıdır** ve kendiliğinden tek işlemde çalışır; `x-command-id` ile iki kez işlenmez. Dış cihaz bekleyen iş için `r.action('POST'|'PUT', …)`; işlemi `ctx.tx(() => …)` ile kendin açarsın.
+- Uçlar `Router` ile yazılır: `r.get(url, guard, handler)`, `r.post|put|patch|delete(url, guard, zod, handler)`. Komutlar **eşzamanlıdır** ve kendiliğinden tek işlemde çalışır; `x-command-id` ile iki kez işlenmez. Aynı anda gelenler `kernel/commands.ts` içinde tek diske yazmada toplanır (her biri ayrı kayıt noktası); `r.action` içinde aynısı `await app.commands.run(ctx, fn)`. Dış cihaz bekleyen iş için `r.action('POST'|'PUT', …)`; işlemi `ctx.tx(() => …)` ile kendin açarsın.
 - Guard: `{ perm: 'stock.manage' }`, `{ anyPerm: [...] }`, `{ auth: 'user'|'device'|'none' }`. İşlem içinde `ctx.require('…')`; yetki yoksa ekran yönetici PIN'i sorar (`APPROVABLE`).
 - Yeni kayıtların kimliğini istemci üretir (`newId()`), sunucu `PUT /x/:id` ile ekler/günceller. Silme yerine `archivedAt`.
 - `ctx.emit('konu', id?)` ekranları tazeler; anlık veri gerekiyorsa `{ type, data }` eklenir. İşlem sonrası iş: `ctx.after(fn)`. İstek dışı işler: `new Ctx(app).run(() => …)`.

@@ -69,9 +69,9 @@ function yearOfSales(sampleOrders: number): number {
   const copies = Math.ceil(PER_DAY / sampleOrders);
   d.exec(`create temp table n as with recursive c(i) as (select 1 union all select i + 1 from c where i < ${365 * copies}) select i, 365 - (i - 1) / ${copies} as day from c`);
   d.transaction(() => {
-    for (const table of ['orders', 'order_lines', 'bills', 'bill_lines', 'payments', 'kitchen_tickets', 'line_events', 'print_jobs', 'audit_log']) {
+    for (const table of ['orders', 'order_lines', 'bills', 'bill_lines', 'payments', 'kitchen_tickets', 'line_events', 'print_jobs', 'audit_log', 'stock_movements']) {
       const cols = (d.pragma(`table_info(${table})`) as { name: string }[]).map((c) => c.name).filter((c) => c !== 'seq');
-      const pick = cols.map((c) => (c === 'id' || links.has(c) ? `printf('%06d-', n.i) || t.${c}` : c === 'business_date' ? "date(t.business_date, '-' || n.day || ' days')" : c === 'dedupe_key' ? `t.${c} || '-' || n.i` : c === 'at' || c.endsWith('_at') ? `t.${c} - n.day * 86400000` : `t.${c}`));
+      const pick = cols.map((c) => (c === 'id' || links.has(c) ? `printf('%06d-', n.i) || t.${c}` : c === 'business_date' ? "date(t.business_date, '-' || n.day || ' days')" : c === 'dedupe_key' || c === 'event_key' ? `t.${c} || '-' || n.i` : c === 'at' || c.endsWith('_at') ? `t.${c} - n.day * 86400000` : `t.${c}`));
       d.exec(`insert into ${table} (${cols.join(',')}) select ${pick.join(',')} from n cross join (select * from ${table}) t`);
     }
   })();
@@ -106,6 +106,10 @@ try {
     await c.call('POST', `/orders/${id}/settle`, { billId: randomUUID(), payments: [{ id: randomUUID(), methodId: cash, amount: remaining, tendered: remaining, tip: 0, tipFor: 'staff' }], expectedTotal: remaining, allowPartial: false, printReceipt: true }, t.settle);
   };
   if (!ready) {
+    // Her ürün üç malzeme düşer; stok hareketi de ölçüme girer.
+    const goods = Array.from({ length: 24 }, (_, i) => ({ id: randomUUID(), name: `Malzeme ${i + 1}`, unit: 'g', costPerThousand: 20_000 + i * 500 }));
+    for (const g of goods) await owner.call('PUT', `/stock/ingredients/${g.id}`, g);
+    for (const [i, p] of products.entries()) await owner.call('PUT', `/stock/recipes/product/${p.id}`, { items: [0, 5, 11].map((k) => ({ id: randomUUID(), ingredientId: goods[(i + k) % goods.length]?.id, qty: 80_000 })) });
     for (let i = 0; i < 5; i++) await cycle(owner, tables[0].id, i, async () => {}, {});
     await sleep(800);
     await stop();

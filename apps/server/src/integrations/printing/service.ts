@@ -39,6 +39,7 @@ export class PrintService {
   send: Send;
   #running = new Map<string, Promise<void>>();
   #timer: NodeJS.Timeout | null = null;
+  #waking = false;
   #stopped = true;
   /** Yalnız çalışırken duran dosya: açılışta hâlâ varsa program düzgün kapanmamıştır. */
   readonly #marker: string;
@@ -88,9 +89,18 @@ export class PrintService {
       }).onConflictDoNothing().run();
     }
     ctx.emit('printing');
-    ctx.after(() => this.wake());
+    ctx.after(() => this.#wakeSoon());
   }
 
+  /** Fiş çizimi yanıttan sonra başlar; cihaz beklemez. Birlikte gelen fişler için bir kez uyanır. */
+  #wakeSoon(): void {
+    if (this.#waking) return;
+    this.#waking = true;
+    setImmediate(() => {
+      this.#waking = false;
+      this.wake();
+    });
+  }
   wake(): void {
     if (this.#stopped) return;
     const due = this.app.db.selectDistinct({ id: printJobs.printerId }).from(printJobs).where(and(eq(printJobs.state, 'queued'), lte(printJobs.nextTryAt, Date.now()))).all();

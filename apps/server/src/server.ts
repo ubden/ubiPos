@@ -10,6 +10,7 @@ import { lt } from 'drizzle-orm';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
 import type { Config } from './config.ts';
+import { Checkpointer } from './db/checkpoint.ts';
 import { openDatabase } from './db/client.ts';
 import { createGuestServer } from './guest-server.ts';
 import { callerIdRoutes } from './integrations/callerid/routes.ts';
@@ -25,6 +26,7 @@ import { pushRoutes } from './integrations/push/routes.ts';
 import { PushService } from './integrations/push/service.ts';
 import type { App } from './kernel/app.ts';
 import { Bus } from './kernel/bus.ts';
+import { Commands } from './kernel/commands.ts';
 import { AppError } from './kernel/errors.ts';
 import { Router } from './kernel/http.ts';
 import { setLocaleRoot } from './kernel/i18n.ts';
@@ -111,7 +113,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   if (!settings.has('serverId')) settings.set('serverId', newId());
 
   const staff = baseServer(config);
-  const app = { config, sqlite, db, bus: new Bus(), settings, secrets: new Secrets(config.dataDir), log: staff.log } as unknown as App;
+  const app = { config, sqlite, db, bus: new Bus(), commands: new Commands(sqlite), settings, secrets: new Secrets(config.dataDir), log: staff.log } as unknown as App;
   app.printing = new PrintService(app);
   app.fiscal = new FiscalService(app);
   app.callerId = new CallerIdService(app);
@@ -138,9 +140,11 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   app.network.attach(staff, guest);
 
   let sweep: NodeJS.Timeout | undefined;
+  const checkpointer = new Checkpointer();
   return {
     app, auth, staff, guest,
     start: async () => {
+      checkpointer.start(sqlite);
       app.printing.start();
       app.fiscal.start();
       app.callerId.start();
@@ -170,6 +174,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop(), app.mail.stop()]);
       app.push.stop();
       app.rules.stop();
+      await checkpointer.stop();
       if (sqlite.open) {
         sqlite.pragma('wal_checkpoint(TRUNCATE)');
         sqlite.close();
