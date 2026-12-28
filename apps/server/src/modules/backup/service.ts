@@ -8,6 +8,7 @@ import { createGunzip, createGzip } from 'node:zlib';
 import { newId } from '@ubipos/core';
 import type { BackupFileView, BackupTarget, BackupTargetView } from '@ubipos/contracts';
 import { asc, eq } from 'drizzle-orm';
+import { postgres } from '../../db/pg/open.ts';
 import { type App, today } from '../../kernel/app.ts';
 import { backupTargets } from './schema.ts';
 import { openStore, type Store, targetError } from './targets.ts';
@@ -106,7 +107,9 @@ export class BackupService {
     const tmp = join(this.dir, `${name}.tmp`);
     rmSync(tmp, { force: true });
     try {
-      await snapshot(this.app.sqlite.name, tmp);
+      const pg = postgres(this.app.sqlite);
+      if (pg) await snapshot(['--postgres', join(this.app.config.resourceDir, 'migrations'), tmp], { UBIPOS_SNAPSHOT_URL: pg.url });
+      else await snapshot([this.app.sqlite.name, tmp]);
     } catch (e) {
       rmSync(tmp, { force: true });
       throw e;
@@ -242,7 +245,7 @@ export class BackupService {
     const tmp = join(this.dir, `gelen-${Date.now()}.tmp`);
     try {
       await (/\.gz$/i.test(original) ? pipeline(source, createGunzip(), createWriteStream(tmp)) : pipeline(source, createWriteStream(tmp)));
-      await snapshot('--check', tmp);
+      await snapshot(['--check', tmp]);
       const keep = original.replace(/\.gz$/i, '');
       const name = NAME.test(keep) && !existsSync(join(this.dir, keep)) ? keep : `ubipos-${stamp()}-imported.db`;
       renameSync(tmp, join(this.dir, name));
@@ -254,7 +257,7 @@ export class BackupService {
   }
   /** Geri yükleme açık veritabanına dokunmaz: dosya hazırlanır, yeniden başlatmada yerine geçer. */
   async stage(source: string): Promise<void> {
-    await snapshot('--check', source);
+    await snapshot(['--check', source]);
     writeFileSync(join(this.app.config.dataDir, 'restore.txt'), source);
   }
   async checksum(name: string): Promise<string> {
@@ -266,10 +269,10 @@ export class BackupService {
 const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
 
 /** Yedek alma ve denetim ayrı süreçtedir; ana süreç satışa bakar. */
-function snapshot(...args: string[]): Promise<void> {
+function snapshot(args: string[], env: Record<string, string> = {}): Promise<void> {
   const here = import.meta.dirname;
   const bundled = join(here, 'snapshot.js');
   return new Promise((resolve, reject) => {
-    execFile(process.execPath, [existsSync(bundled) ? bundled : join(here, 'snapshot.ts'), ...args], { windowsHide: true }, (e, _out, err) => (e ? reject(new Error(err.trim().split('\n')[0] || 'BACKUP_FAILED')) : resolve()));
+    execFile(process.execPath, [existsSync(bundled) ? bundled : join(here, 'snapshot.ts'), ...args], { windowsHide: true, env: { ...process.env, ...env } }, (e, _out, err) => (e ? reject(new Error(err.trim().split('\n')[0] || 'BACKUP_FAILED')) : resolve()));
   });
 }

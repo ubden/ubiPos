@@ -36,9 +36,10 @@ const run = (cmd: string, args: string[]) => {
 };
 ok('iş günü kurulu hizmette', run('pnpm', ['--filter', '@ubipos/e2e', 'exec', 'playwright', 'test', 'day']));
 ok('hizmet denemeleri', run(process.execPath, ['e2e/installed.ts', setup]));
+ok('kendini güncelleme', run(process.execPath, ['e2e/update.ts']));
 
 t = Date.now();
 execFileSync('C:\\Program Files\\ubiPos\\unins000.exe', silent);
 for (; Date.now() - t < 30_000 && existsSync('C:\\Program Files\\ubiPos\\node.exe'); ) await new Promise((r) => setTimeout(r, 500));
-ok(`kaldırıldı, ${Date.now() - t} ms`, !(await healthy()) && ps("(Get-Service ubiPos -ErrorAction SilentlyContinue | Measure-Object).Count") === '0');
+ok(`kaldırıldı, ${Date.now() - t} ms`, !(await healthy()) && ps("(Get-Service ubiPos,ubiPosUpdate -ErrorAction SilentlyContinue | Measure-Object).Count") === '0');
 ok('kayıtlar duruyor', ps("Test-Path 'C:\\ProgramData\\ubiPos\\ubipos.db'") === 'True');

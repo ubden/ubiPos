@@ -37,7 +37,7 @@ internal static class App
             Application.EnableVisualStyles();
             // Store guncellerken programi kapatir; sonra yeniden acilmasi icin.
             RegisterApplicationRestart("", 0);
-            var server = new Server(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "ubiPos"));
+            var server = new Server(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "ubiPos"), false);
             server.Start();
             using (var icon = new NotifyIcon { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath), Text = "ubiPos", Visible = true })
             {

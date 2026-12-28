@@ -1,6 +1,6 @@
 import type { Cell } from '@ubipos/contracts';
 import { mulDiv, sum, type TaxShare, taxBreakdown } from '@ubipos/core';
-import { share, type Source } from './source.ts';
+import { num, share, type Source } from './source.ts';
 import { bar, col, main, type Part, totalRow } from './table.ts';
 
 interface Item { kind: 'product' | 'modifier'; owner: string; qty: number; waste: number; cost: number }
@@ -44,7 +44,7 @@ export function profit(s: Source): Part {
   // Vergi hesap başına yuvarlanır; ürünlere dağılan birkaç kuruşluk fark en büyük satıra yazılır, toplam vergi raporuyla aynı kalır.
   if (!s.r.category && list.length) {
     const t = s.bills();
-    const { net } = s.one<{ net: number }>(`select sum(json_extract(j.value, '$.net')) net ${t.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')}`, t.params);
+    const { net } = s.one<{ net: number }>(`select sum(${num('j.value', 'net')}) net ${t.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')}`, t.params);
     const big = list.reduce((a, x) => (x.net > a.net ? x : a));
     big.net += net - sum(list.map((x) => x.net));
   }
@@ -52,7 +52,7 @@ export function profit(s: Source): Part {
   if ([...items.keys()].some((k) => k.startsWith('modifier:'))) {
     const o = s.bills();
     for (const m of s.all<{ id: string; portion: string | null; modifier: string; factor: number; qty: number }>(
-      `select l.product_id id, l.portion_name portion, json_extract(j.value, '$.id') modifier, l.portion_factor factor, sum(l.billed_qty * coalesce(json_extract(j.value, '$.qty'), 1)) qty
+      `select l.product_id id, l.portion_name portion, json_extract(j.value, '$.id') modifier, l.portion_factor factor, sum(l.billed_qty * coalesce(${num('j.value', 'qty')}, 1)) qty
         from order_lines l indexed by lines_modified, json_each(l.modifiers) j where l.modifiers <> '[]' and l.billed_qty > 0${s.r.category ? ' and l.category_id = @category' : ''} and l.order_id in (select b.order_id ${o.sql} and b.kind = 'sale') group by 1, 2, 3, 4`, o.params)) {
       const key = `${m.id}|${m.portion ?? ''}`;
       extras.set(key, (extras.get(key) ?? 0) + recipeCost(items.get(`modifier:${m.modifier}`) ?? [], m.qty, m.factor));

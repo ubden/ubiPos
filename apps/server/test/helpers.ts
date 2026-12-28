@@ -6,6 +6,9 @@ import { newId } from '@ubipos/core';
 import { loadConfig } from '../src/config.ts';
 import { createServer, type Server } from '../src/server.ts';
 
+/** Testler PostgreSQL üzerinde mi çalışıyor? (bkz. `postgres.ts`) */
+export const onPostgres = !!process.env.UBIPOS_TEST_POSTGRES;
+
 export interface Client {
   req: <T = any>(method: string, url: string, body?: unknown, headers?: Record<string, string>) => Promise<{ status: number; body: T; headers: Record<string, unknown> }>;
   get: <T = any>(url: string) => Promise<T>;

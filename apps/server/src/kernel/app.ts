@@ -12,6 +12,7 @@ import { auditLog, counters } from '../modules/system/schema.ts';
 import type { BackupService } from '../modules/backup/service.ts';
 import type { NetworkService } from '../modules/network/service.ts';
 import type { RuleService } from '../modules/rules/service.ts';
+import type { UpdateService } from '../modules/updates/service.ts';
 import type { Bus } from './bus.ts';
 import type { Commands } from './commands.ts';
 import { AppError } from './errors.ts';
@@ -42,6 +43,7 @@ export interface App {
   mail: MailService;
   backup: BackupService;
   rules: RuleService;
+  updates: UpdateService;
   floor: LiveView<FloorView>;
   /** Sunucuyu aynı süreçte yeniden başlatır; geri yükleme ve ağ ayarı için. */
   restart?: () => void;

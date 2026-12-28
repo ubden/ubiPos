@@ -1,11 +1,12 @@
 /**
- * Dağıtım paketini hazırlar: installer/build (çalışan program) ve installer/output (kurulum dosyası).
+ * Dağıtım paketini hazırlar: installer/build (çalışan program) ve installer/output (Windows'ta kurulum dosyası, Linux ve Mac'te arşiv).
  *   node scripts/build.ts            her şey
  *   node scripts/build.ts --no-setup yalnız installer/build
- * Yalnız Windows x64. Sunucu tek dosyaya toplanır, node.exe bu komutu çalıştıran sürümden alınır.
+ *   node scripts/build.ts --docker   yalnız installer/build, node programı olmadan (Dockerfile kullanır)
+ * Paket, üzerinde çalıştığı sistem içindir. Sunucu tek dosyaya toplanır, node programı bu komutu çalıştıran sürümden alınır.
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, cpSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
@@ -18,7 +19,10 @@ const server = join(root, 'apps/server');
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string };
 const run = (cmd: string, args: string[], cwd = root) => execFileSync(cmd, args, { cwd, stdio: 'inherit', shell: cmd === 'pnpm' });
 const step = (text: string) => console.log(`\n· ${text}`);
-if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error('Kurulum paketi yalnız Windows x64 üzerinde hazırlanır.');
+const docker = process.argv.includes('--docker');
+const windows = process.platform === 'win32';
+const target = `${process.platform}-${process.arch}`;
+if (!['win32-x64', 'linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64'].includes(target)) throw new Error(`${target} için paket hazırlanmaz.`);
 
 step('Lisanslar');
 const packages = collect();
@@ -42,7 +46,7 @@ await build({
   banner: { js: "import { createRequire as __cr } from 'node:module'; import { fileURLToPath as __fp } from 'node:url'; import { dirname as __dn } from 'node:path'; const require = __cr(import.meta.url); const __filename = __fp(import.meta.url); const __dirname = __dn(__filename);" },
   define: { 'process.env.NODE_ENV': '"production"' },
 });
-writeFileSync(join(out, 'package.json'), `${JSON.stringify({ name: 'ubipos', version, private: true, type: 'module', license: 'AGPL-3.0-or-later' }, null, 2)}\n`);
+writeFileSync(join(out, 'package.json'), `${JSON.stringify({ name: 'ubipos', version, private: true, type: 'module', license: 'AGPL-3.0-or-later', channel: docker ? 'docker' : 'package' }, null, 2)}\n`);
 for (const [from, to] of [['apps/server/migrations', 'migrations'], ['apps/server/assets', 'assets'], ['packages/i18n/locales', 'locales']] as const) cpSync(join(root, from), join(out, to), { recursive: true });
 
 step('İkili paketler');
@@ -52,16 +56,21 @@ const copyPackage = (name: string, from: string, keep: (path: string) => boolean
   cpSync(dir, join(out, 'node_modules', name), { recursive: true, filter: (p) => keep(p.slice(dir.length).replaceAll('\\', '/')) });
   return dir;
 };
-copyPackage('better-sqlite3', server, (p) => !/^\/(src|deps|binding\.gyp|README)/.test(p) && (!p.startsWith('/prebuilds/') || p.endsWith('win32-x64.node')));
+copyPackage('better-sqlite3', server, (p) => !/^\/(src|deps|binding\.gyp|README)/.test(p) && (!p.startsWith('/prebuilds/') || p.endsWith(`/${target}.node`)));
 const koffi = copyPackage('koffi', server, (p) => !/^\/(vendor|doc|lib|CHANGELOG|README)/.test(p) && !/\.(cc|cpp|c|hh?|hpp|S|asm|inc|txt|def)$/.test(p.replace('/LICENSE.txt', '')));
-copyPackage('@koromix/koffi-win32-x64', koffi, () => true);
+copyPackage(`@koromix/koffi-${target}`, koffi, () => true);
 const canvas = copyPackage('@napi-rs/canvas', server, (p) => !p.endsWith('README.md'));
-copyPackage('@napi-rs/canvas-win32-x64-msvc', canvas, () => true);
-copyFileSync(process.execPath, join(out, 'node.exe'));
+copyPackage(`@napi-rs/canvas-${target}${windows ? '-msvc' : process.platform === 'linux' ? '-gnu' : ''}`, canvas, () => true);
+if (!docker) copyFileSync(process.execPath, join(out, windows ? 'node.exe' : 'node'));
 
-step('Windows hizmeti ve simge');
-copyFileSync(join(root, 'installer/ubiPos.ico'), join(out, 'ubiPos.ico'));
-compile(join(out, 'ubiPos.exe'), 'exe', ['Server.cs', 'Service.cs'], ['System.ServiceProcess.dll']);
+if (windows) {
+  step('Windows hizmeti ve simge');
+  copyFileSync(join(root, 'installer/ubiPos.ico'), join(out, 'ubiPos.ico'));
+  compile(join(out, 'ubiPos.exe'), 'exe', ['Server.cs', 'Service.cs'], ['System.ServiceProcess.dll']);
+} else if (!docker) {
+  copyFileSync(join(root, 'installer/unix/install.sh'), join(out, 'install.sh'));
+  for (const f of ['node', 'install.sh']) chmodSync(join(out, f), 0o755);
+}
 
 step('Kaynak kodu ve bildirimler');
 const text = `${notices(packages)}\n${'='.repeat(78)}\nNode.js ${process.version} (MIT)\nhttps://github.com/nodejs/node/blob/${process.version}/LICENSE\n`;
@@ -84,7 +93,23 @@ for (const f of globSync('{web,menu}/**/*.{js,css,html,svg,webmanifest,txt}', { 
   writeFileSync(`${f}.gz`, gzipSync(raw, { level: 9 }));
 }
 
-if (!process.argv.includes('--no-setup')) {
+if (!windows && !docker && !process.argv.includes('--no-setup')) {
+  step('Arşiv');
+  const name = `ubiPos-${version}-${process.platform === 'darwin' ? 'mac' : 'linux'}-${process.arch}`;
+  const file = join(root, `installer/output/${name}.tar.gz`);
+  mkdirSync(join(root, 'installer/output'), { recursive: true });
+  const stage = join(root, 'installer', name);
+  renameSync(out, stage);
+  try {
+    // Mac'in ek dosya bilgileri (._*) arşive girmesin.
+    execFileSync('tar', ['-czf', file, name], { cwd: join(root, 'installer'), stdio: 'inherit', env: { ...process.env, COPYFILE_DISABLE: '1' } });
+  } finally {
+    renameSync(stage, out);
+  }
+  copyFileSync(join(root, 'installer/unix/install.sh'), join(root, 'installer/output/install.sh'));
+  console.log(`\n${file} (${(statSync(file).size / 1_048_576).toFixed(1)} MB)`);
+}
+if (windows && !docker && !process.argv.includes('--no-setup')) {
   step('Kurulum dosyası');
   const iscc = [process.env.ISCC, 'C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe', 'C:\\Program Files\\Inno Setup 7\\ISCC.exe', join(root, 'node_modules/innosetup/bin/ISCC.exe')].find((p) => p && existsSync(p));
   if (!iscc) throw new Error('Inno Setup bulunamadı. https://jrsoftware.org/isdl.php adresinden kurun veya ISCC değişkeninde ISCC.exe yolunu verin.');

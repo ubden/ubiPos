@@ -1,6 +1,6 @@
 import {
-  CALLER_ID_DEFAULTS, type CallerIdSettings, type MailSettings, type NetworkSettings, type OrderSettings, type PrivacySettings, presetTemplate, type QrMenuSettings, type ReceiptSettings, type Section, type TemplateKind, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings,
-  zQrMenu, zReceiptSettings,
+  CALLER_ID_DEFAULTS, type CallerIdSettings, type MailSettings, type NetworkSettings, type OrderSettings, type PrivacySettings, presetTemplate, type QrMenuSettings, type ReceiptSettings, type ReleaseView, type Section, type TemplateKind, type UpdateSettings, type VenueSettings, zMailSettings, zOrderSettings, zPrivacySettings,
+  zQrMenu, zReceiptSettings, zUpdateSettings,
 } from '@ubipos/contracts';
 import type { CountryCode } from '@ubipos/core';
 import { settings } from '../modules/system/schema.ts';
@@ -27,6 +27,9 @@ export interface SettingsMap {
   backup: { hour: number; keep: number };
   /** `secret` şifrelidir; yanıtlarda dönmez. */
   mail: MailSettings & { secret: string };
+  updates: UpdateSettings;
+  /** `version` en son çalışan sürümdür; `tried` kurma denemesinin, `startedAt` süren güncellemenin zamanı. */
+  updateState: { version: string; release: ReleaseView | null; checkedAt: number | null; tried: number | null; startedAt: number | null };
 }
 
 const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
@@ -43,6 +46,8 @@ const DEFAULTS: { [K in keyof SettingsMap]?: () => SettingsMap[K] } = {
   push: () => null,
   backup: () => ({ hour: 4, keep: 14 }),
   mail: () => ({ ...zMailSettings.parse({}), secret: '' }),
+  updates: () => zUpdateSettings.parse({}),
+  updateState: () => ({ version: '', release: null, checkedAt: null, tried: null, startedAt: null }),
 };
 
 export class Settings {

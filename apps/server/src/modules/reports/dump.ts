@@ -1,7 +1,7 @@
 import type { Cell, CellEnv, ReportExport } from '@ubipos/contracts';
 import { cellText, columnTitle, type ReportColumn } from '@ubipos/contracts';
 import { allocate, currencyDigits, type TaxPart, type TaxShare } from '@ubipos/core';
-import type { Source } from './source.ts';
+import { num, type Source } from './source.ts';
 import { col } from './table.ts';
 import { currencySymbol, decimal, localClock } from './xlsx.ts';
 
@@ -13,7 +13,7 @@ export interface Dump { columns: ReportColumn[]; rows: () => Iterable<Cell[]>; c
  */
 export function salesDump(s: Source, kind: ReportExport['rows']): Dump {
   const b = s.bills();
-  const rates = s.all<{ rate: number }>(`select distinct json_extract(j.value, '$.rateBp') rate ${b.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')} order by 1 desc`, b.params).map((x) => x.rate);
+  const rates = s.all<{ rate: number }>(`select distinct ${num('j.value', 'rateBp')} rate ${b.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')} order by 1 desc`, b.params).map((x) => x.rate);
   const users = s.names('users');
   const { count } = s.one<{ count: number }>(`select count(*) count ${(kind === 'lines' ? s.bills({ lines: true }) : b).sql}`, b.params);
   type Bill = { id: string; d: string; at: number; number: number; kind: string; orderNo: number; type: string; place: string | null; waiter: string | null; subtotal: number; discount: number; comps: number; total: number; tips: number; guests: number; taxes: string };

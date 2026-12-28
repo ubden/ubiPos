@@ -23,11 +23,11 @@ export function stock(s: Source): Part {
   const columns = [col('ingredient', 'text'), col('used', 'money', bar), col('stockValue', 'money', main), col('level', 'qty'), col('unit', 'label'), col('usedQty', 'qty'), col('boughtQty', 'qty'), col('bought', 'money'), col('wasteQty', 'qty'), col('waste', 'money'), col('countDiff', 'money')];
   const table = rows.map((x): Cell[] => [x.name, x.used, x.value, x.level, x.unit, x.usedQty, x.boughtQty, x.bought, x.wasteQty, x.waste, x.diff]);
   const suppliers = s.names('suppliers');
-  const buys = s.all<{ id: string | null; n: number; total: number }>(`select d.supplier_id id, sum(case when d.reverses_id is null then 1 else -1 end) n, sum(d.total) total from stock_documents d where d.business_date between @from and @to and d.kind = 'purchase' and ${s.real('d.at')} group by 1 having n <> 0 or sum(d.total) <> 0 order by 3 desc`);
+  const buys = s.all<{ id: string | null; n: number; total: number }>(`select d.supplier_id id, sum(case when d.reverses_id is null then 1 else -1 end) n, sum(d.total) total from stock_documents d where d.business_date between @from and @to and d.kind = 'purchase' and ${s.real('d.at')} group by 1 having sum(case when d.reverses_id is null then 1 else -1 end) <> 0 or sum(d.total) <> 0 order by 3 desc`);
   const buyCols = [col('supplier', 'text'), col('documents', 'int', main), col('bought', 'money', bar)];
   const buyRows = buys.map((x): Cell[] => [suppliers.get(x.id) ?? null, x.n, x.total]);
   // İptal belgesi sayıdan da düşer; iptal başka döneme kalırsa o dönemde eksi görünür.
-  const lost = s.all<{ reason: string; n: number; cost: number }>(`select m.reason reason, sum(case when m.qty < 0 then 1 else -1 end) n, -sum(m.cost) cost from stock_movements m indexed by stock_date where m.business_date between @from and @to and m.kind = 'waste' and ${s.real('m.at')} group by 1 having n <> 0 or sum(m.cost) <> 0 order by 3 desc`);
+  const lost = s.all<{ reason: string; n: number; cost: number }>(`select m.reason reason, sum(case when m.qty < 0 then 1 else -1 end) n, -sum(m.cost) cost from stock_movements m indexed by stock_date where m.business_date between @from and @to and m.kind = 'waste' and ${s.real('m.at')} group by 1 having sum(case when m.qty < 0 then 1 else -1 end) <> 0 or sum(m.cost) <> 0 order by 3 desc`);
   const lostCols = [col('reason', 'text'), col('count', 'int', main), col('waste', 'money', bar)];
   const lostRows = lost.map((x): Cell[] => [x.reason || null, x.n, x.cost]);
   if (!rows.length) return { tiles: [], tables: [] };

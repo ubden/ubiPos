@@ -27,7 +27,7 @@ const STANDIN: Record<string, string> = {
   ...Object.fromEntries(['crypto', 'zlib', 'path', 'events', 'worker_threads'].map((x) => [`node:${x}`, `${here}/src/node/${x}.ts`])),
 };
 /** Programın kendi modüllerinden demoda değişenler. */
-const INSTEAD: Record<string, string> = { 'integrations/printing/render.ts': 'render', 'modules/backup/service.ts': 'backup' };
+const INSTEAD: Record<string, string> = { 'integrations/printing/render.ts': 'render', 'modules/backup/service.ts': 'backup', 'db/pg/open.ts': 'postgres', 'modules/updates/service.ts': 'updates' };
 
 export function inBrowser(): Plugin {
   return {

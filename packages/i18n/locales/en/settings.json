@@ -227,13 +227,13 @@
       "COVER_OPEN": "Cover open",
       "PAPER_OUT": "Out of paper",
       "PRINTER_ERROR": "Printer error",
-      "SPOOLER_CRASHED": "Windows printing error",
+      "SPOOLER_CRASHED": "Printing error",
       "TIMEOUT_SENDING": "Not responding",
       "UNREACHABLE": "Unreachable",
-      "WINDOWS_ONLY": "Windows only",
-      "PRINTER_NOT_FOUND": "Not found in Windows",
-      "QUEUE_REFUSED": "Refused by Windows",
+      "PRINTER_NOT_FOUND": "Not found on the computer",
+      "QUEUE_REFUSED": "The computer refused it",
       "WRITE_FAILED": "Could not send",
+      "NO_CUPS": "CUPS is not installed",
       "other": "Problem"
     },
     "preview": "Receipt image"
@@ -312,7 +312,8 @@
       "manual": "Manual",
       "day_close": "End of day",
       "imported": "Loaded from file",
-      "before_restore": "Before restore"
+      "before_restore": "Before restore",
+      "update": "Before an update"
     },
     "reason": {
       "TIMEOUT": "No answer. Check that the device is on.",
@@ -338,8 +339,10 @@
       "S3_AuthorizationHeaderMalformed": "Wrong region.",
       "other": "It did not work ({{code}}).",
       "FOLDER_DENIED": "ubiPos cannot write to this folder. Desktop and Documents do not work; enter a folder such as C:\\ubiPosBackup.",
-      "SMB_NEEDS_USER": "This folder needs a login. Enter a user name and password."
-    }
+      "SMB_NEEDS_USER": "This folder needs a login. Enter a user name and password.",
+      "RESTORE_FAILED": "Your existing records are untouched. Try another backup."
+    },
+    "restoreFailed": "The backup could not be restored"
   },
   "mail": {
     "server": "Sending account",
@@ -520,7 +523,9 @@
         "delete": "Station deleted"
       },
       "system": {
-        "setup": "Program set up"
+        "setup": "Program set up",
+        "update": "Program updated",
+        "update_start": "Update started"
       },
       "table": {
         "join": "Tables joined",
@@ -582,6 +587,31 @@
     "licenseName": "GNU AGPL 3.0 or later",
     "copyright": "Copyright",
     "licenseText": "License text",
-    "system": "System"
+    "system": "System",
+    "database": "Database"
+  },
+  "update": {
+    "title": "Updates",
+    "available": "Version {{version}} is available",
+    "current": "The program is up to date",
+    "checkedAt": "Last checked: {{at}}",
+    "never": "Not checked for new versions yet.",
+    "check": "Check now",
+    "install": "Update",
+    "busy": "Updating",
+    "busyBody": "A backup is made first, then the new version is downloaded. All screens come back on their own within a minute or two.",
+    "offline": "Could not get version information. Check the internet connection; the program keeps working without it.",
+    "failed": "The update could not be installed; the old version keeps running. Try again, or download the new version from its page.",
+    "page": "Release page",
+    "checkLabel": "Check for new versions",
+    "checkHint": "Looks at GitHub twice a day. Nothing about your business is sent.",
+    "autoLabel": "Update automatically",
+    "autoHint": "Installs when no table is open and nothing was rung up for half an hour. A backup is made first.",
+    "way": {
+      "docker": "With Docker, update with this command:",
+      "store": "Microsoft Store updates this installation on its own.",
+      "package": "Download the new package from the release page and unpack it over the old one. Your records are in a separate folder and stay.",
+      "source": "You are running from source. Update with this command:"
+    }
   }
 }

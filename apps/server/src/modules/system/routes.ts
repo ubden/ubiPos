@@ -14,6 +14,7 @@ import { isLocalConsole } from '../auth/service.ts';
 import { scaledImage } from '../guest/images.ts';
 import { fileInfo, readStoredFile, storeImage } from './files.ts';
 import { START_FRESH } from '../../db/client.ts';
+import { postgres } from '../../db/pg/open.ts';
 import { runDemo } from './demo.ts';
 import { DEMO_STAFF } from './demo-data.ts';
 import { auditLog } from './schema.ts';
@@ -69,9 +70,10 @@ export function systemRoutes(r: Router): void {
 
   r.get('/system/info', { auth: 'user' }, () => {
     const db = join(app.config.dataDir, 'ubipos.db');
+    const pg = postgres(app.sqlite);
     return {
       version: app.config.version, node: process.version, port: app.config.port, guestPort: app.config.guestPort, addresses: lanAddresses(), dataDir: app.config.dataDir,
-      dbSize: [db, `${db}-wal`].reduce((sum, f) => sum + (existsSync(f) ? statSync(f).size : 0), 0), startedAt: Math.round(Date.now() - process.uptime() * 1000),
+      database: pg ? 'postgres' : 'sqlite', dbSize: pg ? Number(pg.raw('select sum(pg_total_relation_size(c.oid)) from pg_class c where c.relnamespace = current_schema()::regnamespace and c.relkind = \'r\'').rows?.[0]?.[0] ?? 0) : [db, `${db}-wal`].reduce((sum, f) => sum + (existsSync(f) ? statSync(f).size : 0), 0), startedAt: Math.round(Date.now() - process.uptime() * 1000),
     };
   });
   /** Cihaz eşleme ve menü adresi için; metin istemciden gelir, kayıt tutulmaz. */

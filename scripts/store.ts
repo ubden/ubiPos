@@ -29,6 +29,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(stage, 'Assets'), { recursive: true });
 mkdirSync(out, { recursive: true });
 cpSync(build, stage, { recursive: true });
+writeFileSync(join(stage, 'package.json'), readFileSync(join(build, 'package.json'), 'utf8').replace('"channel": "package"', '"channel": "store"'));
 // Hizmetin yerini, sunucuyu oturum içinde çalıştıran program alır.
 compile(join(stage, 'ubiPos.exe'), 'winexe', ['Server.cs', 'App.cs'], ['System.Windows.Forms.dll', 'System.Drawing.dll']);
 cpSync(join(stage, 'ubiPos.exe'), join(stage, 'ubiPosStart.exe'));

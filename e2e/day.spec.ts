@@ -2,15 +2,16 @@
  * Bir iş günü, gerçek ekranlarla: kurulum, kasa açma, garson telefonundan sipariş, mutfak, bölünmüş ödeme, gün sonu.
  * Düğmeler çeviri dosyasındaki adlarıyla aranır; aynı senaryo Türkiye (Türkçe) ve Almanya (Almanca) için çalışır.
  * Derlenmiş arayüz kullanılır: önce `pnpm build`.
- * UBIPOS_SERVICE=ubiPos verilirse bu bilgisayara yeni kurulmuş, henüz ayarlanmamış Windows hizmeti denenir (yönetici olarak; yalnız Türkiye).
+ * UBIPOS_SERVICE=ubiPos verilirse bu bilgisayara yeni kurulmuş, henüz ayarlanmamış program denenir (yönetici olarak; yalnız Türkiye). Docker için UBIPOS_SERVICE=docker.
  */
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { type BrowserContext, chromium, expect, type Page, test } from '@playwright/test';
 import { DEMO_PINS } from './lib.ts';
+import { running, start, stop } from './service.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const service = process.env.UBIPOS_SERVICE;
@@ -19,10 +20,9 @@ const PINS = { owner: DEMO_PINS.Deniz as string, waiter: DEMO_PINS.Elif as strin
 
 async function serve(data: string) {
   if (service) {
-    const running = () => execFileSync('sc.exe', ['query', service], { encoding: 'utf8' }).includes('RUNNING');
-    if (!running()) execFileSync('net.exe', ['start', service]);
+    if (!running()) start();
     await expect.poll(() => fetch(`${base}/api/health`).then((r) => r.ok, () => false), { timeout: 30_000 }).toBe(true);
-    return async () => { if (running()) execFileSync('net.exe', ['stop', service]); };
+    return async () => { if (running()) stop(); };
   }
   const env = { ...process.env, UBIPOS_DATA_DIR: data, UBIPOS_PORT: '4196', UBIPOS_GUEST_PORT: '4197', UBIPOS_HTTPS_PORT: '4198', UBIPOS_GUEST_HTTPS_PORT: '4199' };
   const p = spawn(process.execPath, ['apps/server/src/main.ts'], { cwd: root, env, stdio: ['ignore', 'pipe', 'inherit'] });

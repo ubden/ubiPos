@@ -3,6 +3,7 @@ import {
 } from '@ubipos/contracts';
 import { newId } from '@ubipos/core';
 import { and, asc, desc, eq, gt, isNull, lt } from 'drizzle-orm';
+import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { countryOf, type Ctx } from '../../kernel/app.ts';
 import { hashPin, pairingCode, sha256, token } from '../../kernel/crypto.ts';
@@ -14,6 +15,8 @@ import { type Auth, clearCookie, DEVICE_COOKIE, isLocalConsole, SESSION_COOKIE, 
 
 const PAIRING_MS = 10 * 60_000;
 
+/** Sunucunun kendi ekranı kodsuz eşlenir. Ekranı olmayan sunucuda (Docker) izin verildiyse, kurulumu yapan ilk cihaz da. */
+const maySelfPair = (ctx: Ctx, req: FastifyRequest): boolean => isLocalConsole(req) || (ctx.app.config.allowLanSetup && !ctx.db.select({ id: devices.id }).from(devices).limit(1).get());
 function createDevice(ctx: Ctx, input: { name: string; mode: 'register' | 'waiter' | 'kitchen' | 'terminal'; stationId: string | null }): string {
   const value = token();
   const register = input.mode === 'register' || input.mode === 'terminal' ? ctx.db.select().from(registers).where(isNull(registers.archivedAt)).orderBy(asc(registers.sort)).get() : undefined;
@@ -40,7 +43,7 @@ export function authRoutes(r: Router, auth: Auth): void {
       } : null,
       device: ctx.device,
       securePort: app.network.securePort, push: app.push.enabled,
-      canSelfPair: isLocalConsole(req) || (!setupDone && app.config.allowLanSetup),
+      canSelfPair: maySelfPair(ctx, req),
       user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, color: ctx.db.select({ c: users.color }).from(users).where(eq(users.id, ctx.user.id)).get()?.c ?? '#1746a2', language: ctx.user.language, permissions: [...ctx.user.permissions], isOwner: ctx.user.isOwner, areaIds: ctx.user.areaIds } : null,
       // Kişi listesi yalnızca eşlenmiş cihaza görünür.
       users: ctx.device ? ctx.db.select({ id: users.id, name: users.name, color: users.color, roleName: roles.name, roleKey: roles.key, pinLength: users.pinLength }).from(users).innerJoin(roles, eq(roles.id, users.roleId)).where(eq(users.active, true)).orderBy(asc(roles.sort), asc(users.name)).all().map((u) => (demo?.pins[u.id] ? { ...u, demoPin: demo.pins[u.id] } : u)) : [],
@@ -48,8 +51,8 @@ export function authRoutes(r: Router, auth: Auth): void {
   });
 
   r.post('/auth/self-pair', { auth: 'none' }, z.object({ name: z.string().max(60).default('Kasa') }), (ctx, { body, req, reply }) => {
-    if (!isLocalConsole(req)) throw new AppError('PAIRING_REQUIRED', 403);
     if (ctx.device) return { ok: true };
+    if (!maySelfPair(ctx, req)) throw new AppError('PAIRING_REQUIRED', 403);
     setCookie(req, reply, DEVICE_COOKIE, createDevice(ctx, { name: body.name, mode: 'register', stationId: null }));
     return { ok: true };
   });

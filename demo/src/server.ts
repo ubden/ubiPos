@@ -47,7 +47,7 @@ export async function startServer(name: string, read: (url: string) => Promise<U
     for (const [id, f] of Object.entries(note.files)) putFar(`${DATA}/files/${id}`, pictures[id] = byName.get(f) as string);
     setShift(note.at - realNow());
   }
-  const config: Config = { version, dataDir: DATA, resourceDir: '/app', webDir: '/yok', menuDir: '/yok', host: '', port: 4100, guestPort: 4180, httpsPort: 0, guestHttpsPort: 0, logLevel: 'warn', allowLanSetup: true };
+  const config: Config = { version, dataDir: DATA, resourceDir: '/app', databaseUrl: '', webDir: '/yok', menuDir: '/yok', host: '', port: 4100, guestPort: 4180, httpsPort: 0, guestHttpsPort: 0, logLevel: 'warn', allowLanSetup: true, trustProxy: false };
   const server = await createServer(config);
   await server.start();
   const { sqlite } = server.app;

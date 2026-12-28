@@ -5,6 +5,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { type CellEnv, columnTitle, rangeText, type ReportExport, type ReportView } from '@ubipos/contracts';
 import Database from 'better-sqlite3';
+import { isPostgresUrl, readPostgres } from '../../db/pg/open.ts';
 import { setLocaleRoot, translator } from '../../kernel/i18n.ts';
 import { buildReport } from './build.ts';
 import { csv, salesDump } from './dump.ts';
@@ -12,7 +13,7 @@ import { pdf } from './pdf.ts';
 import { type ReportRequest, Source } from './source.ts';
 import { type Sheet, xlsx } from './xlsx.ts';
 
-export interface WorkerSetup { file: string; locales: string; resourceDir: string }
+export interface WorkerSetup { /** SQLite dosyası ya da PostgreSQL adresi. */ file: string; locales: string; resourceDir: string }
 export interface FileLook { lang: string; locale: string; currency: string; venue: string; /** Süzgeçlerin okunur adları. */ filters: string[] }
 export type Job =
   | { kind: 'view'; request: ReportRequest }
@@ -24,7 +25,7 @@ export interface WorkerReply { id: number; error?: string; json?: string; data?:
 const XLSX_ROWS = 150_000;
 const setup = workerData as WorkerSetup;
 setLocaleRoot(setup.locales);
-const db = new Database(setup.file, { readonly: true, fileMustExist: true });
+const db = isPostgresUrl(setup.file) ? readPostgres(setup.file) : new Database(setup.file, { readonly: true, fileMustExist: true });
 db.pragma('busy_timeout = 5000');
 db.pragma('cache_size = -65536');
 db.pragma('temp_store = memory');

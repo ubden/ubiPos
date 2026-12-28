@@ -6,8 +6,9 @@ import { api } from '../../lib/api.ts';
 import { useFormat } from '../../lib/format.ts';
 import { Loading, PoweredBy } from '../../ui/index.ts';
 import { Group } from './parts.tsx';
+import { UpdateCard } from './update-card.tsx';
 
-export interface SystemInfo { version: string; node: string; port: number; guestPort: number; addresses: string[]; dataDir: string; dbSize: number; startedAt: number }
+export interface SystemInfo { version: string; node: string; port: number; guestPort: number; addresses: string[]; dataDir: string; database: 'sqlite' | 'postgres'; dbSize: number; startedAt: number }
 const Line = ({ label, children }: { label: string; children: ReactNode }) => <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 border-t border-line py-1.5 first:border-0"><dt className="text-muted">{label}</dt><dd className="font-semibold break-all">{children}</dd></div>;
 const LINK = 'flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4';
 
@@ -25,6 +26,7 @@ export default function AboutSection() {
           <PoweredBy className="font-semibold" />
         </div>
       </Group>
+      <UpdateCard />
       <Group title={t('about.contact')}>
         <dl>
           <Line label={t('about.company')}>{BRAND.name}</Line>
@@ -48,6 +50,7 @@ export default function AboutSection() {
         <dl>
           <Line label={t('about.address')}>{data.addresses.length ? data.addresses.map((a) => `http://${a}:${data.port}`).join(', ') : `http://localhost:${data.port}`}</Line>
           <Line label={t('about.data')}>{data.dataDir}</Line>
+          <Line label={t('about.database')}>{data.database === 'postgres' ? 'PostgreSQL' : 'SQLite'}</Line>
           <Line label={t('about.size')}>{f.number(Math.round(data.dbSize / 104_857.6) / 10)} MB</Line>
           <Line label={t('about.started')}>{f.dateTime(data.startedAt)}</Line>
         </dl>

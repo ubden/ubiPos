@@ -1,9 +1,11 @@
 /**
  * Ayrı süreçte çalışır: yıllık veride yedek ve bütünlük denetimi on saniyeler sürer, satış ekranları bu sırada beklememelidir.
- * Kullanım: snapshot <kaynak> <hedef>   veya   snapshot --check <dosya>
+ * Kullanım: snapshot <kaynak> <hedef>, snapshot --check <dosya> veya PostgreSQL için snapshot --postgres <göç klasörü> <hedef>.
+ * PostgreSQL adresi parolalı olduğundan komut satırına yazılmaz, UBIPOS_SNAPSHOT_URL değişkeninden okunur.
  */
 import { closeSync, fsyncSync, openSync } from 'node:fs';
 import Database from 'better-sqlite3';
+import { snapshotPostgres } from '../../db/pg/open.ts';
 
 function check(file: string): string | null {
   let db: Database.Database;
@@ -22,8 +24,12 @@ function check(file: string): string | null {
   }
 }
 function run(args: string[]): string | null {
-  const [a, b] = args as [string, string];
+  const [a, b, c] = args as [string, string, string];
   if (a === '--check') return check(b);
+  if (a === '--postgres') {
+    snapshotPostgres(process.env.UBIPOS_SNAPSHOT_URL ?? '', c, b);
+    return safe(c);
+  }
   const db = new Database(a, { fileMustExist: true });
   try {
     // Tek okuma anının tutarlı kopyasıdır; satış aynı anda yazmaya devam eder.
@@ -31,10 +37,13 @@ function run(args: string[]): string | null {
   } finally {
     db.close();
   }
-  const fd = openSync(b, 'r+');
+  return safe(b);
+}
+function safe(file: string): string | null {
+  const fd = openSync(file, 'r+');
   fsyncSync(fd);
   closeSync(fd);
-  return check(b);
+  return check(file);
 }
 let error: string | null;
 try {

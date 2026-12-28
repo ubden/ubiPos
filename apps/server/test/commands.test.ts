@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Checkpointer } from '../src/db/checkpoint.ts';
 import { AppError } from '../src/kernel/errors.ts';
 import { Ctx } from '../src/kernel/app.ts';
-import { type Harness, harness } from './helpers.ts';
+import { type Harness, harness, onPostgres } from './helpers.ts';
 
 let h: Harness;
 beforeAll(async () => {
@@ -91,7 +91,7 @@ describe('toplu komut', () => {
   });
 });
 
-it('ara dosya ayrı iş parçacığında asıl veritabanına taşınır', async () => {
+it.skipIf(onPostgres)('ara dosya ayrı iş parçacığında asıl veritabanına taşınır', async () => {
   const { sqlite } = h.server.app;
   const c = new Checkpointer();
   c.start(sqlite);

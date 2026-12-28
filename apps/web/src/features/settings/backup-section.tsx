@@ -151,7 +151,7 @@ function Backup({ data }: { data: BackupView }) {
   const last = data.files[0];
   return (
     <>
-      {data.error ? <div className="mb-5"><Notice hue="coral" title={t('backup.failed')}>{reason(data.error)}</Notice></div> : null}
+      {data.error ? <div className="mb-5"><Notice hue="coral" title={t(data.error === 'RESTORE_FAILED' ? 'backup.restoreFailed' : 'backup.failed')}>{reason(data.error)}</Notice></div> : null}
       {data.targets.some((x) => x.active) ? null : <div className="mb-5"><Notice hue="amber" title={t('backup.onlyHere')}>{t('backup.onlyHereBody')}</Notice></div>}
       <Group title={t('backup.here')} hint={last ? t('backup.last', { at: f.dateTime(last.at) }) : t('backup.never')} action={<Button icon={Archive} busy={make.isPending} onClick={() => make.mutate()}>{t('backup.now')}</Button>}>
         <Two>

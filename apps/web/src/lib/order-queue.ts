@@ -24,6 +24,8 @@ const useQueues = create<Record<string, Op[]>>(() => ({}));
 /** Aynı masayı iki garson aynı anda açtıysa ikinci cihaz ilk adisyona geçer. */
 export const useAlias = create<Record<string, string>>(() => ({}));
 const running = new Set<string>();
+/** Sunucuya gitmeyi bekleyen dokunuş var mı? */
+export const sending = (): boolean => Object.values(useQueues.getState()).some((q) => q.length > 0);
 const real = (id: string) => useAlias.getState()[id] ?? id;
 
 export function putOrder(r: OrderView): void {

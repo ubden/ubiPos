@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { queryClient } from './query.ts';
 
 export type LinkState = 'connecting' | 'online' | 'offline';
-export const useLink = create<{ state: LinkState; since: number }>(() => ({ state: 'connecting', since: Date.now() }));
+export const useLink = create<{ state: LinkState; since: number; /** Sunucunun sürümü. */ version: string }>(() => ({ state: 'connecting', since: Date.now(), version: '' }));
 const listeners = new Set<(e: ServerEvent) => void>();
 /** Ses, titreşim ve anlık pencere isteyen olaylar için. */
 export const onEvent = (fn: (e: ServerEvent) => void): (() => void) => {
@@ -68,6 +68,7 @@ function open(): void {
       if (seq !== -1 && (msg.seq !== seq || msg.serverId !== serverId)) void queryClient.invalidateQueries();
       seq = msg.seq;
       serverId = msg.serverId;
+      useLink.setState({ version: msg.version });
     } else if (msg.type === 'events') {
       seq = msg.seq;
       apply(msg.events);

@@ -1,11 +1,13 @@
-import { readdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Bootstrap, CatalogView, FloorView } from '@ubipos/contracts';
 import { newId } from '@ubipos/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config.ts';
+import { newDevice } from '../src/modules/auth/reset.ts';
 import { createServer } from '../src/server.ts';
-import { client, type Harness, harness, SETUP } from './helpers.ts';
+import { client, type Harness, harness, onPostgres, SETUP } from './helpers.ts';
 
 let h: Harness;
 beforeAll(async () => {
@@ -28,6 +30,23 @@ describe('kurulum ve oturum', () => {
     expect(adana?.translations.de?.name).toBe('Adana Kebap');
   });
   it('ikinci kurulum reddedilir', async () => expect((await h.owner.req('POST', '/setup', SETUP)).body).toMatchObject({ error: 'SETUP_DONE' }));
+  it('ekranı olmayan sunucu ağdan kurulur; yalnız ilk cihaz kodsuz eşlenir', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'qr-lan-'));
+    const server = await createServer(loadConfig({ dataDir: dir, webDir: 'yok', menuDir: 'yok', logLevel: 'error', allowLanSetup: true }));
+    const first = client(server, '172.18.0.1', '192.168.1.10:4100');
+    expect(await first.get('/bootstrap')).toMatchObject({ setupDone: false, canSelfPair: true });
+    await first.post('/setup', SETUP);
+    await first.post('/auth/self-pair', { name: 'Kasa' });
+    expect(await first.get('/bootstrap')).toMatchObject({ device: { mode: 'register' }, canSelfPair: false });
+    const second = client(server, '172.18.0.1', '192.168.1.10:4100');
+    expect((await second.req('POST', '/auth/self-pair', {})).status).toBe(403);
+    // Eşleme kaybolursa sunucuda çalıştırılan komut yeni kod verir.
+    const code = newDevice(dir, server.app.config.databaseUrl);
+    await second.post('/auth/pair', { code });
+    expect(await second.get('/bootstrap')).toMatchObject({ device: { mode: 'register' } });
+    await server.stop();
+    rmSync(dir, { recursive: true, force: true });
+  });
   it('eşlenmemiş cihaz kişileri ve verileri göremez', async () => {
     const phone = client(h.server, '192.168.1.50', '192.168.1.10:4100');
     const b = await phone.get<Bootstrap>('/bootstrap');
@@ -140,7 +159,7 @@ describe('sağlamlık', () => {
     const x = await harness();
     const cfg = loadConfig({ dataDir: x.dir, webDir: 'yok', logLevel: 'error' });
     x.server.app.sqlite.exec('delete from __drizzle_migrations where created_at = (select max(created_at) from __drizzle_migrations)');
-    for (const t of x.server.app.sqlite.prepare("select name from sqlite_master where type='trigger'").all() as { name: string }[]) x.server.app.sqlite.exec(`drop trigger ${t.name}`);
+    for (const t of x.server.app.sqlite.prepare(onPostgres ? "select t.tgname name from pg_trigger t join pg_class c on c.oid = t.tgrelid where not t.tgisinternal and c.relnamespace = current_schema()::regnamespace" : "select name from sqlite_master where type='trigger'").all() as { name: string }[]) x.server.app.sqlite.exec(`drop trigger ${t.name}`);
     await x.server.stop();
     const again = await createServer(cfg);
     expect(readdirSync(x.dir).some((f) => f.includes('guncelleme-oncesi'))).toBe(true);

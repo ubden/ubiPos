@@ -1,0 +1,14 @@
+# .git kalır: AGPL gereği sunulan kaynak arşivi son kayıttan üretilir.
+**/node_modules
+**/dist
+data
+data-*
+installer/build
+installer/build-store
+installer/output
+e2e/test-results
+e2e/report
+docs/images
+demo/baked
+*.log
+.env

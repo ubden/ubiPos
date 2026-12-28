@@ -8,6 +8,7 @@ import { api } from '../lib/api.ts';
 import { useLink } from '../lib/live.ts';
 import { pushOn, pushState, useAwake } from '../lib/pwa.ts';
 import { lock, useSession, useSettings } from '../lib/session.ts';
+import { useNewVersion } from '../lib/updates.ts';
 import { Avatar, Button, Empty, Notice } from '../ui/index.ts';
 import { DemoBar } from '../features/setup/demo-bar.tsx';
 import { LiveAlerts } from './alerts.tsx';
@@ -32,6 +33,7 @@ export function Shell() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const fromDelivery = useRouterState({ select: (s) => (s.location.search as { from?: string }).from === 'delivery' });
   const problems = usePrintProblems();
+  const fresh = useNewVersion();
   const go = useNavigate();
   const full = device.mode === 'kitchen' && !user;
   useAwake(device.mode !== 'waiter');
@@ -50,8 +52,9 @@ export function Shell() {
           <div className="no-bar flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5">
             {nav.map((n) => (
               <Link key={n.to} to={n.to as never} aria-current={active(n.to) ? 'page' : undefined}
-                className={clsx('flex max-h-[62px] min-h-[46px] flex-1 basis-0 flex-col items-center justify-center gap-1 rounded-ctl px-1 text-center text-[12px] leading-tight font-semibold transition-colors', active(n.to) ? 'bg-primary text-white' : 'hover:bg-white/8 hover:text-white')}>
+                className={clsx('relative flex max-h-[62px] min-h-[46px] flex-1 basis-0 flex-col items-center justify-center gap-1 rounded-ctl px-1 text-center text-[12px] leading-tight font-semibold transition-colors', active(n.to) ? 'bg-primary text-white' : 'hover:bg-white/8 hover:text-white')}>
                 <n.icon aria-hidden className="size-[23px]" strokeWidth={1.9} /><span className="max-w-full truncate">{t(`nav.${n.key}`)}</span>
+                {fresh && n.key === 'settings' ? <span title={t('settings:update.available', { version: fresh })} className="absolute top-1.5 right-5 size-2.5 rounded-full bg-amber" /> : null}
               </Link>
             ))}
           </div>
@@ -86,7 +89,7 @@ export function Shell() {
                 </Link>
               ))}
               <Link to="/me" className={clsx('flex flex-col items-center justify-center gap-0.5 text-xs font-semibold', path === '/me' ? 'text-primary-text' : 'text-muted')}>
-                <span className={clsx('relative grid h-7 w-14 place-items-center rounded-full', path === '/me' && 'bg-primary-soft')}><Ellipsis aria-hidden className="size-[22px]" />{problems ? <span className="absolute top-0.5 right-3 size-2.5 rounded-full bg-coral" /> : null}</span>{t('more')}
+                <span className={clsx('relative grid h-7 w-14 place-items-center rounded-full', path === '/me' && 'bg-primary-soft')}><Ellipsis aria-hidden className="size-[22px]" />{problems || fresh ? <span className={clsx('absolute top-0.5 right-3 size-2.5 rounded-full', problems ? 'bg-coral' : 'bg-amber')} /> : null}</span>{t('more')}
               </Link>
             </div>
           </nav>

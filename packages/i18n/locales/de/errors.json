@@ -149,5 +149,9 @@
   "REPORT_BUSY": "Es werden gerade viele Berichte erstellt. Versuchen Sie es gleich noch einmal.",
   "REPORT_FAILED": "Der Bericht konnte nicht erstellt werden. Versuchen Sie es erneut.",
   "DEMO_NO_FISCAL": "Mit Demodaten sind Kassentechnik und amtliche Exporte nicht verfügbar. Richten Sie zuerst Ihren eigenen Betrieb ein.",
-  "NOT_DEMO": "Dies ist kein Demobetrieb und kann hier nicht zurückgesetzt werden."
+  "NOT_DEMO": "Dies ist kein Demobetrieb und kann hier nicht zurückgesetzt werden.",
+  "DATABASE_DOWN": "Die Datenbank ist nicht erreichbar. Versuchen Sie es gleich noch einmal.",
+  "UPDATE_BY_HAND": "Diese Installation kann hier nicht aktualisiert werden. Folgen Sie den Schritten auf der Versionsseite.",
+  "UPDATE_NONE": "Es gibt keine neue Version.",
+  "UPDATE_FAILED": "Das Update konnte nicht gestartet werden. Prüfen Sie, ob Platz für die Sicherung ist, und versuchen Sie es erneut."
 }

@@ -8,7 +8,8 @@ import { type ComponentType, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWide } from '../../lib/hooks.ts';
 import { useSession } from '../../lib/session.ts';
-import { Loading, Page, PageHeader } from '../../ui/index.ts';
+import { useNewVersion } from '../../lib/updates.ts';
+import { Badge, Loading, Page, PageHeader } from '../../ui/index.ts';
 
 interface Section { key: string; icon: LucideIcon; perm: Permission; view: ComponentType }
 const s = (key: string, icon: LucideIcon, perm: Permission, load: () => Promise<{ default: ComponentType }>): Section => ({ key, icon, perm, view: lazy(load) });
@@ -36,6 +37,7 @@ export default function SettingsPage() {
   const { t } = useTranslation('settings');
   const { can } = useSession();
   const wide = useWide();
+  const fresh = useNewVersion();
   const nav = useNavigate();
   const { section } = useParams({ strict: false }) as { section?: string };
   const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter((x) => can(x.perm)) })).filter((g) => g.items.length);
@@ -53,7 +55,7 @@ export default function SettingsPage() {
                 <Link to={`/settings/${x.key}` as never} aria-current={wide && x.key === current?.key ? 'page' : undefined}
                   ref={wide && x.key === current?.key ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined}
                   className={clsx('flex items-center gap-3 px-3 font-semibold', wide ? ['h-11 rounded-ctl', x.key === current?.key ? 'bg-primary-soft text-primary-text' : 'hover:bg-sunk'] : 'min-h-14')}>
-                  <x.icon aria-hidden className="size-5 shrink-0" /><span className="flex-1 truncate">{t(`section.${x.key}`)}</span>{wide ? null : <ChevronRight aria-hidden className="size-5 text-muted" />}
+                  <x.icon aria-hidden className="size-5 shrink-0" /><span className="flex-1 truncate">{t(`section.${x.key}`)}</span>{fresh && x.key === 'about' ? <Badge hue="primary">{fresh}</Badge> : null}{wide ? null : <ChevronRight aria-hidden className="size-5 text-muted" />}
                 </Link>
               </li>
             ))}

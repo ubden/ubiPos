@@ -149,5 +149,9 @@
   "REPORT_BUSY": "Çok sayıda rapor hazırlanıyor. Biraz sonra yeniden deneyin.",
   "REPORT_FAILED": "Rapor hazırlanamadı. Yeniden deneyin.",
   "DEMO_NO_FISCAL": "Demo verisiyle mali cihaz ve resmî döküm kullanılmaz. Önce işletmenizi baştan kurun.",
-  "NOT_DEMO": "Bu işletme demo değil; buradan sıfırlanamaz."
+  "NOT_DEMO": "Bu işletme demo değil; buradan sıfırlanamaz.",
+  "DATABASE_DOWN": "Veritabanına ulaşılamıyor. Biraz sonra yeniden deneyin.",
+  "UPDATE_BY_HAND": "Bu kurulum buradan güncellenemez. Sürüm sayfasındaki yolu izleyin.",
+  "UPDATE_NONE": "Kurulacak yeni sürüm yok.",
+  "UPDATE_FAILED": "Güncelleme başlatılamadı. Yedek yerinde yer olduğunu kontrol edip yeniden deneyin."
 }

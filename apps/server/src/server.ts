@@ -49,6 +49,8 @@ import { reservationRoutes } from './modules/reservations/routes.ts';
 import { ruleRoutes } from './modules/rules/routes.ts';
 import { RuleService } from './modules/rules/service.ts';
 import { stockRoutes } from './modules/stock/routes.ts';
+import { updateRoutes } from './modules/updates/routes.ts';
+import { UpdateService } from './modules/updates/service.ts';
 import { authRoutes } from './modules/auth/routes.ts';
 import { Auth } from './modules/auth/service.ts';
 import { catalogRoutes } from './modules/catalog/routes.ts';
@@ -98,7 +100,7 @@ export async function serveSpa(f: FastifyInstance, dir: string): Promise<void> {
 }
 
 export function baseServer(config: Config): FastifyInstance {
-  const f = Fastify({ logger: { level: config.logLevel }, bodyLimit: 1_000_000, trustProxy: false });
+  const f = Fastify({ logger: { level: config.logLevel }, bodyLimit: 1_000_000, trustProxy: config.trustProxy });
   f.addHook('onSend', async (_req, reply) => {
     reply.header('x-content-type-options', 'nosniff').header('referrer-policy', 'same-origin').header('x-frame-options', 'SAMEORIGIN');
   });
@@ -106,9 +108,9 @@ export function baseServer(config: Config): FastifyInstance {
   return f;
 }
 
-export async function createServer(config: Config, dbFile = join(config.dataDir, 'ubipos.db')): Promise<Server> {
+export async function createServer(config: Config, dbFile = config.databaseUrl || join(config.dataDir, 'ubipos.db')): Promise<Server> {
   setLocaleRoot(existsSync(join(config.resourceDir, 'locales')) ? join(config.resourceDir, 'locales') : join(config.resourceDir, '../../packages/i18n/locales'));
-  const { sqlite, db } = openDatabase(dbFile, join(config.resourceDir, 'migrations'));
+  const { sqlite, db, problem } = openDatabase(dbFile, join(config.resourceDir, 'migrations'), config.dataDir);
   const settings = new Settings(db);
   if (!settings.has('serverId')) settings.set('serverId', newId());
 
@@ -121,7 +123,9 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
   app.network = new NetworkService(app);
   app.mail = new MailService(app);
   app.backup = new BackupService(app);
+  app.backup.lastError = problem ?? null;
   app.rules = new RuleService(app);
+  app.updates = new UpdateService(app);
   app.floor = floorLive(app);
   const auth = new Auth(app);
 
@@ -133,7 +137,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
     live = realtime(scope, app, auth);
   });
   const r = new Router(staff, app, auth.context);
-  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, templateRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, networkRoutes, mailRoutes, ruleRoutes]) add(r);
+  for (const add of [systemRoutes, catalogRoutes, floorRoutes, printingRoutes, templateRoutes, orderRoutes, kitchenRoutes, billingRoutes, cashRoutes, customerRoutes, backupRoutes, deliveryRoutes, reservationRoutes, stockRoutes, reportRoutes, guestAdminRoutes, fiscalRoutes, callerIdRoutes, pushRoutes, networkRoutes, mailRoutes, ruleRoutes, updateRoutes]) add(r);
   authRoutes(r, auth);
   await serveSpa(staff, config.webDir);
   const guest = await createGuestServer(app);
@@ -152,6 +156,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       app.backup.start();
       app.mail.start();
       app.rules.start();
+      app.updates.start();
       const clean = () => {
         db.delete(idempotency).where(lt(idempotency.createdAt, Date.now() - 2 * 86_400_000)).run();
         // Basılmış fişin görüntüsü bir ay sonra gereksizdir; hesap kayıtları durur.
@@ -174,6 +179,7 @@ export async function createServer(config: Config, dbFile = join(config.dataDir,
       await Promise.allSettled([app.printing.stop(), app.fiscal.stop(), app.callerId.stop(), app.backup.stop(), app.mail.stop()]);
       app.push.stop();
       app.rules.stop();
+      app.updates.stop();
       await checkpointer.stop();
       if (sqlite.open) {
         sqlite.pragma('wal_checkpoint(TRUNCATE)');

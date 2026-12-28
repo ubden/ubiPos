@@ -8,7 +8,7 @@ export function UnsavedGuard({ dirty, onSave }: { dirty: boolean; onSave: () => 
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const b = useBlocker({ shouldBlockFn: () => dirty, enableBeforeUnload: () => dirty, withResolver: true });
-  if (b.status !== 'blocked') return null;
+  if (b.status !== 'blocked') return dirty ? <span hidden data-unsaved /> : null;
   const save = async () => {
     setBusy(true);
     const ok = await onSave().finally(() => setBusy(false));

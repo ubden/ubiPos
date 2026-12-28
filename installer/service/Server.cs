@@ -21,6 +21,7 @@ internal sealed class Server
     private const long MaxLog = 5 * 1024 * 1024;
     private readonly string home = AppDomain.CurrentDomain.BaseDirectory;
     private readonly string data;
+    private readonly bool updates;
     private readonly ManualResetEvent stopping = new ManualResetEvent(false);
     private readonly object gate = new object();
     private StreamWriter log;
@@ -28,8 +29,10 @@ internal sealed class Server
     private Thread loop;
 
     /// <param name="folder">Kayitlarin klasoru; UBIPOS_DATA_DIR verilmisse o kullanilir.</param>
-    public Server(string folder)
+    /// <param name="updates">Kurulum dosyasi guncelleyiciyi de kurdu; program kendini guncelleyebilir.</param>
+    public Server(string folder, bool updates)
     {
+        this.updates = updates;
         data = Environment.GetEnvironmentVariable("UBIPOS_DATA_DIR") ?? folder;
     }
 
@@ -94,6 +97,7 @@ internal sealed class Server
         info.EnvironmentVariables["NODE_ENV"] = "production";
         info.EnvironmentVariables["UBIPOS_DATA_DIR"] = data;
         info.EnvironmentVariables["UBIPOS_STDIN_STOP"] = "1";
+        if (updates) info.EnvironmentVariables["UBIPOS_UPDATER"] = "1";
         var p = new Process { StartInfo = info };
         p.OutputDataReceived += (s, e) => Write(e.Data);
         p.ErrorDataReceived += (s, e) => Write(e.Data);

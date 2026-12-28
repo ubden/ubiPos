@@ -227,13 +227,13 @@
       "COVER_OPEN": "Deckel offen",
       "PAPER_OUT": "Papier leer",
       "PRINTER_ERROR": "Druckerfehler",
-      "SPOOLER_CRASHED": "Windows-Druckfehler",
+      "SPOOLER_CRASHED": "Druckfehler",
       "TIMEOUT_SENDING": "Antwortet nicht",
       "UNREACHABLE": "Nicht erreichbar",
-      "WINDOWS_ONLY": "Nur unter Windows",
-      "PRINTER_NOT_FOUND": "In Windows nicht gefunden",
-      "QUEUE_REFUSED": "Von Windows abgelehnt",
+      "PRINTER_NOT_FOUND": "Am Computer nicht gefunden",
+      "QUEUE_REFUSED": "Vom Computer abgelehnt",
       "WRITE_FAILED": "Senden fehlgeschlagen",
+      "NO_CUPS": "CUPS ist nicht installiert",
       "other": "Problem"
     },
     "preview": "Bonansicht"
@@ -312,7 +312,8 @@
       "manual": "Manuell",
       "day_close": "Tagesabschluss",
       "imported": "Aus Datei geladen",
-      "before_restore": "Vor Wiederherstellung"
+      "before_restore": "Vor Wiederherstellung",
+      "update": "Vor einem Update"
     },
     "reason": {
       "TIMEOUT": "Keine Antwort. Prüfen, ob das Gerät an ist.",
@@ -338,8 +339,10 @@
       "S3_AuthorizationHeaderMalformed": "Falsche Region.",
       "other": "Hat nicht geklappt ({{code}}).",
       "FOLDER_DENIED": "ubiPos kann in diesen Ordner nicht schreiben. Desktop und Dokumente gehen nicht; geben Sie einen Ordner wie C:\\ubiPosBackup an.",
-      "SMB_NEEDS_USER": "Dieser Ordner verlangt eine Anmeldung. Geben Sie Benutzername und Passwort ein."
-    }
+      "SMB_NEEDS_USER": "Dieser Ordner verlangt eine Anmeldung. Geben Sie Benutzername und Passwort ein.",
+      "RESTORE_FAILED": "Ihre bisherigen Daten sind unverändert. Versuchen Sie eine andere Sicherung."
+    },
+    "restoreFailed": "Die Sicherung konnte nicht wiederhergestellt werden"
   },
   "mail": {
     "server": "Absenderkonto",
@@ -520,7 +523,9 @@
         "delete": "Station gelöscht"
       },
       "system": {
-        "setup": "Programm eingerichtet"
+        "setup": "Programm eingerichtet",
+        "update": "Programm aktualisiert",
+        "update_start": "Update gestartet"
       },
       "table": {
         "join": "Tische verbunden",
@@ -582,6 +587,31 @@
     "licenseName": "GNU AGPL 3.0 oder später",
     "copyright": "Urheberrecht",
     "licenseText": "Lizenztext",
-    "system": "System"
+    "system": "System",
+    "database": "Datenbank"
+  },
+  "update": {
+    "title": "Updates",
+    "available": "Version {{version}} ist verfügbar",
+    "current": "Das Programm ist aktuell",
+    "checkedAt": "Zuletzt geprüft: {{at}}",
+    "never": "Noch nicht nach neuen Versionen gesucht.",
+    "check": "Jetzt prüfen",
+    "install": "Aktualisieren",
+    "busy": "Update läuft",
+    "busyBody": "Zuerst wird gesichert, dann die neue Version geladen. Alle Bildschirme kommen in ein bis zwei Minuten von selbst zurück.",
+    "offline": "Versionsinformationen nicht abrufbar. Prüfen Sie die Internetverbindung; das Programm läuft auch ohne weiter.",
+    "failed": "Das Update konnte nicht installiert werden, die alte Version läuft weiter. Versuchen Sie es erneut oder laden Sie die neue Version von ihrer Seite.",
+    "page": "Versionsseite",
+    "checkLabel": "Nach neuen Versionen suchen",
+    "checkHint": "Schaut zweimal täglich bei GitHub nach. Es werden keine Betriebsdaten gesendet.",
+    "autoLabel": "Automatisch aktualisieren",
+    "autoHint": "Wird installiert, wenn kein Tisch offen ist und seit einer halben Stunde nichts gebucht wurde. Vorher wird gesichert.",
+    "way": {
+      "docker": "Mit Docker aktualisieren Sie mit diesem Befehl:",
+      "store": "Diese Installation wird vom Microsoft Store automatisch aktualisiert.",
+      "package": "Laden Sie das neue Paket von der Versionsseite und entpacken Sie es über das alte. Ihre Daten liegen in einem eigenen Ordner und bleiben erhalten.",
+      "source": "Sie arbeiten mit dem Quellcode. Aktualisieren Sie mit diesem Befehl:"
+    }
   }
 }

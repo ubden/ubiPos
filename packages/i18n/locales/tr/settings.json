@@ -227,13 +227,13 @@
       "COVER_OPEN": "Kapağı açık",
       "PAPER_OUT": "Kâğıt bitti",
       "PRINTER_ERROR": "Yazıcı hatası",
-      "SPOOLER_CRASHED": "Windows yazdırma hatası",
+      "SPOOLER_CRASHED": "Yazdırma hatası",
       "TIMEOUT_SENDING": "Yanıt vermiyor",
       "UNREACHABLE": "Ulaşılamıyor",
-      "WINDOWS_ONLY": "Yalnız Windows'ta",
-      "PRINTER_NOT_FOUND": "Windows'ta bulunamadı",
-      "QUEUE_REFUSED": "Windows kabul etmedi",
+      "PRINTER_NOT_FOUND": "Bilgisayarda bulunamadı",
+      "QUEUE_REFUSED": "Bilgisayar kabul etmedi",
       "WRITE_FAILED": "Gönderilemedi",
+      "NO_CUPS": "CUPS kurulu değil",
       "other": "Sorun var"
     },
     "preview": "Fiş görüntüsü"
@@ -312,7 +312,8 @@
       "manual": "Elle alındı",
       "day_close": "Gün sonu",
       "imported": "Dosyadan yüklendi",
-      "before_restore": "Geri yüklemeden önce"
+      "before_restore": "Geri yüklemeden önce",
+      "update": "Güncellemeden önce"
     },
     "reason": {
       "TIMEOUT": "Yanıt gelmedi. Cihazın açık olduğunu kontrol edin.",
@@ -338,8 +339,10 @@
       "S3_AuthorizationHeaderMalformed": "Bölge yanlış.",
       "other": "Olmadı ({{code}}).",
       "FOLDER_DENIED": "ubiPos bu klasöre yazamıyor. Masaüstü ve Belgeler olmaz; C:\\ubiPosYedek gibi bir klasör yazın.",
-      "SMB_NEEDS_USER": "Bu klasör kullanıcı adı istiyor. Kullanıcı adı ve parola yazın."
-    }
+      "SMB_NEEDS_USER": "Bu klasör kullanıcı adı istiyor. Kullanıcı adı ve parola yazın.",
+      "RESTORE_FAILED": "Eski kayıtlarınız yerinde duruyor. Başka bir yedek deneyin."
+    },
+    "restoreFailed": "Yedek geri yüklenemedi"
   },
   "mail": {
     "server": "Gönderen hesap",
@@ -520,7 +523,9 @@
         "delete": "İstasyon silindi"
       },
       "system": {
-        "setup": "Program kuruldu"
+        "setup": "Program kuruldu",
+        "update": "Program güncellendi",
+        "update_start": "Güncelleme başlatıldı"
       },
       "table": {
         "join": "Masalar yan yana bağlandı",
@@ -582,6 +587,31 @@
     "licenseName": "GNU AGPL 3.0 veya sonrası",
     "copyright": "Telif hakkı",
     "licenseText": "Lisans metni",
-    "system": "Sistem"
+    "system": "Sistem",
+    "database": "Veritabanı"
+  },
+  "update": {
+    "title": "Güncelleme",
+    "available": "{{version}} sürümü çıktı",
+    "current": "Program güncel",
+    "checkedAt": "Son denetim: {{at}}",
+    "never": "Yeni sürümler henüz denetlenmedi.",
+    "check": "Şimdi denetle",
+    "install": "Güncelle",
+    "busy": "Güncelleniyor",
+    "busyBody": "Önce yedek alınır, sonra yeni sürüm indirilir. Bir iki dakika içinde bütün ekranlar kendiliğinden geri gelir.",
+    "offline": "Sürüm bilgisi alınamadı. İnternet bağlantısını kontrol edin; program internetsiz çalışmaya devam eder.",
+    "failed": "Güncelleme kurulamadı, eski sürümle devam ediliyor. Yeniden deneyin veya yeni sürümü sayfasından indirip kurun.",
+    "page": "Sürüm sayfası",
+    "checkLabel": "Yeni sürümleri denetle",
+    "checkHint": "Günde iki kez GitHub'a bakılır. İşletmenizle ilgili bilgi gönderilmez.",
+    "autoLabel": "Kendiliğinden güncelle",
+    "autoHint": "Açık masa yokken ve yarım saattir işlem yapılmamışken kurulur. Öncesinde yedek alınır.",
+    "way": {
+      "docker": "Docker kurulumunda bu komutla güncellenir:",
+      "store": "Bu kurulumu Microsoft Store kendiliğinden günceller.",
+      "package": "Yeni paketi sürüm sayfasından indirip eskisinin üzerine açın. Kayıtlarınız ayrı klasördedir, silinmez.",
+      "source": "Kaynak kodundan çalışıyorsunuz. Bu komutla güncellenir:"
+    }
   }
 }

@@ -23,6 +23,8 @@ export interface ReportRequest {
   full: boolean;
 }
 
+/** JSON alanındaki tam sayı. PostgreSQL'de alanın türü belli olmadığından açıkça söylenir. */
+export const num = (from: string, path: string): string => `cast(json_extract(${from}, '$.${path}') as integer)`;
 export const DAY = 86_400_000;
 const SLOT = 900_000;
 export const share = (part: number, whole: number): number | null => (whole ? mulDiv(part, 10_000, whole) : null);
@@ -77,15 +79,15 @@ export class Source {
 
   /** Hesabı olmayan kayıtlar (iptal, masraf, stok) için: eğitim modunda yapılanı ayıklayan koşul. */
   real(at: string, orderId?: string): string {
-    if (!this.trainingAnywhere) return '1';
+    if (!this.trainingAnywhere) return 'true';
     const out = [...(orderId ? [`exists (select 1 from bills tb where tb.order_id = ${orderId} and tb.training = 1)`] : []), ...this.#windows.map(([a, b]) => `(${at} > ${a} and ${at} <= ${b})`)];
-    return out.length ? `not (${out.join(' or ')})` : '1';
+    return out.length ? `not (${out.join(' or ')})` : 'true';
   }
 
   /** İş günü ve saat başına satış. Yaz saati geçişi çeyrek saatlik dilimlerle doğru saate düşer. */
   hours(range?: DateRange): { date: string; hour: number; net: number; bills: number }[] {
     const b = this.bills(range ? { range } : {});
-    const rows = this.all<{ date: string; slot: number; net: number; bills: number }>(`select b.business_date date, b.closed_at / ${SLOT} slot, sum(b.total) net, sum(b.kind = 'sale') bills ${b.sql} group by 1, 2`, b.params);
+    const rows = this.all<{ date: string; slot: number; net: number; bills: number }>(`select b.business_date date, b.closed_at / ${SLOT} slot, sum(b.total) net, count(case when b.kind = 'sale' then 1 end) bills ${b.sql} group by 1, 2`, b.params);
     const hourOf = new Map<number, number>();
     return rows.map(({ slot, ...x }) => {
       let hour = hourOf.get(slot);

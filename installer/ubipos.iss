@@ -3,6 +3,9 @@
   #define AppVersion "0.0.0"
 #endif
 #define Service "ubiPos"
+#define Updater "ubiPosUpdate"
+; "sc showsid ubiPos": hizmet adından hesaplanır, her bilgisayarda aynıdır.
+#define ServiceSid "S-1-5-80-110375183-106597229-1895750344-3966231430-124021301"
 #define Ports "4100,4143,4180,4181"
 
 [Setup]
@@ -68,6 +71,9 @@ Type: filesandordirs; Name: "{app}\migrations"
 Type: filesandordirs; Name: "{app}\locales"
 Type: filesandordirs; Name: "{app}\node_modules"
 
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}\update"
+
 [Files]
 Source: "build\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
@@ -115,10 +121,11 @@ begin
   end;
 end;
 
-{ Dosyalar değişmeden önce sunucu durur; veritabanı düzgün kapanır. }
+{ Dosyalar değişmeden önce sunucu ve kurulumu başlatan güncelleyici durur; veritabanı düzgün kapanır. }
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   StopService;
+  Sys('net.exe', 'stop {#Updater}');
   Result := '';
 end;
 
@@ -133,6 +140,14 @@ begin
     Sys('sc.exe', 'config {#Service} binPath= "\"' + ExpandConstant('{app}\ubiPos.exe') + '\"" start= auto');
   Sys('sc.exe', 'description {#Service} "ubiPos adisyon sunucusu"');
   Sys('sc.exe', 'failure {#Service} reset= 86400 actions= restart/2000/restart/5000/restart/30000');
+
+  { Güncelleyici sistem hesabıyla çalışır. Sunucunun hesabı onu yalnız başlatabilir; ayarını ve dosyalarını değiştiremez. }
+  if Sys('sc.exe', 'query {#Updater}') <> 0 then
+    Sys('sc.exe', 'create {#Updater} binPath= "\"' + ExpandConstant('{app}\ubiPos.exe') + '\" --update" DisplayName= "ubiPos Update" start= demand')
+  else
+    Sys('sc.exe', 'config {#Updater} binPath= "\"' + ExpandConstant('{app}\ubiPos.exe') + '\" --update" start= demand');
+  Sys('sc.exe', 'description {#Updater} "ubiPos yeni sürümünü indirip kurar"');
+  Sys('sc.exe', 'sdset {#Updater} D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;LCRP;;;{#ServiceSid})');
 
   { Satış kayıtları, anahtarlar ve yedekler: bu bilgisayarın sıradan kullanıcıları okuyamaz. }
   ForceDirectories(DataDir);
@@ -175,11 +190,18 @@ begin
   SuppressibleMsgBox(ExpandConstant('{cm:NotStarted}') + #13#10 + DataDir + '\logs\server.log', mbError, MB_OK, IDOK);
 end;
 
+{ Kurulum yarıda kalırsa sunucu kapalı bırakılmaz. }
+procedure DeinitializeSetup;
+begin
+  if Installed then Sys('sc.exe', 'start {#Service}');
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then begin
     StopService;
     Sys('sc.exe', 'delete {#Service}');
+    Sys('sc.exe', 'delete {#Updater}');
     Sys('netsh.exe', 'advfirewall firewall delete rule name="{#Service}"');
   end;
   if (CurUninstallStep = usPostUninstall) and DirExists(DataDir) then

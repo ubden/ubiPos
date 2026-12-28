@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { daysBetween } from '@ubipos/contracts';
+import { postgres } from '../../db/pg/open.ts';
 import type { App } from '../../kernel/app.ts';
 import { AppError } from '../../kernel/errors.ts';
 import type { Job, WorkerReply, WorkerSetup } from './reports-worker.ts';
@@ -109,7 +110,7 @@ export class ReportService {
     const { resourceDir } = this.#app.config;
     const bundled = join(import.meta.dirname, 'reports-worker.js');
     const locales = join(resourceDir, 'locales');
-    const workerData: WorkerSetup = { file: this.#app.sqlite.name, resourceDir, locales: existsSync(locales) ? locales : join(resourceDir, '../../packages/i18n/locales') };
+    const workerData: WorkerSetup = { file: postgres(this.#app.sqlite)?.url ?? this.#app.sqlite.name, resourceDir, locales: existsSync(locales) ? locales : join(resourceDir, '../../packages/i18n/locales') };
     const w = new Worker(existsSync(bundled) ? bundled : join(import.meta.dirname, 'reports-worker.ts'), { workerData });
     // Rapor sürerken bile sunucu kapanabilir.
     w.unref();

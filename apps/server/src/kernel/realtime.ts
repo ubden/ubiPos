@@ -35,7 +35,7 @@ export function realtime(f: FastifyInstance, app: App, auth: Auth): { count: () 
     });
     socket.on('close', () => clients.delete(socket));
     socket.on('error', () => clients.delete(socket));
-    send(socket, { type: 'hello', seq: app.bus.seq, serverId: app.settings.get('serverId') });
+    send(socket, { type: 'hello', seq: app.bus.seq, serverId: app.settings.get('serverId'), version: app.config.version });
   });
 
   const floor = floorChanges(() => app.floor.get().value);

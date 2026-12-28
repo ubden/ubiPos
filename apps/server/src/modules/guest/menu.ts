@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
-import { networkInterfaces } from 'node:os';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { type CategoryView, type GuestConfig, type GuestMenu, type GuestProduct, type ProductView, type QrMenuSettings, type Translations, zQrMenu } from '@ubipos/contracts';
 import { localParts, priceFor, promoPrice } from '@ubipos/core';
 import { languageOf } from '@ubipos/i18n';
 import { type App, countryOf } from '../../kernel/app.ts';
+import { lanInterfaces } from '../../kernel/net.ts';
 import { catalogView } from '../catalog/routes.ts';
 
 /** Kayıtlı ayar eski sürümden kalmış olabilir; eksik alanlar varsayılanla tamamlanır. */
@@ -132,14 +132,8 @@ export class MenuCache {
   }
 }
 
-const VIRTUAL = /vethernet|virtualbox|vmware|docker|wsl|loopback|tailscale|zerotier|hamachi|bluetooth/i;
-/** Telefonların ulaşabileceği yerel ağ adresleri; sanal ağ kartları sona kalır. */
-export function lanAddresses(): { address: string; name: string }[] {
-  const rank = (a: { address: string; name: string }) => (VIRTUAL.test(a.name) ? 10 : 0) + (a.address.startsWith('192.168.') ? 0 : a.address.startsWith('10.') ? 1 : 2);
-  return Object.entries(networkInterfaces()).flatMap(([name, list]) => (list ?? []).filter((i) => i.family === 'IPv4' && !i.internal && !i.address.startsWith('169.254.')).map((i) => ({ address: i.address, name }))).sort((a, b) => rank(a) - rank(b));
-}
 export function menuAddress(app: App): string {
   const s = qrMenu(app);
   if (s.address) return s.address.replace(/\/+$/, '');
-  return `http://${lanAddresses()[0]?.address ?? 'localhost'}:${app.config.guestPort}`;
+  return `http://${lanInterfaces()[0]?.address ?? 'localhost'}:${app.config.guestPort}`;
 }

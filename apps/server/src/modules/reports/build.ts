@@ -3,7 +3,7 @@ import { mulDiv, sum } from '@ubipos/core';
 import type Database from 'better-sqlite3';
 import { closures, corrections, payments, staff, taxes } from './financial.ts';
 import { profit } from './profit.ts';
-import { autoGroup, groupStart, per, type ReportRequest, share, Source } from './source.ts';
+import { autoGroup, groupStart, num, per, type ReportRequest, share, Source } from './source.ts';
 import { stock } from './stock.ts';
 import { bar, col, datesOf, main, type Part, totalRow } from './table.ts';
 
@@ -54,7 +54,7 @@ function daySeries(s: Source): { chart: ReportChart | null; table: ReportTable }
   const { range, prev } = s.r;
   const read = (r: { from: string; to: string }) => {
     const b = s.bills({ range: r });
-    return new Map(s.all<{ d: string; net: number; bills: number }>(`select b.business_date d, sum(b.total) net, sum(b.kind = 'sale') bills ${b.sql} group by 1`, b.params).map((x) => [x.d, x]));
+    return new Map(s.all<{ d: string; net: number; bills: number }>(`select b.business_date d, sum(b.total) net, count(case when b.kind = 'sale' then 1 end) bills ${b.sql} group by 1`, b.params).map((x) => [x.d, x]));
   };
   const g = autoGroup(range);
   const cur = read(range);
@@ -116,7 +116,7 @@ function sales(s: Source): Part {
       x.comps += r.comps;
     }
   }
-  for (const r of s.all<{ d: string; tax: number }>(`select b.business_date d, sum(json_extract(j.value, '$.tax')) tax ${b.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')} group by 1`, b.params)) at(r.d).tax += r.tax;
+  for (const r of s.all<{ d: string; tax: number }>(`select b.business_date d, sum(${num('j.value', 'tax')}) tax ${b.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')} group by 1`, b.params)) at(r.d).tax += r.tax;
   const kind = g === 'day' ? 'date' : g;
   const columns = [col('period', kind), col('net', 'money', main), col('bills', 'int', main), col('avgBill', 'money'), col('guests', 'int'), col('gross', 'money'), col('discounts', 'money'), col('comps', 'money'), col('refunds', 'money'), col('tax', 'money')];
   const rows = [...by].map(([d, x]): Cell[] => [d, x.net, x.bills, per(x.net, x.bills), x.guests, x.gross, x.discounts, x.comps, x.refunds, x.tax]);
@@ -214,7 +214,7 @@ function tables(s: Source): Part {
   type Sum = { orders: number; guests: number; net: number; seated: number; ms: number; closed: number };
   const list = s.all<Sum & { id: string }>(
     `select +o.table_id id, count(distinct case when b.kind = 'sale' then b.order_id end) orders, sum(b.guest_count) guests, sum(b.total) net, sum(case when o.guests > 0 then b.total else 0 end) seated,
-      sum(case when b.kind = 'sale' and b.closed_at = o.closed_at then o.closed_at - o.opened_at else 0 end) ms, sum(b.kind = 'sale' and b.closed_at = o.closed_at) closed ${b.sql} and o.table_id is not null group by 1`, b.params);
+      sum(case when b.kind = 'sale' and b.closed_at = o.closed_at then o.closed_at - o.opened_at else 0 end) ms, count(case when b.kind = 'sale' and b.closed_at = o.closed_at then 1 end) closed ${b.sql} and o.table_id is not null group by 1`, b.params);
   const { days } = s.one<{ days: number }>(`select count(distinct b.business_date) days ${s.bills().sql}`);
   const info = new Map(s.all<{ id: string; name: string; area: string | null; archived: number | null }>('select id, name, area_id area, archived_at archived from tables').map((x) => [x.id, x]));
   const areas = s.names('areas');
@@ -238,7 +238,7 @@ function tables(s: Source): Part {
 
 function typeTable(s: Source, short = false): ReportTable {
   const b = s.bills({ orders: true });
-  const list = s.all<{ type: string; orders: number; bills: number; guests: number; net: number }>(`select +o.type type, count(distinct b.order_id) orders, sum(b.kind = 'sale') bills, sum(b.guest_count) guests, sum(b.total) net ${b.sql} group by 1 order by net desc`, b.params);
+  const list = s.all<{ type: string; orders: number; bills: number; guests: number; net: number }>(`select +o.type type, count(distinct b.order_id) orders, count(case when b.kind = 'sale' then 1 end) bills, sum(b.guest_count) guests, sum(b.total) net ${b.sql} group by 1 order by net desc`, b.params);
   const net = sum(list.map((x) => x.net));
   if (short) return { key: 'types', columns: [col('type', 'type'), col('share', 'percent', main), col('net', 'money', bar)], rows: list.map((x) => [x.type, share(x.net, net), x.net]) };
   const columns = [col('type', 'type'), col('share', 'percent', main), col('net', 'money', bar), col('orders', 'int'), col('bills', 'int'), col('avgBill', 'money'), col('guests', 'int')];
@@ -253,8 +253,8 @@ function delivery(s: Source): Part {
     `select d.courier_id courier, d.platform platform, d.district district, count(distinct case when b.kind = 'sale' then b.order_id end) orders, sum(b.total) net, sum(case when b.kind = 'sale' and b.closed_at = o.closed_at then d.fee else 0 end) fee
       ${b.sql.replace(/\n\s*where/, ' cross join deliveries d on d.order_id = b.order_id where')} and o.type = 'delivery' group by 1, 2, 3`, b.params);
   const trips = s.all<Key & { returned: number; road: number; roadN: number; whole: number; wholeN: number }>(
-    `select d.courier_id courier, d.platform platform, d.district district, sum(d.status = 'returned') returned, sum(case when d.left_at is not null and d.delivered_at is not null then d.delivered_at - d.left_at else 0 end) road, sum(d.left_at is not null and d.delivered_at is not null) roadN,
-      sum(case when d.delivered_at is not null then d.delivered_at - d.created_at else 0 end) whole, sum(d.delivered_at is not null) wholeN
+    `select d.courier_id courier, d.platform platform, d.district district, count(case when d.status = 'returned' then 1 end) returned, sum(case when d.left_at is not null and d.delivered_at is not null then d.delivered_at - d.left_at else 0 end) road, count(case when d.left_at is not null and d.delivered_at is not null then 1 end) roadN,
+      sum(case when d.delivered_at is not null then d.delivered_at - d.created_at else 0 end) whole, count(d.delivered_at) wholeN
       from orders o indexed by orders_date cross join deliveries d on d.order_id = o.id where o.business_date between @from and @to and o.type = 'delivery' and ${s.real('o.opened_at', 'o.id')} group by 1, 2, 3`);
   if (!money.length && !trips.length) return { tiles: [], tables: [] };
   const net = sum(money.map((x) => x.net));

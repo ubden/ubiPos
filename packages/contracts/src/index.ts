@@ -20,3 +20,4 @@ export * from './stock.ts';
 export * from './mail.ts';
 export * from './templates.ts';
 export * from './rules.ts';
+export * from './updates.ts';

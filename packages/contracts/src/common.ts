@@ -48,7 +48,7 @@ export interface ServerEvent {
   to?: string[];
 }
 export type ServerMessage =
-  | { type: 'hello'; seq: number; serverId: string }
+  | { type: 'hello'; seq: number; serverId: string; version: string }
   | { type: 'events'; seq: number; events: ServerEvent[] }
   /** Değişen masalar; null ise plan baştan istenir. */
   | { type: 'floor'; tables: TableView[] | null }

@@ -8,6 +8,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 export interface Config {
   version: string;
   dataDir: string;
+  /** PostgreSQL adresi (`postgres://…`). Boşsa kayıtlar veri klasöründeki SQLite dosyasındadır. */
+  databaseUrl: string;
   /** Göçler ve yazı tipleri; paketlenmiş kurulumda exe'nin yanındadır. */
   resourceDir: string;
   webDir: string;
@@ -22,6 +24,8 @@ export interface Config {
   logLevel: string;
   /** Sunucunun kendisi dışındaki bir cihazdan ilk kuruluma izin ver. */
   allowLanSetup: boolean;
+  /** Önünde ters vekil (Caddy, Traefik, nginx) varsa ona güven: `1` ya da vekilin adres aralığı. */
+  trustProxy: boolean | string;
 }
 
 function defaultDataDir(): string {
@@ -37,6 +41,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
   return {
     version: (JSON.parse(readFileSync(bundled ? join(here, 'package.json') : resolve(here, '../../../package.json'), 'utf8')) as { version: string }).version,
     dataDir: env.UBIPOS_DATA_DIR ? resolve(env.UBIPOS_DATA_DIR) : defaultDataDir(),
+    databaseUrl: env.UBIPOS_DATABASE_URL ?? '',
     resourceDir,
     webDir: bundled ? join(here, 'web') : resolve(here, '../../web/dist'),
     menuDir: bundled ? join(here, 'menu') : resolve(here, '../../menu/dist'),
@@ -47,6 +52,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
     guestHttpsPort: Number(env.UBIPOS_GUEST_HTTPS_PORT ?? 4181),
     logLevel: env.UBIPOS_LOG ?? 'warn',
     allowLanSetup: env.UBIPOS_ALLOW_LAN_SETUP === '1',
+    trustProxy: env.UBIPOS_TRUST_PROXY === '1' || env.UBIPOS_TRUST_PROXY || false,
     ...overrides,
   };
 }

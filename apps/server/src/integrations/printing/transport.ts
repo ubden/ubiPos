@@ -4,6 +4,7 @@ import { connect, Socket } from 'node:net';
 import { networkInterfaces } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cupsPrint, cupsPrinters } from './cups.ts';
 import { STATUS } from './escpos.ts';
 
 export class PrintError extends Error {
@@ -77,7 +78,7 @@ export function sendNetwork(address: string, data: Buffer, opts: { status: boole
   });
 }
 
-/** Windows yazıcı kuyruğu ayrı süreçte çağrılır: sürücü çökse bile adisyon çalışmaya devam eder. */
+/** Bilgisayara kurulu yazıcı. Windows yazıcı kuyruğu ayrı süreçte çağrılır: sürücü çökse bile adisyon çalışmaya devam eder. */
 class Spooler {
   #child: ChildProcess | null = null;
   #waiting = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
@@ -104,7 +105,7 @@ class Spooler {
     return child;
   }
   call<T>(cmd: 'print' | 'list', args: Record<string, unknown> = {}): Promise<T> {
-    if (process.platform !== 'win32') return Promise.reject(new PrintError('WINDOWS_ONLY', false));
+    if (process.platform !== 'win32') return (cmd === 'list' ? cupsPrinters() : cupsPrint(String(args.name), args.data as Buffer)) as Promise<T>;
     const id = ++this.#id;
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(() => {

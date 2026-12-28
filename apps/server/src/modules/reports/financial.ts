@@ -1,6 +1,6 @@
 import type { Cell, Grouping, ReportColumn, ReportTable } from '@ubipos/contracts';
 import { mulDiv, sum } from '@ubipos/core';
-import { groupStart, per, share, type Source } from './source.ts';
+import { groupStart, num, per, share, type Source } from './source.ts';
 import { bar, col, main, type Part, totalRow } from './table.ts';
 
 /** Alınan para. Ödemenin günü, paranın alındığı iş günüdür; açık hesaba yapılmış ara ödeme de buradadır. */
@@ -8,8 +8,8 @@ export function payments(s: Source): Part {
   const skip = s.trainingAnywhere ? ' and p.bill_id not in (select id from bills where training = 1)' : '';
   type Row = { d: string; id: string; name: string; kind: string; amount: number; back: number; tips: number; n: number };
   const list = s.all<Row>(
-    `select p.business_date d, p.method_id id, p.method_name name, p.kind kind, sum(p.amount) amount, sum(case when p.amount < 0 then -p.amount else 0 end) back, sum(p.tip) tips, sum(p.amount > 0) n
-      from payments p indexed by payments_date where p.business_date between @from and @to${skip} group by 1, 2, 3`);
+    `select p.business_date d, p.method_id id, p.method_name name, p.kind kind, sum(p.amount) amount, sum(case when p.amount < 0 then -p.amount else 0 end) back, sum(p.tip) tips, count(case when p.amount > 0 then 1 end) n
+      from payments p indexed by payments_date where p.business_date between @from and @to${skip} group by 1, 2, 3, 4`);
   // Ters çevrilen ödeme sayılmaz; tutarı zaten eksi kaydıyla sıfırlanır.
   const reversed = new Map(s.all<{ id: string; n: number }>(`select x.method_id id, count(*) n from payments p indexed by payments_date join payments x on x.id = substr(p.reference, 5) where p.business_date between @from and @to and p.reference like 'rev:%'${skip} group by 1`).map((x) => [x.id, x.n]));
   const current = new Map(s.all<{ id: string; name: string }>('select id, name from payment_methods').map((x) => [x.id, x.name]));
@@ -21,7 +21,7 @@ export function payments(s: Source): Part {
   const dayCols: ReportColumn[] = [col('period', 'date'), col('amount', 'money', main), ...methods.map((m) => col(`m:${m.id}`, 'money', { name: m.name })), col('tips', 'money')];
   const days = [...Map.groupBy(list, (x) => x.d)].sort(([a], [b]) => (a < b ? 1 : -1)).map(([d, g]): Cell[] => [d, sum(g.map((x) => x.amount)), ...methods.map((m) => sum(g.filter((x) => x.id === m.id).map((x) => x.amount))), sum(g.map((x) => x.tips))]);
   const expenses = s.all<{ category: string; amount: number; n: number }>(`select m.category category, sum(abs(m.amount)) amount, count(*) n from cash_movements m indexed by movements_date where m.business_date between @from and @to and m.kind = 'expense' and ${s.real('m.at')} group by 1 order by 2 desc`);
-  const account = s.all<{ id: string | null; name: string | null; amount: number; n: number }>(`select l.method_id id, pm.name name, -sum(l.amount) amount, count(*) n from customer_ledger l left join payment_methods pm on pm.id = l.method_id where l.business_date between @from and @to and l.kind = 'payment' and ${s.real('l.at')} group by 1 order by 3 desc`);
+  const account = s.all<{ id: string | null; name: string | null; amount: number; n: number }>(`select l.method_id id, max(pm.name) name, -sum(l.amount) amount, count(*) n from customer_ledger l left join payment_methods pm on pm.id = l.method_id where l.business_date between @from and @to and l.kind = 'payment' and ${s.real('l.at')} group by 1 order by 3 desc`);
   const expenseCols = [col('expense', 'text'), col('count', 'int', main), col('amount', 'money', main)];
   const expenseRows = expenses.map((x): Cell[] => [x.category, x.n, x.amount]);
   const accountCols = [col('method', 'text'), col('count', 'int', main), col('amount', 'money', main)];
@@ -42,7 +42,7 @@ export function taxes(s: Source): Part {
   const g: Grouping = s.r.group ?? 'month';
   const b = s.bills();
   const list = s.all<Tax & { d: string; rate: number }>(
-    `select b.business_date d, json_extract(j.value, '$.rateBp') rate, sum(json_extract(j.value, '$.gross')) gross, sum(json_extract(j.value, '$.net')) net, sum(json_extract(j.value, '$.tax')) tax ${b.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')} group by 1, 2`, b.params);
+    `select b.business_date d, ${num('j.value', 'rateBp')} rate, sum(${num('j.value', 'gross')}) gross, sum(${num('j.value', 'net')}) net, sum(${num('j.value', 'tax')}) tax ${b.sql.replace(/\n\s*where/, ', json_each(b.taxes) j where')} group by 1, 2`, b.params);
   const add = (xs: Tax[]): Tax => ({ gross: sum(xs.map((x) => x.gross)), net: sum(xs.map((x) => x.net)), tax: sum(xs.map((x) => x.tax)) });
   const byRate = [...Map.groupBy(list, (x) => x.rate)].sort(([a], [b2]) => b2 - a).map(([rate, xs]) => ({ rate, ...add(xs) }));
   const all = add(list);
@@ -66,7 +66,7 @@ export function taxes(s: Source): Part {
 export function staff(s: Source): Part {
   const b = s.bills();
   type Row = { id: string | null; orders: number; bills: number; guests: number; net: number; tips: number; discounts: number; comps: number };
-  const list = s.all<Row>(`select b.waiter_id id, count(distinct b.order_id) orders, sum(b.kind = 'sale') bills, sum(b.guest_count) guests, sum(b.total) net, sum(b.tips) tips, sum(b.discount) discounts, sum(b.comps) comps ${b.sql} group by 1 order by net desc`, b.params);
+  const list = s.all<Row>(`select b.waiter_id id, count(distinct b.order_id) orders, count(case when b.kind = 'sale' then 1 end) bills, sum(b.guest_count) guests, sum(b.total) net, sum(b.tips) tips, sum(b.discount) discounts, sum(b.comps) comps ${b.sql} group by 1 order by net desc`, b.params);
   const voids = new Map(voidRows(s).map((x) => [x.id, x.amount]));
   const users = s.names('users');
   const ids = [...new Set([...list.map((x) => x.id), ...voids.keys()])];
@@ -77,7 +77,7 @@ export function staff(s: Source): Part {
     return [users.get(id) ?? null, x?.net ?? 0, x?.orders ?? 0, share(x?.net ?? 0, net), x?.bills ?? 0, per(x?.net ?? 0, x?.bills ?? 0), x?.guests ?? 0, x?.tips ?? 0, x?.discounts ?? 0, x?.comps ?? 0, voids.get(id) ?? 0];
   });
   const skip = s.trainingAnywhere ? ' and p.bill_id not in (select id from bills where training = 1)' : '';
-  const cashiers = s.r.type ? [] : s.all<{ id: string | null; n: number; cash: number; amount: number }>(`select p.user_id id, sum(p.amount > 0) n, sum(case when p.kind = 'cash' then p.amount else 0 end) cash, sum(p.amount) amount from payments p indexed by payments_date where p.business_date between @from and @to${skip} group by 1 order by amount desc`);
+  const cashiers = s.r.type ? [] : s.all<{ id: string | null; n: number; cash: number; amount: number }>(`select p.user_id id, count(case when p.amount > 0 then 1 end) n, sum(case when p.kind = 'cash' then p.amount else 0 end) cash, sum(p.amount) amount from payments p indexed by payments_date where p.business_date between @from and @to${skip} group by 1 order by amount desc`);
   const cashCols = [col('person', 'text'), col('amount', 'money', bar), col('cash', 'money', main), col('count', 'int')];
   const cashRows = cashiers.map((x): Cell[] => [users.get(x.id) ?? null, x.amount, x.cash, x.n]);
   return {
@@ -160,7 +160,7 @@ export function corrections(s: Source): Part {
 export function closures(s: Source): Part {
   type Row = { id: string; z: number; d: string; at: number; by: string | null; net: number; bills: number; refunds: number; difference: number; training: number };
   const list = s.all<Row>(
-    `select id, z_number z, business_date d, to_at at, closed_by "by", training, json_extract(summary, '$.net') net, json_extract(summary, '$.bills') bills, json_extract(summary, '$.refunds') refunds, json_extract(summary, '$.cash.difference') difference
+    `select id, z_number z, business_date d, to_at at, closed_by "by", training, ${num('summary', 'net')} net, ${num('summary', 'bills')} bills, ${num('summary', 'refunds')} refunds, ${num('summary', 'cash.difference')} difference
       from day_closures where business_date between @from and @to order by z_number desc`);
   const users = s.names('users');
   const columns = [col('period', 'date'), col('net', 'money', main), col('z', 'text', main), col('bills', 'int'), col('refunds', 'money'), col('difference', 'money'), col('person', 'text'), col('closedAt', 'dateTime')];

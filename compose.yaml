@@ -1,0 +1,26 @@
+# ubiPos, kayıtlar tek dosyada (SQLite). Çoğu işletme için bu yeterlidir.
+#   cp .env.example .env    adresi yazın
+#   docker compose up -d
+# PostgreSQL ile: docker compose -f compose.yaml -f compose.postgres.yaml up -d
+name: ubipos
+services:
+  ubipos:
+    image: ghcr.io/ubden/ubipos:${UBIPOS_VERSION:-latest}
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "4100:4100" # personel
+      - "4180:4180" # misafir menüsü
+      - "4143:4143" # personel, güvenli bağlantı
+      - "4181:4181" # misafir, güvenli bağlantı
+    environment:
+      # Bu bilgisayarın ağdaki adresi: karekodlara ve telefon eşlemeye yazılır.
+      UBIPOS_LAN_ADDRESS: ${LAN_ADDRESS:-}
+      # Kapsayıcıya her istek dışarıdan gelir gibi görünür; ilk kurulum için gerekir. Kurulum bitince kendiliğinden kapanır.
+      UBIPOS_ALLOW_LAN_SETUP: "1"
+      TZ: ${TZ:-Europe/Istanbul}
+    volumes:
+      - data:/data
+volumes:
+  data:

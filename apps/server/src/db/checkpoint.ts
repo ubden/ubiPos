@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import type { Sqlite } from './client.ts';
+import { postgres } from './pg/open.ts';
 
 /** Ana süreç yalnız ara dosya çok büyürse (yaklaşık 64 MB) taşıma yapar. */
 const FALLBACK_PAGES = 16_000;
@@ -11,7 +12,7 @@ export class Checkpointer {
   #worker: Worker | null = null;
 
   start(sqlite: Sqlite): void {
-    if (this.#worker || sqlite.memory) return;
+    if (this.#worker || sqlite.memory || postgres(sqlite)) return;
     const bundled = join(import.meta.dirname, 'checkpoint-worker.js');
     const w = new Worker(existsSync(bundled) ? bundled : join(import.meta.dirname, 'checkpoint-worker.ts'), { workerData: sqlite.name });
     w.unref();

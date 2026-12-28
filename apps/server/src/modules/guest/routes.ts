@@ -3,8 +3,9 @@ import { languageOf } from '@ubipos/i18n';
 import { isNull } from 'drizzle-orm';
 import QRCode from 'qrcode';
 import { type Router, zEmpty } from '../../kernel/http.ts';
+import { lanInterfaces } from '../../kernel/net.ts';
 import { tables } from '../floor/schema.ts';
-import { buildMenu, lanAddresses, MenuCache, menuAddress, minuteOf, qrMenu } from './menu.ts';
+import { buildMenu, MenuCache, menuAddress, minuteOf, qrMenu } from './menu.ts';
 import { acceptOrder, answerCalls, pendingOrders, rejectOrder } from './service.ts';
 
 /** Karekodun dolu kareleri tek çizgi yolu olarak: ekranda, baskıda ve PNG'de aynı yol kullanılır. */
@@ -31,7 +32,7 @@ export function guestAdminRoutes(r: Router): void {
 
   r.get('/qr-menu', manage, (_ctx, { req }): QrMenuView => ({
     settings: qrMenu(app), venueLogo: app.settings.get('venue').logoId, port: app.config.guestPort, // Güvenli açılan yönetim ekranı yalnız güvenli önizleme gösterebilir.
-    previewPort: req.protocol === 'https' ? (app.network.securePort ? app.config.guestHttpsPort : 0) : Number(process.env.UBIPOS_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
+    previewPort: req.protocol === 'https' ? (app.network.securePort ? app.config.guestHttpsPort : 0) : Number(process.env.UBIPOS_MENU_PORT) || app.config.guestPort, addresses: lanInterfaces(),
   }));
   r.put('/qr-menu', manage, zQrMenu, (ctx, { body }) => {
     app.settings.set('qrMenu', body);

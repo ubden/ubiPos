@@ -83,7 +83,7 @@ export function Cards({ d, set, view, logo }: Props) {
   const askRenew = async () => {
     if (await confirm(t('cards.renewAsk', { count: chosen.length }), { body: t('cards.renewBody'), yes: t('cards.renewYes') })) renew.mutate(chosen.map((c) => c.id));
   };
-  const auto = `http://${view.addresses[0]?.address ?? 'localhost'}:${view.port}`;
+  const auto = `http://${view.addresses[0]?.address ?? location.hostname}:${view.port}`;
   const known = view.addresses.map((a) => ({ value: `http://${a.address}:${view.port}`, label: `${a.address} (${a.name})` }));
   const custom = !!d.address && !known.some((k) => k.value === d.address);
   return (
