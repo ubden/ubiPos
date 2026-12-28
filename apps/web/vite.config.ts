@@ -8,5 +8,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: Number(process.env.QR_WEB_PORT ?? 5173), strictPort: true, proxy: { '/api': { target: server, changeOrigin: false, ws: true }, '/ws': { target: server, changeOrigin: false, ws: true } } },
-  build: { target: 'es2022', chunkSizeWarningLimit: 700 },
+  build: {
+    target: 'es2022', chunkSizeWarningLimit: 700,
+    // Bir dilin bütün metinleri tek dosyada iner.
+    rolldownOptions: { output: { codeSplitting: { groups: [{ name: (id) => (/[\\/]locales[\\/](\w+)[\\/]/.exec(id)?.[1] ? `dil-${/[\\/]locales[\\/](\w+)[\\/]/.exec(id)?.[1]}` : null) }] } } },
+  },
 });

@@ -36,7 +36,6 @@
     "title": "Wie viele Tische haben Sie?",
     "body": "Geben Sie Bereiche und Tischzahlen ein; wir bereiten einen Plan vor. Später ziehen Sie die Tische an ihren Platz.",
     "area": "Name des Bereichs",
-    "count": "Tische",
     "add": "Bereich hinzufügen",
     "none": "Keine Tische, nur Thekenverkauf",
     "defaults": {
@@ -71,7 +70,6 @@
     "body": "Überspringen Sie das, wenn der Drucker noch fehlt; später in den Einstellungen hinzufügen.",
     "scan": "Drucker suchen",
     "scanning": "Suche läuft",
-    "found": "Gefundene Drucker",
     "nothing": "Keine Drucker gefunden. Prüfen Sie, ob er an und im selben Netz ist, oder geben Sie die IP-Adresse ein.",
     "network": "Netzwerkdrucker",
     "windows": "Drucker an diesem Computer",

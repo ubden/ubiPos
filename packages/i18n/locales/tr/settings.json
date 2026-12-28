@@ -232,7 +232,8 @@
       "QUEUE_REFUSED": "Windows kabul etmedi",
       "WRITE_FAILED": "Gönderilemedi",
       "other": "Sorun var"
-    }
+    },
+    "preview": "Fiş görüntüsü"
   },
   "backup": {
     "here": "Bu bilgisayardaki yedek",

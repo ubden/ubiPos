@@ -36,7 +36,6 @@
     "title": "Kaç masanız var?",
     "body": "Bölümleri ve masa sayılarını girin; düzgün sıralanmış bir plan hazırlarız. Yerlerini sonra sürükleyerek değiştirirsiniz.",
     "area": "Bölüm adı",
-    "count": "Masa",
     "add": "Bölüm ekle",
     "none": "Masa yok, yalnız tezgâhtan satış",
     "defaults": {
@@ -71,7 +70,6 @@
     "body": "Yazıcınız hazır değilse bu adımı geçin; sonra Ayarlar'dan ekleyebilirsiniz.",
     "scan": "Yazıcıları ara",
     "scanning": "Aranıyor",
-    "found": "Bulunan yazıcılar",
     "nothing": "Yazıcı bulunamadı. Açık ve aynı ağda olduğundan emin olun veya IP adresini yazın.",
     "network": "Ağ yazıcısı",
     "windows": "Bu bilgisayardaki yazıcı",

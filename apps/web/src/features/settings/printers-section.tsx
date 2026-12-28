@@ -121,7 +121,7 @@ export default function PrintersSection() {
         </>
       ) : null}
       {edit ? <PrinterPanel printer={edit.p} isNew={edit.isNew} others={data.printers.filter((x) => x.id !== edit.p.id)} onClose={() => setEdit(null)} /> : null}
-      {view ? <Modal open onClose={() => setView(null)} size="sm" title={t(`printers.job.${view.kind}`, { defaultValue: view.kind })}><img src={`/api/print-jobs/${view.id}/preview.png`} alt={t('receipt.preview')} className="mx-auto w-full max-w-[300px] bg-white shadow-tile" /></Modal> : null}
+      {view ? <Modal open onClose={() => setView(null)} size="sm" title={t(`printers.job.${view.kind}`, { defaultValue: view.kind })}><img src={`/api/print-jobs/${view.id}/preview.png`} alt={t('printers.preview')} className="mx-auto w-full max-w-[300px] bg-white shadow-tile" /></Modal> : null}
     </>
   );
 }

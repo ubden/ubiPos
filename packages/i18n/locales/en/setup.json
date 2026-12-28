@@ -36,7 +36,6 @@
     "title": "How many tables do you have?",
     "body": "Enter areas and table counts; we prepare a tidy plan. Drag tables into place later.",
     "area": "Area name",
-    "count": "Tables",
     "add": "Add area",
     "none": "No tables, counter sales only",
     "defaults": {
@@ -71,7 +70,6 @@
     "body": "Skip this if your printer is not ready; add it later in Settings.",
     "scan": "Search for printers",
     "scanning": "Searching",
-    "found": "Printers found",
     "nothing": "No printers found. Make sure it is on and on the same network, or type its IP address.",
     "network": "Network printer",
     "windows": "Printer on this computer",

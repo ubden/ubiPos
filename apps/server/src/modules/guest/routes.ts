@@ -29,8 +29,9 @@ export function guestAdminRoutes(r: Router): void {
   const guest = { perm: 'guest.manage' } as const;
   const menu = new MenuCache(app);
 
-  r.get('/qr-menu', manage, (): QrMenuView => ({
-    settings: qrMenu(app), venueLogo: app.settings.get('venue').logoId, port: app.config.guestPort, previewPort: Number(process.env.QR_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
+  r.get('/qr-menu', manage, (_ctx, { req }): QrMenuView => ({
+    settings: qrMenu(app), venueLogo: app.settings.get('venue').logoId, port: app.config.guestPort, // Güvenli açılan yönetim ekranı yalnız güvenli önizleme gösterebilir.
+    previewPort: req.protocol === 'https' ? (app.network.securePort ? app.config.guestHttpsPort : 0) : Number(process.env.QR_MENU_PORT) || app.config.guestPort, addresses: lanAddresses(),
   }));
   r.put('/qr-menu', manage, zQrMenu, (ctx, { body }) => {
     app.settings.set('qrMenu', body);

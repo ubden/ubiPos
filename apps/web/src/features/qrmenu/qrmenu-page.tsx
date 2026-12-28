@@ -33,7 +33,7 @@ export default function QrMenuPage() {
   return (
     <>
       <CatalogHeader>
-        {!wide ? <IconButton icon={Smartphone} tone="plain" label={t('preview.title')} onClick={() => setPhone(true)} /> : <a href={`http://${location.hostname}:${data.previewPort}/`} target="_blank" rel="noreferrer" className="flex h-11 items-center gap-2 rounded-ctl px-3 text-[15px] font-semibold hover:bg-sunk"><ExternalLink aria-hidden className="size-5" />{t('openMenu')}</a>}
+        {!wide ? <IconButton icon={Smartphone} tone="plain" label={t('preview.title')} onClick={() => setPhone(true)} /> : <a href={`${location.protocol}//${location.hostname}:${data.previewPort}/`} target="_blank" rel="noreferrer" className="flex h-11 items-center gap-2 rounded-ctl px-3 text-[15px] font-semibold hover:bg-sunk"><ExternalLink aria-hidden className="size-5" />{t('openMenu')}</a>}
         {dirty ? <Button tone="ghost" onClick={() => setEdits({})}>{t('common:cancel')}</Button> : null}
         <Button tone={dirty ? 'primary' : 'soft'} disabled={!dirty} busy={save.isPending} onClick={() => save.mutate(d)}>{t('common:save')}</Button>
       </CatalogHeader>

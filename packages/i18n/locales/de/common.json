@@ -15,7 +15,6 @@
   "search": "Suchen",
   "all": "Alle",
   "none": "Keine",
-  "yes": "Ja",
   "no": "Nein",
   "more": "Mehr",
   "name": "Name",
@@ -104,5 +103,18 @@
     "over": "{{name}}, Position {{n}}",
     "dropped": "{{name}} an Position {{n}} abgelegt",
     "cancelled": "{{name}} bleibt an seinem Platz"
+  },
+  "push": {
+    "title": "Bei gesperrtem Telefon melden",
+    "hint": "Sie erhalten eine Meldung, wenn Ihre Bestellung fertig ist oder ein Gast ruft.",
+    "test": "Testmeldung senden",
+    "sent": "Gesendet. Sie kommt in wenigen Sekunden an.",
+    "testTitle": "Meldungen funktionieren",
+    "testBody": "So werden Sie auch bei gesperrtem Bildschirm benachrichtigt.",
+    "install": "Als App installieren",
+    "iosInstall": "Für Meldungen tippen Sie auf Teilen, wählen \"Zum Home-Bildschirm\" und öffnen das Programm von dort.",
+    "denied": "Mitteilungen sind auf diesem Gerät blockiert. Erlauben Sie sie in den Website-Einstellungen des Browsers.",
+    "secureFirst": "Für Meldungen bei gesperrtem Bildschirm und die App richten Sie auf diesem Gerät einmal die sichere Verbindung ein.",
+    "secureGo": "Sichere Verbindung einrichten"
   }
 }

@@ -116,5 +116,6 @@
   "GUEST_ORDER_DECIDED": "Bu siparişe başka biri baktı.",
   "GUEST_ORDER_EMPTY": "Onaylanacak ürün kalmadı. Siparişi reddedin.",
   "GUEST_CALLS_OFF": "Telefondan çağrı şu an kapalı.",
-  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz."
+  "GUEST_CALL_WAIT": "Çağrınız iletildi. {{seconds}} saniye sonra yeniden çağırabilirsiniz.",
+  "PUSH_OFF": "Bildirimler kapalı. Yönetici Ayarlar, Ağ ve bildirimler bölümünden açabilir."
 }

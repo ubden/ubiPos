@@ -15,7 +15,6 @@
   "search": "Search",
   "all": "All",
   "none": "None",
-  "yes": "Yes",
   "no": "No",
   "more": "More",
   "name": "Name",
@@ -104,5 +103,18 @@
     "over": "{{name}}, position {{n}}",
     "dropped": "{{name}} dropped at position {{n}}",
     "cancelled": "{{name}} stayed in place"
+  },
+  "push": {
+    "title": "Alert me while the phone is locked",
+    "hint": "You get an alert when your order is ready or a guest calls.",
+    "test": "Send a test alert",
+    "sent": "Sent. It arrives within a few seconds.",
+    "testTitle": "Alerts are working",
+    "testBody": "You will be alerted like this while the screen is locked, too.",
+    "install": "Install as an app",
+    "iosInstall": "To get alerts, tap Share, choose \"Add to Home Screen\" and open the program from there.",
+    "denied": "Notifications are blocked on this device. Allow them in the browser's site settings.",
+    "secureFirst": "For lock screen alerts and app install, set up the secure connection once on this device.",
+    "secureGo": "Set up secure connection"
   }
 }

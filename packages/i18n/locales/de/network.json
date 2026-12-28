@@ -1,0 +1,73 @@
+{
+  "fingerprint": "Zertifikat-Fingerabdruck",
+  "address": {
+    "title": "Verbindungsadresse",
+    "hint": "Telefone und Tablets im selben Netz erreichen diesen Computer unter dieser Adresse.",
+    "others": "Weitere Adressen",
+    "fixed": "Geben Sie diesem Computer im Router eine feste Adresse. Ändert sie sich, müssen die Geräte neu verbunden werden.",
+    "none": "Dieser Computer ist offenbar in keinem lokalen Netz. Prüfen Sie Kabel oder WLAN."
+  },
+  "https": {
+    "title": "Sichere Verbindung",
+    "hint": "Nötig, um das Programm wie eine App zu installieren und bei gesperrtem Bildschirm Meldungen zu erhalten.",
+    "qr": "QR-Code der Einrichtungsadresse",
+    "scan": "Scannen Sie den Code einmal auf jedem Telefon und folgen Sie den Schritten.",
+    "failed": "Sichere Verbindung konnte nicht geöffnet werden",
+    "busy": "Ein anderes Programm nutzt Port {{port}}. Schließen Sie es; innerhalb einer Minute wird es erneut versucht.",
+    "failedBody": "Schalten Sie sie aus und wieder ein. Hilft das nicht, starten Sie den Computer neu."
+  },
+  "push": {
+    "title": "Meldungen auf gesperrten Telefonen",
+    "hint": "Kommt, wenn eine Bestellung fertig ist, ein Gast ruft oder eine Ihrer Regeln greift. Braucht Internet; der Inhalt läuft verschlüsselt über Google, Apple oder Mozilla.",
+    "how": "Jede Person schaltet die Meldungen auf dem eigenen Telefon über ihren Namen ein.",
+    "needsHttps": "Schalten Sie auch die sichere Verbindung ein, damit es auf Telefonen funktioniert.",
+    "devices_one": "{{count}} Gerät",
+    "devices_other": "{{count}} Geräte"
+  },
+  "guest": {
+    "title": "Gäste öffnen die Karte auch ohne Ihr WLAN",
+    "hint": "Optional. Cloudflare Tunnel stellt nur die Gästekarte ins Internet; die Personalansichten bleiben von außen unsichtbar.",
+    "step1": "Erstellen Sie in Ihrem Cloudflare-Konto einen Tunnel und führen Sie den angezeigten Befehl auf diesem Computer aus.",
+    "step2": "Tragen Sie dies als Ziel des Tunnels ein:",
+    "step3": "Tragen Sie die erhaltene Adresse unter Karte, QR-Karte, Tisch-QR-Codes ein und drucken Sie die Codes neu."
+  },
+  "secure": {
+    "title": "Sichere Verbindung einrichten",
+    "why": "Installieren Sie einmalig das Zertifikat des Betriebs, um das Programm wie eine App zu nutzen und bei gesperrtem Bildschirm Meldungen zu erhalten.",
+    "device": "Gerät",
+    "android": "Android",
+    "ios": "iPhone, iPad",
+    "desktop": "Computer",
+    "download": "Laden Sie das Zertifikat herunter.",
+    "downloadButton": "Zertifikat herunterladen",
+    "steps": {
+      "android": {
+        "open": "Öffnen Sie die Einstellungen des Telefons und suchen Sie nach \"CA-Zertifikat\".",
+        "pick": "Tippen Sie auf \"CA-Zertifikat\", wählen Sie \"Trotzdem installieren\" und dann die Datei QrAdisyon."
+      },
+      "ios": {
+        "allow": "Tippen Sie in Safari auf \"Zulassen\". Diese Seite muss in Safari geöffnet sein.",
+        "install": "Öffnen Sie die Einstellungen, tippen Sie oben auf \"Profil geladen\" und installieren Sie es.",
+        "trust": "Schalten Sie unter Einstellungen, Allgemein, Info, Zertifikatsvertrauenseinstellungen QrAdisyon ein."
+      },
+      "desktop": {
+        "open": "Öffnen Sie die Datei und klicken Sie auf \"Zertifikat installieren\".",
+        "store": "Wählen Sie \"Alle Zertifikate in folgendem Speicher speichern\" und dort \"Vertrauenswürdige Stammzertifizierungsstellen\".",
+        "restart": "Schließen Sie den Browser und öffnen Sie ihn erneut."
+      }
+    },
+    "checkBody": "Kehren Sie zu dieser Seite zurück und prüfen Sie die Verbindung.",
+    "check": "Prüfen",
+    "notYet": "Dieses Gerät vertraut dem Zertifikat noch nicht. Prüfen Sie die Schritte und versuchen Sie es erneut.",
+    "scope": "Das Zertifikat gilt nur für Adressen im lokalen Netz und betrifft keine anderen Seiten. Android zeigt danach eventuell \"Netzwerk wird möglicherweise überwacht\".",
+    "okTitle": "Dieses Gerät ist bereit",
+    "okBody": {
+      "android": "Tippen Sie auf der folgenden Seite auf Ihren Namen, um die App zu installieren und Meldungen einzuschalten.",
+      "ios": "Tippen Sie auf der folgenden Seite auf Teilen, dann \"Zum Home-Bildschirm\", und öffnen Sie das Programm von dort. Der Gerätecode wird noch einmal abgefragt.",
+      "desktop": "Klicken Sie auf der folgenden Seite auf Ihren Namen, um die App zu installieren und Meldungen einzuschalten."
+    },
+    "go": "Sichere Adresse öffnen",
+    "offTitle": "Die sichere Verbindung ist aus",
+    "offBody": "Eine Leitung kann sie unter Einstellungen, Netzwerk und Meldungen einschalten."
+  }
+}

@@ -14,18 +14,21 @@ async function load(code: string): Promise<void> {
   loaded.add(code);
 }
 const KEY = 'qa-lang';
+/** Son görünen dil: sunucuya ulaşılamadan önceki ekranlar da kullanıcının dilinde açılır. */
+const LAST = 'qa-lang-last';
 export const storedLanguage = (): string | null => localStorage.getItem(KEY);
 
 export async function setLanguage(code: string, remember = false): Promise<void> {
   const l = languageOf(code);
   await load(l.code);
   if (remember) localStorage.setItem(KEY, l.code);
+  localStorage.setItem(LAST, l.code);
   await i18next.changeLanguage(l.code);
   document.documentElement.lang = l.code;
   document.documentElement.dir = l.dir;
 }
 export async function initI18n(): Promise<void> {
   await i18next.use(initReactI18next).init({ fallbackLng: FALLBACK, defaultNS: 'common', ns: ['common'], resources: {}, interpolation: { escapeValue: false }, returnNull: false });
-  const wanted = storedLanguage() ?? navigator.languages.map((x) => x.split('-')[0]).find((x) => LANGUAGES.some((l) => l.code === x)) ?? FALLBACK;
+  const wanted = storedLanguage() ?? localStorage.getItem(LAST) ?? navigator.languages.map((x) => x.split('-')[0]).find((x) => LANGUAGES.some((l) => l.code === x)) ?? FALLBACK;
   await Promise.all([load(FALLBACK), setLanguage(wanted)]);
 }

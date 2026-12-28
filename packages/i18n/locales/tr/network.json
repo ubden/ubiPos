@@ -1,0 +1,73 @@
+{
+  "fingerprint": "Sertifika izi",
+  "address": {
+    "title": "Bağlantı adresi",
+    "hint": "Telefon ve tabletler bu bilgisayara aynı ağdan bu adresle bağlanır.",
+    "others": "Diğer adresler",
+    "fixed": "Modem ayarından bu bilgisayara sabit adres verin. Adres değişirse cihazları yeniden bağlamanız gerekir.",
+    "none": "Bu bilgisayar yerel ağa bağlı görünmüyor. Kabloyu veya Wi-Fi bağlantısını denetleyin."
+  },
+  "https": {
+    "title": "Güvenli bağlantı",
+    "hint": "Programı telefona uygulama gibi kurmak ve ekran kilitliyken haber almak için gerekir.",
+    "qr": "Kurulum adresinin QR kodu",
+    "scan": "Her telefonda bir kez bu kodu okutun ve ekrandaki adımları izleyin.",
+    "failed": "Güvenli bağlantı açılamadı",
+    "busy": "{{port}} numaralı kapıyı başka bir program kullanıyor. O programı kapatın; bağlantı bir dakika içinde yeniden denenir.",
+    "failedBody": "Kapatıp yeniden açın. Düzelmezse bilgisayarı yeniden başlatın."
+  },
+  "push": {
+    "title": "Kilitli telefona bildirim",
+    "hint": "Sipariş hazır olduğunda, müşteri çağırdığında ve kurallarınız çalıştığında gider. İnternet gerekir; içerik şifreli olarak Google, Apple veya Mozilla üzerinden geçer.",
+    "how": "Herkes kendi telefonunda adına dokunup bildirimi açar.",
+    "needsHttps": "Telefonlarda çalışması için güvenli bağlantıyı da açın.",
+    "devices_one": "{{count}} cihaz",
+    "devices_other": "{{count}} cihaz"
+  },
+  "guest": {
+    "title": "Misafirler Wi-Fi olmadan da menüyü açsın",
+    "hint": "İsteğe bağlıdır. Cloudflare Tunnel yalnız misafir menüsünü internete açar, personel ekranları dışarıdan görünmez.",
+    "step1": "Cloudflare hesabınızda bir tünel oluşturun ve verdiği komutu bu bilgisayarda çalıştırın.",
+    "step2": "Tünelin hedefi olarak şunu yazın:",
+    "step3": "Aldığınız adresi Menü, QR menü, Masa QR'ları bölümüne yazıp QR kodlarını yeniden basın."
+  },
+  "secure": {
+    "title": "Güvenli bağlantıyı kur",
+    "why": "Programı bu cihaza uygulama gibi kurmak ve ekran kilitliyken haber almak için işletmenin sertifikasını bir kez yükleyin.",
+    "device": "Cihaz",
+    "android": "Android",
+    "ios": "iPhone, iPad",
+    "desktop": "Bilgisayar",
+    "download": "Sertifikayı indirin.",
+    "downloadButton": "Sertifikayı indir",
+    "steps": {
+      "android": {
+        "open": "Telefonun Ayarlar uygulamasını açın ve arama kutusuna \"CA sertifikası\" yazın.",
+        "pick": "\"CA sertifikası\"na dokunun, uyarıda \"Yine de yükle\"yi seçin ve indirilen QrAdisyon dosyasına dokunun."
+      },
+      "ios": {
+        "allow": "Safari sorunca \"İzin Ver\"e dokunun. Bu sayfayı Safari ile açmış olmalısınız.",
+        "install": "Ayarlar'ı açın, en üstteki \"Profil İndirildi\"ye dokunup yükleyin.",
+        "trust": "Ayarlar, Genel, Hakkında, Sertifika Güven Ayarları bölümünde QrAdisyon'u açın."
+      },
+      "desktop": {
+        "open": "İnen dosyayı açın ve \"Sertifika Yükle\"ye basın.",
+        "store": "\"Tüm sertifikaları aşağıdaki depolama alanına yerleştir\"i seçip \"Güvenilen Kök Sertifika Yetkilileri\"ni gösterin.",
+        "restart": "Tarayıcıyı kapatıp yeniden açın."
+      }
+    },
+    "checkBody": "Bu sayfaya dönüp bağlantıyı denetleyin.",
+    "check": "Denetle",
+    "notYet": "Bu cihaz sertifikayı henüz tanımıyor. Adımları denetleyip yeniden deneyin.",
+    "scope": "Sertifika yalnız yerel ağ adreslerinde geçerlidir; telefondaki başka siteleri etkilemez. Android bundan sonra \"Ağ izlenebilir\" uyarısı gösterebilir.",
+    "okTitle": "Bu cihaz hazır",
+    "okBody": {
+      "android": "Açılan sayfada adınıza dokunup uygulamayı kurabilir ve bildirimi açabilirsiniz.",
+      "ios": "Açılan sayfada Paylaş düğmesinden \"Ana Ekrana Ekle\"yi seçin, sonra programı ana ekrandan açın. Cihaz kodu bir kez daha istenir.",
+      "desktop": "Açılan sayfada adınıza tıklayıp uygulamayı kurabilir ve bildirimi açabilirsiniz."
+    },
+    "go": "Güvenli adresi aç",
+    "offTitle": "Güvenli bağlantı kapalı",
+    "offBody": "Yönetici Ayarlar, Ağ ve bildirimler bölümünden açabilir."
+  }
+}
