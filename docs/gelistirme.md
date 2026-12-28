@@ -16,7 +16,7 @@ node scripts/demo.ts TR
 
 ## Nasıl çalışır
 
-- Tek sunucu süreci (Fastify) ve tek SQLite dosyası vardır. Yazan her istek tek işlemde biter: kayıt, denetim, stok, yazdırma işi ve olay birlikte yazılır.
+- Tek sunucu süreci (Fastify) ve tek SQLite dosyası vardır; istenirse aynı kod PostgreSQL ile çalışır (`apps/server/src/db/pg`, sorgular SQLite yazımıyla yazılır ve orada çevrilir). Yazan her istek tek işlemde biter: kayıt, denetim, stok, yazdırma işi ve olay birlikte yazılır.
 - Cihazlar küçük komutlar yollar. Her komutun kimliği vardır; bağlantı kopup yeniden gönderilirse ikinci kez işlenmez.
 - İşlem bitince WebSocket ile konu adı yayımlanır (`orders`, `floor`…), ekranlar ilgili sorguyu tazeler. Masa planı doğrudan değişiklik olarak gider.
 - Yazıcı kuyruğu, yedek alma, raporlar ve arayan numara kutusu ayrı süreç veya iş parçacığındadır; hiçbiri satışı bekletmez.
@@ -47,7 +47,8 @@ node scripts/demo.ts TR
 ## Tarayıcı demosu ve README görüntüleri
 
 - `demo/` GitHub Pages'teki demodur: gerçek sunucu tarayıcıda çalışır. Ayrıntı: [demo/README.md](../demo/README.md).
-- `node e2e/readme.ts` README görüntülerini üç dilde yeniden üretir (önce `pnpm build`).
+- `node e2e/readme.ts` README görüntülerini, kapağı ve telefon kurulumunda görünen ekranları (`apps/web/public/shots`) üç dilde yeniden üretir (önce `pnpm build`).
+- `node e2e/picture.ts` karşılaştırma görselini çizer. README'deki tablo değişirse dosyadaki `ROWS` da değişir.
 - README üç dildedir: `README.md` (İngilizce), `README.tr.md`, `README.de.md`. Biri değişince üçü de güncellenir.
 
 ## Denetim
@@ -60,6 +61,8 @@ pnpm i18n:check
 pnpm e2e
 ```
 
-## Kurulum dosyası
+Sunucu testlerini PostgreSQL ile çalıştırmak için boş bir sunucunun adresini verin: `UBIPOS_TEST_POSTGRES=postgres://…  pnpm exec vitest run apps/server`. Her test dosyası kendi şemasını açar ve siler.
 
-`node scripts/build.ts` Windows x64'te `installer/output` altına kurulum dosyasını koyar. Lisansı AGPL ile bağdaşmayan bir paket eklenirse derleme durur. Çalışan sürümün kaynağı `/source.zip`, bileşen lisansları `/licenses.txt` adresinden indirilir. Winget, Microsoft Store ve sürüm yayımlama: [yayin.md](yayin.md).
+## Paketler
+
+`node scripts/build.ts` çalıştığı sistemin paketini `installer/output` altına koyar: Windows'ta kurulum dosyası, Linux ve Mac'te `.tar.gz` ve `install.sh`. Docker imajı aynı betiği `--docker` ile kullanır. Lisansı AGPL ile bağdaşmayan bir paket eklenirse derleme durur. Çalışan sürümün kaynağı `/source.zip`, bileşen lisansları `/licenses.txt` adresinden indirilir. Winget, Microsoft Store ve sürüm yayımlama: [yayin.md](yayin.md).

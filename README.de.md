@@ -2,7 +2,7 @@
 
 [English](README.md) | [Türkçe](README.tr.md) | **Deutsch**
 
-<img src="docs/images/de/hero.webp" alt="ubiPos: Tischplan am Kassencomputer, Bestellung mit Anruferkennung auf dem Kellner-Telefon" width="100%">
+<img src="docs/images/de/hero.webp" alt="ubiPos für Windows, Linux und Mac: Tischplan am Kassencomputer, Bestellung auf dem Kellner-Telefon" width="100%">
 
 [![Live-Demo](https://img.shields.io/badge/Live--Demo-%C3%B6ffnen-e07a00)](https://ubden.github.io/ubiPos/?lang=de)
 [![Version](https://img.shields.io/github/v/release/ubden/ubiPos?label=Version&color=1b4aa8)](https://github.com/ubden/ubiPos/releases/latest)
@@ -10,7 +10,7 @@
 [![AGPL-3.0](https://img.shields.io/badge/Lizenz-AGPL--3.0-1b4aa8)](LICENSE)
 [![Powered by Ubden®](https://img.shields.io/badge/powered%20by-Ubden%C2%AE-17325c)](https://www.ubden.com)
 
-**Tische, Bestellungen, Küche, Kasse, QR-Karte, Lieferung, Reservierungen, Lager und Berichte in einem Programm.** Es läuft auf dem Windows-Computer an Ihrer Theke. Telefone, Tablets und Küchenmonitor verbinden sich über Ihr eigenes WLAN mit dem Browser. Kein Konto, kein Abo, keine Cloud: Fällt das Internet aus, geht der Betrieb weiter, und Ihre Umsätze bleiben im Haus.
+**Tische, Bestellungen, Küche, Kasse, QR-Karte, Lieferung, Reservierungen, Lager und Berichte in einem Programm.** Es läuft auf dem Computer an Ihrer Theke, unter Windows, Linux oder Mac. Telefone, Tablets und Küchenmonitor verbinden sich über Ihr eigenes WLAN mit dem Browser. Kein Konto, kein Abo, keine Cloud: Fällt das Internet aus, geht der Betrieb weiter, und Ihre Umsätze bleiben im Haus.
 
 > **Hinweis für Deutschland:** Ohne zertifizierte TSE bleibt das Programm im Trainingsmodus und druckt keine echten Belege. Mehr dazu unter [Vor dem ersten Verkauf](#vor-dem-ersten-verkauf).
 
@@ -25,23 +25,30 @@ Ohne Installation und ohne Anmeldung. Das echte Programm läuft mit einem erfund
 - **Alles ist live.** Wird ein Tisch an der Kasse abgerechnet, ist er auf allen Telefonen sofort frei, ohne Neuladen. Mit 30 Geräten und den Daten eines Jahres dauerte eine Bestellung auf unserem Testrechner rund 20 ms.
 - **Keine Bestellung geht verloren.** Verliert ein Telefon das WLAN, wartet die Bestellung dort und wird genau einmal gesendet. Ist das Papier leer, wartet der Bon und wird später gedruckt.
 - **Wenige Handgriffe.** Einmal tippen öffnet den Tisch, einmal tippen fügt den Artikel hinzu. Portion, Extras und Notiz erscheinen bei langem Druck.
+- **Hält sich selbst aktuell.** Neue Versionen kommen von dieser Seite. Installiert wird, wenn kein Tisch offen ist, und erst nach einer Sicherung. Startet die neue Version nicht, kommt die alte zurück.
 - **Keine Zusatzmodule.** QR-Karte, Küchenmonitor, Lieferung, Lager und Berichte sind enthalten, für beliebig viele Geräte.
 - **Quelloffen.** Sie dürfen den Code unter AGPL-3.0 lesen, ändern und weitergeben.
 
 ## Installation
 
-| | |
-|---|---|
-| **1. Herunterladen** | `ubiPos-Setup-….exe` aus der [neuesten Version](https://github.com/ubden/ubiPos/releases/latest), für Windows 10 oder 11, 64 Bit |
-| **2. Installieren** | Datei auf dem Kassencomputer ausführen. Das Programm wird als Windows-Dienst installiert und startet mit dem Computer. |
-| **3. Einrichten** | Im geöffneten Fenster wählen Sie, wie Sie beginnen: **neu einrichten** oder erst **mit Demodaten ausprobieren**. |
-| **4. Geräte verbinden** | Unter **Einstellungen › Geräte** den QR-Code mit den Kellner-Telefonen und dem Küchenmonitor scannen. |
+**1. Installieren** auf dem Kassencomputer:
 
-- Die Installationsdatei ist noch nicht signiert, deshalb zeigt Windows unter Umständen einen blauen Hinweis. Wählen Sie **Weitere Informationen › Trotzdem ausführen**.
+| System | So geht es | Ab Version |
+|---|---|---|
+| **Windows** 10, 11 | `ubiPos-Setup-….exe` aus der [neuesten Version](https://github.com/ubden/ubiPos/releases/latest) ausführen. Die Datei ist noch nicht signiert, deshalb zeigt Windows unter Umständen einen blauen Hinweis: **Weitere Informationen › Trotzdem ausführen**. | 0.1.0 |
+| **Linux** mit systemd, x64 oder ARM | `curl -fsSLO https://github.com/ubden/ubiPos/releases/latest/download/install.sh && sudo sh install.sh` | 0.2.0 |
+| **Mac** mit Apple- oder Intel-Prozessor | derselbe Befehl im Terminal | 0.2.0 |
+| **Docker** | `docker compose up -d`, auch mit PostgreSQL: [docs/docker.md](docs/docker.md#deutsch) | 0.2.0 |
+
+**2. Einrichten.** `http://localhost:4100` öffnen (unter Windows geschieht das von selbst) und **neu einrichten** oder erst **mit Demodaten ausprobieren**.
+
+**3. Geräte verbinden.** Unter **Einstellungen › Geräte** den QR-Code mit den Kellner-Telefonen und dem Küchenmonitor scannen. Das Telefon zeigt danach, wie ubiPos als App auf den Startbildschirm kommt.
+
 - Eine SSD ist empfohlen, weil jeder Verkauf sofort auf die Platte geschrieben wird. 4 GB Arbeitsspeicher genügen.
-- Die Daten liegen in `C:\ProgramData\ubiPos` und bleiben bei einer Deinstallation erhalten. Die Firewall wird nur für das lokale Netz geöffnet.
+- Das Programm läuft als Dienst und startet mit dem Computer. Bei einer Deinstallation bleiben Ihre Daten erhalten: `C:\ProgramData\ubiPos`, `/var/lib/ubipos` oder `/Library/Application Support/ubiPos`.
+- Ab Version 0.2.0 installieren sich Updates von selbst. Unter **Einstellungen › Über das Programm** schalten Sie das ab oder aktualisieren mit einem Tippen.
+- Die Daten liegen in einer einzigen SQLite-Datei. Wer einen eigenen Datenbankserver bevorzugt, nutzt PostgreSQL ab Version 14.
 - Pakete für winget und den Microsoft Store sind vorbereitet, dort aber noch nicht gelistet.
-- Zum Aktualisieren die neue Installationsdatei ausführen, am besten nach dem Tagesabschluss.
 
 Die Demodaten enthalten eine bebilderte Speisekarte, Tische, Personal, Lager und Umsätze von 45 Tagen. Belege tragen den Aufdruck DEMO. Zu Ihrer eigenen Einrichtung wechseln Sie jederzeit.
 
@@ -78,13 +85,23 @@ Außerdem enthalten:
 
 ## Vergleich
 
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/de/comparison-narrow-dark.webp">
+<source media="(max-width: 600px)" srcset="docs/images/de/comparison-narrow.webp">
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/de/comparison-dark.webp">
+<img src="docs/images/de/comparison.webp" alt="Vergleich von ubiPos mit SambaPOS V5 Pro, Adisyo, Loyverse, Odoo Restaurant und orderbird PRO. ubiPos ist kostenlos und quelloffen; Küchenmonitor, QR-Karte, Lager, Reservierungen und Anruferkennung sind enthalten. Alles steht in der Tabelle darunter." width="100%">
+</picture>
+
+<details>
+<summary>Dasselbe als Tabelle, mit Anmerkungen und Quellen</summary>
+
 Stand 28. Dezember 2026, nach den Angaben der Anbieter auf ihren eigenen Seiten.
 
 | | ubiPos | SambaPOS V5 Pro | Adisyo | Loyverse | Odoo Restaurant | orderbird PRO |
 |---|---|---|---|---|---|---|
 | Preis | **0 €** | einmalig 339 $ | ab 1.250 ₺ im Monat | kostenlos, Zusätze ab 5 $ im Monat | eine App kostenlos, sonst nach Tarif | ab 99,90 € im Monat ¹ |
 | Quelloffen | **ja, AGPL-3.0** | nein | nein | nein | Community-Version | nein |
-| Wo es läuft | **auf Ihrem Computer**, Geräte per Browser | auf Ihrem Windows-Computer | Cloud | iPhone, iPad, Android | Cloud oder eigener Server, per Browser | iPad |
+| Wo es läuft | **auf Ihrem Computer**: Windows, Linux, Mac; Geräte per Browser | auf Ihrem Windows-Computer | Cloud | iPhone, iPad, Android | Cloud oder eigener Server, per Browser | iPad |
 | Ohne Internet | **ja, alles in Ihrem Netz** ² | ja | Bestellungen, später abgeglichen | Verkauf, später abgeglichen | ja, später abgeglichen | – |
 | Tischplan | ja | ja | ja | – | ja | – |
 | Küchenmonitor | **enthalten** | 69 $ im Jahr je Gerät | ab Tarif Standart | enthalten | ja | 29,90 € im Monat je Bildschirm |
@@ -99,6 +116,8 @@ Stand 28. Dezember 2026, nach den Angaben der Anbieter auf ihren eigenen Seiten.
 
 Quellen: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https://sambapos.com/sambapos-kds/), [TSS](https://sambapos.com/regulation-tss-for-germany/), [Ingenico](https://sambapos.com/okc-for-ingenico-gmp3/)), Adisyo ([Produkt](https://adisyo.com/), [Preise](https://adisyo.com/adisyon-programi-pos-sistemi-fiyatlari)), Loyverse ([Preise](https://loyverse.com/pricing), [Restaurants](https://loyverse.com/restaurants-pos), [Küchenmonitor](https://loyverse.com/kitchen-display-system)), Odoo ([Restaurant](https://www.odoo.com/app/point-of-sale-restaurant), [Funktionen](https://www.odoo.com/app/point-of-sale-features), [Versionen](https://www.odoo.com/page/editions), [Preise](https://www.odoo.com/pricing)), orderbird ([Preise](https://www.orderbird.com/en/pricing), [Küchenmonitor](https://www.orderbird.com/de/kuechenmonitor)). Etwas stimmt nicht mehr? Bitte als [Issue](https://github.com/ubden/ubiPos/issues) melden, wir berichtigen es.
 
+</details>
+
 **Wann ein anderes Programm besser passt:** Sie brauchen Lieferplattformen, mehrere Filialen an einem Ort, Online-Zahlung oder vom ersten Tag an eine zertifizierte Lösung mit Supportvertrag. Dafür sind Cloud-Dienste wie orderbird gemacht.
 
 ## Vor dem ersten Verkauf
@@ -110,9 +129,9 @@ Quellen: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https:
 
 ## Grenzen
 
-- Dies ist Version 0.1.0. Es gibt rund 365 automatische Tests, und für beide Länder wird ein ganzer Arbeitstag im echten Browser durchgespielt. In einem echten Betrieb lief das Programm noch nicht.
+- Dies ist Version 0.2.0. Es gibt rund 380 automatische Tests, und ein ganzer Arbeitstag wird unter Windows, Linux, Mac und Docker im echten Browser durchgespielt. In einem echten Betrieb lief das Programm noch nicht.
 - Drucker, Fiskalgeräte, TSE und Boxen zur Anruferkennung wurden mit Simulatoren geprüft, nicht mit echten Geräten. Die Unterlagen für die türkischen Fiskalgeräte von Pavo, Token (Beko) und Ingenico gibt es nur mit Vertrag, diese Anschlüsse fehlen noch.
-- Der Server läuft nur unter Windows. Telefonen, Tablets und Bildschirmen genügt ein aktueller Browser.
+- Unter Linux und Mac laufen USB-Drucker über CUPS, die Anruferbox CIDSHOW nur unter Windows.
 - Lieferplattformen, Online-Zahlung, mehrere Filialen, Waagen und Etikettendrucker gibt es nicht.
 
 ## Entwicklung
@@ -125,7 +144,7 @@ pnpm dev
 node scripts/demo.ts DE
 ```
 
-Durchgehend TypeScript: Fastify, SQLite, React. Regeln und Ordner stehen in [CLAUDE.md](CLAUDE.md), die Funktionsweise in [docs/gelistirme.md](docs/gelistirme.md) (beide auf Türkisch). Für eine neue Sprache übersetzen Sie einen Ordner mit JSON-Dateien. Die [Browser-Demo](demo/README.md) entsteht aus demselben Code.
+Durchgehend TypeScript: Fastify, SQLite oder PostgreSQL, React. Regeln und Ordner stehen in [CLAUDE.md](CLAUDE.md), die Funktionsweise in [docs/gelistirme.md](docs/gelistirme.md) (beide auf Türkisch). Für eine neue Sprache übersetzen Sie einen Ordner mit JSON-Dateien. Die [Browser-Demo](demo/README.md) entsteht aus demselben Code.
 
 ## Das frühere ubiPos
 

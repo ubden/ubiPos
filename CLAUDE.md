@@ -1,6 +1,6 @@
 # ubiPos geliştirme kuralları
 
-Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu, mutfak ekranı tarayıcıyla bağlanır. İnternet gerekmez. Lisans AGPL-3.0. Kod adları İngilizce, yorumlar ve commit mesajları Türkçe.
+Kafe/restoran adisyon programı. Bir bilgisayar (Windows, Linux, Mac veya Docker) sunucudur; kasa, garson telefonu, mutfak ekranı tarayıcıyla bağlanır. İnternet gerekmez. Lisans AGPL-3.0. Kod adları İngilizce, yorumlar ve commit mesajları Türkçe.
 
 ## Klasörler
 - `packages/core` saf hesap (para, vergi, hesap bölme, iş günü, durum geçişleri). Yan etkisiz, testli.
@@ -24,6 +24,7 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - Yeni kayıtların kimliğini istemci üretir (`newId()`), sunucu `PUT /x/:id` ile ekler/günceller. Silme yerine `archivedAt`.
 - `ctx.emit('konu', id?)` ekranları tazeler; anlık veri gerekiyorsa `{ type, data }` eklenir. İşlem sonrası iş: `ctx.after(fn)`. İstek dışı işler: `new Ctx(app).run(() => …)`.
 - Ayarlar: `app.settings.get/set`, tipler `kernel/settings.ts`. İş günü: `ctx.businessDate`. Boşluksuz sayaç: `ctx.next('anahtar')`.
+- Kayıtlar SQLite'ta veya (`UBIPOS_DATABASE_URL`) PostgreSQL'dedir. Sorguyu SQLite yazımıyla yaz; `db/pg/translate.ts` çevirir, karşılığı olmayan işlevi oraya ekle. PostgreSQL denemesi: `UBIPOS_TEST_POSTGRES=postgres://… pnpm exec vitest run apps/server`.
 - Drizzle, `sql` içindeki alt sorguda tablo adını düşürür: `customers.id` gibi elle yaz.
 - Şema değişirse `bash scripts/reset-migrations.sh` (ilk sürüme kadar tek göç). `0001_guards.sql` elle yazılmıştır.
 - TypeScript dosyaları doğrudan Node ile çalışır: `enum`, parametre özelliği, `namespace` yok; import yolları `.ts` uzantılı.
@@ -45,9 +46,10 @@ Kafe/restoran adisyon programı. Bir bilgisayar sunucudur; kasa, garson telefonu
 - `pnpm dev`; ayrı kopya için `UBIPOS_PORT`, `UBIPOS_GUEST_PORT`, `UBIPOS_HTTPS_PORT`, `UBIPOS_WEB_PORT` ver (veri `data/` klasöründedir, her çalışma kopyasının kendi verisi olur). `node scripts/demo.ts [TR|DE] http://localhost:<UBIPOS_PORT>` deneme verisi kurar.
 - `node e2e/shot.ts <yol> <çıktı.png> --size 375x812 --dark --lang de --do "click:…; fill:…=…"` ekran görüntüsü alır (yolu baştaki `/` olmadan yaz).
 - Bitmeden önce: `pnpm --filter <paket> exec tsc -p tsconfig.json`, `pnpm exec biome check .`, `pnpm exec vitest run`, `pnpm i18n:check`.
-- `node scripts/build.ts` kurulum dosyasını üretir (`installer/output`). Ana sürecin yanında açılan sunucu dosyalarının adı `*-worker.ts` veya `*-child.ts` ile biter ki pakete girsin; paketli hâlde yanındaki `.js` aranır. `node e2e/pwa.ts` güvenli bağlantıyı dener. `node e2e/bundle.ts` paketi kurmadan dener. Kurulumdan önce kaydet: pakete giren `source.zip` son git kaydındandır.
+- `node scripts/build.ts` çalıştığı sistemin paketini üretir (`installer/output`: Windows `.exe`, Linux/Mac `.tar.gz`; `--docker` imajın içi). Ana sürecin yanında açılan sunucu dosyalarının adı `*-worker.ts` veya `*-child.ts` ile biter ki pakete girsin; paketli hâlde yanındaki `.js` aranır. `node e2e/pwa.ts [--push]` güvenli bağlantıyı, telefona kurulabilirliği ve önceden inen ekranları dener. `node e2e/bundle.ts` paketi kurmadan dener. Kurulumdan önce kaydet: pakete giren `source.zip` son git kaydındandır.
 - Kurulu hizmet: `UBIPOS_SERVICE=ubiPos pnpm --filter @ubipos/e2e exec playwright test`, sonra `node e2e/installed.ts [kurulum.exe]` (yönetici olarak, yalnız deneme kurulumunda). Hizmet `NT SERVICE\ubiPos` hesabıyla çalışır; kişinin klasörlerini ve ağ parolalarını görmez.
-- `node e2e/pages.ts [klasör]` tarayıcı demosunu dener (önce `pnpm --filter @ubipos/demo run bake`, `… run build`). `node e2e/readme.ts` README görüntülerini üretir. README üç dildedir, birlikte güncellenir.
+- `e2e/unix.ts` (Linux/Mac kurulumu), `e2e/update.ts` (kendini güncelleme, bozuk sürümden dönme) ve `e2e/service.ts` (hizmeti açıp kapatma) yalnız GitHub'ın geçici makinesinde çalıştırılır: `gh workflow run release.yml -f only=unix`.
+- `node e2e/pages.ts [klasör]` tarayıcı demosunu dener (önce `pnpm --filter @ubipos/demo run bake`, `… run build`). `node e2e/readme.ts` README görüntülerini, `node e2e/picture.ts` karşılaştırma görselini üretir (tabloyla birlikte değişir). README üç dildedir, birlikte güncellenir.
 - Yayın: `docs/yayin.md`. `scripts/winget.ts` ve `scripts/store.ts` winget bildirimlerini ve Microsoft Store paketini yazar; `e2e/setup.ts` ve `e2e/store.ts` onları yalnız GitHub'ın geçici makinesinde kurup dener.
 - Demo işletmesi `apps/server/src/modules/system/demo.ts` ile kurulur; yeni alan eklenince demo verisine de örnek ekle. Ürün görselleri `apps/server/assets/samples/`.
 - Depo: `github.com/ubden/ubiPos` (herkese açık). Yalnız istenince gönder; kişisel veri, parola ve yerel yol girmesin.

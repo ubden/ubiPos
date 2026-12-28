@@ -1,17 +1,29 @@
 # Sürüm yayımlama
 
-Bir etiket göndermek yeter; gerisini `.github/workflows/release.yml` yapar: kurulum dosyasını, winget bildirimlerini ve Store paketini derler, geçici bir Windows'a kurup dener, GitHub'da sürümü yayımlar.
+Bir etiket göndermek yeter; gerisini `.github/workflows/release.yml` yapar. Her paketi kendi sisteminde derler, GitHub'ın geçici makinesine kurup bir iş gününü baştan sona dener, sonra hepsini tek sürümde yayımlar.
+
+| İş | Makine | Çıkan dosya |
+|---|---|---|
+| Windows | Windows x64 | `ubiPos-Setup-….exe`, winget bildirimleri, Store paketi |
+| Linux, Mac | Linux x64 ve ARM64, Mac Apple ve Intel | `ubiPos-…-linux-x64.tar.gz` gibi dört paket ve `install.sh` |
+| Docker | x64 ve ARM64 | `ghcr.io/ubden/ubipos:<sürüm>` ve `latest` |
+
+Windows, Linux ve Mac denemelerinde programın kendini güncellemesi ve bozuk sürümden dönmesi de sahte bir sürüm sayfasıyla denenir (`e2e/update.ts`).
 
 1. `package.json` içindeki `version` değerini artırın, `CHANGELOG.md` dosyasına `## <sürüm>` başlığıyla değişiklikleri yazın, kaydedin.
-2. Önce denemek için GitHub'da **Actions › Release › Run workflow**. Dosyalar çalışmanın sonunda indirilebilir, hiçbir şey yayımlanmaz.
+2. Önce denemek için GitHub'da **Actions › Release › Run workflow**. Dosyalar çalışmanın sonunda indirilebilir, hiçbir şey yayımlanmaz. `only` alanından yalnız `windows`, `unix` veya `docker` seçilebilir.
 3. `git tag v<sürüm>` ve `git push origin main v<sürüm>`.
 
-Yayımlanan `.exe` dosyasını sonradan değiştirmeyin: winget özeti tutmaz. Hata varsa yeni sürüm çıkarın.
+Yayımlanan dosyaları sonradan değiştirmeyin: winget özeti tutmaz. Hata varsa yeni sürüm çıkarın.
+
+**Kurulu programlar yeni sürümü kendiliğinden alır.** Etiket gönderildikten sonra 12 saat içinde haberleri olur ve işletme boşken kurarlar. Ön sürüm olarak işaretlenen sürüm kimseye gitmez. Dosya adları (`ubiPos-Setup-<sürüm>.exe`, `ubiPos-<sürüm>-linux-x64.tar.gz`…) güncelleyicinin aradığı adlardır, değiştirmeyin.
+
+**Docker imajı ilk kez yayımlanınca gizlidir.** Bir kez **github.com/users/ubden/packages › ubipos › Package settings › Change visibility** bölümünden herkese açın.
 
 Bu bilgisayarda aynı dosyalar:
 
 ```
-node scripts/build.ts     # kurulum dosyası
+node scripts/build.ts     # bu sistemin paketi: Windows'ta .exe, Linux ve Mac'te .tar.gz
 node scripts/winget.ts    # installer/output/winget
 node scripts/store.ts     # installer/output/store (Windows SDK ister)
 ```
@@ -37,7 +49,7 @@ Store paketinde Windows hizmeti yoktur; Microsoft bunu çoğu durumda kabul etme
 | Sunucu | Windows hizmeti, kimse oturum açmadan çalışır | Oturum açılınca başlar |
 | Kayıtlar | `C:\ProgramData\ubiPos` | `C:\Users\<ad>\ubiPos` |
 | Ağ | Yerel ağa açık | Yalnız "Özel" ağa açık; Wi-Fi "Ortak" ise telefon bağlanamaz |
-| Güncelleme | Yeni kurulum dosyası veya winget | Store kendiliğinden |
+| Güncelleme | Program kendisi, GitHub'dan | Store kendiliğinden |
 | İmza | Yok (mavi uyarı çıkabilir) | Microsoft imzalar, uyarı çıkmaz |
 
 **İlk başvuru:**

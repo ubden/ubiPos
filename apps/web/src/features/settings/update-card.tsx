@@ -34,7 +34,7 @@ export function UpdateCard() {
       {data.error ? <Notice hue={data.error === 'failed' ? 'coral' : 'amber'}>{t(`update.${data.error}`)}</Notice> : null}
       {release ? (
         <>
-          {release.notes ? <p className="max-h-60 overflow-y-auto rounded-ctl bg-sunk p-4 leading-relaxed whitespace-pre-line">{release.notes.replace(/^#+ /gm, '').replace(/^[*-] /gm, '• ').replace(/\*\*|`/g, '').trim()}</p> : null}
+          {release.notes ? <p className="max-h-60 overflow-y-auto rounded-ctl bg-sunk p-4 leading-relaxed whitespace-pre-line">{release.notes.replace(/^#+ v?[\d.]+\s*$/m, '').replace(/^#+ /gm, '').replace(/^[*-] /gm, '• ').replace(/\*\*|`/g, '').trim()}</p> : null}
           {way === 'self' ? null : <p className="text-pretty">{t(`update.way.${way}`)}</p>}
           {command ? <code className="block overflow-x-auto rounded-ctl bg-sunk px-4 py-3 text-[15px] whitespace-nowrap">{command}</code> : null}
           <a href={release.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4">{t('update.page')}</a>

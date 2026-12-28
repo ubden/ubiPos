@@ -30,6 +30,8 @@ async function warm(): Promise<void> {
   const reg = await navigator.serviceWorker.ready;
   reg.active?.postMessage({ type: 'warm', all, want: all.filter((f) => !f.includes('/dil-') || langs.some((l) => f.includes(`/${l}-`))) });
 }
+/** Bağlantı yoksa gelince yeniden dener. */
+const warmSoon = () => void warm().catch(() => window.addEventListener('online', warmSoon, { once: true }));
 /** Uygulama öne gelince simgedeki sayı ve eski bildirimler kalkar. */
 function seen(): void {
   if (document.visibilityState !== 'visible') return;
@@ -76,7 +78,7 @@ export function initPwa(): void {
     installed();
     if (location.pathname === '/install') history.replaceState(null, '', `/${location.search}`);
   }
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js').then(() => setTimeout(() => void warm(), 4000)).catch(() => {});
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js').then(() => setTimeout(warmSoon, 4000)).catch(() => {});
   document.addEventListener('visibilitychange', seen);
   seen();
   // Sertifikası kurulu telefon eski adresten açılırsa güvenli adrese geçer.

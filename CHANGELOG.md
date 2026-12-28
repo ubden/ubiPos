@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.2.0
+
+- **Linux and Mac:** packages for Linux (x64, ARM64) and Mac (Apple, Intel), installed as a service with one command
+- **Docker:** an image for x64 and ARM64
+- **PostgreSQL:** can be used instead of SQLite; backups move between the two
+- **Updates by itself:** new versions are found on GitHub and installed when no table is open, after a backup. Under **Settings › About** you can update with one tap or switch it off
+- **On the phone:** clear steps for adding ubiPos to the home screen, in the language of the phone. On iPhone the app takes over the pairing by itself. All screens are stored on the phone, and the icon shows unread notifications
+- Product pictures on the order screens
+
+**Install:**
+
+| | |
+|---|---|
+| Windows 10, 11 | `ubiPos-Setup-0.2.0.exe` |
+| Linux, Mac | `curl -fsSLO https://github.com/ubden/ubiPos/releases/latest/download/install.sh && sudo sh install.sh` |
+| Docker | [docs/docker.md](https://github.com/ubden/ubiPos/blob/main/docs/docker.md) |
+
+The files are not signed yet, so Windows may show a blue notice: choose **More info › Run anyway**. **If you use 0.1.0,** run the new file once; your records stay. Later versions install themselves.
+
+Please read [Before you sell](https://github.com/ubden/ubiPos#before-you-sell) and [Limits](https://github.com/ubden/ubiPos#limits) first: fiscal devices, TSE, printers and caller ID boxes were tested with simulators only.
+
+[Türkçe](https://github.com/ubden/ubiPos/blob/main/README.tr.md) · [Deutsch](https://github.com/ubden/ubiPos/blob/main/README.de.md) · [Demo](https://ubden.github.io/ubiPos/)
+
 ## 0.1.0
 
 First public version.

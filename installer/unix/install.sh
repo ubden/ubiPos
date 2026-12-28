@@ -56,10 +56,20 @@ port() {
   p=$(sed -n 's/^UBIPOS_PORT=//p' "$CONF" 2>/dev/null | tail -n 1)
   echo "${p:-4100}"
 }
+# Açılıp kapanan sürüm için bir buçuk dakika beklenmez.
+crashing() {
+  if [ "$SYSTEM" = linux ]; then
+    n=$(systemctl show -p NRestarts --value ubipos 2>/dev/null) limit=10
+  else
+    n=$(launchctl print system/com.ubden.ubipos 2>/dev/null | awk '$1 == "runs" { print $3; exit }') limit=4
+  fi
+  [ "${n:-0}" -ge $limit ]
+}
 healthy() {
   i=0
   while [ $i -lt 90 ]; do
     if "$APP/node" -e "fetch('http://127.0.0.1:$(port)/api/health', { signal: AbortSignal.timeout(2000) }).then((r) => r.json()).then((b) => process.exit(b.version === '$1' ? 0 : 1), () => process.exit(1))"; then return 0; fi
+    if crashing; then return 1; fi
     sleep 1
     i=$((i + 1))
   done

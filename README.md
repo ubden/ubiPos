@@ -2,7 +2,7 @@
 
 **English** | [Türkçe](README.tr.md) | [Deutsch](README.de.md)
 
-<img src="docs/images/en/hero.webp" alt="ubiPos: the floor plan on the counter computer and the order screen with caller ID on a waiter's phone" width="100%">
+<img src="docs/images/en/hero.webp" alt="ubiPos for Windows, Linux and Mac: the floor plan on the counter computer and the order screen on a waiter's phone" width="100%">
 
 [![Live demo](https://img.shields.io/badge/live_demo-open-e07a00)](https://ubden.github.io/ubiPos/?lang=en)
 [![Version](https://img.shields.io/github/v/release/ubden/ubiPos?label=version&color=1b4aa8)](https://github.com/ubden/ubiPos/releases/latest)
@@ -10,7 +10,7 @@
 [![AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-1b4aa8)](LICENSE)
 [![Powered by Ubden®](https://img.shields.io/badge/powered%20by-Ubden%C2%AE-17325c)](https://www.ubden.com)
 
-**Tables, orders, kitchen, payments, QR menu, delivery, reservations, stock and reports in one program.** It runs on the Windows computer at your counter. Phones, tablets and the kitchen screen join over your own Wi-Fi with a browser. There is no account, no subscription and no cloud: service goes on when the internet is down, and your sales stay in your venue.
+**Tables, orders, kitchen, payments, QR menu, delivery, reservations, stock and reports in one program.** It runs on the computer at your counter, with Windows, Linux or Mac. Phones, tablets and the kitchen screen join over your own Wi-Fi with a browser. There is no account, no subscription and no cloud: service goes on when the internet is down, and your sales stay in your venue.
 
 ### [Try it in your browser](https://ubden.github.io/ubiPos/?lang=en)
 
@@ -23,23 +23,30 @@ No installation and no sign-up. The real program runs inside your browser with a
 - **Everything is live.** Close a table at the till and it is free on every phone at once, without reloading. With 30 devices and a year of data, an order took about 20 ms on our test computer.
 - **Orders do not get lost.** If a phone drops off the Wi-Fi, the order waits on the phone and is sent exactly once. If the printer runs out of paper, the ticket waits and is printed later.
 - **Few taps.** One tap opens a table, one tap adds a product. Hold a product for portions, extras and notes.
+- **It keeps itself up to date.** New versions come from this page. They are installed when no table is open, after a backup, and the old version returns if the new one does not start.
 - **No add-ons to buy.** QR menu, kitchen display, delivery, stock and reports are all included, for any number of devices.
 - **Open source.** You can read, change and share the code under AGPL-3.0.
 
 ## Installation
 
-| | |
-|---|---|
-| **1. Download** | `ubiPos-Setup-….exe` from the [latest version](https://github.com/ubden/ubiPos/releases/latest), for Windows 10 or 11, 64 bit |
-| **2. Install** | Run the file on the counter computer. The program is installed as a Windows service and starts with the computer. |
-| **3. Set up** | A window opens and asks how you would like to start: **from scratch**, or **with demo data** to look around first. |
-| **4. Connect devices** | Open **Settings › Devices** and scan the QR code with the waiter phones and the kitchen screen. |
+**1. Install** on the computer at your counter:
 
-- The installer is not signed yet, so Windows may show a blue notice. Choose **More info › Run anyway**.
+| System | How | From version |
+|---|---|---|
+| **Windows** 10, 11 | Run `ubiPos-Setup-….exe` from the [latest version](https://github.com/ubden/ubiPos/releases/latest). It is not signed yet, so Windows may show a blue notice: choose **More info › Run anyway**. | 0.1.0 |
+| **Linux** with systemd, x64 or ARM | `curl -fsSLO https://github.com/ubden/ubiPos/releases/latest/download/install.sh && sudo sh install.sh` | 0.2.0 |
+| **Mac** with Apple or Intel processor | the same command in Terminal | 0.2.0 |
+| **Docker** | `docker compose up -d`, also with PostgreSQL: [docs/docker.md](docs/docker.md) | 0.2.0 |
+
+**2. Set up.** Open `http://localhost:4100` (on Windows it opens by itself) and start **from scratch**, or **with demo data** to look around first.
+
+**3. Connect devices.** Scan the QR code under **Settings › Devices** with the waiter phones and the kitchen screen. The phone then shows how to add ubiPos to the home screen as an app.
+
 - An SSD is recommended, because every sale is written to disk at once. 4 GB of memory is enough.
-- Data is kept in `C:\ProgramData\ubiPos` and stays there when you uninstall. The firewall is opened for the local network only.
+- The program runs as a service and starts with the computer. Your data stays when you uninstall: `C:\ProgramData\ubiPos`, `/var/lib/ubipos` or `/Library/Application Support/ubiPos`.
+- Updates install themselves from version 0.2.0 on. You can switch this off, or update with one tap, under **Settings › About**.
+- Records are kept in one SQLite file. If you prefer your own database server, PostgreSQL 14 or newer works too.
 - Packages for winget and the Microsoft Store are prepared but not listed there yet.
-- To update, run the new installer. Do it after the end of day.
 
 The demo data brings a menu with pictures, tables, staff, stock and 45 days of sales. Its receipts are marked DEMO, and you can switch to your own setup at any time.
 
@@ -76,13 +83,23 @@ Also included:
 
 ## Comparison
 
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/en/comparison-narrow-dark.webp">
+<source media="(max-width: 600px)" srcset="docs/images/en/comparison-narrow.webp">
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/en/comparison-dark.webp">
+<img src="docs/images/en/comparison.webp" alt="Comparison of ubiPos with SambaPOS V5 Pro, Adisyo, Loyverse, Odoo Restaurant and orderbird PRO. ubiPos costs nothing, is open source and includes kitchen display, QR menu, stock, reservations and caller ID; the full table is below." width="100%">
+</picture>
+
+<details>
+<summary>The same as a table, with notes and sources</summary>
+
 As of 28 December 2026, from the vendors' own pages.
 
 | | ubiPos | SambaPOS V5 Pro | Adisyo | Loyverse | Odoo Restaurant | orderbird PRO |
 |---|---|---|---|---|---|---|
 | Price | **€0** | $339 once | from ₺1,250 a month | free, add-ons from $5 a month | one app free, then by plan | from €99.90 a month ¹ |
 | Open source | **yes, AGPL-3.0** | no | no | no | Community edition | no |
-| Where it runs | **your own computer**, devices by browser | your own Windows computer | cloud | iPhone, iPad, Android | cloud or your own server, by browser | iPad |
+| Where it runs | **your own computer**: Windows, Linux, Mac; devices by browser | your own Windows computer | cloud | iPhone, iPad, Android | cloud or your own server, by browser | iPad |
 | Without internet | **yes, everything on your network** ² | yes | taking orders, synced later | sales, synced later | yes, synced later | – |
 | Floor plan | yes | yes | yes | – | yes | – |
 | Kitchen display | **included** | $69 a year per device | from the Standard plan | included | yes | €29.90 a month per screen |
@@ -97,6 +114,8 @@ As of 28 December 2026, from the vendors' own pages.
 
 Sources: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https://sambapos.com/sambapos-kds/), [TSS](https://sambapos.com/regulation-tss-for-germany/), [Ingenico](https://sambapos.com/okc-for-ingenico-gmp3/)), Adisyo ([product](https://adisyo.com/), [prices](https://adisyo.com/adisyon-programi-pos-sistemi-fiyatlari)), Loyverse ([prices](https://loyverse.com/pricing), [restaurants](https://loyverse.com/restaurants-pos), [kitchen display](https://loyverse.com/kitchen-display-system)), Odoo ([restaurant](https://www.odoo.com/app/point-of-sale-restaurant), [features](https://www.odoo.com/app/point-of-sale-features), [editions](https://www.odoo.com/page/editions), [prices](https://www.odoo.com/pricing)), orderbird ([prices](https://www.orderbird.com/en/pricing), [kitchen monitor](https://www.orderbird.com/de/kuechenmonitor)). Something out of date? Please open an [issue](https://github.com/ubden/ubiPos/issues) and we will correct it.
 
+</details>
+
 **When another program fits better:** you need delivery platforms connected, several branches in one place, online payment, or a certified solution with a support contract from day one. Cloud services such as Adisyo and orderbird are made for that.
 
 ## Before you sell
@@ -107,9 +126,9 @@ Sources: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https:
 
 ## Limits
 
-- This is version 0.1.0. It has about 365 automated tests and a full working day is played through in a real browser for both countries, but it has not run in a real restaurant yet.
+- This is version 0.2.0. It has about 380 automated tests, and a full working day is played through in a real browser on Windows, Linux, Mac and Docker, but it has not run in a real restaurant yet.
 - Printers, fiscal devices, TSE and caller ID boxes were tested with simulators, not with real devices. For the fiscal devices of Pavo, Token (Beko) and Ingenico the documents come with a contract; their connection is not written yet.
-- The server runs on Windows only. Phones, tablets and screens only need a current browser.
+- On Linux and Mac, USB printers are reached through CUPS, and the CIDSHOW caller ID box works on Windows only.
 - There are no delivery platforms, online payment, multiple branches, scales or label printers.
 
 ## Developers
@@ -122,7 +141,7 @@ pnpm dev
 node scripts/demo.ts DE
 ```
 
-TypeScript throughout: Fastify, SQLite, React. Start with [CLAUDE.md](CLAUDE.md) for the rules and the folder layout and [docs/gelistirme.md](docs/gelistirme.md) for how it works (both in Turkish). Adding a language means translating one folder of JSON files. The [browser demo](demo/README.md) is built from the same code.
+TypeScript throughout: Fastify, SQLite or PostgreSQL, React. Start with [CLAUDE.md](CLAUDE.md) for the rules and the folder layout and [docs/gelistirme.md](docs/gelistirme.md) for how it works (both in Turkish). Adding a language means translating one folder of JSON files. The [browser demo](demo/README.md) is built from the same code.
 
 ## The earlier ubiPos
 
