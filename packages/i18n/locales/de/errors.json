@@ -87,5 +87,6 @@
   "MAIL_UNREACHABLE": "Der Mailserver ist nicht erreichbar. Servername, Port und Internet prüfen.",
   "MAIL_REFUSED": "Der Mailserver hat die Adresse abgelehnt.",
   "MAIL_SECRET_LOST": "Das gespeicherte Passwort ist nicht lesbar. Bitte neu eingeben.",
-  "MAIL_UNKNOWN": "Die E-Mail konnte nicht gesendet werden. Einstellungen prüfen."
+  "MAIL_UNKNOWN": "Die E-Mail konnte nicht gesendet werden. Einstellungen prüfen.",
+  "NO_PRINTER": "Zuerst unter Einstellungen, Drucker einen Drucker anlegen."
 }

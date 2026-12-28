@@ -34,7 +34,7 @@ export interface ApiErrorBody {
 /** Ekranların hangi veriyi tazeleyeceğini söyleyen konular. */
 export const TOPICS = [
   'floor', 'orders', 'kitchen', 'catalog', 'settings', 'users', 'devices', 'printing', 'billing', 'cash', 'customers',
-  'calls', 'delivery', 'reservations', 'stock', 'guest', 'fiscal',
+  'calls', 'delivery', 'reservations', 'stock', 'guest', 'fiscal', 'rules',
 ] as const;
 export type Topic = (typeof TOPICS)[number];
 
@@ -44,6 +44,8 @@ export interface ServerEvent {
   /** Yalnızca anında gösterilmesi gereken olaylar veri taşır (arayan numara, garson çağrısı). */
   type?: string;
   data?: unknown;
+  /** Yalnız bu rollerdeki kişilere gider; boş liste giriş yapmış herkes demektir. */
+  to?: string[];
 }
 export type ServerMessage =
   | { type: 'hello'; seq: number; serverId: string }

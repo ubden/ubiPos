@@ -1,4 +1,4 @@
-import { DEFAULT_ROLES, type Translations, zOrderSettings, zReceiptSettings, type zSetup } from '@qr/contracts';
+import { DEFAULT_ROLES, type Translations, zOrderSettings, presetTemplate, type zSetup } from '@qr/contracts';
 import { COUNTRIES, newId } from '@qr/core';
 import type { z } from 'zod';
 import type { Ctx } from '../../kernel/app.ts';
@@ -65,7 +65,7 @@ export function runSetup(ctx: Ctx, input: z.output<typeof zSetup>, pinHash: stri
     name: input.venueName, legalName: '', address: '', phone: '', taxOffice: '', taxNumber: '', website: '', logoId: null, venueType: input.venueType, language: input.language, dayStartMinutes: 300,
   });
   app.settings.set('orders', zOrderSettings.parse({ voidReasons: list('voidReasons'), compReasons: list('compReasons') }));
-  app.settings.set('receipt', zReceiptSettings.parse({ footer: s.t('footer') }));
+  app.settings.set('templates', { receipt: presetTemplate('receipt', 'simple', s.t('footer')), pre_bill: presetTemplate('pre_bill', 'simple', s.t('footer')), kitchen: presetTemplate('kitchen') });
 
   Object.entries(DEFAULT_ROLES).forEach(([key, permissions], sort) => db.insert(roles).values({ id: `role-${key}`, key, name: s.t(`roles.${key}`), permissions: [...permissions], sort }).run());
   const ownerId = newId();

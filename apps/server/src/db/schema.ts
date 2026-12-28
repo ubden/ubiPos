@@ -14,5 +14,6 @@ export * from '../modules/guest/schema.ts';
 export * from '../modules/kitchen/schema.ts';
 export * from '../modules/orders/schema.ts';
 export * from '../modules/reservations/schema.ts';
+export * from '../modules/rules/schema.ts';
 export * from '../modules/stock/schema.ts';
 export * from '../modules/system/schema.ts';

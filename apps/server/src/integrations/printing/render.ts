@@ -14,7 +14,7 @@ export function registerFonts(resourceDir: string): void {
 }
 
 /** 80 mm (576 nokta) için ölçüler; 58 mm'de biraz küçülür. */
-const SIZES = { sm: 20, md: 25, lg: 34, xl: 60 } as const;
+const SIZES = { sm: 20, md: 25, lg: 34, xl: 46, xxl: 60 } as const;
 type Size = keyof typeof SIZES;
 
 interface Pen {
@@ -23,10 +23,12 @@ interface Pen {
   draw: boolean;
   y: number;
   scale: number;
+  /** Son ürün adının başladığı yer; seçenek ve not onun altına hizalanır. */
+  indent?: number;
 }
 const font = (p: Pen, size: Size, bold?: boolean) => {
   const px = Math.round(SIZES[size] * p.scale);
-  p.ctx.font = size === 'xl' ? `800 ${px}px ${WIDE}` : `${bold ? 750 : 500} ${px}px ${TEXT}`;
+  p.ctx.font = size === 'xxl' ? `800 ${px}px ${WIDE}` : `${bold ? 750 : 500} ${px}px ${TEXT}`;
   return px;
 };
 
@@ -89,10 +91,11 @@ function block(p: Pen, b: PrintBlock, assets: Map<PrintBlock, Image | boolean[][
       break;
     }
     case 'item': {
-      const px = font(p, b.size ?? 'md', b.bold ?? b.size === 'lg');
+      const px = font(p, b.size ?? 'md', b.bold);
       const qw = Math.max(ctx.measureText('00').width, ctx.measureText(b.qty).width) + px * 0.5;
       const rw = b.price ? ctx.measureText(b.price).width + 14 : 0;
       const top = p.y;
+      p.indent = qw;
       const rows = wrap(ctx, b.name, width - qw - rw);
       if (p.draw) {
         ctx.fillText(b.qty, 0, top + px);
@@ -108,7 +111,7 @@ function block(p: Pen, b: PrintBlock, assets: Map<PrintBlock, Image | boolean[][
     }
     case 'sub': {
       const px = font(p, b.size ?? 'md', b.bold);
-      const indent = px * 1.6;
+      const indent = p.indent ?? px * 1.6;
       lines(p, wrap(ctx, b.v, width - indent), px, indent);
       break;
     }

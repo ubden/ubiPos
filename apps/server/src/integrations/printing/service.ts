@@ -25,7 +25,7 @@ const EXPIRES_MS = 3 * 3_600_000;
 
 export interface EnqueueInput {
   printerId: string;
-  kind: 'kitchen' | 'pre_bill' | 'receipt' | 'z' | 'test' | 'delivery' | 'drawer' | 'price_list';
+  kind: 'kitchen' | 'pre_bill' | 'receipt' | 'z' | 'test' | 'delivery' | 'drawer' | 'price_list' | 'note';
   /** Aynı anahtar ikinci kez kuyruğa girmez; aynı fiş yanlışlıkla iki kez basılmaz. */
   dedupeKey: string;
   document: PrintDocument;
@@ -152,7 +152,10 @@ export class PrintService {
   }
   /** Ekranda bir kez uyarılır; her yeniden denemede tekrar edilmez. */
   #problem(job: PrintJob, error: string) {
-    return { printerId: job.printerId, printer: this.printer(job.printerId)?.name ?? '', error };
+    const printer = this.printer(job.printerId)?.name ?? '';
+    // Aynı arıza her fişte yeniden haber edilmesin.
+    this.app.rules.happened('printer_problem', { ref: `${job.printerId}:${Math.floor(Date.now() / 1_800_000)}`, vars: { what: printer } });
+    return { printerId: job.printerId, printer, error };
   }
 
   /** Yarıda kalan iş: asla sessizce yeniden basılmaz, kopya olduğu fişte yazar. */

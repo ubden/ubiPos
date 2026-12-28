@@ -1,9 +1,10 @@
+export type PrintSize = 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export type PrintBlock =
-  | { t: 'text'; v: string; size?: 'sm' | 'md' | 'lg' | 'xl'; bold?: boolean; align?: 'left' | 'center' | 'right' }
-  | { t: 'row'; l: string; r: string; size?: 'sm' | 'md' | 'lg' | 'xl'; bold?: boolean }
+  | { t: 'text'; v: string; size?: PrintSize; bold?: boolean; align?: 'left' | 'center' | 'right' }
+  | { t: 'row'; l: string; r: string; size?: PrintSize; bold?: boolean }
   /** Adet + ad + tutar satırı; uzun ad tutarın altına taşmadan kırılır. */
-  | { t: 'item'; qty: string; name: string; price?: string; size?: 'md' | 'lg'; bold?: boolean; strike?: boolean }
-  | { t: 'sub'; v: string; size?: 'md' | 'lg'; bold?: boolean }
+  | { t: 'item'; qty: string; name: string; price?: string; size?: PrintSize; bold?: boolean; strike?: boolean }
+  | { t: 'sub'; v: string; size?: PrintSize; bold?: boolean }
   | { t: 'rule'; style?: 'solid' | 'dash' | 'double' }
   | { t: 'gap'; n?: number }
   | { t: 'banner'; v: string }

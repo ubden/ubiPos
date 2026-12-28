@@ -87,5 +87,6 @@
   "MAIL_UNREACHABLE": "The mail server could not be reached. Check the server name, port and internet.",
   "MAIL_REFUSED": "The mail server refused the address.",
   "MAIL_SECRET_LOST": "The saved password could not be read. Enter it again.",
-  "MAIL_UNKNOWN": "The email could not be sent. Check the settings."
+  "MAIL_UNKNOWN": "The email could not be sent. Check the settings.",
+  "NO_PRINTER": "Add a printer in Settings, Printers first."
 }

@@ -1,4 +1,4 @@
-import { TAX_CLASSES, type TaxClass } from '@qr/core';
+import { type Promo, TAX_CLASSES, type TaxClass } from '@qr/core';
 import { z } from 'zod';
 import { ALLERGENS, type Allergen, type Translations, zColor, zId, zName, zPrice, zText, zTranslations } from './common.ts';
 
@@ -81,4 +81,6 @@ export interface CatalogView {
   notes: { id: string; text: string; categoryId: string | null }[]; layouts: { pos: LayoutPage[]; waiter: LayoutPage[] };
   /** Son 30 günde en çok satılanlar. */
   topProductIds: string[];
+  /** Saatli indirimler; ekran fiyatı kendisi günceller. */
+  promos: Promo[];
 }

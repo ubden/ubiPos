@@ -85,7 +85,7 @@ export class Auth {
       for (const p of row.u.denies) set.delete(p);
     }
     const areaIds = db.select().from(userAreas).where(eq(userAreas.userId, userId)).all().map((a) => a.areaId);
-    const actor: Actor = { id: row.u.id, name: row.u.name, isOwner: row.u.isOwner, language: row.u.language, permissions: set, areaIds };
+    const actor: Actor = { id: row.u.id, name: row.u.name, isOwner: row.u.isOwner, roleId: row.u.roleId, language: row.u.language, permissions: set, areaIds };
     this.#actors.set(userId, actor);
     return actor;
   }

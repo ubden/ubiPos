@@ -132,7 +132,7 @@ export function addLine(id: string, order: OrderView, n: NewLine): void {
     return;
   }
   const lineId = newId();
-  const line: OrderLineView = { id: lineId, productId: n.productId, portionId: n.portionId, name: n.name, portionName: n.portionName, unitPrice: n.unitPrice, qty: n.qty, voidedQty: 0, billedQty: 0, comped: false, discount: 0, modifiers: n.modifiers, note: n.note, course: n.course, status: 'draft', sentAt: null, createdBy: null, createdAt: Date.now(), kitchen: null };
+  const line: OrderLineView = { id: lineId, productId: n.productId, portionId: n.portionId, name: n.name, portionName: n.portionName, unitPrice: n.unitPrice, listPrice: null, qty: n.qty, voidedQty: 0, billedQty: 0, comped: false, discount: 0, modifiers: n.modifiers, note: n.note, course: n.course, status: 'draft', sentAt: null, createdBy: null, createdAt: Date.now(), kitchen: null };
   enqueue(id, {
     apply: (o) => (o.lines.some((l) => l.id === lineId) ? o : { ...o, billRequestedAt: null, lines: [...o.lines, line] }),
     run: (oid) => api.post<OrderView>(`/orders/${oid}/lines`, { lines: [{ id: lineId, productId: n.productId, portionId: n.portionId, qty: n.qty, modifiers: n.modifiers.map((m) => ({ id: m.id, qty: m.qty })), note: n.note, course: n.course, ...(n.openPrice ? { price: n.unitPrice } : {}) }] }),

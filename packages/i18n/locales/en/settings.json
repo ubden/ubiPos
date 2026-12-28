@@ -8,7 +8,7 @@
   },
   "section": {
     "venue": "Business details",
-    "receipt": "Receipt",
+    "receipt": "Receipts",
     "orders": "Taking orders",
     "payments": "Payments and tills",
     "users": "Staff",
@@ -22,7 +22,8 @@
     "backup": "Backup",
     "audit": "Activity log",
     "privacy": "Privacy",
-    "about": "About"
+    "about": "About",
+    "rules": "Rules"
   },
   "venue": {
     "identity": "Identity",
@@ -43,24 +44,6 @@
     "dayStart": "Day starts at",
     "dayStartHint": "Sales before this time count for the previous day.",
     "country": "Country: {{country}}. It cannot be changed after setup."
-  },
-  "receipt": {
-    "texts": "Texts",
-    "header": "Header",
-    "headerHint": "Printed below the address.",
-    "footer": "Footer",
-    "footerHint": "For example: See you again",
-    "content": "Content",
-    "logo": "Print the logo",
-    "logoMissing": "Add a logo under Business details first.",
-    "waiter": "Print the waiter name",
-    "preBill": "Print a bill when requested",
-    "preBillHint": "When off, the bill is only shown on screen.",
-    "wifi": "Guest Wi-Fi",
-    "wifiHint": "A connection QR code is printed at the bottom.",
-    "wifiName": "Network name",
-    "wifiPassword": "Password",
-    "preview": "Preview"
   },
   "orders": {
     "taking": "Orders",

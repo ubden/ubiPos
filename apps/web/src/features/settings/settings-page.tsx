@@ -2,7 +2,7 @@ import type { Permission } from '@qr/contracts';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
 import clsx from 'clsx';
 import {
-  Archive, BadgeInfo, ChevronRight, CreditCard, FileClock, Landmark, type LucideIcon, Mail, Network, PhoneIncoming, Printer, ReceiptText, ShieldCheck, SlidersHorizontal, Smartphone, Store, UserRoundCog, Users,
+  Archive, BadgeInfo, ChevronRight, CreditCard, FileClock, Landmark, type LucideIcon, Mail, Network, PhoneIncoming, Printer, ReceiptText, ShieldCheck, Workflow, SlidersHorizontal, Smartphone, Store, UserRoundCog, Users,
 } from 'lucide-react';
 import { type ComponentType, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,7 @@ const GROUPS: { key: string; items: Section[] }[] = [
   { key: 'business', items: [
     s('venue', Store, 'settings.manage', () => import('./venue-section.tsx')), s('receipt', ReceiptText, 'settings.manage', () => import('./receipt-section.tsx')),
     s('orders', SlidersHorizontal, 'settings.manage', () => import('./orders-section.tsx')), s('payments', CreditCard, 'settings.manage', () => import('./payments-section.tsx')),
+    s('rules', Workflow, 'settings.manage', () => import('./rules-section.tsx')),
   ] },
   { key: 'people', items: [
     s('users', Users, 'users.manage', () => import('./users-section.tsx')), s('roles', UserRoundCog, 'users.manage', () => import('./roles-section.tsx')), s('devices', Smartphone, 'devices.manage', () => import('./devices-section.tsx')),

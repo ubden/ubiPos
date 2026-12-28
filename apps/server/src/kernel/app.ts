@@ -10,6 +10,7 @@ import type { PrintService } from '../integrations/printing/service.ts';
 import type { PushService } from '../integrations/push/service.ts';
 import { auditLog, counters } from '../modules/system/schema.ts';
 import type { BackupService } from '../modules/backup/service.ts';
+import type { RuleService } from '../modules/rules/service.ts';
 import type { Bus } from './bus.ts';
 import { AppError } from './errors.ts';
 import type { LiveView } from './live-view.ts';
@@ -36,6 +37,7 @@ export interface App {
   push: PushService;
   mail: MailService;
   backup: BackupService;
+  rules: RuleService;
   floor: LiveView<FloorView>;
   /** Sunucuyu aynı süreçte yeniden başlatır; geri yükleme ve ağ ayarı için. */
   restart?: () => void;
@@ -46,6 +48,7 @@ export interface Actor {
   name: string;
   isOwner: boolean;
   language: string | null;
+  roleId: string;
   permissions: ReadonlySet<Permission>;
   areaIds: string[];
 }
@@ -86,7 +89,7 @@ export class Ctx {
   get lang(): string {
     return this.user?.language ?? this.app.settings.get('venue').language;
   }
-  emit(topic: Topic, id?: string, extra?: { type: string; data?: unknown }): void {
+  emit(topic: Topic, id?: string, extra?: { type: string; data?: unknown; to?: string[] }): void {
     if (!extra && this.#events.some((e) => e.topic === topic && e.id === id && !e.type)) return;
     this.#events.push({ topic, ...(id ? { id } : {}), ...extra });
   }
@@ -109,6 +112,7 @@ export class Ctx {
       userId: this.user?.id ?? null, userName: this.user?.name ?? null, approverId: this.approver?.id ?? null, approverName: this.approver?.name ?? null,
       deviceId: this.device?.id ?? null, action, entity, entityId, details: details ?? null,
     }).run();
+    this.app.rules.onAudit(this, action, entity, entityId, details);
   }
   /** Boşluksuz artan sayaç. */
   next(key: string): number {

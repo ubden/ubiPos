@@ -685,6 +685,7 @@ CREATE TABLE `order_lines` (
 	`portion_name` text,
 	`portion_factor` integer DEFAULT 1000 NOT NULL,
 	`unit_price` integer NOT NULL,
+	`list_price` integer,
 	`qty` integer NOT NULL,
 	`voided_qty` integer DEFAULT 0 NOT NULL,
 	`billed_qty` integer DEFAULT 0 NOT NULL,
@@ -767,6 +768,29 @@ CREATE TABLE `waitlist` (
 	`note` text DEFAULT '' NOT NULL,
 	`quoted_minutes` integer,
 	`status` text DEFAULT 'waiting' NOT NULL,
+	`created_at` integer NOT NULL,
+	`updated_at` integer NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE `rule_runs` (
+	`id` text PRIMARY KEY NOT NULL,
+	`rule_id` text NOT NULL,
+	`ref` text NOT NULL,
+	`at` integer NOT NULL,
+	`message` text NOT NULL,
+	`error` text
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `rule_runs_once` ON `rule_runs` (`rule_id`,`ref`);--> statement-breakpoint
+CREATE INDEX `rule_runs_at` ON `rule_runs` (`at`);--> statement-breakpoint
+CREATE TABLE `rules` (
+	`id` text PRIMARY KEY NOT NULL,
+	`trigger` text NOT NULL,
+	`action` text NOT NULL,
+	`active` integer DEFAULT true NOT NULL,
+	`when` text NOT NULL,
+	`how` text NOT NULL,
+	`sort` integer DEFAULT 0 NOT NULL,
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL
 );

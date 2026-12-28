@@ -95,5 +95,13 @@
     "body": "If you leave this page your changes will be lost.",
     "leave": "Leave without saving",
     "short": "You have unsaved changes"
+  },
+  "sort": {
+    "handle": "Move {{name}}",
+    "hint": "Press space to pick up, use the arrow keys to choose a place, press space to drop. Esc cancels.",
+    "picked": "{{name}} picked up",
+    "over": "{{name}}, position {{n}}",
+    "dropped": "{{name}} dropped at position {{n}}",
+    "cancelled": "{{name}} stayed in place"
   }
 }

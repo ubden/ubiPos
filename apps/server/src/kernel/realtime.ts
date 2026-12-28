@@ -4,7 +4,7 @@ import type { WebSocket } from 'ws';
 import { type Auth, DEVICE_COOKIE, SESSION_COOKIE } from '../modules/auth/service.ts';
 import type { App } from './app.ts';
 
-interface Client { deviceId: string; session: string | undefined; signedIn: boolean; alive: boolean }
+interface Client { deviceId: string; session: string | undefined; roleId: string | null; alive: boolean }
 
 /**
  * Ekranlara "şu konu değişti" haberi gider; veriyi ekran kendisi tazeler. Böylece yetkisiz cihaza veri sızmaz.
@@ -23,7 +23,7 @@ export function realtime(f: FastifyInstance, app: App, auth: Auth): { count: () 
       return;
     }
     const session = req.cookies[SESSION_COOKIE];
-    clients.set(socket, { deviceId: device.id, session, signedIn: !!auth.session(session, device.id), alive: true });
+    clients.set(socket, { deviceId: device.id, session, roleId: auth.session(session, device.id)?.roleId ?? null, alive: true });
     socket.on('pong', () => {
       const c = clients.get(socket);
       if (c) c.alive = true;
@@ -42,7 +42,7 @@ export function realtime(f: FastifyInstance, app: App, auth: Auth): { count: () 
   let due = false;
   const pushFloor = () => {
     due = false;
-    const watching = [...clients].filter(([ws, c]) => c.signedIn && ws.readyState === ws.OPEN);
+    const watching = [...clients].filter(([ws, c]) => c.roleId && ws.readyState === ws.OPEN);
     if (!watching.length || !app.sqlite.open) return floor.reset();
     const tables = floor.next();
     if (tables && !tables.length) return;
@@ -50,14 +50,18 @@ export function realtime(f: FastifyInstance, app: App, auth: Auth): { count: () 
     for (const [ws] of watching) ws.send(text);
   };
   const off = app.bus.on((events: ServerEvent[], seq) => {
-    const text = JSON.stringify({ type: 'events', seq, events } satisfies ServerMessage);
+    const pack = (list: ServerEvent[]) => JSON.stringify({ type: 'events', seq, events: list } satisfies ServerMessage);
+    // Kişiye özel haberler ayrılır; kalanı herkese aynı metindir.
+    const text = pack(events.filter((e) => !e.to));
+    const hears = (c: Client, e: ServerEvent) => !e.to || (!!c.roleId && (!e.to.length || e.to.includes(c.roleId)));
+    const targeted = events.some((e) => e.to);
     for (const [ws, c] of clients) {
       // Eşleşmesi kaldırılan cihazın bağlantısı da kapanır.
       if (events.some((e) => e.topic === 'devices' && e.id === c.deviceId)) {
         ws.close(4401, 'device');
         continue;
       }
-      if (ws.readyState === ws.OPEN) ws.send(text);
+      if (ws.readyState === ws.OPEN) ws.send(targeted ? pack(events.filter((e) => hears(c, e))) : text);
     }
     // Komutun yanıtını geciktirmemek için masa farkı yanıttan sonra hesaplanır.
     if (!due && events.some((e) => app.floor.topics.includes(e.topic))) {
@@ -73,7 +77,7 @@ export function realtime(f: FastifyInstance, app: App, auth: Auth): { count: () 
         continue;
       }
       c.alive = false;
-      c.signedIn = !!auth.session(c.session, c.deviceId);
+      c.roleId = auth.session(c.session, c.deviceId)?.roleId ?? null;
       ws.ping();
     }
     // Rezervasyon saati yaklaşan masa, kimse bir şey yapmasa da renk değiştirir.

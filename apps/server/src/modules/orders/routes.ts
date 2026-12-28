@@ -45,7 +45,7 @@ export function orderRoutes(r: Router): void {
     const set: Partial<typeof l> = { ...(body.qty ? { qty: body.qty } : {}), ...(body.note !== undefined ? { note: body.note } : {}), ...(body.course ? { course: body.course } : {}) };
     if ((body.portionId || body.modifiers) && l.productId) {
       const x = resolveLine(ctx, { productId: l.productId, portionId: body.portionId ?? l.portionId ?? undefined, modifiers: body.modifiers ?? l.modifiers.map((m) => ({ id: m.id, qty: m.qty })), price: l.unitPrice }, o.type);
-      Object.assign(set, { portionId: x.portion.id, portionName: x.portion.name, portionFactor: x.portion.factor, unitPrice: x.unitPrice, modifiers: x.modifiers });
+      Object.assign(set, { portionId: x.portion.id, portionName: x.portion.name, portionFactor: x.portion.factor, unitPrice: x.unitPrice, listPrice: x.listPrice, modifiers: x.modifiers });
     }
     ctx.db.update(orderLines).set(set).where(eq(orderLines.id, l.id)).run();
     touch(ctx, o);

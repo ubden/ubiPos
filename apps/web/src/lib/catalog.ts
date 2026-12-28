@@ -1,11 +1,32 @@
 import type { CatalogView, LineModifier, ModifierGroupView, PortionView, ProductView } from '@qr/contracts';
-import { type OrderType, priceFor } from '@qr/core';
+import { clockAt, type OrderType, priceFor, promoFor, promoPrice } from '@qr/core';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
+import { useNow } from './hooks.ts';
+import { useSession } from './session.ts';
 import { api } from './api.ts';
 
 export const catalogQuery = { queryKey: ['catalog'], queryFn: () => api.get<CatalogView>('/catalog'), staleTime: 5 * 60_000 };
-export const useCatalog = () => useQuery(catalogQuery).data;
+/** Fiyatlar o anki saatli indirimle gelir; ekranların ayrıca hesap yapması gerekmez. */
+export function useCatalog(): CatalogView | undefined {
+  const { data } = useQuery(catalogQuery);
+  const { venue } = useSession();
+  const now = useNow(20_000);
+  // Kimin indirimde olduğu değişmedikçe katalog aynı nesne kalır.
+  const off = data?.promos.length ? data.categories.map((c) => promoFor(data.promos, c.id, clockAt(now, venue.timeZone))).join() : '';
+  return useMemo(() => {
+    if (!data || !/[1-9]/.test(off)) return data;
+    const bp = new Map(data.categories.map((c, i) => [c.id, Number(off.split(',')[i])]));
+    const cut = <T extends number | null>(v: T, by: number): T => (v === null ? v : promoPrice(v, by)) as T;
+    return {
+      ...data,
+      products: data.products.map((p) => {
+        const by = p.openPrice ? 0 : (bp.get(p.categoryId) ?? 0);
+        return by ? { ...p, portions: p.portions.map((x) => ({ ...x, price: cut(x.price, by), takeawayPrice: cut(x.takeawayPrice, by), deliveryPrice: cut(x.deliveryPrice, by) })) } : p;
+      }),
+    };
+  }, [data, off]);
+}
 
 export interface GridPage { id: string; name: string; color: string; tiles: { product: ProductView; color: string; wide: boolean }[] }
 /** Düğme düzeni tanımlıysa o, değilse kategoriler kullanılır. İlk sayfa çok satanlardır. */

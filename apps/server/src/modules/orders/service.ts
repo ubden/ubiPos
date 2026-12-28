@@ -1,5 +1,5 @@
 import type { LineModifier, OrderSummary, OrderView, zLineInput, zMove, zOpenOrder } from '@qr/contracts';
-import { newId, type OrderType, sum, taxShares } from '@qr/core';
+import { newId, type OrderType, promoPrice, sum, taxShares } from '@qr/core';
 import { and, asc, desc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, countryOf, type Ctx } from '../../kernel/app.ts';
@@ -74,6 +74,7 @@ export interface ResolvedLine {
   modifiers: LineModifier[];
   stationId: string | null;
   unitPrice: number;
+  listPrice: number | null;
   taxShares: LineRow['taxShares'];
 }
 
@@ -105,10 +106,12 @@ export function resolveLine(ctx: Ctx, input: Pick<ParsedLine, 'productId' | 'por
   }
   const category = db.select().from(categories).where(eq(categories.id, product.categoryId)).get();
   const stationId = product.stationId ?? category?.stationId ?? db.select({ id: stations.id }).from(stations).where(isNull(stations.archivedAt)).orderBy(asc(stations.sort)).get()?.id ?? null;
-  const unitPrice = product.openPrice && input.price !== undefined ? input.price : priceFor(portion, type);
+  const list = priceFor(portion, type);
+  const promo = product.openPrice ? 0 : ctx.app.rules.discountFor(product.categoryId, ctx.now);
+  const unitPrice = product.openPrice && input.price !== undefined ? input.price : promoPrice(list, promo);
   const profile = countryOf(ctx.app);
   return {
-    product, portion, modifiers: chosen, stationId, unitPrice,
+    product, portion, modifiers: chosen, stationId, unitPrice, listPrice: promo ? list : null,
     taxShares: taxShares(profile, product.taxSplit ?? [{ taxClass: product.taxClass, shareBp: 10_000 }], ctx.businessDate, ctx.app.settings.get('venue').venueType),
   };
 }
@@ -131,7 +134,7 @@ export function addLines(ctx: Ctx, o: OrderRow, inputs: ParsedLine[]): void {
     }
     const row = ctx.db.insert(orderLines).values({
       id: input.id, orderId: o.id, productId: r.product.id, portionId: r.portion.id, categoryId: r.product.categoryId, stationId: r.stationId, name: r.product.name,
-      portionName: multiPortion > 1 ? r.portion.name : null, portionFactor: r.portion.factor, unitPrice: r.unitPrice, qty: input.qty, modifiers: r.modifiers, taxShares: r.taxShares,
+      portionName: multiPortion > 1 ? r.portion.name : null, portionFactor: r.portion.factor, unitPrice: r.unitPrice, listPrice: r.listPrice, qty: input.qty, modifiers: r.modifiers, taxShares: r.taxShares,
       note: input.note, course, createdBy: ctx.user?.id ?? null, createdAt: ctx.now + i,
     }).returning().get();
     existing.push(row);
@@ -358,7 +361,7 @@ export function orderView(app: App, id: string): OrderView {
     id: o.id, number: o.number, type: o.type, status: o.status, source: o.source, tableId: o.tableId, tableName: o.tableName, customer: customer ?? null, waiter: waiter ?? null, guests: o.guests, note: o.note,
     discount: o.discount, discountReason: o.discountReason, billRequestedAt: o.billRequestedAt, openedAt: o.openedAt, version: o.version,
     lines: ls.map((l) => ({
-      id: l.id, productId: l.productId, portionId: l.portionId, name: l.name, portionName: l.portionName, unitPrice: l.unitPrice, qty: l.qty, voidedQty: l.voidedQty, billedQty: l.billedQty, comped: l.comped, discount: l.discount,
+      id: l.id, productId: l.productId, portionId: l.portionId, name: l.name, portionName: l.portionName, unitPrice: l.unitPrice, listPrice: l.listPrice, qty: l.qty, voidedQty: l.voidedQty, billedQty: l.billedQty, comped: l.comped, discount: l.discount,
       modifiers: l.modifiers, note: l.note, course: l.course, status: l.status, sentAt: l.sentAt, createdBy: l.createdBy, createdAt: l.createdAt, kitchen: l.kitchen,
     })),
     due, paid, remaining: due.total - paid, openBillId: open?.id ?? null, payments: paidRows.map((p) => ({ id: p.id, methodName: p.methodName, amount: p.amount, at: p.at })),
