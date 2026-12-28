@@ -33,6 +33,9 @@ describe('miktar yazımı', () => {
     expect(formatMeasure(999_000, 'g', 'tr-TR')).toEqual({ text: '999', key: 'g' });
     expect(formatMeasure(-2_250_000, 'ml', 'de-DE')).toEqual({ text: '−2,25', key: 'l' });
     expect(formatMeasure(1_200_000, 'pcs', 'tr-TR')).toEqual({ text: '1.200', key: 'pcs' });
+    expect(formatMeasure(-421_053, 'g', 'tr-TR')).toEqual({ text: '−421', key: 'g' });
+    expect(formatMeasure(39_500, 'pcs', 'tr-TR')).toEqual({ text: '39,5', key: 'pcs' });
+    expect(formatMeasure(0, 'g', 'tr-TR')).toEqual({ text: '0', key: 'kg' });
   });
   it('yazılan miktar geri okununca aynı kalır', () => {
     fc.assert(fc.property(fc.integer({ min: 0, max: 5_000_000_000 }), fc.constantFrom<StockUnit>('g', 'ml', 'pcs'), fc.constantFrom('tr-TR', 'de-DE', 'en-GB'), (qty, unit, locale) => {
