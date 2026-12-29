@@ -51,7 +51,7 @@ A backup is the same file in both. Download one under **Settings › Backup**, s
 docker compose pull && docker compose up -d
 ```
 
-**Settings › About** shows when there is a new version. A container cannot replace itself, so this command is yours to run. Do it after the end of day. To stay on one version, write `UBIPOS_VERSION=0.2.0` in `.env`.
+**Settings › About** shows when there is a new version. A container cannot replace itself, so this command is yours to run. Do it after the end of day. To stay on one version, write `UBIPOS_VERSION=0.3.0` in `.env`.
 
 ## Printers and backup
 
@@ -110,7 +110,7 @@ Yedek dosyası ikisinde de aynıdır. **Ayarlar › Yedekleme** bölümünden bi
 docker compose pull && docker compose up -d
 ```
 
-Yeni sürüm çıkınca **Ayarlar › Program hakkında** haber verir. Kapsayıcı kendini değiştiremez, bu komutu siz çalıştırırsınız; gün sonundan sonra yapın. Bir sürümde kalmak için `.env` dosyasına `UBIPOS_VERSION=0.2.0` yazın.
+Yeni sürüm çıkınca **Ayarlar › Program hakkında** haber verir. Kapsayıcı kendini değiştiremez, bu komutu siz çalıştırırsınız; gün sonundan sonra yapın. Bir sürümde kalmak için `.env` dosyasına `UBIPOS_VERSION=0.3.0` yazın.
 
 ### Yazıcı ve yedek
 
@@ -169,7 +169,7 @@ Die Sicherung ist in beiden Fällen dieselbe Datei. Laden Sie unter **Einstellun
 docker compose pull && docker compose up -d
 ```
 
-**Einstellungen › Über das Programm** meldet neue Versionen. Ein Container kann sich nicht selbst ersetzen, diesen Befehl führen Sie aus, am besten nach dem Tagesabschluss. Um bei einer Version zu bleiben, schreiben Sie `UBIPOS_VERSION=0.2.0` in `.env`.
+**Einstellungen › Über das Programm** meldet neue Versionen. Ein Container kann sich nicht selbst ersetzen, diesen Befehl führen Sie aus, am besten nach dem Tagesabschluss. Um bei einer Version zu bleiben, schreiben Sie `UBIPOS_VERSION=0.3.0` in `.env`.
 
 ### Drucker und Sicherung
 

@@ -128,7 +128,7 @@ Kaynaklar: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](http
 
 ## Sınırlar
 
-- Sürüm 0.2.0'dır. Yaklaşık 380 otomatik testi vardır; bütün bir iş günü Windows, Linux, Mac ve Docker'da gerçek tarayıcıyla denenir, ama henüz gerçek bir işletmede çalışmadı.
+- Sürüm 0.3.0'dır. Yaklaşık 380 otomatik testi vardır; bütün bir iş günü Windows, Linux, Mac ve Docker'da gerçek tarayıcıyla denenir, ama henüz gerçek bir işletmede çalışmadı.
 - Yazıcı, yazarkasa, TSE ve arayan numara kutuları gerçek cihazla değil benzetimle denendi. Pavo, Token (Beko) ve Ingenico belgeleri sözleşmeyle verildiği için bu bağlantılar henüz yazılmadı.
 - Linux ve Mac'te USB yazıcılar CUPS üzerinden çalışır; CIDSHOW arayan numara kutusu yalnız Windows'ta desteklenir.
 - Yemek platformları, online ödeme, çoklu şube, terazi ve etiket yazıcısı yoktur.

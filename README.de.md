@@ -129,7 +129,7 @@ Quellen: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https:
 
 ## Grenzen
 
-- Dies ist Version 0.2.0. Es gibt rund 380 automatische Tests, und ein ganzer Arbeitstag wird unter Windows, Linux, Mac und Docker im echten Browser durchgespielt. In einem echten Betrieb lief das Programm noch nicht.
+- Dies ist Version 0.3.0. Es gibt rund 380 automatische Tests, und ein ganzer Arbeitstag wird unter Windows, Linux, Mac und Docker im echten Browser durchgespielt. In einem echten Betrieb lief das Programm noch nicht.
 - Drucker, Fiskalgeräte, TSE und Boxen zur Anruferkennung wurden mit Simulatoren geprüft, nicht mit echten Geräten. Die Unterlagen für die türkischen Fiskalgeräte von Pavo, Token (Beko) und Ingenico gibt es nur mit Vertrag, diese Anschlüsse fehlen noch.
 - Unter Linux und Mac laufen USB-Drucker über CUPS, die Anruferbox CIDSHOW nur unter Windows.
 - Lieferplattformen, Online-Zahlung, mehrere Filialen, Waagen und Etikettendrucker gibt es nicht.

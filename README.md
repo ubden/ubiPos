@@ -126,7 +126,7 @@ Sources: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https:
 
 ## Limits
 
-- This is version 0.2.0. It has about 380 automated tests, and a full working day is played through in a real browser on Windows, Linux, Mac and Docker, but it has not run in a real restaurant yet.
+- This is version 0.3.0. It has about 380 automated tests, and a full working day is played through in a real browser on Windows, Linux, Mac and Docker, but it has not run in a real restaurant yet.
 - Printers, fiscal devices, TSE and caller ID boxes were tested with simulators, not with real devices. For the fiscal devices of Pavo, Token (Beko) and Ingenico the documents come with a contract; their connection is not written yet.
 - On Linux and Mac, USB printers are reached through CUPS, and the CIDSHOW caller ID box works on Windows only.
 - There are no delivery platforms, online payment, multiple branches, scales or label printers.
