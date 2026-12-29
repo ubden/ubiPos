@@ -18,7 +18,7 @@ Yayımlanan dosyaları sonradan değiştirmeyin: winget özeti tutmaz. Hata vars
 
 **Kurulu programlar yeni sürümü kendiliğinden alır.** Etiket gönderildikten sonra 12 saat içinde haberleri olur ve işletme boşken kurarlar. Ön sürüm olarak işaretlenen sürüm kimseye gitmez. Dosya adları (`ubiPos-Setup-<sürüm>.exe`, `ubiPos-<sürüm>-linux-x64.tar.gz`…) güncelleyicinin aradığı adlardır, değiştirmeyin.
 
-**Docker imajı ilk kez yayımlanınca gizlidir.** Bir kez **github.com/users/ubden/packages › ubipos › Package settings › Change visibility** bölümünden herkese açın.
+Docker imajı da aynı anda herkese açık yayımlanır. İmaj yüklenirken "denied" hatası çıkarsa çalışmayı **Re-run failed jobs** ile sürdürün; yayın adımı yalnız hepsi geçince çalışır.
 
 Bu bilgisayarda aynı dosyalar:
 
