@@ -65,6 +65,13 @@ const restart = () => {
   stop();
   start();
 };
+/** Windows kurulumu, yeni sürüm yanıt verdikten sonra kapanırken hizmeti bir kez daha başlatır. O bitmeden hizmet durdurulursa ikisi çakışır. */
+async function setupClosed(): Promise<boolean> {
+  if (system !== 'windows') return true;
+  for (let i = 0; i < 60; i++, await new Promise((r) => setTimeout(r, 500)))
+    if (!execFileSync('tasklist.exe', ['/FO', 'CSV', '/NH'], { encoding: 'utf8' }).includes('ubiPos-Setup-')) return true;
+  return false;
+}
 
 let cookie = '';
 const call = async (method: string, path: string, body?: unknown): Promise<any> => {
@@ -123,6 +130,7 @@ try {
   ok('oturum ve gün sonu duruyor', JSON.stringify(await call('GET', '/cash/closures')) === closures);
   ok('güncellemeden önce yedek alındı', (await call('GET', '/backups')).files.some((f: any) => f.reason === 'update'));
   ok('denetim kaydında', (await call('GET', '/audit?action=system.update')).some((a: any) => a.details?.to === '98.0.0'));
+  ok('kurulum kapandı', await setupClosed());
   pointHere();
   restart();
   await until('98.0.0');
