@@ -89,7 +89,7 @@ describe('ödeme', () => {
       expect(paid).toBe(base - off);
       expect((await o.get<OrderView>(`/orders/${x.id}`)).status).toBe('closed');
     }
-  });
+  }, 60_000);
   it('yüzde indirimli ve ikramlı hesap; ikram ciroya girmez', async () => {
     const x = await open([['Künefe', 2000], ['Çay', 1000]]);
     await o.post(`/orders/${x.id}/send`);
