@@ -14,6 +14,11 @@ Bu sayfa araştırma özetidir, hukuki görüş değildir. Kullanmadan önce mal
 ## Almanya
 
 - Sertifikalı TSE olmadan kasa olarak kullanılamaz. TSE tanımlanana kadar program eğitim modundadır ve gerçek fiş basmaz.
+- **Ayarlar › Mali cihaz** sayfasının başındaki "İlk gerçek satıştan önce" listesi eksikleri gösterir; hepsi tamamlanınca kaybolur. Liste yalnız uyarır, satışı durdurmaz.
+- Sertifikalı TSE bağlıyken her satışta fiş basılır, kapatılamaz (§ 146a Abs. 2 AO). Kapıda ödemede fiş kasadaki yazıcıdan çıkar; müşteriye ulaştırmak işletmenin işidir. Fişi elektronik vermek program dışındadır.
+- Kasa ve TSE, alındıktan sonra bir ay içinde Mein ELSTER üzerinden bildirilir; TSE değişince yeniden bildirilir. Bildirimi program yapmaz. Alış tarihini, bildirim tarihini ve TSE'nin BSI belge numarasını aynı sayfaya yazın, kasa belgesine geçer.
+- Aynı TSE'ye bağlı birden çok cihazın ayrı ayrı bildirilip bildirilmeyeceğini Steuerberater'a sorun (AEAO zu § 146a, Nr. 1.16.2.4 ve 2.6).
+- fiskaly test ortamı veya sertifikasız TSE bağlıyken **Durum › Dene** düğmesi örnek sipariş, satış ve iade imzalatır, yanıtı denetler. İmzanın matematiğini denetlemez: basılan fişin karekodunu ayrıca denetim uygulamasıyla okutun.
 - Desteklenen bağlantılar: fiskaly SIGN DE v2 (bulut, sözleşme gerekir) ve Epson TSE (yerel ağ).
 - DSFinV-K 2.4 ve TSE dışa aktarımı ile ELSTER bilgi sayfası **Ayarlar › Mali cihaz** bölümündedir.
 - Verfahrensdokumentation taslağı eksik yerleri işaretli olarak gelir; Steuerberater ile tamamlayın.

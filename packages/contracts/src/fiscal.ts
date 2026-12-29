@@ -40,9 +40,18 @@ export const zEpsonConnect = z.object({
 export const zEpsonSetup = z.object({
   puk: z.string().regex(/^[\x21-\x7e]{6}$/).optional(), adminPin: z.string().regex(/^[\x21-\x7e]{5}$/).optional(), timeAdminPin: z.string().regex(/^[\x21-\x7e]{5}$/).optional(),
 });
+/** BSI'nin verdiği belge numarası (AEAO zu § 146a, Nr. 1.16.2.2). */
+export const BSI_ID = /^BSI-K-TR-\d{4}-\d{4}(-MA-\d{2})?$/;
+const zDay = z.union([z.literal(''), zDate]).default('');
 export const zFiscalBusiness = z.object({
   street: zText.max(60).default(''), zip: zText.max(10).default(''), city: zText.max(62).default(''),
   taxNumber: zText.max(20).default(''), vatId: zText.max(15).default(''),
+  /** Wirtschafts-Identifikationsnummer; verilmişse bildirimde istenir. */
+  economicId: zText.max(20).default(''),
+  /** Kasanın alındığı ve vergi dairesine bildirildiği gün. */
+  purchasedOn: zDay, reportedOn: zDay,
+  /** Kullanılan TSE'nin BSI belge numarası. */
+  certId: z.union([z.literal(''), zText.regex(BSI_ID)]).default(''),
 });
 export type FiscalBusiness = z.infer<typeof zFiscalBusiness>;
 export const zFiscalResolve = z.object({
@@ -63,6 +72,21 @@ export interface FiscalStep { key: string; done: boolean }
 export interface FiscalResolveResult { status: FiscalRecordView['status']; /** Sorgudan kesin yanıt çıkmadıysa kasiyer karar verir. */ unknown: boolean; documentNo: string | null }
 /** Bağlantı sınamasının sonucu; ekranda satır satır gösterilir. */
 export interface FiscalCheck { serial: string | null; details: { key: string; value: string }[] }
+/** Gerçek satıştan önce tamamlanması gerekenler (Almanya). */
+export interface FiscalTodo {
+  key: 'tse' | 'venue' | 'business' | 'printer' | 'certificate' | 'report';
+  done: boolean;
+  /** Sertifikanın bittiği gün (epoch ms). */
+  until?: number;
+  /** Bildirimin son günü. */
+  due?: string;
+}
+/** Sertifikasız TSE'ye gönderilen örnek kayıtların sonucu. */
+export const TRIAL_CHECKS = ['number', 'counter', 'time', 'serial', 'signature', 'qr'] as const;
+export interface FiscalTrial {
+  ok: boolean;
+  steps: { key: 'order' | 'sale' | 'refund'; ms: number; number: number | null; failed: (typeof TRIAL_CHECKS)[number][]; error: string | null }[];
+}
 export interface FiscalView {
   adapter: string; kind: FiscalKind; adapters: string[]; vendors: string[]; training: boolean;
   /** Kurulumu bitmiş ve satışa hazır. */
@@ -74,6 +98,10 @@ export interface FiscalView {
   fiskaly: { baseUrl: string; hasKeys: boolean; env: 'TEST' | 'LIVE' | null; steps: FiscalStep[]; serial: string | null } | null;
   epson: { address: string; port: number; deviceId: string; development: boolean; hasPins: boolean; steps: FiscalStep[]; serial: string | null } | null;
   business: FiscalBusiness;
+  /** Boşsa yapılacak bir şey yoktur. */
+  todo: FiscalTodo[];
+  /** Bağlı TSE sertifikasız: örnek kayıtla denenebilir. */
+  canTry: boolean;
   lastOk: number | null;
   pending: FiscalRecordView[];
   failed: FiscalRecordView[];

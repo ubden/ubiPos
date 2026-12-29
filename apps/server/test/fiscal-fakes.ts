@@ -38,7 +38,7 @@ export async function till(h: Harness) {
 }
 
 /** Yalnız bu testlerde kullanılan, kendi kendine imzalı iki sertifika. */
-const CERTS = {
+export const CERTS = {
   a: { cert: `-----BEGIN CERTIFICATE-----
 MIIBhzCCAS2gAwIBAgIUKYarj2J2VgTyjFM/dWh83lhFMHcwCgYIKoZIzj0EAwIw
 GDEWMBQGA1UEAwwNUENMSU5LIFRFU1QgYTAgFw0yNjEyMjgxMzMwMDVaGA8yMTI2
@@ -224,6 +224,7 @@ export async function fakeFiskaly(env: 'TEST' | 'LIVE' = 'LIVE') {
       if (!state.admin || tss.state !== 'INITIALIZED') return fail(401, 'E_NOT_ADMIN');
       if (!/^[A-Za-z0-9 '()+,\-./:=?]{1,70}$/.test(body.serial_number)) return fail(400, 'E_BAD_SERIAL');
       tss.client = sub;
+      tss.clientSerial = body.serial_number;
       return send(200, {});
     }
     if (part === 'tx') {
@@ -231,7 +232,14 @@ export async function fakeFiskaly(env: 'TEST' | 'LIVE' = 'LIVE') {
       const revision = Number(url.searchParams.get('tx_revision'));
       const old = state.tx.get(sub);
       if (revision !== (old?.revision ?? 0) + 1) return fail(409, 'E_TX_UPSERT');
-      const tx = { ...old, revision, state: body.state, schema: body.schema, number: old?.number ?? ++state.number, time_start: old?.time_start ?? Math.floor(Date.now() / 1000), time_end: Math.floor(Date.now() / 1000), tss_serial_number: tss.serial_number, _env: env, log: { timestamp_format: 'unixTime', timestamp: Math.floor(Date.now() / 1000) }, signature: { value: Buffer.from(`sig${state.counter}`).toString('base64'), algorithm: 'ecdsa-plain-SHA256', counter: String(++state.counter), public_key: 'BPUBKEY==' }, qr_code_data: 'V0;fiskaly' };
+      const tx = { ...old, revision, state: body.state, schema: body.schema, number: old?.number ?? ++state.number, time_start: old?.time_start ?? Math.floor(Date.now() / 1000), time_end: Math.floor(Date.now() / 1000), tss_serial_number: tss.serial_number, _env: env, log: { timestamp_format: 'unixTime', timestamp: Math.floor(Date.now() / 1000) }, signature: { value: Buffer.from(`sig${state.counter}`).toString('base64'), algorithm: 'ecdsa-plain-SHA256', counter: String(++state.counter), public_key: 'BPUBKEY==' } } as Json;
+      const receipt = body.schema?.standard_v1?.receipt;
+      // Belgedeki örneğin biçimi: DSFinV-K Ek I, on iki alan.
+      if (receipt) {
+        const at = (s: number) => new Date(s * 1000).toISOString();
+        const data = `Beleg^${receipt.amounts_per_vat_rate.map((v: Json) => v.amount).join('_')}^${receipt.amounts_per_payment_type.map((p: Json) => `${p.amount}:${p.payment_type === 'CASH' ? 'Bar' : 'Unbar'}`).join('_')}`;
+        tx.qr_code_data = ['V0', tss.clientSerial, 'Kassenbeleg-V1', data, tx.number, tx.signature.counter, at(tx.time_start), at(tx.time_end), tx.signature.algorithm, 'unixTime', tx.signature.value, tx.signature.public_key].join(';');
+      }
       state.tx.set(sub, tx);
       return send(200, tx);
     }

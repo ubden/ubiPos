@@ -1,12 +1,14 @@
-import type { BillView, FiscalView, Quote } from '@ubipos/contracts';
+import type { BillView, FiscalTrial, FiscalView, Quote } from '@ubipos/contracts';
 import { newId } from '@ubipos/core';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
-import { fiscalConfig } from '../src/integrations/fiscal/config.ts';
+import { fiscalConfig, patchConfig } from '../src/integrations/fiscal/config.ts';
 import type { FiskalyAdapter } from '../src/integrations/fiscal/fiskaly.ts';
 import { fiscalOutages, fiscalRecords } from '../src/integrations/fiscal/schema.ts';
+import { fiscalTodo, validUntil } from '../src/integrations/fiscal/todo.ts';
+import { Ctx } from '../src/kernel/app.ts';
 import { auditLog } from '../src/modules/system/schema.ts';
-import { fakeEpson, fakeFiskaly, till } from './fiscal-fakes.ts';
+import { CERTS, fakeEpson, fakeFiskaly, till } from './fiscal-fakes.ts';
 import { type Client, type Harness, harness } from './helpers.ts';
 
 let h: Harness;
@@ -101,9 +103,82 @@ describe('fiskaly SIGN DE', () => {
     expect(text(job)).toContain(s.serial);
     expect(text(job)).toContain(s.value);
     expect(text(job)).toContain('Erste Bestellung');
-    expect(blocks(job).some((q) => q.t === 'qr' && q.v === 'V0;fiskaly')).toBe(true);
+    const qr = blocks(job).find((q) => q.t === 'qr')!.v as string;
+    expect(qr.split(';')).toHaveLength(12);
+    expect(qr).toContain(`;${s.counter};`);
+    expect(qr).toContain(s.value);
     expect(text(job)).not.toContain('TSE ausgefallen');
     expect(b.training).toBe(false);
+  });
+  it('gerçek TSE bağlıyken fiş kapatılamaz; deneme ortamında kapatılabilir', async () => {
+    for (const env of ['LIVE', 'TEST'] as const) {
+      await connect(env);
+      const x = await t.open([[names().food, 1000]]);
+      await t.send(x);
+      const r = await t.settle(x, [t.pay('pay-cash', x.due.total)], { printReceipt: false });
+      expect((await o.get('/bootstrap')).venue.receiptRequired).toBe(env === 'LIVE');
+      expect(!!(await t.receipt(r.body.billId)), env).toBe(env === 'LIVE');
+      await h.close();
+    }
+  });
+  it('ilk satıştan önceki eksikler tamamlandıkça kapanır; TSE değişince bildirim yeniden istenir', async () => {
+    await start();
+    const open = async () => (await t.status()).todo.filter((x) => !x.done).map((x) => x.key);
+    expect(await open()).toEqual(['tse', 'venue', 'business', 'report']);
+    const f = await fakeFiskaly();
+    closers.push(f.close);
+    await o.post('/fiscal/fiskaly/keys', f.keys);
+    await o.post('/fiscal/fiskaly/setup');
+    await o.put('/fiscal/adapter', { adapter: 'de-fiskaly' });
+    const { app } = h.server;
+    app.settings.set('venue', { ...app.settings.get('venue'), legalName: 'Weber GmbH', address: 'Hauptstraße 1, 10115 Berlin' });
+    const business = { street: 'Hauptstraße 1', zip: '10115', city: 'Berlin', taxNumber: '12/345/67890', purchasedOn: '2027-01-31' };
+    await o.put('/fiscal/business', business);
+    expect((await t.status()).todo.find((x) => x.key === 'report')).toEqual({ key: 'report', done: false, due: '2027-02-28' });
+    expect((await o.req('PUT', '/fiscal/business', { ...business, certId: 'BSI-1234' })).body.error).toBe('VALIDATION');
+    const done = { ...business, certId: 'BSI-K-TR-0403-2021', reportedOn: '2027-02-10' };
+    await o.put('/fiscal/business', done);
+    expect(await t.status()).toMatchObject({ todo: [], business: done });
+    expect((await o.req('GET', '/fiscal/documentation')).body.toString()).toMatch(/31\.01\.2027[\s\S]*10\.02\.2027[\s\S]*BSI-K-TR-0403-2021/);
+
+    const { modules } = fiscalConfig(app);
+    patchConfig(app, { modules: [...modules, { ...modules[0]!, serial: 'yeni', certId: '' }] });
+    expect(await open()).toEqual(['report']);
+    await o.put('/fiscal/business', { ...done, certId: '', city: 'Potsdam' });
+    expect(await open()).toEqual(['report']);
+    await o.put('/fiscal/business', { ...done, certId: '', reportedOn: '2027-03-01' });
+    expect(await open()).toEqual([]);
+    expect(fiscalConfig(app).modules[0]!.certId).toBe('BSI-K-TR-0403-2021');
+  });
+  it('sertifikanın bitişi okunur ve yaklaşınca uyarılır', async () => {
+    const der = CERTS.a.cert.replace(/-----[^-]+-----|\s/g, '');
+    const end = Date.parse('2126-12-04T13:30:05Z');
+    expect([CERTS.a.cert, der, Buffer.from(CERTS.a.cert).toString('base64'), `${CERTS.b.cert}\n${CERTS.a.cert}`, 'C'.repeat(1500), ''].map(validUntil)).toEqual([end, end, end, expect.any(Number), null, null]);
+    await connect();
+    const { app } = h.server;
+    patchConfig(app, { modules: fiscalConfig(app).modules.map((m) => ({ ...m, certificate: der })) });
+    const at = (now: number) => fiscalTodo(new Ctx(app, null, null, now)).find((x) => x.key === 'certificate');
+    expect(at(Date.now())).toEqual({ key: 'certificate', done: true, until: end });
+    expect(at(end - 30 * 86_400_000)?.done).toBe(false);
+  });
+  it('sertifikasız TSE örnek kayıtlarla denenir; satış kaydı açılmaz, bozuk yanıt yakalanır', async () => {
+    await connect('TEST');
+    expect((await t.status()).canTry).toBe(true);
+    const run = () => o.post<FiscalTrial>('/fiscal/try');
+    expect(await run()).toMatchObject({ ok: true, steps: [{ key: 'order', failed: [] }, { key: 'sale', failed: [] }, { key: 'refund', failed: [] }] });
+    expect(t.records()).toEqual([]);
+
+    const a = h.server.app.fiscal.adapter as FiskalyAdapter;
+    const sign = a.sign.bind(a);
+    a.sign = async (tx, signal) => ({ ...(await sign(tx, signal)), qr: 'V0;baska-kasa', end: 0, serial: 'baska' });
+    expect(await run()).toMatchObject({ ok: false, steps: [{ failed: ['time', 'serial'] }, { failed: ['time', 'serial', 'qr'] }, { failed: ['time', 'serial', 'qr'] }] });
+    a.sign = async () => { throw new Error('kapalı'); };
+    expect(await run()).toMatchObject({ ok: false, steps: [{ key: 'order', error: 'kapalı' }] });
+
+    await h.close();
+    await connect('LIVE');
+    expect((await t.status()).canTry).toBe(false);
+    expect((await o.req('POST', '/fiscal/try')).body.error).toBe('FISCAL_NOT_AVAILABLE');
   });
   it('gönderilen ürünün iptali eksi miktarlı yeni sipariş kaydıdır; taslak ürün hiç imzalanmaz', async () => {
     await connect();

@@ -5,6 +5,7 @@ import { registers } from '../../modules/cash/schema.ts';
 import { fiscalConfig, posSerial } from './config.ts';
 import { DSFINVK_24 } from './dsfinvk-tables.ts';
 import { fiscalOutages, fiscalRecords } from './schema.ts';
+import { validUntil } from './todo.ts';
 
 /**
  * ELSTER bildirimi için bilgi sayfası ve usul belgesi (Verfahrensdokumentation) taslağı.
@@ -23,6 +24,7 @@ export function documentationHtml(ctx: Ctx): string {
   const backup = app.settings.get('backup');
   const { timeZone } = countryOf(app);
   const date = (ms: number | null | undefined) => (ms ? new Intl.DateTimeFormat('de-DE', { timeZone, dateStyle: 'medium' }).format(ms) : null);
+  const day = (iso: string) => (iso ? iso.split('-').reverse().join('.') : null);
   const value = (v: unknown) => (v ? esc(v) : OPEN);
   const table = (rows: [string, string][]) => `<table>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join('')}</table>`;
   const address = [business.street, `${business.zip} ${business.city}`.trim()].filter(Boolean).join(', ') || venue.address;
@@ -49,11 +51,12 @@ ${training ? '<p class="note">Zurzeit ist keine zertifizierte TSE in Betrieb. Al
 <h2>Teil A: Angaben für die Mitteilung nach § 146a Abs. 4 AO (ELSTER)</h2>
 <p>Die Mitteilung wird im ELSTER-Portal mit dem Formular „Mitteilung über elektronische Aufzeichnungssysteme (§ 146a Abs. 4 AO)“ abgegeben. Sie ist innerhalb eines Monats nach Anschaffung oder Außerbetriebnahme fällig. Das Programm übermittelt nichts selbst.</p>
 <h3>Steuerpflichtiger und Betriebsstätte</h3>
-${table([['Name', value(venue.legalName || venue.name)], ['Steuernummer', value(business.taxNumber || venue.taxNumber)], ['USt-IdNr.', value(business.vatId)], ['Bezeichnung der Betriebsstätte', value(venue.name)], ['Anschrift der Betriebsstätte', value(address)]])}
+${table([['Name', value(venue.legalName || venue.name)], ['Steuernummer', value(business.taxNumber || venue.taxNumber)], ['USt-IdNr.', value(business.vatId)], ['Wirtschafts-Identifikationsnummer (falls vergeben)', business.economicId ? esc(business.economicId) : '–'], ['Bezeichnung der Betriebsstätte', value(venue.name)], ['Anschrift der Betriebsstätte', value(address)]])}
 <h3>Elektronisches Aufzeichnungssystem</h3>
-${table([['Art', 'Computergestütztes Kassensystem'], ['Anzahl der Systeme in der Betriebsstätte', '1 (ein Server; Bediengeräte greifen nur per Browser zu)'], ['Hersteller / Modell', 'ubiPos / ubiPos Server'], ['Software und Version', `ubiPos ${esc(app.config.version)}`], ['Seriennummer', esc(posSerial(app))], ['Datum der Anschaffung', OPEN], ['Datum der Außerbetriebnahme', '–']])}
+${table([['Art', 'Computergestütztes Kassensystem'], ['Anzahl der Systeme in der Betriebsstätte', '1 (ein Server; Bediengeräte greifen nur per Browser zu)'], ['Hersteller / Modell', 'ubiPos / ubiPos Server'], ['Software und Version', `ubiPos ${esc(app.config.version)}`], ['Seriennummer', esc(posSerial(app))], ['Datum der Anschaffung', value(day(business.purchasedOn))], ['Datum der Außerbetriebnahme', '–'], ['Mitteilung abgegeben am', value(day(business.reportedOn))]])}
+<p>Ob Bediengeräte (Telefone, Tablets) einzeln anzugeben sind, klären Sie bitte mit Ihrer Steuerberatung: Bei Verbundsystemen mit mehreren Geräten an einer TSE ist jedes zugeordnete Gerät mitzuteilen (AEAO zu § 146a, Nr. 1.16.2.4); Geräte ohne Kassenfunktion sind ausgenommen (Nr. 2.6).</p>
 <h3>Technische Sicherheitseinrichtung (TSE)</h3>
-${modules.length ? modules.map((m) => table([['Art der TSE', esc(TSE_NAMES[m.adapter] ?? m.adapter)], ['Seriennummer der TSE', esc(m.serial)], ['BSI-Zertifizierungs-ID', OPEN], ['In Betrieb seit', value(date(first(m.adapter)))], ['Aktuell in Benutzung', m.adapter === adapter ? 'ja' : 'nein']])).join('') : `<p>${esc(TSE_NAMES[adapter] ?? adapter)}</p>`}
+${modules.length ? modules.map((m) => table([['Art der TSE', esc(TSE_NAMES[m.adapter] ?? m.adapter)], ['Seriennummer der TSE', esc(m.serial)], ['BSI-Zertifizierungs-ID', value(m.certId)], ['Zertifikat gültig bis', value(date(validUntil(m.certificate)))], ['In Betrieb seit', value(date(first(m.adapter)))], ['Aktuell in Benutzung', m.adapter === adapter ? 'ja' : 'nein']])).join('') : `<p>${esc(TSE_NAMES[adapter] ?? adapter)}</p>`}
 
 <h2>Teil B: Verfahrensdokumentation (Entwurf)</h2>
 <h3>1. Allgemeine Beschreibung</h3>
@@ -64,7 +67,7 @@ ${list([
     'Jede Person meldet sich mit eigener PIN an. Rechte sind je Rolle vergeben; Storno, Rabatt, Rückzahlung und Tagesabschluss können die Freigabe einer berechtigten Person verlangen.',
     'Eine Bestellung wird beim Senden an die Küche gespeichert und als Vorgang „Bestellung-V1“ signiert.',
     'Gesendete Positionen werden nicht gelöscht. Ein Storno ist ein eigener Eintrag mit Grund, Person und Zeit und wird mit negativer Menge signiert.',
-    'Bei der Zahlung entsteht eine Rechnung mit fortlaufender Nummer. Sie wird als „Kassenbeleg-V1“ signiert und der Beleg wird gedruckt.',
+    'Bei der Zahlung entsteht eine Rechnung mit fortlaufender Nummer. Sie wird als „Kassenbeleg-V1“ signiert und der Beleg wird gedruckt. Mit einer zertifizierten TSE lässt sich der Belegdruck nicht abschalten (§ 146a Abs. 2 AO).',
     'Rückzahlungen sind eigene Belege mit negativen Beträgen und verweisen auf den ursprünglichen Beleg.',
     'Anfangsbestand, Einlagen, Entnahmen, Ausgaben und Bankeinzahlungen werden einzeln mit Grund erfasst. Beim Kassensturz wird der gezählte Betrag eingegeben; Differenzen werden gespeichert.',
     'Der Tagesabschluss (Z) hat eine lückenlose Nummer und kann danach nicht mehr geändert werden.',

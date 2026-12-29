@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../lib/api.ts';
 import { useFormat } from '../../lib/format.ts';
 import { useCommand, useStored } from '../../lib/hooks.ts';
+import { useSession } from '../../lib/session.ts';
 import { showError, toast } from '../../lib/toast.ts';
 import { Button, Modal, Switch } from '../../ui/index.ts';
 import { METHOD_ICON, useMethods } from '../pos/pay.tsx';
@@ -14,6 +15,7 @@ import { refresh } from './data.ts';
 export function DeliverDialog({ card, courier, onClose }: { card: DeliveryCard; courier?: boolean; onClose: () => void }) {
   const { t } = useTranslation('delivery');
   const f = useFormat();
+  const { receiptRequired } = useSession().venue;
   // Yeniden denemede ikinci ödeme açılmasın diye kimlikler pencere boyunca aynıdır.
   const [ids] = useState(() => ({ id: newId(), billId: newId() }));
   const [counterPrint, setCounterPrint] = useStored('qa-print-receipt', true);
@@ -35,7 +37,7 @@ export function DeliverDialog({ card, courier, onClose }: { card: DeliveryCard; 
       <div className="grid grid-cols-2 gap-2">
         {methods.map((m, i) => <Button key={m.id} size="lg" tone={i ? 'plain' : 'primary'} icon={METHOD_ICON[m.kind]} disabled={run.isPending} busy={run.isPending && run.variables === m.id} className="min-w-0 px-3!" onClick={() => run.mutate(m.id)}><span className="min-w-0 text-left leading-tight text-balance whitespace-normal">{m.name}</span></Button>)}
       </div>
-      {courier ? null : <div className="mt-4"><Switch label={t('deliver.receipt')} checked={print} onChange={setPrint} /></div>}
+      {receiptRequired ? <p className="mt-4 text-pretty text-muted">{t(courier ? 'deliver.receiptAtCounter' : 'pos:receiptAlways')}</p> : courier ? null : <div className="mt-4"><Switch label={t('deliver.receipt')} checked={print} onChange={setPrint} /></div>}
       <Button tone="ghost" block className="mt-3" disabled={run.isPending} onClick={() => run.mutate(null)}>{t('deliver.unpaid')}</Button>
     </Modal>
   );

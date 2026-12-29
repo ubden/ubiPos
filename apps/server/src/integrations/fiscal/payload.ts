@@ -1,10 +1,10 @@
-import { allocate, type OrderEntry, openQty, type ReceiptPayment, sum, unitWithModifiers } from '@ubipos/core';
+import { allocate, type OrderEntry, openQty, type ReceiptPayment, receiptQr, sum, unitWithModifiers } from '@ubipos/core';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Ctx } from '../../kernel/app.ts';
 import { must } from '../../kernel/errors.ts';
 import { billLines, bills, payments } from '../../modules/billing/schema.ts';
 import type { LineRow } from '../../modules/orders/totals.ts';
-import type { SaleDoc } from './adapter.ts';
+import type { SaleDoc, TseSignature } from './adapter.ts';
 import { fiscalRecords } from './schema.ts';
 
 export type FiscalRecord = typeof fiscalRecords.$inferSelect;
@@ -34,6 +34,10 @@ export function saleDoc(ctx: Pick<Ctx, 'db'>, billId: string): SaleDoc {
 /** TSE'nin gördüğü ödemeler: nakit, nakit dışı ve veresiye. */
 export const receiptPayments = (ctx: Pick<Ctx, 'db'>, billId: string): ReceiptPayment[] =>
   ctx.db.select().from(payments).where(eq(payments.billId, billId)).all().map((p) => ({ kind: p.kind === 'cash' ? 'cash' : p.kind === 'account' ? 'account' : 'other', amount: p.amount, tip: p.tip, tipFor: p.tipFor }));
+
+/** Fişteki karekod: TSE hazır verdiyse o, yoksa imzadan kurulur. */
+export const signatureQr = (posSerial: string, r: { processType: string; processData: string }, s: TseSignature): string =>
+  s.qr ?? receiptQr({ posSerial, processType: r.processType, processData: r.processData, number: s.number, counter: s.counter, start: s.start, end: s.end, algorithm: s.algorithm, timeFormat: s.timeFormat, signature: s.value, publicKey: s.publicKey });
 
 /** Mutfağa giden satır; denetim dışa aktarımı için vergi ve ürün bilgisi de saklanır. */
 export interface OrderedLine extends OrderEntry {

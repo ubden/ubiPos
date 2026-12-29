@@ -120,7 +120,7 @@ Sources: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https:
 
 ## Before you sell
 
-- **Germany:** without a certified TSE the program stays in training mode and prints no real receipts. fiskaly SIGN DE v2 (contract needed) and Epson TSE are prepared, as are DSFinV-K 2.4 and the details for ELSTER.
+- **Germany:** without a certified TSE the program stays in training mode and prints no real receipts. fiskaly SIGN DE v2 (contract needed) and Epson TSE are prepared, as are DSFinV-K 2.4 and the details for ELSTER. **Settings › Fiscal device** lists what is still missing before the first real sale and tries a test TSE with sample records. With a certified TSE a receipt is printed for every sale.
 - **Türkiye:** the printed bill is not a fiscal document. Sales must go through a fiscal cash register, and connecting one requires a contract with its manufacturer.
 - Tax and document rules here are a research summary, not legal advice. Ask your accountant before going live.
 

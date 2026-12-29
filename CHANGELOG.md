@@ -1,5 +1,13 @@
 # Changelog
 
+## Next version
+
+- **Germany:** with a certified TSE a receipt is printed for every sale and can no longer be switched off (§ 146a (2) AO)
+- **Germany:** **Settings › Fiscal device** lists what is still missing before the first real sale: TSE, legal name and address, tax number, printer and the ELSTER report with its last day. It also warns 90 days before the TSE certificate ends
+- **Germany:** a test TSE can be tried with sample records: an order, a sale and a refund are signed and the answers are checked
+- **Germany:** purchase date, BSI certification ID, business ID and report date go into the till documentation
+- The log shows fiscal device entries in plain words
+
 ## 0.2.0
 
 - **Linux and Mac:** packages for Linux (x64, ARM64) and Mac (Apple, Intel), installed as a service with one command

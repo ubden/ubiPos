@@ -120,7 +120,8 @@
     "title": "Delivering #{{n}}",
     "collect": "Amount to collect",
     "receipt": "Print receipt",
-    "unpaid": "Deliver without payment"
+    "unpaid": "Deliver without payment",
+    "receiptAtCounter": "The receipt is printed at the till. Give it to the customer."
   },
   "return": {
     "title": "Why was #{{n}} not delivered?",

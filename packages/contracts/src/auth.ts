@@ -28,6 +28,8 @@ export interface VenueInfo {
   demo: boolean;
   /** Yazarkasa bağlı: ödemeler toplanır ve hesap kapanırken tek seferde gönderilir. */
   collectAll: boolean;
+  /** Fiş her satışta basılır, kapatılamaz. */
+  receiptRequired: boolean;
 }
 /** Uygulama açılışında ekranın ihtiyaç duyduğu her şey. */
 export interface Bootstrap {

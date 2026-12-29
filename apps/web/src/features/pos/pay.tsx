@@ -185,7 +185,7 @@ export function PayScreen({ order, onClose, onDone }: { order: OrderView; onClos
                   </button>
                 );
               })}
-              <div className="col-span-2 sm:col-span-1"><Switch label={t('printReceipt')} checked={print} onChange={setPrint} /></div>
+              <div className="col-span-2 sm:col-span-1">{venue.receiptRequired ? <p className="py-2.5 text-muted">{t('receiptAlways')}</p> : <Switch label={t('printReceipt')} checked={print} onChange={setPrint} />}</div>
             </div>
           </div>
         </section>

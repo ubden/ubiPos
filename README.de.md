@@ -122,7 +122,7 @@ Quellen: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](https:
 
 ## Vor dem ersten Verkauf
 
-- **Deutschland:** Ohne zertifizierte TSE bleibt das Programm im Trainingsmodus. Vorbereitet sind fiskaly SIGN DE v2 (Vertrag nötig) und Epson TSE. DSFinV-K 2.4, TSE-Export und die Angaben für ELSTER finden Sie unter **Einstellungen › Fiskalgerät**.
+- **Deutschland:** Ohne zertifizierte TSE bleibt das Programm im Trainingsmodus. Vorbereitet sind fiskaly SIGN DE v2 (Vertrag nötig) und Epson TSE. DSFinV-K 2.4, TSE-Export und die Angaben für ELSTER finden Sie unter **Einstellungen › Fiskalgerät**. Dort steht auch, was vor dem ersten echten Verkauf noch fehlt, und eine Test-TSE lässt sich mit Probevorgängen prüfen. Mit zertifizierter TSE wird zu jedem Verkauf ein Beleg gedruckt.
 - Den Entwurf der Verfahrensdokumentation müssen Sie mit Ihrer Steuerberatung vervollständigen.
 - **Türkei:** Der gedruckte Bon ist kein Steuerbeleg. Der Anschluss eines Fiskalgeräts setzt einen Vertrag mit dem Hersteller voraus.
 - Die Angaben zu Steuern und Belegen sind eine Recherche und keine Rechtsberatung.

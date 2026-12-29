@@ -555,6 +555,21 @@
         "supplier": "Tedarikçi kaydedildi",
         "supplier_delete": "Tedarikçi arşivlendi",
         "restore": "Stok kaydı arşivden döndü"
+      },
+      "fiscal": {
+        "adapter": "Mali bağlantı değişti",
+        "audit_export": "Denetim dosyası indirildi",
+        "business": "Vergi dairesi bilgileri değişti",
+        "connect": "TSE bulundu",
+        "keys": "TSE anahtarı değişti",
+        "options": "Yazarkasa ayarı değişti",
+        "outage": "TSE kesintisi başladı",
+        "outage_end": "TSE kesintisi bitti",
+        "pair": "Yazarkasa eşlendi",
+        "resolve": "Sonuçlanmamış satış tamamlandı",
+        "setup": "TSE kuruldu",
+        "try": "TSE örnek kayıtlarla denendi",
+        "tse_export": "TSE kayıtları hazırlandı"
       }
     }
   },

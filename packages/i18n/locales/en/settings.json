@@ -555,6 +555,21 @@
         "supplier": "Supplier saved",
         "supplier_delete": "Supplier archived",
         "restore": "Stock record restored"
+      },
+      "fiscal": {
+        "adapter": "Fiscal connection changed",
+        "audit_export": "Audit file downloaded",
+        "business": "Tax office details changed",
+        "connect": "TSE found",
+        "keys": "TSE key changed",
+        "options": "Cash register option changed",
+        "outage": "TSE outage started",
+        "outage_end": "TSE outage ended",
+        "pair": "Cash register paired",
+        "resolve": "Unresolved sale settled",
+        "setup": "TSE set up",
+        "try": "TSE tried with sample records",
+        "tse_export": "TSE records prepared"
       }
     }
   },

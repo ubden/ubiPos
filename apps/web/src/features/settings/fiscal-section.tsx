@@ -1,5 +1,6 @@
-import type { FiscalCheck, FiscalRecordView, FiscalResolveResult, FiscalView } from '@ubipos/contracts';
+import { BSI_ID, type FiscalCheck, type FiscalRecordView, type FiscalResolveResult, type FiscalTodo, type FiscalTrial, type FiscalView } from '@ubipos/contracts';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
 import clsx from 'clsx';
 import { Check, Download, FileText, PlugZap, RefreshCw } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -23,6 +24,7 @@ export default function FiscalSection() {
   return (
     <div className="space-y-4">
       <State v={v} />
+      {v.todo.length ? <Todo list={v.todo} /> : null}
       <FiscalRecords v={v} />
       {manage ? <Connection key={v.adapter} v={v} /> : null}
       {v.adapter === 'none' ? null : <Health v={v} />}
@@ -43,6 +45,29 @@ function State({ v }: { v: FiscalView }) {
   if (v.adapter === 'simulator') return <Notice hue="amber" title={t('state.simulator')}>{t(`state.simulatorBody.${v.kind}`)}</Notice>;
   if (v.kind === 'register') return v.ready ? null : <Notice hue="amber" title={t('state.noRegister')}>{t('state.noRegisterBody')}</Notice>;
   return v.training ? <Notice hue="amber" title={t(v.ready ? 'state.testTse' : 'state.noTse')}>{t('state.trainingBody')}</Notice> : null;
+}
+
+/** Gerçek satışa geçmeden önceki eksikler; hepsi bitince görünmez. */
+function Todo({ list }: { list: FiscalTodo[] }) {
+  const { t } = useTranslation('fiscal');
+  const f = useFormat();
+  const to: Partial<Record<FiscalTodo['key'], string>> = { venue: 'venue', printer: 'printers' };
+  return (
+    <Block title={t('todo.title')} sub={t('todo.body')}>
+      <ul className="divide-y divide-line">
+        {list.map((x) => (
+          <li key={x.key} className="flex items-start gap-3 py-2.5">
+            <span className={clsx('mt-0.5 grid size-6 shrink-0 place-items-center rounded-full', x.done ? 'bg-green-soft text-green-text' : 'border-2 border-line-strong')}>{x.done ? <Check aria-hidden className="size-4" strokeWidth={3} /> : null}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{t(`todo.${x.key}`)}<span className="sr-only">, {t(x.done ? 'todo.done' : 'todo.open')}</span></span>
+              {x.done && !x.until ? null : <span className="block text-sm text-pretty text-muted">{x.until ? t('todo.until', { day: f.date(x.until) }) : x.due ? t('todo.due', { day: f.day(x.due) }) : t(`todo.${x.key}Help`)}</span>}
+            </span>
+            {!x.done && to[x.key] ? <Link to={`/settings/${to[x.key]}` as never} className="inline-flex min-h-11 shrink-0 items-center font-semibold text-primary-text underline underline-offset-2">{t('todo.go')}</Link> : null}
+          </li>
+        ))}
+      </ul>
+    </Block>
+  );
 }
 
 /** Sonucu belli olmayan satışlar ve alınamayan gün sonu; kasiyer cihaza bakıp karar verir. */
@@ -288,6 +313,11 @@ function Health({ v }: { v: FiscalView }) {
       toast(t('test.ok'));
     },
   });
+  const [trial, setTrial] = useState<FiscalTrial | null>(null);
+  const attempt = useCommand(() => api.post<FiscalTrial>('/fiscal/try'), { onDone: setTrial });
+  /** Yanıt hiç gelmediyse TSE hatalı değildir; bağlantı düzeltilip yeniden denenir. */
+  const stopped = !!trial?.steps.some((x) => x.error) && !trial.steps.some((x) => x.failed.length);
+  const trialKey = trial?.ok ? 'ok' : stopped ? 'stopped' : 'failed';
   const down = v.outages.find((o) => !o.endedAt);
   const refused = v.failed.filter((r) => r.kind !== 'day_close');
   /** "KOD: ayrıntı": bilinen ayrıntı çevrilir, cihazın kendi yazısı olduğu gibi kalır. */
@@ -305,6 +335,20 @@ function Health({ v }: { v: FiscalView }) {
         ...(v.kind === 'tse' ? [[t('health.unsigned'), f.number(v.offlineCount)] as [string, ReactNode]] : []),
         ...(result ? [...(result.serial ? [[t('test.serial'), <span key="s" className="text-sm">{result.serial}</span>] as [string, ReactNode]] : []), ...result.details.map((d) => [t(`test.detail.${d.key}`, { defaultValue: d.key }), d.value] as [string, ReactNode])] : []),
       ]} />
+      {v.canTry ? (
+        <section className="mt-4 border-t border-line pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 flex-1 basis-56"><h3 className="font-bold">{t('try.title')}</h3><p className="text-sm text-pretty text-muted">{t('try.body')}</p></div>
+            <Button busy={attempt.isPending} onClick={() => attempt.mutate()}>{t('try.button')}</Button>
+          </div>
+          {trial ? (
+            <div className="mt-3" aria-live="polite">
+              <Notice hue={trial.ok ? 'green' : stopped ? 'amber' : 'coral'} title={t(`try.${trialKey}`)}>{t(`try.${trialKey}Body`)}</Notice>
+              <ul className="mt-2 divide-y divide-line">{trial.steps.map((s) => <li key={s.key} className="flex flex-wrap justify-between gap-x-4 py-2"><span className="font-semibold">{t(`try.step.${s.key}`)}</span><span className={clsx('min-w-0 [overflow-wrap:anywhere]', s.error || s.failed.length ? 'text-coral-text' : 'num text-muted')}>{s.error ? reason(s.error) : s.failed.length ? s.failed.map((k) => t(`try.check.${k}`)).join(', ') : t('try.took', { number: s.number, ms: f.number(s.ms) })}</span></li>)}</ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
       {v.outages.length ? (
         <section className="mt-4"><h3 className="mb-1 font-bold">{t('health.outages')}</h3>
           <ul className="divide-y divide-line">{v.outages.slice(0, more ? 20 : 3).map((o) => <li key={o.id} className="flex flex-wrap justify-between gap-x-4 py-2"><span>{f.dateTime(o.startedAt)}{o.endedAt ? <span className="text-muted">, {f.elapsed(Math.max(60_000, o.endedAt - o.startedAt))}</span> : <span className="font-semibold text-coral-text">, {t('health.goingOn')}</span>}</span><span className="text-muted">{reason(o.reason)}</span></li>)}</ul>
@@ -341,7 +385,7 @@ function Audit({ v, manage }: { v: FiscalView; manage: boolean }) {
   const x = v.tseExport;
   return (
     <>
-      {manage ? <Business v={v} /> : null}
+      {manage ? <Business key={v.adapter} v={v} /> : null}
       <Block title={t('audit.title')} sub={t('audit.body')}>
         <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Field label={t('audit.from')}><Input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} /></Field>
@@ -365,11 +409,20 @@ function Business({ v }: { v: FiscalView }) {
   const [x, setX] = useState(v.business);
   const save = useCommand(() => api.put('/fiscal/business', x), { refresh: [['fiscal']], onDone: () => toast(t('common:saved')) });
   const changed = JSON.stringify(x) !== JSON.stringify(v.business);
+  const badId = !!x.certId && !BSI_ID.test(x.certId);
+  const connected = v.adapter !== 'none' && v.adapter !== 'simulator' && v.ready;
   return (
     <Block title={t('business.title')} sub={t('business.body')}>
-      <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
-        <div className="grid gap-4 sm:grid-cols-6">{([['street', 60, 'sm:col-span-6'], ['zip', 10, 'sm:col-span-2'], ['city', 62, 'sm:col-span-4'], ['taxNumber', 20, 'sm:col-span-3'], ['vatId', 15, 'sm:col-span-3']] as const).map(([k, max, span]) => <Field key={k} label={t(`business.${k}`)} className={span}><Input value={x[k]} maxLength={max} onChange={(e) => setX({ ...x, [k]: e.target.value })} /></Field>)}</div>
-        {changed ? <Button type="submit" tone="primary" className="mt-4" busy={save.isPending}>{t('common:save')}</Button> : null}
+      <form onSubmit={(e) => { e.preventDefault(); if (!badId) save.mutate(); }}>
+        <div className="grid gap-4 sm:grid-cols-6">{([['street', 60, 'sm:col-span-6'], ['zip', 10, 'sm:col-span-2'], ['city', 62, 'sm:col-span-4'], ['taxNumber', 20, 'sm:col-span-2'], ['vatId', 15, 'sm:col-span-2'], ['economicId', 20, 'sm:col-span-2']] as const).map(([k, max, span]) => <Field key={k} label={t(`business.${k}`)} className={span}><Input value={x[k]} maxLength={max} onChange={(e) => setX({ ...x, [k]: e.target.value })} /></Field>)}</div>
+        <h3 className="mt-5 font-bold">{t('business.report')}</h3>
+        <p className="mb-3 text-sm text-pretty text-muted">{t('business.reportBody')}</p>
+        <div className="grid gap-4 sm:grid-cols-6">
+          <Field label={t('business.purchasedOn')} className="sm:col-span-3"><Input type="date" value={x.purchasedOn} onChange={(e) => setX({ ...x, purchasedOn: e.target.value })} /></Field>
+          <Field label={t('business.reportedOn')} hint={t('business.reportedOnHint')} className="sm:col-span-3"><Input type="date" value={x.reportedOn} onChange={(e) => setX({ ...x, reportedOn: e.target.value })} /></Field>
+          {connected ? <Field label={t('business.certId')} hint={t('business.certIdHint')} error={badId ? t('business.certIdBad') : undefined} className="sm:col-span-6"><Input value={x.certId} maxLength={26} placeholder="BSI-K-TR-0000-2026" autoComplete="off" onChange={(e) => setX({ ...x, certId: e.target.value.toUpperCase().trim() })} /></Field> : null}
+        </div>
+        {changed ? <Button type="submit" tone="primary" className="mt-4" disabled={badId} busy={save.isPending}>{t('common:save')}</Button> : null}
       </form>
     </Block>
   );

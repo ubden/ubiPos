@@ -111,5 +111,6 @@
   "chooseAccount": "Which account?",
   "noSession": "The cash desk is not open. This cash will not appear in the count.",
   "happyHour": "Reduced, list {{price}}",
-  "addingBy": "{{name}} is adding"
+  "addingBy": "{{name}} is adding",
+  "receiptAlways": "A receipt is printed for every sale"
 }

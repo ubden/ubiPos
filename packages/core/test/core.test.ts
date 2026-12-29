@@ -1,7 +1,7 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
-  allocate, blendShares, businessDate, canMoveDelivery, COUNTRIES, computeBill, formatMoney, formatQty, mulDiv, newId, parseMoney, percentOf,
+  addMonth, allocate, blendShares, businessDate, canMoveDelivery, COUNTRIES, computeBill, formatMoney, formatQty, mulDiv, newId, parseMoney, percentOf,
   splitEven, sum, taxBreakdown, taxFromGross, taxRateBp, taxShares, zonedTime,
 } from '../src/index.ts';
 
@@ -87,6 +87,9 @@ describe('paket servis', () => {
 });
 
 describe('iş günü ve biçim', () => {
+  it('bir ay sonrası ayın son gününü aşmaz', () => {
+    expect(['2026-01-31', '2028-01-31', '2026-12-29', '2026-03-31'].map(addMonth)).toEqual(['2026-02-28', '2028-02-29', '2027-01-29', '2026-04-30']);
+  });
   it('gece 01:30 satışı önceki güne yazılır', () => {
     const at = zonedTime('2026-12-29', 90, 'Europe/Istanbul');
     expect(businessDate(at, 'Europe/Istanbul', 300)).toBe('2026-12-28');

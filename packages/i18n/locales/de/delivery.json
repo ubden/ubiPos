@@ -120,7 +120,8 @@
     "title": "#{{n}} übergeben",
     "collect": "Zu kassieren",
     "receipt": "Beleg drucken",
-    "unpaid": "Ohne Zahlung übergeben"
+    "unpaid": "Ohne Zahlung übergeben",
+    "receiptAtCounter": "Der Beleg wird an der Kasse gedruckt. Geben Sie ihn dem Gast."
   },
   "return": {
     "title": "Warum wurde #{{n}} nicht zugestellt?",

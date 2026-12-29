@@ -555,6 +555,21 @@
         "supplier": "Lieferant gespeichert",
         "supplier_delete": "Lieferant archiviert",
         "restore": "Lagereintrag wiederhergestellt"
+      },
+      "fiscal": {
+        "adapter": "Fiskalanbindung geändert",
+        "audit_export": "Prüfdatei heruntergeladen",
+        "business": "Angaben für das Finanzamt geändert",
+        "connect": "TSE gefunden",
+        "keys": "TSE-Schlüssel geändert",
+        "options": "Einstellung der Registrierkasse geändert",
+        "outage": "TSE-Ausfall begonnen",
+        "outage_end": "TSE-Ausfall beendet",
+        "pair": "Registrierkasse gekoppelt",
+        "resolve": "Offener Vorgang geklärt",
+        "setup": "TSE eingerichtet",
+        "try": "TSE mit Probevorgängen geprüft",
+        "tse_export": "TSE-Export erstellt"
       }
     }
   },

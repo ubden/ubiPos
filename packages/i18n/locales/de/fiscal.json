@@ -202,7 +202,16 @@
     "zip": "Postleitzahl",
     "city": "Ort",
     "taxNumber": "Steuernummer",
-    "vatId": "USt-IdNr."
+    "vatId": "USt-IdNr.",
+    "economicId": "Wirtschafts-ID (W-IdNr.)",
+    "report": "Meldung über ELSTER",
+    "reportBody": "Das Programm sendet die Meldung nicht. Diese Angaben stehen in der Kassendokumentation.",
+    "purchasedOn": "Datum der Anschaffung",
+    "reportedOn": "Gemeldet am",
+    "reportedOnHint": "Erst nach der Meldung eintragen.",
+    "certId": "BSI-Zertifizierungs-ID der TSE",
+    "certIdHint": "Steht in den Unterlagen des TSE-Herstellers.",
+    "certIdBad": "Bitte in der Form BSI-K-TR-0000-2026"
   },
   "audit": {
     "title": "Steuerprüfung",
@@ -222,5 +231,50 @@
     "documentation": "Kassendokumentation öffnen",
     "documentationHint": "Angaben für die ELSTER-Mitteilung und Entwurf der Verfahrensdokumentation. Muss vom Steuerberater geprüft werden."
   },
-  "continueSetup": "Einrichtung fortsetzen"
+  "continueSetup": "Einrichtung fortsetzen",
+  "todo": {
+    "title": "Vor dem ersten echten Verkauf",
+    "body": "Die Liste verschwindet, sobald alles erledigt ist.",
+    "done": "erledigt",
+    "open": "offen",
+    "go": "Ergänzen",
+    "tse": "Zertifizierte TSE verbunden",
+    "tseHelp": "Verbinden Sie unten fiskaly oder eine Epson TSE. Bis dahin gelten alle Verkäufe als Schulung.",
+    "venue": "Firmenname und Anschrift auf dem Beleg",
+    "venueHelp": "Tragen Sie Firmennamen und vollständige Anschrift in den Betriebseinstellungen ein.",
+    "business": "Anschrift und Steuernummer für das Finanzamt",
+    "businessHelp": "Füllen Sie weiter unten auf dieser Seite die Betriebsangaben aus.",
+    "printer": "Belegdrucker",
+    "printerHelp": "Zu jedem Verkauf gehört ein Beleg. Fügen Sie einen Drucker hinzu.",
+    "certificate": "TSE-Zertifikat",
+    "until": "Gültig bis {{day}}. Verbinden Sie vor Ablauf eine neue TSE.",
+    "report": "Kasse beim Finanzamt gemeldet",
+    "reportHelp": "Über Mein ELSTER innerhalb eines Monats nach Anschaffung, und erneut bei einem Wechsel der TSE.",
+    "due": "Letzter Tag: {{day}}. Die Meldung erfolgt über Mein ELSTER."
+  },
+  "try": {
+    "title": "TSE mit Probevorgängen prüfen",
+    "body": "Bestellung, Verkauf und Rückzahlung werden signiert und die Antworten geprüft. Es entsteht kein Verkauf.",
+    "button": "Prüfen",
+    "ok": "Alle drei Vorgänge wurden richtig signiert",
+    "okBody": "Lesen Sie vor echten Verkäufen auch den QR-Code eines gedruckten Belegs mit einer Prüf-App.",
+    "failed": "Die Antworten der TSE sind fehlerhaft",
+    "failedBody": "Beginnen Sie mit dieser TSE keine echten Verkäufe. Geben Sie die folgenden Angaben an den Support weiter.",
+    "took": "Transaktion {{number}}, {{ms}} ms",
+    "step": {
+      "order": "Bestellung",
+      "sale": "Verkauf",
+      "refund": "Rückzahlung"
+    },
+    "check": {
+      "number": "Transaktionsnummer steigt nicht",
+      "counter": "Signaturzähler steigt nicht",
+      "time": "Uhrzeit stimmt nicht",
+      "serial": "andere TSE-Seriennummer",
+      "signature": "Signaturangaben fehlen",
+      "qr": "QR-Code passt nicht zum Beleg"
+    },
+    "stopped": "Die Prüfung wurde nicht abgeschlossen",
+    "stoppedBody": "Beheben Sie die folgende Ursache und prüfen Sie erneut."
+  }
 }

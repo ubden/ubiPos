@@ -1,7 +1,7 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { FiscalView, PrintBlock, zRefund, zSettle } from '@ubipos/contracts';
-import { movementAmounts, newId, receiptAmounts, receiptQr } from '@ubipos/core';
+import { movementAmounts, newId, receiptAmounts } from '@ubipos/core';
 import { and, asc, eq, gt, inArray, isNotNull, or } from 'drizzle-orm';
 import type { z } from 'zod';
 import { type App, countryOf, Ctx } from '../../kernel/app.ts';
@@ -17,7 +17,7 @@ import { fiscalConfig, posSerial } from './config.ts';
 import { EpsonAdapter } from './epson.ts';
 import { FiskalyAdapter } from './fiskaly.ts';
 import { HuginAdapter } from './hugin.ts';
-import { billRecord, orderedLine, receiptPayments } from './payload.ts';
+import { billRecord, orderedLine, receiptPayments, signatureQr } from './payload.ts';
 import { RegisterFlow } from './register-flow.ts';
 import { fiscalRecords } from './schema.ts';
 import { RegisterSimulator, TseSimulator } from './simulator.ts';
@@ -100,6 +100,10 @@ export class FiscalService {
   /** Yazarkasada kart ancak hesabı kapatan fişle çekilir: ekran ödemeleri toplayıp tek seferde göndermelidir. */
   get collectsAtOnce(): boolean {
     return this.adapter?.kind === 'register';
+  }
+  /** Belgausgabepflicht (§ 146a Abs. 2 AO): gerçek TSE bağlıyken fişsiz satış olmaz. Yazarkasa fişi kendi basar. */
+  get receiptRequired(): boolean {
+    return countryOf(this.app).receiptMandatory && !!this.#as('tse')?.certified;
   }
   start(): void {
     this.tse.recover();
@@ -195,8 +199,9 @@ export class FiscalService {
   billClosed(ctx: Ctx, bill: Bill, opts: { print: boolean; openDrawer: boolean }): void {
     const a = this.adapter;
     if (a?.kind === 'tse') {
-      this.tse.add(ctx, { kind: bill.kind, orderId: bill.orderId, billId: bill.id, request: { receipt: receiptAmounts(bill.taxes, receiptPayments(ctx, bill.id)), print: opts.print, openDrawer: opts.openDrawer, amount: bill.total, title: `#${bill.number}` } });
-      if (!opts.print && opts.openDrawer) kickDrawer(ctx);
+      const print = opts.print || this.receiptRequired;
+      this.tse.add(ctx, { kind: bill.kind, orderId: bill.orderId, billId: bill.id, request: { receipt: receiptAmounts(bill.taxes, receiptPayments(ctx, bill.id)), print, openDrawer: opts.openDrawer, amount: bill.total, title: `#${bill.number}` } });
+      if (!print && opts.openDrawer) kickDrawer(ctx);
       return;
     }
     // Yazarkasa fişi kendi basar; bilgi fişi istenirse ayrıca çıkar.
@@ -230,7 +235,7 @@ export class FiscalService {
       return { blocks, isFiscal: !training };
     }
     const s = rec.signature as TseSignature;
-    const qr = s.qr ?? receiptQr({ posSerial: serial, processType: rec.processType, processData: rec.processData ?? '', number: s.number, counter: s.counter, start: s.start, end: s.end, algorithm: s.algorithm, timeFormat: s.timeFormat, signature: s.value, publicKey: s.publicKey });
+    const qr = signatureQr(serial, { processType: rec.processType, processData: rec.processData ?? '' }, s);
     const text = (key: string, v: string): PrintBlock[] => [{ t: 'text', v: `${t(`fiscal.${key}`)}: ${v}`, size: 'sm' }];
     blocks.push(
       row('start', at(s.start)), row('end', at(s.end)), row('transaction', String(s.number)), row('counter', s.counter), row('posSerial', serial),

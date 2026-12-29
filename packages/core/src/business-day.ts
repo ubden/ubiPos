@@ -39,6 +39,13 @@ export function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Bir ay sonrası; o ayda o gün yoksa ayın son günü (31 Ocak → 28 Şubat). */
+export function addMonth(date: string): string {
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(d, last))).toISOString().slice(0, 10);
+}
+
 /** Yerel tarih + dakika → epoch ms (yaz saati geçişlerini de hesaba katar). */
 export function zonedTime(date: string, minutes: number, timeZone: string): number {
   const target = Date.parse(`${date}T00:00:00Z`) + minutes * 60_000;

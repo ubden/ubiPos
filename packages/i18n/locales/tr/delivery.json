@@ -120,7 +120,8 @@
     "title": "#{{n}} teslim ediliyor",
     "collect": "Alınacak tutar",
     "receipt": "Fiş yazdır",
-    "unpaid": "Ödeme almadan teslim et"
+    "unpaid": "Ödeme almadan teslim et",
+    "receiptAtCounter": "Fiş kasadaki yazıcıdan çıkar. Müşteriye verin."
   },
   "return": {
     "title": "#{{n}} neden teslim edilemedi?",

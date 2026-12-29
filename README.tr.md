@@ -123,7 +123,7 @@ Kaynaklar: SambaPOS ([V5 Pro](https://sambapos.com/sambapos-v5-pro/), [KDS](http
 ## Satışa başlamadan önce
 
 - **Türkiye:** programın verdiği fiş mali belge değildir. Satış yazarkasadan geçmelidir; yazarkasa bağlantısı üreticinin sözleşmesini gerektirir. Ayrıntı: [Mali konular](docs/tr/mali.md).
-- **Almanya:** sertifikalı bir TSE tanımlanana kadar program eğitim modunda kalır ve gerçek fiş basmaz.
+- **Almanya:** sertifikalı bir TSE tanımlanana kadar program eğitim modunda kalır ve gerçek fiş basmaz. **Ayarlar › Mali cihaz** ilk gerçek satıştan önceki eksikleri gösterir, deneme TSE'sini örnek kayıtlarla sınar. Sertifikalı TSE ile her satışta fiş basılır.
 - Vergi ve belge kuralları araştırma özetidir, hukuki görüş değildir. Kullanmadan önce mali müşavirinize danışın.
 
 ## Sınırlar

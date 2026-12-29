@@ -3,12 +3,13 @@ import { zAuditExport, zEpsonConnect, zEpsonSetup, zFiscalAdapter, zFiscalBusine
 import { countryOf, Ctx } from '../../kernel/app.ts';
 import { conflict } from '../../kernel/errors.ts';
 import { type Guard, type Router, zEmpty } from '../../kernel/http.ts';
-import { FISKALY_URL, fiscalConfig, patchConfig, posSerial, rememberModule, type TseModule } from './config.ts';
+import { FISKALY_URL, fiscalConfig, patchConfig, posSerial, rememberModule, saveBusiness, type TseModule } from './config.ts';
 import { documentationHtml } from './documentation.ts';
 import { auditArchive } from './dsfinvk.ts';
 import { connectEpson, setupEpson } from './epson.ts';
 import { FiskalyClient, setupFiskaly } from './fiskaly.ts';
 import { pairHugin } from './hugin.ts';
+import { tryTse } from './trial.ts';
 import { fiscalView } from './view.ts';
 
 export function fiscalRoutes(r: Router): void {
@@ -56,7 +57,7 @@ export function fiscalRoutes(r: Router): void {
     ctx.emit('fiscal');
   });
   r.put('/fiscal/business', manage, zFiscalBusiness, (ctx, { body }) => {
-    patchConfig(app, { business: body });
+    saveBusiness(app, body);
     ctx.audit('fiscal.business', 'fiscal', null, body);
     ctx.emit('fiscal');
   });
@@ -64,6 +65,16 @@ export function fiscalRoutes(r: Router): void {
     const a = app.fiscal.adapter;
     if (!a) throw conflict('FISCAL_NOT_READY');
     return app.fiscal.single('test', () => (a.kind === 'tse' ? app.fiscal.tse.queue(() => a.test()) : a.test()));
+  });
+
+  /** Örnek kayıtlar yalnız sertifikasız TSE'ye gider; gerçek TSE'de karşılığı olmayan kayıt bırakılmaz. */
+  r.action('POST', '/fiscal/try', manage, zEmpty, async (ctx) => {
+    const a = app.fiscal.adapter;
+    if (a?.kind !== 'tse') throw conflict('FISCAL_NOT_READY');
+    if (a.certified) throw conflict('FISCAL_NOT_AVAILABLE');
+    const out = await app.fiscal.single('try', () => app.fiscal.tse.queue(() => tryTse(app, a)));
+    save(ctx, 'fiscal.try', () => {}, { adapter: a.id, ok: out.ok });
+    return out;
   });
 
   r.action('POST', '/fiscal/hugin/pair', manage, zHuginPair, async (ctx, { body: { replace, ...input } }) => {

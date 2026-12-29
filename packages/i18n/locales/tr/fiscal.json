@@ -202,7 +202,16 @@
     "zip": "Posta kodu",
     "city": "Şehir",
     "taxNumber": "Vergi numarası (Steuernummer)",
-    "vatId": "KDV numarası (USt-IdNr.)"
+    "vatId": "KDV numarası (USt-IdNr.)",
+    "economicId": "Ekonomik kimlik no (W-IdNr.)",
+    "report": "ELSTER bildirimi",
+    "reportBody": "Bildirimi program yapmaz. Bu bilgiler kasa belgesine yazılır.",
+    "purchasedOn": "Kasanın alındığı gün",
+    "reportedOn": "Bildirimin yapıldığı gün",
+    "reportedOnHint": "Bildirdikten sonra yazın.",
+    "certId": "TSE'nin BSI belge numarası",
+    "certIdHint": "TSE üreticisinin belgesinde yazar.",
+    "certIdBad": "BSI-K-TR-0000-2026 biçiminde yazın"
   },
   "audit": {
     "title": "Vergi denetimi",
@@ -222,5 +231,50 @@
     "documentation": "Kasa belgesini aç",
     "documentationHint": "ELSTER bildirimi için bilgiler ve usul belgesi taslağı. Almancadır, mali müşavir onayı gerekir."
   },
-  "continueSetup": "Kuruluma devam et"
+  "continueSetup": "Kuruluma devam et",
+  "todo": {
+    "title": "İlk gerçek satıştan önce",
+    "body": "Hepsi tamamlanınca bu liste kaybolur.",
+    "done": "tamam",
+    "open": "eksik",
+    "go": "Tamamla",
+    "tse": "Sertifikalı TSE bağlı",
+    "tseHelp": "Aşağıdan fiskaly veya Epson TSE bağlayın. O zamana kadar satışlar eğitim sayılır.",
+    "venue": "Fişte resmî unvan ve adres",
+    "venueHelp": "İşletme ayarlarına resmî unvanı ve tam adresi yazın.",
+    "business": "Vergi dairesi için adres ve vergi numarası",
+    "businessHelp": "Bu sayfanın altındaki işletme bilgilerini doldurun.",
+    "printer": "Fiş yazıcısı",
+    "printerHelp": "Her satışta fiş vermek zorunludur. Bir yazıcı ekleyin.",
+    "certificate": "TSE sertifikası",
+    "until": "{{day}} tarihine kadar geçerli. Süresi bitmeden yeni TSE bağlayın.",
+    "report": "Kasa vergi dairesine bildirildi",
+    "reportHelp": "Mein ELSTER üzerinden, kasayı aldıktan sonra bir ay içinde bildirilir. TSE değişince yeniden bildirin.",
+    "due": "Son gün: {{day}}. Bildirim Mein ELSTER üzerinden yapılır."
+  },
+  "try": {
+    "title": "TSE'yi örnek kayıtlarla dene",
+    "body": "Sipariş, satış ve iade imzalatılır, yanıt denetlenir. Satış kaydı açılmaz.",
+    "button": "Dene",
+    "ok": "Üç kayıt da doğru imzalandı",
+    "okBody": "Gerçek satıştan önce basılan bir fişin karekodunu denetim uygulamasıyla da okutun.",
+    "failed": "TSE yanıtında sorun var",
+    "failedBody": "Bu TSE ile gerçek satışa geçmeyin. Aşağıdaki bilgiyi destek ekibine iletin.",
+    "took": "İşlem {{number}}, {{ms}} ms",
+    "step": {
+      "order": "Sipariş",
+      "sale": "Satış",
+      "refund": "İade"
+    },
+    "check": {
+      "number": "işlem numarası artmıyor",
+      "counter": "imza sayacı artmıyor",
+      "time": "saat tutmuyor",
+      "serial": "TSE seri numarası farklı",
+      "signature": "imza bilgisi eksik",
+      "qr": "karekod fişle uyuşmuyor"
+    },
+    "stopped": "Deneme tamamlanamadı",
+    "stoppedBody": "Aşağıdaki nedeni giderip yeniden deneyin."
+  }
 }

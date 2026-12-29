@@ -41,7 +41,7 @@ export function authRoutes(r: Router, auth: Auth): void {
       serverId: app.settings.get('serverId'), version: app.config.version, setupDone,
       venue: venue && profile ? {
         name: venue.name, country: profile.code, venueType: venue.venueType, currency: profile.currency, timeZone: profile.timeZone, language: venue.language,
-        dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training, demo: !!demo, collectAll: app.fiscal.collectsAtOnce,
+        dayStartMinutes: venue.dayStartMinutes, training: app.fiscal.training, demo: !!demo, collectAll: app.fiscal.collectsAtOnce, receiptRequired: app.fiscal.receiptRequired,
       } : null,
       device: ctx.device,
       securePort: app.network.securePort, push: app.push.enabled,

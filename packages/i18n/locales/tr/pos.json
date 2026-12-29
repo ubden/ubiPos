@@ -111,5 +111,6 @@
   "chooseAccount": "Hangi cari hesaba yazılsın?",
   "noSession": "Kasa açılmadı. Alınan nakit kasa sayımında görünmez.",
   "happyHour": "İndirimli, liste {{price}}",
-  "addingBy": "{{name}} ekliyor"
+  "addingBy": "{{name}} ekliyor",
+  "receiptAlways": "Fiş her satışta basılır"
 }

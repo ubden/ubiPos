@@ -202,7 +202,16 @@
     "zip": "Postcode",
     "city": "City",
     "taxNumber": "Tax number (Steuernummer)",
-    "vatId": "VAT ID (USt-IdNr.)"
+    "vatId": "VAT ID (USt-IdNr.)",
+    "economicId": "Business ID (W-IdNr.)",
+    "report": "ELSTER report",
+    "reportBody": "The program does not send the report. These details go into the till documentation.",
+    "purchasedOn": "Date the till was acquired",
+    "reportedOn": "Date of the report",
+    "reportedOnHint": "Enter it once you have reported.",
+    "certId": "BSI certification ID of the TSE",
+    "certIdHint": "Found in the documents of the TSE maker.",
+    "certIdBad": "Use the form BSI-K-TR-0000-2026"
   },
   "audit": {
     "title": "Tax audit",
@@ -222,5 +231,50 @@
     "documentation": "Open till documentation",
     "documentationHint": "Details for the ELSTER notification and a draft of the procedure documentation. In German; needs approval by a tax adviser."
   },
-  "continueSetup": "Continue setup"
+  "continueSetup": "Continue setup",
+  "todo": {
+    "title": "Before the first real sale",
+    "body": "This list disappears when everything is done.",
+    "done": "done",
+    "open": "missing",
+    "go": "Complete",
+    "tse": "Certified TSE connected",
+    "tseHelp": "Connect fiskaly or an Epson TSE below. Until then all sales count as training.",
+    "venue": "Legal name and address on the receipt",
+    "venueHelp": "Enter the legal name and the full address in the venue settings.",
+    "business": "Address and tax number for the tax office",
+    "businessHelp": "Fill in the business details further down this page.",
+    "printer": "Receipt printer",
+    "printerHelp": "A receipt is mandatory for every sale. Add a printer.",
+    "certificate": "TSE certificate",
+    "until": "Valid until {{day}}. Connect a new TSE before it expires.",
+    "report": "Till reported to the tax office",
+    "reportHelp": "Report it through Mein ELSTER within one month of getting the till, and again when the TSE changes.",
+    "due": "Last day: {{day}}. Report it through Mein ELSTER."
+  },
+  "try": {
+    "title": "Try the TSE with sample records",
+    "body": "An order, a sale and a refund are signed and the answers are checked. No sale is recorded.",
+    "button": "Try",
+    "ok": "All three records were signed correctly",
+    "okBody": "Before real sales, also scan the QR code of a printed receipt with an audit app.",
+    "failed": "There is a problem with the TSE answers",
+    "failedBody": "Do not start real sales with this TSE. Send the details below to support.",
+    "took": "Transaction {{number}}, {{ms}} ms",
+    "step": {
+      "order": "Order",
+      "sale": "Sale",
+      "refund": "Refund"
+    },
+    "check": {
+      "number": "transaction number does not increase",
+      "counter": "signature counter does not increase",
+      "time": "time does not match",
+      "serial": "different TSE serial number",
+      "signature": "signature data missing",
+      "qr": "QR code does not match the receipt"
+    },
+    "stopped": "The trial could not be completed",
+    "stoppedBody": "Fix the cause below and try again."
+  }
 }

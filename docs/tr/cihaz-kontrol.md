@@ -34,6 +34,7 @@ Program sanal cihazlar ve sahte sunucularla sınandı. İşletmede açılmadan �
 
 - [ ] Hugin: satış, iptal, iade, kart, bağlantı koparken satış, gün sonu
 - [ ] fiskaly test hesabı veya Epson TSE: satış, bölünen hesap, bağlantı kesintisi, dışa aktarma
+- [ ] Mali cihaz › Durum › Dene: sipariş, satış ve iade doğru imzalanıyor
 - [ ] Fişteki TSE QR kodunun denetim uygulamasıyla okunması
 
 ## Yedek
