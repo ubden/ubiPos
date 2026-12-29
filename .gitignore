@@ -14,8 +14,7 @@ installer/build/
 installer/build-store/
 installer/build-store-index*
 installer/output/
-.claude/settings.local.json
+.claude/
 e2e/.state/
-.claude/worktrees/
 *.png.tmp
 .data/
